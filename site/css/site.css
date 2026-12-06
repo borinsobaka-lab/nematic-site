@@ -102,8 +102,13 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .on-dark-list .icon { color: var(--on-dark-accent); }
 
 /* ---- Направления: задачи, ядро, раскладки ---- */
-.tasks .task { display: grid; gap: var(--sp-4); align-content: start; padding-top: var(--sp-5); border-top: 1px solid var(--ink-75); }
-.tasks .task p { color: var(--ink-800); font-weight: var(--fw-medium); }
+/* Задачи направления: карточки 01–04, номер — в градиенте направления (--d1/--d2 от .cover--{dir}) */
+.tasks .task { display: grid; gap: var(--sp-6); align-content: start; padding: var(--sp-6); border-radius: var(--r-xl); transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.tasks .task:hover { box-shadow: var(--sh-card-hover); transform: translateY(-2px); }
+.task__top { display: flex; align-items: center; justify-content: space-between; }
+.task__num { font-size: var(--fs-stat); line-height: var(--lh-stat); font-weight: var(--fw-bold); letter-spacing: -1px;
+  background: linear-gradient(90deg, var(--d1), var(--d2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.task__text { margin: 0; font-size: var(--fs-h5); line-height: var(--lh-h5); font-weight: var(--fw-semibold); color: var(--ink-900); }
 .core, .split-copy, .role-block { gap: var(--sp-16); align-items: center; }
 .split-copy { align-items: start; }
 .features { row-gap: var(--sp-10); column-gap: var(--sp-8); }
@@ -391,3 +396,58 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .point-cells .cell--wide .cell__title { font-size: var(--fs-h4); line-height: var(--lh-h4); }
 .point-cells .cell--wide .cell__desc { font-size: var(--fs-body); line-height: var(--lh-body); max-width: 48ch; }
 .point-cells .glow-corner .cell__icon { background: var(--white); box-shadow: var(--sh-card); }
+
+
+/* ---- Оживление блоков (06.12): только приёмы дизайн-системы ---- */
+/* Модули обучения: модуль «пристёгнут» к платформе цепочкой плиток (.chain--tiles) */
+.mod-cards { gap: var(--sp-4); }
+.mod-card { display: grid; gap: var(--sp-2); align-content: start; padding: var(--sp-6); border-radius: var(--r-xl); }
+.mod-card__chain { margin-bottom: var(--sp-4); }
+.mod-card .chain--tiles { --chain-gap: 10px; }
+.mod-card .chain--tiles .chain__item { width: 64px; height: 64px; border-radius: 20px; }
+.mod-card .chain--tiles .chain__item + .chain__item::before { height: 26px; }
+.mod-card .chain--tiles .chain__item .icon { width: 28px; height: 28px; }
+.mod-card .chain__item:first-child { background: linear-gradient(135deg, var(--d1), var(--d2)); }
+.mod-card .chain__item:first-child .icon { color: var(--white); }
+.mod-card .chain__item.tone { background: color-mix(in oklab, var(--tone) 18%, var(--white)); }
+.mod-card .chain__item.tone .icon { color: color-mix(in oklab, var(--tone) 72%, var(--ink-900)); }
+.mod-card .chain__item + .chain__item.tone::before { --chain-bg: color-mix(in oklab, var(--tone) 18%, var(--white)); }
+
+/* «Для кого»: цветная карточка с пятнами сцены (.stage__bg) и капсулами того, что получает */
+.who-card { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: var(--sp-3); align-content: start; padding: var(--sp-8);
+  border-radius: var(--r-xl); background: color-mix(in oklab, var(--tone) 14%, var(--white));
+  --c1: color-mix(in oklab, var(--tone) 40%, var(--white)); --c2: color-mix(in oklab, var(--tone) 22%, var(--white)); --c3: var(--white); }
+.who-card .stage__bg { opacity: .9; }
+.who-card__icon { width: 56px; height: 56px; display: grid; place-items: center; margin-bottom: var(--sp-6); border-radius: var(--r-lg); background: var(--white);
+  box-shadow: var(--sh-card); color: color-mix(in oklab, var(--tone) 80%, var(--ink-900)); }
+.who-card__icon .icon { width: 28px; height: 28px; }
+.who-card__desc { margin: 0; color: var(--ink-700); }
+.who-card__tags { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); }
+.who-card__tags span { padding: 6px 12px; border-radius: var(--r-pill); background: rgba(255, 255, 255, .75); font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--ink-800); }
+
+/* ИИ в других модулях: ячейки-ссылки с плиткой продукта и бегущим бликом «ИИ» (.ai-shimmer) */
+.ai-mods { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ai-mod { color: inherit; }
+.ai-mod:hover { background-color: var(--ink-25); }
+.ai-mod__top { display: flex; align-items: center; justify-content: space-between; }
+.ai-mod__badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: var(--r-pill); background: var(--white); border: 1px solid var(--ink-75); font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+.ai-mod__badge .icon { width: 14px; height: 14px; color: var(--violet-500); }
+
+/* Услуги Студии: обложка с градиентом направления, «молекулами» и крупным белым значком */
+.svc { padding: var(--sp-4) var(--sp-4) var(--sp-8); }
+.svc > :not(.svc__cover) { margin-inline: var(--sp-4); }
+.svc__cover { position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: var(--r-lg);
+  background: linear-gradient(135deg, var(--d1), var(--d2));
+  --c1: color-mix(in oklab, var(--d1) 70%, var(--white)); --c2: var(--d2); --c3: color-mix(in oklab, var(--d1) 80%, var(--d2)); --rods: rgba(255, 255, 255, .45); }
+.svc__cover .stage__rods { top: 34%; }
+.svc__icon { width: 88px; height: 88px; display: grid; place-items: center; border-radius: 28px; background: rgba(255, 255, 255, .22);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 20px 40px -20px rgba(14, 15, 21, .35); color: var(--white); }
+.svc__icon .icon { width: 44px; height: 44px; }
+
+/* Возможности продукта: бенто-сетка с волосяными линиями (.cells) вместо россыпи значков */
+.feat-cells .cell { min-height: 0; gap: var(--sp-3); }
+.feat-cells .cell__title { margin-top: var(--sp-3); }
+.feat-cells .cell:hover { background: var(--ink-25); }
+
+@media (max-width: 1023px) { .mod-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ai-mods { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .mod-cards, .ai-mods { grid-template-columns: minmax(0, 1fr); } .who-card { padding: var(--sp-6); } .ai-mods .cell--wide { grid-column: auto; } }
