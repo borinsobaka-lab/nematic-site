@@ -337,3 +337,25 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 /* Каталог модулей: у каждого пункта — цветная плитка продукта над названием, как в меню, чтобы пункты считывались с первого взгляда */
 .catalog-item__ico { width: 44px; height: 44px; margin-bottom: var(--sp-2); }
 .catalog-item__ico .icon { width: 24px; height: 24px; }
+
+/* Блок «Данные в России»: четыре факта, которые можно предъявить, и меры защиты под кнопкой (по блоку «Безопасность» сайта EVENTBASE) */
+.sec-facts { list-style: none; margin: var(--sp-15) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4); }
+.sec-fact { display: grid; align-content: start; gap: var(--sp-2); padding: var(--sp-8) var(--sp-6); border-radius: var(--r-xl); background: var(--white); border: 1px solid var(--ink-75); }
+.sec-fact__value { font-size: 40px; line-height: 1.1; font-weight: var(--fw-bold); letter-spacing: -.02em; margin-bottom: var(--sp-3);
+  background-image: var(--grad-cool-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sec-fact__title { font-size: var(--fs-body); font-weight: var(--fw-semibold); color: var(--ink-900); }
+.sec-fact__text { margin: 0; font-size: var(--fs-sm); color: var(--ink-600); }
+.sec-more { margin-top: var(--sp-8); }
+.sec-more__toggle { list-style: none; cursor: pointer; display: inline-flex; gap: var(--sp-2); }
+.sec-more__toggle::-webkit-details-marker { display: none; }
+.sec-more__toggle .icon { transition: transform var(--dur) var(--ease); }
+.sec-more[open] .sec-more__toggle .icon { transform: rotate(180deg); }
+.sec-more__close, .sec-more[open] .sec-more__open { display: none; }
+.sec-more[open] .sec-more__close { display: inline; }
+.sec-more__body { display: grid; gap: var(--sp-12); margin-top: var(--sp-10); }
+.sec-group { display: grid; gap: var(--sp-6); }
+.sec-group__grid { gap: var(--sp-8) var(--sp-10); }
+.sec-tech { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.sec-tech .tag { background: var(--white); border: 1px solid var(--ink-75); color: var(--ink-700); }
+@media (max-width: 1023px) { .sec-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .sec-facts { grid-template-columns: minmax(0, 1fr); } .sec-fact__value { font-size: 32px; } }
