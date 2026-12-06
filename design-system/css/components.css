@@ -1,5 +1,5 @@
 /* =====================================================================
-   NEMATIC DESIGN SYSTEM — COMPONENTS  v1.2
+   NEMATIC DESIGN SYSTEM — COMPONENTS  v1.3
    Подключать после tokens.css. Только переменные из tokens.css.
    Порядок: 1 база → 2 типографика → 3 раскладка → 4 кнопки/ссылки →
    5 бейджи → 6 шапка/меню → 7 герой → 8 карточки → 9 секции-паттерны →
@@ -102,7 +102,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
   height: var(--btn-h); padding: 0 var(--btn-px);
   font-size: var(--btn-fs); font-weight: var(--fw-medium); line-height: 1; white-space: nowrap;
-  border: 1px solid transparent; border-radius: var(--r-pill);
+  border: 1px solid transparent; /* форма — раздел 20 */
   transition: background-color var(--dur), border-color var(--dur), color var(--dur), box-shadow var(--dur), transform var(--dur-fast);
   cursor: pointer; user-select: none;
 }
@@ -124,12 +124,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .btn--ghost-dark { background: transparent; color: var(--white); border-color: rgba(255, 255, 255, .3); }
 .btn--ghost-dark:hover { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .6); }
 /* «Продуктовый» регистр: синие прямоугольные кнопки (страницы продуктов, формы, цены) */
-.btn--brand { background: var(--blue-600); color: var(--white); border-radius: var(--r-sm); }
+.btn--brand { background: var(--blue-600); color: var(--white); }
 .btn--brand:hover { background: var(--blue-500); }
 .btn--brand:active:not(:disabled) { background: var(--blue-700); }
-.btn--brand-outline { background: var(--white); color: var(--blue-600); border-color: var(--ink-150); border-radius: var(--r-sm); }
+.btn--brand-outline { background: var(--white); color: var(--blue-600); border-color: var(--ink-150); }
 .btn--brand-outline:hover { border-color: var(--blue-600); }
-.btn--quiet { background: var(--white); color: var(--ink-900); border-color: var(--ink-75); border-radius: var(--r-sm); } /* «View details» */
+.btn--quiet { background: var(--white); color: var(--ink-900); border-color: var(--ink-75); } /* «View details» */
 .btn--quiet:hover { border-color: var(--ink-150); background: var(--ink-25); }
 /* v1.1 Тональная (серая заливка): вторичное действие без рамки — «Войти», «Сравнить все возможности», «Показать ещё» */
 .btn--tonal { background: var(--ink-50); color: var(--ink-900); }
@@ -137,8 +137,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .btn--tonal[aria-expanded="true"] { background: var(--ink-75); }
 .on-dark .btn--tonal { background: rgba(255, 255, 255, .1); color: var(--white); }
 .on-dark .btn--tonal:hover { background: rgba(255, 255, 255, .16); }
-/* v1.1 Мягкий квадрат: компактные кнопки в шапке и внутри карточек (радиус 8) */
-.btn--square { border-radius: var(--r-md); }
+/* .btn--square (v1.1) больше не нужен: с v1.3 все кнопки — суперэллипсы. Класс оставлен для совместимости, ничего не меняет. */
 
 .btn:disabled, .btn.is-disabled { background: var(--ink-50); color: var(--ink-300); border-color: var(--ink-75); cursor: not-allowed; transform: none; }
 .btn.is-loading { color: transparent !important; pointer-events: none; }
@@ -1042,8 +1041,37 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* Вход / регистрация */
 .auth-card { width: 100%; max-width: 400px; margin-inline: auto; display: grid; gap: 16px; padding: 36px 32px 28px; border-radius: var(--r-xl); background: var(--white); box-shadow: var(--sh-float); text-align: center; }
 .auth-card__title { font-size: 22px; line-height: 30px; font-weight: var(--fw-bold); letter-spacing: -.3px; }
-.btn--oauth { background: var(--white); color: var(--ink-900); border-color: var(--ink-100); border-radius: var(--r-md); }
+.btn--oauth { background: var(--white); color: var(--ink-900); border-color: var(--ink-100); }
 .btn--oauth:hover { background: var(--ink-25); }
 .or-divider { display: flex; align-items: center; gap: 12px; font-size: var(--fs-xs); color: var(--ink-400); text-transform: uppercase; }
 .or-divider::before, .or-divider::after { content: ""; flex: 1; height: 1px; background: var(--ink-75); }
 .auth-card__legal { font-size: var(--fs-xs); line-height: 18px; color: var(--ink-400); }
+
+/* ---------- 20. v1.3 — ФОРМА КНОПОК: СУПЕРЭЛЛИПС ----------
+   Все нажимаемые элементы-кнопки получают одну форму: суперэллипс (corner-shape: squircle)
+   с радиусом в половину высоты. --sq-h — высота элемента; задаётся у каждого компонента. */
+.btn { --sq-h: var(--btn-h); }
+.btn-icon { --sq-h: var(--s); }
+.fab { --sq-h: 48px; }
+.chip, .tabs--pill .tab, .pagination button, .nav__link, .pill-badge { --sq-h: 32px; }
+.tabs--outline .tab, .seg-toggle button, .lang-btn { --sq-h: 36px; }
+.seg-toggle { --sq-h: 44px; }
+.announce__cta { --sq-h: 20px; }
+.pill-badge__go { --sq-h: 22px; }
+
+.btn, .btn-icon, .fab, .chip, .tabs--pill .tab, .tabs--outline .tab, .seg-toggle, .seg-toggle button,
+.pagination button, .nav__link, .pill-badge, .pill-badge__go, .lang-btn, .announce__cta {
+  border-radius: calc(var(--sq-h) * var(--btn-round-fb));
+}
+@supports (corner-shape: squircle) {
+  .btn, .btn-icon, .fab, .chip, .tabs--pill .tab, .tabs--outline .tab, .seg-toggle, .seg-toggle button,
+  .pagination button, .nav__link, .pill-badge, .pill-badge__go, .lang-btn, .announce__cta {
+    corner-shape: var(--btn-corner);
+    border-radius: calc(var(--sq-h) * var(--btn-round));
+  }
+}
+/* Фокус повторяет форму кнопки (глобальное правило :focus-visible ставит радиус 4 — здесь не нужно) */
+.btn:focus-visible, .btn-icon:focus-visible, .chip:focus-visible, .tab:focus-visible, .seg-toggle button:focus-visible, .pagination button:focus-visible, .nav__link:focus-visible { border-radius: calc(var(--sq-h, 32px) * var(--btn-round-fb)); }
+@supports (corner-shape: squircle) {
+  .btn:focus-visible, .btn-icon:focus-visible, .chip:focus-visible, .tab:focus-visible, .seg-toggle button:focus-visible, .pagination button:focus-visible, .nav__link:focus-visible { border-radius: calc(var(--sq-h, 32px) * var(--btn-round)); }
+}

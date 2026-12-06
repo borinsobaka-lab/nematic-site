@@ -159,7 +159,7 @@
 
 <!-- ============ АНОНС ============ -->
 <div class="announce" role="region" aria-label="Объявление">
-  <span>Nematic Design System v1.2 — витрина компонентов для разработки сайта</span>
+  <span>Nematic Design System v1.3 — витрина компонентов для разработки сайта</span>
   <a class="announce__cta" href="#templates">Шаблоны страниц</a>
   <button class="announce__close" data-announce-close aria-label="Закрыть объявление"><svg class="icon"><use href="#i-close"/></svg></button>
 </div>
@@ -418,9 +418,9 @@
 <!-- ============ 4. КНОПКИ ============ -->
 <section class="section section--tight section--soft" id="buttons">
   <div class="container">
-    <div class="section-head"><div class="section-head__text"><h2 class="t-display">Кнопки и ссылки</h2><p class="t-lead">Два регистра. Маркетинговый — пилюли (чёрная и белая). Продуктовый — синие прямоугольные с радиусом 4&nbsp;px: страницы продуктов, цены, формы.</p></div></div>
+    <div class="section-head"><div class="section-head__text"><h2 class="t-display">Кнопки и ссылки</h2><p class="t-lead">Все кнопки — суперэллипсы: углы плавно переходят в стороны. Два регистра различаются цветом: маркетинговый — чёрная и белая, продуктовый — синие (страницы продуктов, цены, формы).</p></div></div>
     <div class="ds-surface">
-      <div class="ds-row"><span class="ds-label">Маркетинг · пилюли</span>
+      <div class="ds-row"><span class="ds-label">Маркетинг</span>
         <button class="btn btn--primary">Начать бесплатно <svg class="icon icon--arrow"><use href="#i-arrow-right"/></svg></button>
         <button class="btn btn--secondary">Консоль</button>
         <button class="btn btn--primary" data-loading-demo="Запрос отправлен">Нажми — загрузка</button>
@@ -443,8 +443,8 @@
       <div class="ds-row"><span class="ds-label">Тональные · v1.1</span>
         <button class="btn btn--tonal">Войти</button>
         <button class="btn btn--tonal btn--md" data-expand="tonal-demo" aria-expanded="false" data-label-open="Свернуть"><span>Сравнить все возможности</span><svg class="icon"><use href="#i-chevron-down"/></svg></button>
-        <button class="btn btn--primary btn--sm btn--square">Регистрация</button>
-        <button class="btn btn--tonal btn--sm btn--square">Войти</button>
+        <button class="btn btn--primary btn--sm">Регистрация</button>
+        <button class="btn btn--tonal btn--sm">Войти</button>
       </div>
       <div id="tonal-demo" class="expand" hidden><p class="ds-note" style="margin:0 0 16px">Раскрывающийся блок: кнопка <code>btn--tonal</code> с <code>data-expand="id"</code> показывает <code>.expand</code>, шеврон поворачивается, текст меняется на <code>data-label-open</code>.</p></div>
       <div class="ds-row"><span class="ds-label">Над и под CTA · v1.1</span>
@@ -554,7 +554,7 @@
   <div class="container">
     <div class="section-head"><div class="section-head__text"><h2 class="t-display">Табы, FAQ, таблица</h2><p class="t-lead">Табы переключаются кликом и стрелками клавиатуры.</p></div></div>
 
-    <div class="ds-block__title">Аудитории (контурные пилюли · v1.1)</div>
+    <div class="ds-block__title">Аудитории (контурные табы · v1.1)</div>
     <div class="tabs tabs--outline mt-4" role="tablist" data-tabs>
       <button class="tab" role="tab" aria-selected="true" aria-controls="au-1">Разработка</button>
       <button class="tab" role="tab" aria-selected="false" aria-controls="au-2" tabindex="-1">Маркетинг</button>
@@ -1040,14 +1040,14 @@
         <a class="btn btn--primary btn--md" href="#forms">Записаться</a></div>
     </div>
     <div style="margin-top:var(--sp-15)">
-      <div class="event-row"><div><div class="event-row__title">Ассистент поддержки за вечер</div><div class="t-label event-row__when">19 дек · 18:00 МСК</div></div><div><p class="event-row__desc">Соберём ассистента на базе знаний компании, подключим чат и настроим передачу оператору.</p><div class="event-row__actions"><a class="btn btn--primary btn--sm btn--square" href="#forms">Записаться</a><a class="link" href="#resources">Подробнее</a></div></div></div>
-      <div class="event-row"><div><div class="event-row__title">Малый бизнес, большой год: план на 2027</div><div class="t-label event-row__when">15 янв · 12:00 МСК</div></div><div><p class="event-row__desc">Как поставить цели, распределить задачи и не утонуть в отчётах.</p><div class="event-row__actions"><a class="btn btn--primary btn--sm btn--square" href="#forms">Записаться</a><a class="link" href="#resources">Подробнее</a></div></div></div>
+      <div class="event-row"><div><div class="event-row__title">Ассистент поддержки за вечер</div><div class="t-label event-row__when">19 дек · 18:00 МСК</div></div><div><p class="event-row__desc">Соберём ассистента на базе знаний компании, подключим чат и настроим передачу оператору.</p><div class="event-row__actions"><a class="btn btn--primary btn--sm" href="#forms">Записаться</a><a class="link" href="#resources">Подробнее</a></div></div></div>
+      <div class="event-row"><div><div class="event-row__title">Малый бизнес, большой год: план на 2027</div><div class="t-label event-row__when">15 янв · 12:00 МСК</div></div><div><p class="event-row__desc">Как поставить цели, распределить задачи и не утонуть в отчётах.</p><div class="event-row__actions"><a class="btn btn--primary btn--sm" href="#forms">Записаться</a><a class="link" href="#resources">Подробнее</a></div></div></div>
     </div>
     <h3 class="t-h3" style="margin:var(--sp-15) 0 var(--sp-6)">Записи</h3>
     <div class="grid grid-3"><a class="replay-card art--pastel-a" href="#resources"><span class="tag">Для новичков</span><span class="replay-card__foot"><span class="replay-card__title">Первый агент за 30 минут</span><span class="replay-card__play"><svg class="icon"><use href="#i-play"/></svg></span></span></a><a class="replay-card art--pastel-b" href="#resources"><span class="tag">Сообщество</span><span class="replay-card__foot"><span class="replay-card__title">Как мы заменили пять сервисов</span><span class="replay-card__play"><svg class="icon"><use href="#i-play"/></svg></span></span></a><a class="replay-card art--pastel-c" href="#resources"><span class="tag">Новинки</span><span class="replay-card__foot"><span class="replay-card__title">Обзор релиза декабря</span><span class="replay-card__play"><svg class="icon"><use href="#i-play"/></svg></span></span></a></div>
   </div>
 </section>
-<div class="sticky-bar" data-sticky-bar="next-up" aria-hidden="false"><div class="container sticky-bar__inner"><div><div class="sticky-bar__title">От первого звонка до сделки: CRM на агентах</div><div class="t-label sticky-bar__meta">12 дек · 18:00 МСК</div></div><a class="btn btn--primary btn--md btn--square" href="#forms">Записаться</a></div></div>
+<div class="sticky-bar" data-sticky-bar="next-up" aria-hidden="false"><div class="container sticky-bar__inner"><div><div class="sticky-bar__title">От первого звонка до сделки: CRM на агентах</div><div class="t-label sticky-bar__meta">12 дек · 18:00 МСК</div></div><a class="btn btn--primary btn--md" href="#forms">Записаться</a></div></div>
 
 <!-- ============ 15. v1.2 КОМПАНИЯ: вакансии, льготы, оглавление, вход ============ -->
 <section class="section section--tight section--soft" id="company">
@@ -1084,7 +1084,7 @@
         <button type="button" class="btn btn--oauth btn--md btn--block"><svg class="icon"><use href="#i-globe"/></svg>Продолжить через Яндекс ID</button>
         <div class="or-divider">или</div>
         <input class="input" type="email" placeholder="Рабочая почта" aria-label="Рабочая почта" required>
-        <button class="btn btn--primary btn--md btn--block btn--square">Продолжить</button>
+        <button class="btn btn--primary btn--md btn--block">Продолжить</button>
         <p class="auth-card__legal">Продолжая, вы принимаете <a class="link" href="#company">условия</a> и <a class="link" href="#company">политику конфиденциальности</a>.</p></form>
     </div>
   </div>
@@ -1238,7 +1238,7 @@
     ['Продукт', 'Герой с иллюстрацией · быстрые ссылки · карточки моделей · тарифы · сценарии-табы · безопасность · возможности', ['h:Герой + ссылки', ':Карточки NEW', ':Тарифы + таблица', ':Табы-сценарии', ':4 фичи', 'd:Футер']],
     ['Цены', 'Двухтонный H1 · переключатель оплаты · 3–4 тарифа · гарантия · «Сравнить все» · калькулятор · сертификаты · FAQ', ['h:H1 + оплата', ':Тарифы', ':Сравнение', 'd:Калькулятор', ':FAQ']],
     ['Кейс', 'H1 52 · обложка · статья 3 главы · цитата · похожие кейсы · CTA', [':H1 + обложка', ':Текст 760px', ':Похожие 3', 'd:CTA тёмный']],
-    ['Блог', 'Главная статья · 3 карточки · фильтр-пилюли · сетка 3 колонки · «Показать ещё»', [':Главная статья', ':Фильтр', ':Сетка 3', 'd:Футер']],
+    ['Блог', 'Главная статья · 3 карточки · фильтр-табы · сетка 3 колонки · «Показать ещё»', [':Главная статья', ':Фильтр', ':Сетка 3', 'd:Футер']],
     ['О компании', 'Герой-фото · миссия · фото команды · ценности · логотипы · таймлайн · CTA', ['d:Герой-фото', ':Миссия', 'l:Ценности', 'd:Таймлайн', 'd:Футер']],
     ['Контакты', 'Слева H1 + чек-лист, справа форма-карточка · футер', ['h:H1 + форма', 'd:Футер']],
     ['Клиенты', 'Двухтонный H1 · ряд метрик · карточки-результаты · отзывы · логотипы · тёмная плита-бенто · CTA', ['h:H1 + метрики', ':Результаты 3', ':Отзывы 3', 'd:Плита-бенто', 'l:CTA']],
