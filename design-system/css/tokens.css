@@ -61,7 +61,7 @@
   --amber-400:  #ffb020;  /* янтарь */
   --pink-200:   #ffa3b8;  /* светло-розовый: градиенты на тёмном */
 
-  --text-dim: #8e92a4;  /* приглушённый текст вне заголовков; в заголовке с v1.24 — --grad-dim-text */
+  --text-dim: #8e92a4;  /* приглушённый текст; заголовок с .text-dim с v1.24 — --grad-dim-text целиком */
 
   /* статусы */
   --success: #1a9e55;  --success-bg: #e5f6ec;
@@ -75,8 +75,8 @@
      каждый стоп отличается от цветов byteplus.com и clickup.com минимум на ΔE₀₀ 5 (DESIGN-SYSTEM.md, раздел 23). */
   --grad-ai:       linear-gradient(90deg, #2c3ec8 0%, #9b3fd0 26%, #e63c6e 55%, #ff5a4a 74%, #ffb020 100%);
   --grad-ai-text:  linear-gradient(90deg, #2c3ec8 0%, #b8379f 48%, #e63c6e 76%, #ff5a4a 100%); /* слова про ИИ: «решений ИИ», «ИИ-облако» */
-  --grad-dim-text: linear-gradient(90deg, #4a4f60 0%, #a7abba 100%);           /* v1.24: вторая часть заголовка — серый градиент */
-  --grad-dim-text-on-dark: linear-gradient(90deg, rgba(255,255,255,.85) 0%, rgba(255,255,255,.4) 100%);
+  --grad-dim-text: linear-gradient(90deg, #0e0f15 0%, #0e0f15 22%, #a3a7b6 100%); /* v1.24: заголовок с .text-dim — серый градиент целиком */
+  --grad-dim-text-on-dark: linear-gradient(90deg, #fff 0%, #fff 22%, rgba(255,255,255,.45) 100%);
   --grad-cool-text:linear-gradient(90deg, #0b72b5 0%, #18a090 100%);        /* «Безопасность» — холодный контрапункт */
   --grad-text-on-dark: linear-gradient(90deg, #ffa3b8 0%, #ffb020 100%);  /* слова-градиенты на тёмном фоне */
   --grad-link:     linear-gradient(90deg, #2c3ec8 0%, #b8379f 60%, #e63c6e 100%);       /* ссылка «ИИ-решения» в шапке */
