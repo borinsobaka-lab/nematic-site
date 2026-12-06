@@ -126,13 +126,17 @@ def btn(text, href, kind='primary', size='', arrow_icon=False, extra=''):
     return f'<a class="btn btn--{kind}{sz}" href="{href}"{extra}>{text}{ic}</a>'
 
 
-def point_rows(items):
-    """Пункты блока «заголовок слева — список справа» строками дизайн-системы (.list-row):
-    значок в рамке, короткий заголовок и пояснение. Читается по заголовкам, а не сплошным списком."""
-    rows = ''.join(f'<div class="list-row"><span class="list-row__icon">{icon(ic)}</span>'
-                   f'<div><div class="list-row__title">{t}</div><p class="list-row__desc">{d}</p></div></div>'
-                   for ic, t, d in items)
-    return f'<div class="card card--bordered point-rows">{rows}</div>'
+def point_cells(items, glow='violet'):
+    """Пункты блока плиткой: светлая бенто-сетка дизайн-системы (.cells) с волосяными линиями.
+    Первая ячейка широкая, с отсветом из угла в цвет направления (.glow-corner); значки — нейтральные.
+    Раскладка по числу пунктов: 4 — широкая+узкая / узкая+широкая, 5 — широкая+узкая / три узких."""
+    n = len(items)
+    wide = {0, 3} if n == 4 else {0}
+    cells = ''.join(
+        f'<div class="cell{" cell--wide" if k in wide else ""}{" glow-corner glow-corner--" + glow if k == 0 else ""}">'
+        f'<span class="cell__icon">{icon(ic)}</span><div class="cell__title">{t}</div><p class="cell__desc">{d}</p></div>'
+        for k, (ic, t, d) in enumerate(items))
+    return f'<div class="cells point-cells reveal">{cells}</div>'
 
 
 def checklist(items, cls=''):
