@@ -227,15 +227,18 @@ SEC_TECH = ['TypeScript', 'Swift', 'Next.js', 'React', 'SwiftUI', 'PostgreSQL', 
 
 
 def _sec_facts():
-    return '<ul class="sec-facts mt-15">' + ''.join(
-        f'<li class="sec-fact reveal"><span class="sec-fact__value">{v}</span><span class="sec-fact__title">{t}</span>'
-        f'<p class="sec-fact__text">{d}</p></li>' for v, t, d in SEC_FACTS) + '</ul>'
+    # Сетка 2×2: левая колонка бирюзовая (закон и место хранения), правая — чёрная (наблюдение и обязательство)
+    order = [0, 2, 1, 3]
+    return '<ul class="sec-facts">' + ''.join(
+        f'<li class="card {"card--teal" if k % 2 == 0 else "card--dark"} sec-fact reveal"><span class="sec-fact__value">{SEC_FACTS[i][0]}</span>'
+        f'<span class="sec-fact__title">{SEC_FACTS[i][1]}</span><p class="sec-fact__text">{SEC_FACTS[i][2]}</p></li>'
+        for k, i in enumerate(order)) + '</ul>'
 
 
 def _sec_more():
     groups = ''.join(
         f'<div class="sec-group"><h3 class="t-h4">{g}</h3><div class="grid grid-3 sec-group__grid">'
-        + ''.join(feature(ic, t, d, tn) for ic, t, d, tn in items) + '</div></div>' for g, items in SEC_GROUPS)
+        + ''.join(feature(ic, t, d) for ic, t, d, _tn in items) + '</div></div>' for g, items in SEC_GROUPS)
     tech = ''.join(f'<span class="tag">{t}</span>' for t in SEC_TECH)
     return (f'<details class="sec-more"><summary class="btn btn--secondary sec-more__toggle">'
             f'<span class="sec-more__open">Подробнее о мерах защиты</span><span class="sec-more__close">Свернуть</span>{icon("chevron-down")}</summary>'
@@ -244,26 +247,8 @@ def _sec_more():
 
 def security_section(cls='section--soft'):
     inner = f'''{head('<span class="text-grad-cool">Данные в России</span> и под вашим контролем')}
-<div class="grid grid-2">
-  <div class="card card--teal stack gap-8 reveal">
-    <h3 class="t-h1">ИИ, которому можно доверить данные</h3>
-    <div class="grid grid-2" style="gap:12px">
-      <div class="feature-tile"><span class="feature-tile__icon">{icon("shield")}</span>Хранение по 152-ФЗ</div>
-      <div class="feature-tile"><span class="feature-tile__icon">{icon("sparkle")}</span>Российский ИИ на выбор</div>
-      <div class="feature-tile"><span class="feature-tile__icon">{icon("lock")}</span>Изоляция проектов</div>
-      <div class="feature-tile"><span class="feature-tile__icon">{icon("key")}</span>Вход с кодом подтверждения</div>
-    </div>
-    {btn("Как работает ИИ", "ai.html", "light")}
-  </div>
-  <div class="card card--dark stack gap-6 reveal">
-    <h3 class="t-h1">Под брендом клиента и под защитой</h3>
-    <p class="card__desc" style="margin:0">Приложения и платформы выходят в фирменном стиле заказчика. Команда не видит личные переписки, а контакты участников показываются только с их согласия.</p>
-    {checklist(["Свой домен, логотип, цвета и иконка", "Подпись Nematic снимается", "Персональные данные не передаются в ИИ"], "on-dark-list")}
-    {btn("Обсудить требования", "contacts.html", "light")}
-  </div>
-</div>
 {_sec_facts()}
-{_sec_more()}</div>'''
+{_sec_more()}'''
     return section(inner, cls, 'security')
 
 
