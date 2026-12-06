@@ -11,7 +11,7 @@
 /* VOICE: корпоративный tech-маркетинг — уверенный, светлый, много воздуха.
    IDEA: живая витрина дизайн-системы, которая сама выглядит как сайт компании.
    PICTURE: герой с «рамкой выделения» и выровненными стержнями-кристаллами (nematic).
-   COLOUR and TYPE: ink #0E0F15 + белый + лавандовый фон, градиент AI как подпись; Inter 400–700.
+   COLOUR and TYPE: ink #0E0F15 + белый + светло-серый фон, градиент AI как подпись; Inter 400–700.
    LAYOUT: шапка с мега-меню → герой → разделы документации → живые паттерны → футер.
    Стили ниже — ТОЛЬКО для оформления демо-страницы (подписи, образцы). В продакшен не переносить. */
 .ds-subnav { position: sticky; top: var(--header-h); z-index: 90; background: var(--white); border-bottom: 1px solid var(--ink-75); }
@@ -24,11 +24,10 @@
 .ds-block:first-of-type { margin-top: 0; }
 .ds-block__title { font-size: 20px; line-height: 28px; font-weight: 700; }
 .ds-note { font-size: 14px; line-height: 22px; color: var(--ink-400); max-width: 760px; }
-.ds-note code, .ds-code code { font-family: var(--font-mono); font-size: 13px; background: var(--ink-25); padding: 1px 6px; border-radius: 4px; color: var(--ink-800); }
+.ds-note code, .ds-code code { font-variant-numeric: tabular-nums; font-size: 13px; background: var(--ink-25); padding: 1px 6px; border-radius: 4px; color: var(--ink-800); }
 .ds-surface { border: 1px solid var(--ink-75); border-radius: var(--r-xl); padding: 32px; background: var(--white); }
 .ds-surface--dark { background: var(--ink-900); border-color: var(--ink-900); color: var(--white); }
 .ds-surface--teal { background: var(--teal-500); border-color: var(--teal-500); }
-.ds-surface--lav { background: var(--bg-lavender); border-color: var(--bg-lavender); }
 .ds-surface > .ds-label { width: auto; }
 .ds-app { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 28px; }
 .ds-app__main { display: grid; gap: 12px; align-content: start; padding: 0 0 0 28px; border-left: 1px solid var(--ink-75); }
@@ -38,10 +37,10 @@
 .ds-surface--dark .ds-app__main { border-left-color: rgba(255,255,255,.1); }
 .ds-surface--dark .ui-line, .ds-surface--dark .ds-app__cards span { background: rgba(255,255,255,.08); }
 @media (max-width: 1100px) { .ds-app { grid-template-columns: 1fr; } .ds-app__main { display: none; } }
-.ds-inline-code { font-family: var(--font-mono); font-size: .85em; background: var(--ink-25); padding: 1px 6px; border-radius: 4px; }
+.ds-inline-code { font-variant-numeric: tabular-nums; font-size: .85em; background: var(--ink-25); padding: 1px 6px; border-radius: 4px; }
 .brand-progress { margin-left: 10px; font-size: 14px; font-weight: 500; color: var(--ink-400); }
 .brand-table td { font-size: 14px; vertical-align: top; }
-.brand-table td code { font-family: var(--font-mono); font-size: 12px; color: var(--ink-500); }
+.brand-table td code { font-variant-numeric: tabular-nums; font-size: 12px; color: var(--ink-500); }
 .brand-table .brand-table__group td { background: var(--ink-25); font-weight: 600; color: var(--ink-900); }
 .brand-grid { display: grid; gap: 16px; }
 .brand-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -56,7 +55,7 @@
 .brand-fig__stage--flush { padding: 0; min-height: 0; }
 .brand-fig__cap { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--ink-75); font-size: 13px; line-height: 18px; color: var(--ink-500); }
 .brand-fig__cap b { display: block; color: var(--ink-900); font-weight: 600; }
-.brand-fig__cap code { font-family: var(--font-mono); font-size: 11px; color: var(--ink-400); word-break: break-all; }
+.brand-fig__cap code { font-variant-numeric: tabular-nums; font-size: 11px; color: var(--ink-400); word-break: break-all; }
 .brand-fig__cap > span:first-child { min-width: 0; }
 .brand-fig__status { flex: none; white-space: nowrap; }
 .brand-chip { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; background: var(--ink-900); }
@@ -64,10 +63,10 @@
 .brand-ios { border-radius: 22%; box-shadow: var(--sh-sm); }
 .brand-clear { position: relative; padding: 44px; outline: 1px dashed var(--pink-400); background: repeating-linear-gradient(45deg, rgba(204, 92, 242, .06) 0 6px, transparent 6px 12px); }
 .brand-clear img { display: block; background: var(--white); outline: 1px solid rgba(204, 92, 242, .35); }
-.brand-clear__x { position: absolute; font: 600 12px/1 var(--font-mono); color: var(--pink-400); }
+.brand-clear__x { position: absolute; font: 600 12px/1 var(--font-sans); color: var(--pink-400); }
 .brand-clear__x--t { top: 16px; left: 50%; }
 .brand-clear__x--l { left: 16px; top: 50%; margin-top: -6px; }
-.brand-min { display: grid; gap: 8px; justify-items: center; font: 500 12px/16px var(--font-mono); color: var(--ink-400); }
+.brand-min { display: grid; gap: 8px; justify-items: center; font: 500 12px/16px var(--font-sans); color: var(--ink-400); }
 .brand-dont { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .brand-dont__item { background: var(--white); border: 1px solid var(--ink-75); border-radius: var(--r-xl); overflow: hidden; }
 .brand-dont__stage { display: grid; place-items: center; height: 150px; padding: 24px; background: var(--bg-soft); }
@@ -87,7 +86,7 @@
 .link-preview img { margin-top: 6px; width: 100%; border-radius: 8px; }
 .brand-todo { display: grid; gap: 12px; padding: 24px; border-radius: var(--r-xl); background: var(--bg-soft); }
 .email-mock { background: var(--ink-25); border-radius: var(--r-xl); padding: 32px 20px; }
-.email-mock__inner { max-width: 480px; margin: 0 auto; background: var(--white); font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+.email-mock__inner { max-width: 480px; margin: 0 auto; background: var(--white); font-family: Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; } /* в письме Inter, если он есть у читателя; иначе системный */
 .email-mock__head { padding: 24px 32px; }
 .email-mock__head img { display: block; }
 .email-mock__hero { display: block; width: 100%; height: auto; }
@@ -102,9 +101,9 @@
 .st-matrix { border-collapse: collapse; min-width: 1100px; width: 100%; }
 .st-matrix th, .st-matrix td { padding: 14px 6px; border-bottom: 1px solid var(--ink-75); text-align: center; vertical-align: middle; }
 .st-matrix thead th { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-900); background: var(--ink-25); position: sticky; top: 0; }
-.st-matrix thead th small { display: block; font: 500 11px/16px var(--font-mono); color: var(--ink-400); margin-top: 2px; }
+.st-matrix thead th small { display: block; font: 500 11px/16px var(--font-sans); color: var(--ink-400); margin-top: 2px; }
 .st-matrix th[scope="row"] { text-align: left; font-size: 14px; font-weight: 600; white-space: nowrap; padding-left: 20px; padding-right: 12px; position: sticky; left: 0; background: var(--white); z-index: 1; }
-.st-matrix th[scope="row"] code { display: block; font: 500 11px/16px var(--font-mono); color: var(--ink-400); }
+.st-matrix th[scope="row"] code { display: block; font: 500 11px/16px var(--font-sans); color: var(--ink-400); }
 .st-matrix tr:last-child > * { border-bottom: 0; }
 .st-matrix td { min-width: 0; }
 .st-matrix td > * { margin: 0 auto; }
@@ -114,13 +113,13 @@
 .st-card { background: var(--white); border-radius: var(--r-xl); padding: 24px; display: grid; gap: 10px; align-content: start; font-size: 14px; line-height: 22px; color: var(--ink-600); }
 .st-card p { margin: 0; }
 .st-card__name { font-size: 18px; line-height: 26px; font-weight: 700; color: var(--ink-900); }
-.st-card__how { font: 500 12px/18px var(--font-mono); color: var(--blue-600); }
-.st-card__tok { font: 500 11px/16px var(--font-mono); color: var(--ink-400); padding-top: 10px; border-top: 1px solid var(--ink-75); }
+.st-card__how { font: 500 12px/18px var(--font-sans); color: var(--blue-600); }
+.st-card__tok { font: 500 11px/16px var(--font-sans); color: var(--ink-400); padding-top: 10px; border-top: 1px solid var(--ink-75); }
 .st-busy { display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: flex-end; }
 .st-busy__item { display: grid; gap: 10px; justify-items: start; }
 .st-busy__item .ds-label { width: auto; }
 .st-errors td { vertical-align: top; font-size: 14px; }
-.st-errors td code { font-family: var(--font-mono); font-size: 12px; color: var(--ink-500); }
+.st-errors td code { font-variant-numeric: tabular-nums; font-size: 12px; color: var(--ink-500); }
 @media (max-width: 1100px) { .st-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .st-cards { grid-template-columns: 1fr; } }
 .ic-states { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -135,7 +134,7 @@
 .ic__pair { display: flex; gap: 14px; }
 .ic__pair .icon { width: 24px; height: 24px; }
 .ic__pair .icon + .icon { color: var(--blue-600); }
-.ic__name { font: 500 12px/16px var(--font-mono); color: var(--ink-500); }
+.ic__name { font: 500 12px/16px var(--font-sans); color: var(--ink-500); }
 @media (max-width: 900px) { .ic-states { grid-template-columns: 1fr; } }
 .ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
 .ds-row + .ds-row { margin-top: 20px; }
@@ -150,29 +149,29 @@
 .sw__chip::after { content: "Копировать"; position: absolute; right: 8px; bottom: 8px; font-size: 11px; padding: 2px 8px; border-radius: 10px; background: rgba(255,255,255,.9); color: var(--ink-900); opacity: 0; transition: opacity var(--dur); }
 .sw:hover .sw__chip::after { opacity: 1; }
 .sw__meta { padding: 10px 12px 12px; display: grid; gap: 2px; }
-.sw__name { font-size: 13px; font-weight: 600; font-family: var(--font-mono); }
-.sw__hex { font-size: 12px; color: var(--ink-400); font-family: var(--font-mono); }
+.sw__name { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sw__hex { font-size: 12px; color: var(--ink-400); font-variant-numeric: tabular-nums; }
 .sw__role { font-size: 12px; line-height: 16px; color: var(--ink-600); margin-top: 4px; }
 .sw--wide { grid-column: span 2; }
 @media (max-width: 420px) { .sw--wide { grid-column: auto; } }
 /* Типографика */
 .spec { display: grid; grid-template-columns: 170px minmax(0, 1fr) 200px; gap: 8px 24px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--ink-75); }
-.spec__token { font-family: var(--font-mono); font-size: 13px; color: var(--blue-600); }
-.spec__meta { font-size: 12px; line-height: 18px; color: var(--ink-400); font-family: var(--font-mono); }
+.spec__token { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--blue-600); }
+.spec__meta { font-size: 12px; line-height: 18px; color: var(--ink-400); font-variant-numeric: tabular-nums; }
 @media (max-width: 900px) { .spec { grid-template-columns: minmax(0, 1fr); } }
 /* Отступы/радиусы/тени */
-.sp-row { display: grid; grid-template-columns: 90px 60px minmax(0, 1fr); align-items: center; gap: 12px; font-size: 13px; font-family: var(--font-mono); color: var(--ink-500); }
+.sp-row { display: grid; grid-template-columns: 90px 60px minmax(0, 1fr); align-items: center; gap: 12px; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--ink-500); }
 .sp-bar { height: 12px; border-radius: 3px; background: var(--grad-ai); }
 .rad-grid, .sh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; }
 .rad-item, .sh-item { display: grid; gap: 10px; justify-items: start; font-size: 13px; color: var(--ink-500); }
-.rad-item div { width: 100%; height: 80px; background: var(--bg-lavender); border: 1px solid #d6dcf5; }
+.rad-item div { width: 100%; height: 80px; background: var(--bg-soft); border: 1px solid var(--ink-100); }
 .sh-item div { width: 100%; height: 88px; background: var(--white); border-radius: var(--r-lg); }
 .motion-lane { display: grid; grid-template-columns: 140px minmax(0, 1fr); align-items: center; gap: 12px; font-size: 13px; color: var(--ink-500); }
 .motion-track { height: 36px; border-radius: 18px; background: var(--ink-25); position: relative; }
-.motion-dot { position: absolute; left: 4px; top: 4px; width: 28px; height: 28px; border-radius: 50%; background: var(--ink-900); transition: left .9s; }
+.motion-dot { corner-shape: round; position: absolute; left: 4px; top: 4px; width: 28px; height: 28px; border-radius: 50%; background: var(--ink-900); transition: left .9s; }
 .motion-run .motion-dot { left: calc(100% - 32px); }
 /* Контейнер-демо */
-.grid-demo { position: relative; height: 140px; border-radius: var(--r-lg); background: repeating-linear-gradient(90deg, rgba(47,86,236,.08) 0 calc((100% - 11 * 24px) / 12), transparent 0 calc((100% - 11 * 24px) / 12 + 24px)); border: 1px dashed #b9cdfb; display: grid; place-items: center; font-size: 13px; color: var(--blue-600); font-family: var(--font-mono); }
+.grid-demo { position: relative; height: 140px; border-radius: var(--r-lg); background: repeating-linear-gradient(90deg, rgba(47,86,236,.08) 0 calc((100% - 11 * 24px) / 12), transparent 0 calc((100% - 11 * 24px) / 12 + 24px)); border: 1px dashed #b9cdfb; display: grid; place-items: center; font-size: 13px; color: var(--blue-600); font-variant-numeric: tabular-nums; }
 /* Иллюстрации-заглушки (в продакшене — фото/рендеры) */
 .art { position: absolute; inset: 0; }
 .art--warm { background: radial-gradient(40% 50% at 72% 30%, #f6b46e 0%, transparent 70%), radial-gradient(45% 60% at 25% 80%, #8a4d2c 0%, transparent 70%), linear-gradient(135deg, #2a1c15 0%, #6e4128 60%, #b87443 100%); }
@@ -197,7 +196,7 @@
 .hv-plus::before, .hv-plus::after { content: ""; position: absolute; background: currentColor; }
 .hv-plus::before { left: 7px; top: 0; bottom: 0; width: 1.5px; }
 .hv-plus::after { top: 7px; left: 0; right: 0; height: 1.5px; }
-.hv-handle { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #6a6f82; }
+.hv-handle { corner-shape: round; position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #6a6f82; }
 .rods { position: absolute; inset: 8% 6%; display: grid; grid-template-columns: repeat(7, 1fr); gap: 18px 22px; align-content: center; }
 .rods i { display: block; height: 22px; border-radius: 11px; background: var(--grad-ai); transform: rotate(-28deg); opacity: .9; box-shadow: 0 8px 18px rgba(77,110,245,.18); animation: rod 6s var(--ease) infinite alternate; }
 .rods i:nth-child(3n) { animation-delay: -1s; opacity: .7; } .rods i:nth-child(4n) { animation-delay: -2.5s; opacity: .55; } .rods i:nth-child(5n) { animation-delay: -4s; }
@@ -212,17 +211,17 @@
 .sol-icons { display: flex; gap: 22px; }
 .sol-icons span { width: 46px; height: 46px; border-radius: 10px; background: var(--white); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.08); color: #7c5cff; }
 .sol-input { width: 100%; height: 48px; border-radius: 24px; background: var(--white); display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 18px; font-size: 14px; font-weight: 600; color: var(--ink-900); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
-.sol-input i { width: 26px; height: 26px; border-radius: 50%; background: #7c7cff; display: grid; place-items: center; color: #fff; }
+.sol-input i { corner-shape: round; width: 26px; height: 26px; border-radius: 50%; background: #7c7cff; display: grid; place-items: center; color: #fff; }
 .sol-tags { display: flex; gap: 14px; font-size: 13px; color: rgba(255,255,255,.85); flex-wrap: wrap; justify-content: center; }
 /* Шаблоны страниц */
 .tpl { display: grid; gap: 12px; align-content: start; }
 .tpl__frame { border: 1px solid var(--ink-75); border-radius: var(--r-lg); padding: 10px; display: grid; gap: 6px; background: var(--white); }
 .tpl__frame span { display: block; border-radius: 4px; font-size: 10px; line-height: 1; color: var(--ink-500); padding: 6px 8px; background: var(--ink-25); }
-.tpl__frame .d { background: var(--ink-900); color: #fff; } .tpl__frame .l { background: var(--bg-lavender); } .tpl__frame .g { background: var(--grad-cta-band); } .tpl__frame .h { background: var(--grad-hero-bg); padding: 14px 8px; }
+.tpl__frame .d { background: var(--ink-900); color: #fff; } .tpl__frame .l { background: var(--bg-soft); } .tpl__frame .g { background: var(--grad-cta-band); } .tpl__frame .h { background: var(--grad-hero-bg); padding: 14px 8px; }
 .tpl__name { font-weight: 600; }
 .tpl__desc { font-size: 13px; line-height: 18px; color: var(--ink-500); }
 .mono-note { font-size: 12px; color: var(--ink-400); }
-.code-block { position: relative; background: var(--ink-900); color: #e6e7ef; border-radius: var(--r-lg); padding: 20px 24px; font-family: var(--font-mono); font-size: 13px; line-height: 20px; overflow-x: auto; white-space: pre; }
+.code-block { position: relative; background: var(--ink-900); color: #e6e7ef; border-radius: var(--r-lg); padding: 20px 24px; font-variant-numeric: tabular-nums; font-size: 13px; line-height: 20px; overflow-x: auto; white-space: pre; }
 .code-block .btn { position: absolute; right: 12px; top: 12px; }
 </style>
 </head>
@@ -376,7 +375,7 @@
 
 <!-- ============ АНОНС ============ -->
 <div class="announce" role="region" aria-label="Объявление">
-  <span>Nematic Design System v1.6 — витрина компонентов для разработки сайта</span>
+  <span>Nematic Design System v1.7 — витрина компонентов для разработки сайта</span>
   <a class="announce__cta" href="#templates">Шаблоны страниц</a>
   <button class="announce__close" data-announce-close aria-label="Закрыть объявление"><svg class="icon"><use href="#i-close"/></svg></button>
 </div>
@@ -615,7 +614,7 @@
     <div class="ds-block">
       <div class="ds-block__title">Фавикон и иконки приложения</div>
       <div class="brand-grid brand-grid--fav">
-        <figure class="brand-fig" data-asset="favicon-svg"><div class="brand-fig__stage brand-fig__stage--soft"><div class="tab-mock"><div class="tab-mock__tab"><img src="brand/favicon/favicon.svg" alt="" width="16" height="16"><span>Nematic — облачная платформа</span><svg class="icon"><use href="#i-close"/></svg></div><div class="tab-mock__bar"></div></div></div><figcaption class="brand-fig__cap"><span><b>Фавикон во вкладке</b><code></code></span><span class="brand-fig__status"></span></figcaption></figure><figure class="brand-fig" data-asset="apple-touch-icon"><div class="brand-fig__stage "><img src="brand/favicon/apple-touch-icon.png" alt="" class="brand-ios" width="90" height="90"></div><figcaption class="brand-fig__cap"><span><b>iOS, 180 px</b><code></code></span><span class="brand-fig__status"></span></figcaption></figure><figure class="brand-fig" data-asset="icon-192"><div class="brand-fig__stage "><img src="brand/favicon/icon-192.png" alt="" width="96" height="96" style="border-radius:20px"></div><figcaption class="brand-fig__cap"><span><b>Android, 192 px</b><code></code></span><span class="brand-fig__status"></span></figcaption></figure><figure class="brand-fig" data-asset="icon-maskable"><div class="brand-fig__stage "><img src="brand/favicon/icon-maskable-512.png" alt="" width="96" height="96" style="border-radius:50%"></div><figcaption class="brand-fig__cap"><span><b>Маска (круг)</b><code></code></span><span class="brand-fig__status"></span></figcaption></figure>
+        <figure class="brand-fig" data-asset="favicon-svg"><div class="brand-fig__stage brand-fig__stage--soft"><div class="tab-mock"><div class="tab-mock__tab"><img src="brand/favicon/favicon.svg" alt="" width="16" height="16"><span>Nematic — облачная платформа</span><svg class="icon"><use href="#i-close"/></svg></div><div class="tab-mock__bar"></div></div></div><figcaption class="brand-fig__cap"><span><b>Фавикон во вкладке</b><code></code></span><span class="brand-fig__status"></span></figcaption></figure><figure class="brand-fig" data-asset="apple-touch-icon"><div class="brand-fig__stage "><img src="brand/favicon/apple-touch-icon.png" alt="" class="brand-ios" width="90" height="90"></div><figcaption class="brand-fig__cap"><span><b>iOS, 180 px</b><code></code></span><span class="brand-fig__status"></span></figcaption></figure><figure class="brand-fig" data-asset="icon-192"><div class="brand-fig__stage "><img src="brand/favicon/icon-192.png" alt="" width="96" height="96" style="border-radius:20px"></div><figcaption class="brand-fig__cap"><span><b>Android, 192 px</b><code></code></span><span class="brand-fig__status"></span></figcaption></figure><figure class="brand-fig" data-asset="icon-maskable"><div class="brand-fig__stage "><img src="brand/favicon/icon-maskable-512.png" alt="" width="96" height="96" style="border-radius:50%;corner-shape:round"></div><figcaption class="brand-fig__cap"><span><b>Маска (круг)</b><code></code></span><span class="brand-fig__status"></span></figcaption></figure>
       </div>
       <p class="ds-note">Остальные файлы — <code>favicon.ico</code>, <code>icon-512.png</code>, <code>site.webmanifest</code> — в той же папке; как подключить, написано в <code>brand/README.md</code>.</p>
     </div>
@@ -723,7 +722,7 @@
 </section>
 
 <!-- ============ 3a. ИКОНКИ (v1.5) ============ -->
-<section class="section section--tight section--lavender" id="icons">
+<section class="section section--tight section--soft" id="icons">
   <div class="container">
     <div class="section-head"><div class="section-head__text"><h2 class="t-display">Иконки</h2><p class="t-lead">Фирменный набор — Solar. Один набор на сайт, админку и базу знаний. Обычное состояние — Outline, активное — Bold Duotone.</p></div></div>
     <div class="ds-block">
@@ -751,7 +750,7 @@
 </section>
 
 <!-- ============ 4. КНОПКИ ============ -->
-<section class="section section--tight section--soft" id="buttons">
+<section class="section section--tight" id="buttons">
   <div class="container">
     <div class="section-head"><div class="section-head__text"><h2 class="t-display">Кнопки и ссылки</h2><p class="t-lead">Все кнопки — суперэллипсы: углы плавно переходят в стороны. Два регистра различаются цветом: маркетинговый — чёрная и белая, продуктовый — синие (страницы продуктов, цены, формы).</p></div></div>
     <div class="ds-surface">
@@ -821,7 +820,7 @@
 </section>
 
 <!-- ============ 5. БЕЙДЖИ, ТЕГИ, ЧИПЫ ============ -->
-<section class="section section--tight" id="badges">
+<section class="section section--tight section--soft" id="badges">
   <div class="container">
     <div class="section-head"><div class="section-head__text"><h2 class="t-display">Бейджи, теги, чипы</h2></div></div>
     <div class="grid grid-2">
@@ -842,7 +841,7 @@
 </section>
 
 <!-- ============ 6. ФОРМЫ ============ -->
-<section class="section section--tight section--soft" id="forms">
+<section class="section section--tight" id="forms">
   <div class="container">
     <div class="grid grid-2" style="gap:64px;align-items:start">
       <div class="stack gap-6">
@@ -1017,7 +1016,7 @@
 </section>
 
 <!-- ============ 7a. ЦЕНЫ (v1.1, по мотивам clickup.com/pricing) ============ -->
-<section class="section section--tight section--soft" id="pricing">
+<section class="section section--tight" id="pricing">
   <div class="container">
     <div class="section-head" style="justify-content:center;text-align:center;margin-bottom:32px"><div class="section-head__text" style="margin-inline:auto"><h2 class="t-display">Тариф для команды <span class="text-dim">любого размера</span></h2></div></div>
     <div class="billing">
@@ -1110,7 +1109,7 @@
 </section>
 
 <!-- ============ 8. КАРТОЧКИ ============ -->
-<section class="section section--lavender" id="cards">
+<section class="section section--soft" id="cards">
   <div class="container">
     <div class="section-head"><div class="section-head__text"><h2 class="t-display">Наши продукты</h2></div><a class="link-arrow" href="#cards">Все продукты <svg class="icon"><use href="#i-arrow-right"/></svg></a></div>
     <div class="catalog">
@@ -1205,7 +1204,7 @@
     </div>
     <div class="grid grid-3 mt-6">
       <figure class="quote-card reveal"><blockquote class="quote-card__text">Мы перестали спорить о кнопках. Новые страницы собираются из готовых блоков за день.</blockquote><figcaption class="quote-card__who"><span class="quote-card__ava art--sea">АК</span><span><span class="quote-card__name d-block">Анна Коваль</span><span class="quote-card__role d-block">Директор по продукту</span></span><span class="quote-card__logo">Northwind</span></figcaption></figure>
-      <figure class="quote-card reveal"><blockquote class="quote-card__text">Двухтонные заголовки и моно-метки сделали сайт спокойнее, а ключевые цифры заметнее.</blockquote><figcaption class="quote-card__who"><span class="quote-card__ava art--rose">ДМ</span><span><span class="quote-card__name d-block">Денис Мирон</span><span class="quote-card__role d-block">Арт-директор</span></span><span class="quote-card__logo">Orbita</span></figcaption></figure>
+      <figure class="quote-card reveal"><blockquote class="quote-card__text">Двухтонные заголовки и метки у цифр сделали сайт спокойнее, а ключевые цифры заметнее.</blockquote><figcaption class="quote-card__who"><span class="quote-card__ava art--rose">ДМ</span><span><span class="quote-card__name d-block">Денис Мирон</span><span class="quote-card__role d-block">Арт-директор</span></span><span class="quote-card__logo">Orbita</span></figcaption></figure>
       <figure class="quote-card reveal"><blockquote class="quote-card__text">ИИ-ассистент собирает страницу по шаблону и не выходит за рамки системы.</blockquote><figcaption class="quote-card__who"><span class="quote-card__ava art--night">ЕС</span><span><span class="quote-card__name d-block">Елена Савина</span><span class="quote-card__role d-block">Руководитель веб-команды</span></span><span class="quote-card__logo">Kvant</span></figcaption></figure>
     </div>
     <div class="logo-row" style="margin-top:72px">
@@ -1459,7 +1458,7 @@
 <!-- ============ 15. v1.2 КОМПАНИЯ: вакансии, льготы, оглавление, вход ============ -->
 <section class="section section--tight section--soft" id="company">
   <div class="container">
-    <div class="section-head"><div class="section-head__text"><h2 class="t-display">Станьте частью <span class="text-dim">команды Nematic</span></h2><p class="t-lead">Вакансии сгруппированы по отделам: моно-метка называет группу, а не стоит над заголовком.</p></div></div>
+    <div class="section-head"><div class="section-head__text"><h2 class="t-display">Станьте частью <span class="text-dim">команды Nematic</span></h2><p class="t-lead">Вакансии сгруппированы по отделам: метка называет группу, а не стоит над заголовком.</p></div></div>
     <div class="jobs__filters">
       <div class="field"><span class="field__label" id="jl-1">Отдел</span><div class="select" data-select><input type="hidden"><button type="button" class="select__btn" data-empty="true" data-placeholder="Все отделы" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="jl-1"><span class="select__value">Все отделы</span><svg class="icon"><use href="#i-chevron-down"/></svg></button><div class="select__list" role="listbox"><div class="select__opt" role="option">Все отделы</div><div class="select__opt" role="option">Инженерия</div><div class="select__opt" role="option">Продажи</div></div></div></div>
       <div class="field"><span class="field__label" id="jl-2">Город</span><div class="select" data-select><input type="hidden"><button type="button" class="select__btn" data-empty="true" data-placeholder="Все города" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="jl-2"><span class="select__value">Все города</span><svg class="icon"><use href="#i-chevron-down"/></svg></button><div class="select__list" role="listbox"><div class="select__opt" role="option">Все города</div><div class="select__opt" role="option">Москва</div><div class="select__opt" role="option">Санкт-Петербург</div><div class="select__opt" role="option">Удалённо</div></div></div></div>
@@ -1597,7 +1596,7 @@
   // ---- Цвета ----
   const swatches = {
     'sw-ink': [['--ink-900', 'Текст, primary-кнопка, тёмные секции'], ['--ink-800', 'Заголовки внутренних страниц'], ['--ink-700', 'Hover primary'], ['--ink-600', 'Основной текст абзацев'], ['--ink-500', 'Вторичный текст'], ['--ink-400', 'Подписи, даты'], ['--ink-300', 'Плейсхолдеры'], ['--ink-200', 'Hover-обводка'], ['--ink-150', 'Обводка полей'], ['--ink-100', 'Обводка, разделители'], ['--ink-75', 'Тонкие разделители'], ['--ink-50', 'Фон меню, шапка таблиц'], ['--ink-25', 'Hover-фон, теги']],
-    'sw-bg': [['--bg-page', 'Основной фон'], ['--bg-soft', 'Продуктовые страницы'], ['--bg-lavender', 'Каталог, безопасность'], ['--bg-dark', 'Тёмные секции, футер'], ['--ink-800', 'Секция «История»']],
+    'sw-bg': [['--bg-page', 'Основной фон'], ['--bg-soft', 'Альтернирующие секции, каталог, продукты'], ['--bg-dark', 'Тёмные секции, футер'], ['--ink-800', 'Секция «История»']],
     'sw-brand': [['--blue-600', 'Ссылки, активные табы, brand-кнопки'], ['--blue-500', 'Hover brand'], ['--blue-700', 'Pressed brand'], ['--blue-50', 'Выбранная опция'], ['--teal-500', 'Акцентная карточка'], ['--coral-400', 'Градиент'], ['--pink-400', 'Градиент, иконки'], ['--azure-400', 'Градиент'], ['--teal-400', 'Градиент']],
     'sw-status': [['--success', 'Успех'], ['--warning', 'Предупреждение'], ['--danger', 'Ошибка, обязательное поле']],
     'sw-grad': [['--grad-ai', 'Подпись бренда'], ['--grad-ai-text', 'Слова «ИИ» в заголовках'], ['--grad-cool-text', '«Безопасность»'], ['--grad-hot', 'Бейдж HOT'], ['--grad-nav-line', 'Линия активного меню'], ['--grad-cta-band', 'Фон финального CTA']]
@@ -1724,8 +1723,8 @@
     ['t-body', 'Body', '16/24 · 400', '16/24', 'Основной текст абзацев и описаний карточек.'],
     ['t-sm', 'Small / навигация', '14/22 · 400', '14/22', 'Пункты меню, ссылки футера, подписи полей'],
     ['t-xs t-muted', 'Caption', '12/18 · 400', '12/18', 'Сноски, юридический текст'],
-    ['t-kicker', 'Метка значения · моно, синий', '13/18 · 500 · mono · caps', '13/18', 'ROI'],
-    ['t-label', 'Метка группы · моно, серый', '13/18 · 500 · mono · caps', '13/18', 'Инженерия'],
+    ['t-kicker', 'Метка значения · капс, синий', '13/18 · 500 · caps', '13/18', 'ROI'],
+    ['t-label', 'Метка группы · капс, серый', '13/18 · 500 · caps', '13/18', 'Инженерия'],
     ['text-dim t-h4', 'Приглушённая часть заголовка', '.text-dim · #8e92a4', '—', 'вторая половина фразы'],
     ['cta-note', 'Подпись под CTA', '12/18 · ink-400', '12/18', 'Без привязки карты.']
   ];

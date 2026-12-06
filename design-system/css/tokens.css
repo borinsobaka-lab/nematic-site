@@ -4,12 +4,12 @@
    теней и анимаций. Компоненты (components.css) используют ТОЛЬКО эти
    переменные. Не пишите «сырые» hex-значения в коде страниц.
    Стилистический референс: byteplus.com (основа) + clickup.com (v1.1: двухтонные
-   заголовки, моно-метки, тарифы, метрики, тональные кнопки). Замеры 12/2026.
+   заголовки, метки, тарифы, метрики, тональные кнопки). Замеры 12/2026.
    v1.4: палитра собственная — каждый цвет сдвинут относительно референсов
    (тон, насыщенность, светлота), стиль и роли цветов сохранены.
    ===================================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 
 :root {
   color-scheme: light;
@@ -33,8 +33,8 @@
 
   /* ---------- 2. ЦВЕТ: фоны секций ---------- */
   --bg-page:     #ffffff;
-  --bg-soft:     #f6f6fb;  /* фон продуктовых страниц */
-  --bg-lavender: #f0effd;  /* фирменный светло-лавандовый фон блоков (каталог, безопасность) */
+  --bg-soft:     #f6f6fb;  /* светло-серый: альтернирующие секции, продуктовые страницы, каталог */
+  /* Светлых фонов только два: белый и --bg-soft. Лавандовый/сиреневый фон удалён в v1.6.1 и запрещён. */
   --bg-dark:     #0e0f15;  /* тёмные секции и футер */
   --bg-dark-2:   #1a1b21;  /* вложенные тёмные поверхности */
 
@@ -42,8 +42,8 @@
   --blue-600: #2f56ec;   /* бренд-синий: ссылки, активные табы, «brand»-кнопки */
   --blue-500: #5674f4;   /* hover brand-кнопки */
   --blue-700: #2a3bb4;   /* pressed brand-кнопки */
-  --blue-100: #eaebff;   /* фон info-плашек */
-  --blue-50:  #f5f5ff;   /* фон выбранной pill-опции */
+  --blue-100: #e4ecfc;   /* фон info-плашек (v1.7: без сиреневого оттенка) */
+  --blue-50:  #f1f5fd;   /* фон выбранной опции (v1.7: без сиреневого оттенка) */
   --blue-tint: rgba(77, 110, 245, .15); /* полупрозрачная подложка иконок */
 
   --teal-500: #18a090;   /* акцентная карточка «Безопасность» */
@@ -68,17 +68,18 @@
   --grad-hot:      linear-gradient(90deg, #ec5b2c 0%, #e5408a 100%);        /* бейдж HOT */
   --grad-nav-line: linear-gradient(90deg, #cc5cf2 0%, #4d6ef5 100%);        /* подчёркивание активного пункта меню */
   --grad-brand-btn:linear-gradient(96deg, #2f56ec 0%, #6344e6 98%);
-  --grad-hero-bg:  radial-gradient(1200px 600px at 85% 30%, #f0effd 0%, rgba(240,239,253,0) 60%), linear-gradient(180deg, #fafafd 0%, #f3f3f9 100%);
+  --grad-hero-bg:  linear-gradient(180deg, #ffffff 0%, #f6f6fb 100%);   /* белый → --bg-soft, без цветных пятен */
   --grad-cta-band: radial-gradient(60% 120% at 0% 100%, #ffdac6 0%, rgba(255,218,198,0) 60%),
-                   radial-gradient(50% 120% at 35% 100%, #e6cbf8 0%, rgba(230,203,248,0) 60%),
-                   radial-gradient(50% 120% at 65% 100%, #c4caf7 0%, rgba(196,202,247,0) 60%),
+                   radial-gradient(50% 120% at 35% 100%, #ffd6e4 0%, rgba(255,214,228,0) 60%),
+                   radial-gradient(50% 120% at 65% 100%, #c8e3fb 0%, rgba(200,227,251,0) 60%),
                    radial-gradient(50% 120% at 100% 100%, #bdeed9 0%, rgba(189,238,217,0) 60%),
                    #ffffff;
   --grad-announce: linear-gradient(90deg, #0e0f15 0%, #20232f 55%, #1b273d 80%, #2d2342 100%);
 
   /* ---------- 5. ТИПОГРАФИКА ---------- */
   --font-sans: "Inter", "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-mono: "JetBrains Mono", "Source Code Pro", Menlo, Consolas, monospace;
+  /* v1.7: шрифт в системе один — Inter. Моноширинного шрифта нет (JetBrains Mono удалён и запрещён):
+     метки, код, токены, CLI и цифры — тоже Inter; ровные столбцы цифр даёт font-variant-numeric: tabular-nums. */
 
   --fw-regular: 400;
   --fw-medium: 500;
@@ -97,7 +98,7 @@
   --fs-sm:      14px;  --lh-sm:      22px;
   --fs-xs:      12px;  --lh-xs:      18px;
   --fs-eyebrow: 28px;  --lh-eyebrow: 36px;                         /* градиентный надзаголовок героя */
-  --fs-label:   13px;  --lh-label:   18px;  --ls-label: .06em;     /* моно-метка: KICKER, ROI, НАМ ДОВЕРЯЮТ */
+  --fs-label:   13px;  --lh-label:   18px;  --ls-label: .06em;     /* метка капсом: KICKER, ROI, НАМ ДОВЕРЯЮТ */
   --fs-stat:    40px;  --lh-stat:    46px;                         /* цифры метрик и цены тарифов */
 
   /* ---------- 6. ОТСТУПЫ (шаг 4px) ---------- */
@@ -127,6 +128,10 @@
   --btn-corner: squircle;
   --btn-round: .5;      /* доля высоты при суперэллипсе */
   --btn-round-fb: .28;  /* доля высоты в запасном варианте */
+  /* v1.7 Суперэллипс — фирменная форма ВСЕХ поверхностей: плашки, карточки, модалки, диалоги, поля, меню,
+     медиа. Ниже, в @supports, радиусы шкалы увеличены в 1,5 раза: угол суперэллипса «острее» круглого
+     с тем же радиусом, так он выглядит так же мягко. Круги (аватары, точки, радио) остаются кругами. */
+  --surface-corner: squircle;
 
   /* ---------- 9. ТЕНИ ---------- */
   --sh-xs: 0 2px 6px rgba(0, 0, 0, .05);
@@ -202,6 +207,11 @@
     --section-y: 112px;
     --section-y-sm: 80px;
   }
+}
+
+/* Суперэллипс поддерживается (Chromium): радиусы ×1,5. Иначе — обычные радиусы шкалы выше. */
+@supports (corner-shape: squircle) {
+  :root { --r-xs: 3px; --r-sm: 6px; --r-md: 12px; --r-lg: 18px; --r-xl: 24px; --r-2xl: 36px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
