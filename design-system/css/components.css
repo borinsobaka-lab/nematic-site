@@ -144,9 +144,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .btn:is(.is-loading, [aria-busy="true"]) { color: transparent !important; pointer-events: none; }
 .btn:is(.is-loading, [aria-busy="true"])::after {
-  content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%;
-  border: 2px solid currentColor; border-color: var(--spin, var(--white)) var(--spin, var(--white)) transparent transparent;
-  animation: nm-spin .7s linear infinite;
+  content: ""; position: absolute; width: 20px; height: 20px;
+  background: var(--spin, var(--white)); -webkit-mask: var(--loader-mask) center / contain no-repeat; mask: var(--loader-mask) center / contain no-repeat;
 }
 :is(.btn--secondary, .btn--light, .btn--quiet, .btn--brand-outline, .btn--tonal, .btn--oauth):is(.is-loading, [aria-busy="true"]) { --spin: var(--ink-900); }
 @keyframes nm-spin { to { transform: rotate(360deg); } }
@@ -1171,15 +1170,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* Загрузка: aria-busy="true". Кнопка — спиннер вместо текста (ширина не меняется), раздел 4.
    Поле — спиннер справа; блок — .spinner по центру и подпись «Загружаем…». */
-.spinner { display: inline-block; flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--ink-100); border-top-color: var(--blue-600); animation: nm-spin .7s linear infinite; vertical-align: middle; }
+/* v1.11: .spinner — фирменный лоадер «Нематик» (маска), цвет — color */
+.spinner { display: inline-block; flex: none; width: 20px; height: 20px; color: var(--blue-600); background: currentColor; -webkit-mask: var(--loader-mask) center / contain no-repeat; mask: var(--loader-mask) center / contain no-repeat; vertical-align: middle; }
 .spinner--sm { width: 16px; height: 16px; }
-.spinner--lg { width: 32px; height: 32px; border-width: 3px; }
-.on-dark .spinner, .section--dark .spinner, .ds-surface--dark .spinner { border-color: rgba(255, 255, 255, .2); border-top-color: var(--white); }
+.spinner--lg { width: 32px; height: 32px; }
+.on-dark .spinner, .section--dark .spinner, .ds-surface--dark .spinner { color: var(--white); }
 .btn-icon[aria-busy="true"] { pointer-events: none; color: transparent; position: relative; }
 .btn-icon[aria-busy="true"] .icon { visibility: hidden; }
-.btn-icon[aria-busy="true"]::after { content: ""; position: absolute; inset: 0; margin: auto; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--ink-100); border-top-color: var(--ink-900); animation: nm-spin .7s linear infinite; }
+.btn-icon[aria-busy="true"]::after { content: ""; position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; background: var(--ink-900); -webkit-mask: var(--loader-mask) center / contain no-repeat; mask: var(--loader-mask) center / contain no-repeat; }
 .field-busy { position: relative; }
-.field-busy[aria-busy="true"]::after { content: ""; position: absolute; right: 12px; top: 50%; margin-top: -8px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--ink-100); border-top-color: var(--blue-600); animation: nm-spin .7s linear infinite; }
+.field-busy[aria-busy="true"]::after { content: ""; position: absolute; right: 14px; top: 50%; margin-top: -9px; width: 18px; height: 18px; background: var(--blue-600); -webkit-mask: var(--loader-mask) center / contain no-repeat; mask: var(--loader-mask) center / contain no-repeat; }
 .field-busy[aria-busy="true"] .input { padding-right: 40px; }
 .busy-block { display: grid; justify-items: center; gap: 12px; padding: 40px 16px; color: var(--ink-400); font-size: var(--fs-sm); text-align: center; }
 
@@ -1442,3 +1442,43 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .chain--tiles .chain__item .icon { width: 34px; height: 34px; }
 .chain-rows { display: grid; justify-items: center; gap: 12px; }
 @media (max-width: 600px) { .chain--tiles { --chain-gap: 8px; } .chain--tiles .chain__item { width: 46px; height: 46px; } .chain--tiles .chain__item + .chain__item::before { height: 20px; } .chain--tiles .chain__item .icon { width: 22px; height: 22px; } .chain__item { font-size: 16px; height: 40px; } }
+
+/* ---------- 27. v1.11 — ФИРМЕННЫЙ ЛОАДЕР «НЕМАТИК» ----------
+   Три молекулы-палочки (как «///» в знаке и в герое) по очереди переворачиваются на 180° — волна по кристаллу.
+   Мелкие места — маска (--loader-mask): .spinner, кнопки и поля с aria-busy.
+   Крупный — .loader: настоящие палочки в фирменном градиенте; для загрузки страниц, блоков и сцен.
+   <span class="loader" role="status" aria-label="Загрузка"><i></i><i></i><i></i></span> */
+.loader {
+  --s: 40px; --loader-dur: 1.2s;
+  display: inline-flex; flex: none; align-items: center; justify-content: center; gap: calc(var(--s) * .1);
+  width: var(--s); height: var(--s); vertical-align: middle;
+}
+.loader i {
+  width: calc(var(--s) * .15); height: calc(var(--s) * .66); border-radius: calc(var(--s)); corner-shape: round;
+  background: var(--grad-ai); background-size: 340% 100%; transform: rotate(24deg);
+  animation: nm-flip var(--loader-dur) cubic-bezier(.65, 0, .35, 1) infinite;
+}
+.loader i:nth-child(1) { background-position: 0 0; }
+.loader i:nth-child(2) { background-position: 50% 0; animation-delay: calc(var(--loader-dur) * .1); }
+.loader i:nth-child(3) { background-position: 100% 0; animation-delay: calc(var(--loader-dur) * .2); }
+@keyframes nm-flip {
+  0% { transform: rotate(24deg) scaleY(1); }
+  27% { transform: rotate(114deg) scaleY(.34); } /* на повороте молекула «торцом» — короче, не задевает соседей */
+  55%, 100% { transform: rotate(204deg) scaleY(1); }
+}
+.loader--sm { --s: 24px; } .loader--lg { --s: 64px; } .loader--xl { --s: 96px; }
+.loader--mono i { background: currentColor; }
+.loader--mono i:nth-child(3) { opacity: .5; }
+.on-dark .loader:not(.loader--mono) i, .section--dark .loader:not(.loader--mono) i { background-image: var(--grad-text-on-dark); }
+/* Блок загрузки: лоадер + подпись; для долгой загрузки — вторая строка */
+.loader-block { display: grid; justify-items: center; gap: 16px; padding: 48px 16px; text-align: center; color: var(--ink-500); font-size: var(--fs-sm); }
+.loader-block b { display: block; color: var(--ink-900); font-size: var(--fs-body); font-weight: var(--fw-semibold); }
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner, .btn:is(.is-loading, [aria-busy="true"])::after, .btn-icon[aria-busy="true"]::after, .field-busy[aria-busy="true"]::after {
+    -webkit-mask-image: var(--loader-mask-static); mask-image: var(--loader-mask-static); animation: nm-breathe 1.6s ease-in-out infinite;
+  }
+  .loader i { animation: nm-breathe 1.6s ease-in-out infinite; }
+  .loader i:nth-child(2) { animation-delay: .2s; } .loader i:nth-child(3) { animation-delay: .4s; }
+}
+@keyframes nm-breathe { 50% { opacity: .35; } }
