@@ -226,13 +226,39 @@ SEC_TECH = ['TypeScript', 'Swift', 'Next.js', 'React', 'SwiftUI', 'PostgreSQL', 
             'Docker', 'Nginx', 'Grafana', 'Prometheus', 'Loki', 'GlitchTip', 'Uptime Kuma', 'k6']
 
 
+def _sec_visual(k):
+    """Своя деталь у каждого факта — приёмы дизайн-системы: цепочка (.chain), живая метка (.live-dot)."""
+    if k == 0:   # 152-ФЗ: данные участника → под замком → под защитой закона
+        return ('<span class="chain chain--sm sec-chain" aria-hidden="true">'
+                f'<span class="chain__item chain__item--icon">{icon("user-id")}</span>'
+                f'<span class="chain__item chain__item--icon">{icon("lock")}</span>'
+                f'<span class="chain__item">{icon("shield")}Реестр РКН</span></span>')
+    if k == 1:   # Москва: основная площадка и резервные копии
+        return ('<span class="chain chain--sm sec-chain" aria-hidden="true">'
+                f'<span class="chain__item">{icon("server")}Площадка</span>'
+                f'<span class="chain__item">{icon("database")}Копии в Петербурге</span></span>')
+    if k == 2:   # 24/7: проверка каждую минуту — полоса последних проверок
+        bars = '<i></i>' * 40
+        return (f'<span class="sec-pulse" aria-hidden="true"><span class="live-dot sec-live">Работает</span>'
+                f'<span class="sec-bars">{bars}</span></span>')
+    return ('<span class="sec-pills" aria-hidden="true"><span>Стабильность</span><span>Защита данных</span>'
+            '<span>Без перебоев</span></span>')
+
+
 def _sec_facts():
-    # Сетка 2×2: левая колонка бирюзовая (закон и место хранения), правая — чёрная (наблюдение и обязательство)
+    # Сетка 2×2: левая колонка бирюзовая (закон и место хранения), правая — чёрная (наблюдение и обязательство).
+    # Бирюзовым — полоса «молекул» дизайн-системы, чёрным — отсвет из угла (.glow-corner).
     order = [0, 2, 1, 3]
-    return '<ul class="sec-facts">' + ''.join(
-        f'<li class="card {"card--teal" if k % 2 == 0 else "card--dark"} sec-fact reveal"><span class="sec-fact__value">{SEC_FACTS[i][0]}</span>'
-        f'<span class="sec-fact__title">{SEC_FACTS[i][1]}</span><p class="sec-fact__text">{SEC_FACTS[i][2]}</p></li>'
-        for k, i in enumerate(order)) + '</ul>'
+    cards = []
+    for k, i in enumerate(order):
+        v, t, d = SEC_FACTS[i]
+        teal = k % 2 == 0
+        deco = '<span class="stage__rods" aria-hidden="true"></span>' if teal else ''
+        cls = 'card--teal sec-fact--teal' if teal else 'card--dark glow-corner sec-fact--dark'
+        cards.append(f'<li class="card {cls} sec-fact reveal">{deco}{_sec_visual(i)}'
+                     f'<div class="sec-fact__body"><span class="sec-fact__value">{v}</span>'
+                     f'<span class="sec-fact__title">{t}</span><p class="sec-fact__text">{d}</p></div></li>')
+    return '<ul class="sec-facts">' + ''.join(cards) + '</ul>'
 
 
 def _sec_more():
