@@ -368,7 +368,7 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .sec-pills span { padding: 6px 14px; border-radius: var(--r-pill); border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .06); font-size: var(--fs-sm); color: rgba(255, 255, 255, .9); }
 @media (prefers-reduced-motion: reduce) { .sec-bars i:last-child { animation: none; } }
 .sec-more { margin-top: var(--sp-8); }
-.sec-more__toggle { list-style: none; cursor: pointer; display: inline-flex; gap: var(--sp-2); }
+.sec-more__toggle { list-style: none; cursor: pointer; display: flex; width: fit-content; margin-inline: auto; gap: var(--sp-2); } /* кнопка по центру, раскрытое — по левому краю */
 .sec-more__toggle::-webkit-details-marker { display: none; }
 .sec-more__toggle .icon { transition: transform var(--dur) var(--ease); }
 .sec-more[open] .sec-more__toggle .icon { transform: rotate(180deg); }
