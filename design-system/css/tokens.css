@@ -1,10 +1,12 @@
 /* =====================================================================
-   NEMATIC DESIGN SYSTEM — TOKENS  v1.3
+   NEMATIC DESIGN SYSTEM — TOKENS  v1.4
    Единственный источник правды для цветов, шрифтов, отступов, радиусов,
    теней и анимаций. Компоненты (components.css) используют ТОЛЬКО эти
    переменные. Не пишите «сырые» hex-значения в коде страниц.
    Стилистический референс: byteplus.com (основа) + clickup.com (v1.1: двухтонные
    заголовки, моно-метки, тарифы, метрики, тональные кнопки). Замеры 12/2026.
+   v1.4: палитра собственная — каждый цвет сдвинут относительно референсов
+   (тон, насыщенность, светлота), стиль и роли цветов сохранены.
    ===================================================================== */
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
@@ -13,66 +15,66 @@
   color-scheme: light;
 
   /* ---------- 1. ЦВЕТ: нейтральные (ink) ---------- */
-  --ink-900: #0c0d0e;   /* основной текст, primary-кнопка, тёмные секции */
-  --ink-800: #1d2129;   /* заголовки внутренних страниц, тёмная секция «история» */
-  --ink-750: #212327;   /* поверхность карточек на тёмном фоне (cookie, popover) */
-  --ink-700: #303132;   /* hover primary-кнопки */
-  --ink-600: #42464e;   /* основной текст абзацев */
-  --ink-500: #4e5969;   /* вторичный текст, пункты навигации */
-  --ink-400: #737a87;   /* приглушённый текст, подписи, даты */
-  --ink-300: #86909c;   /* плейсхолдеры, неактивные метки */
-  --ink-200: #b8bfc8;   /* hover-обводка outline-кнопки */
-  --ink-150: #c9cdd4;   /* обводка полей ввода */
-  --ink-100: #dde2e9;   /* базовая обводка, разделители */
-  --ink-75:  #eaedf1;   /* тонкие разделители в списках */
-  --ink-50:  #f1f3f5;   /* фон боковой колонки мега-меню, pill-табы */
-  --ink-25:  #f6f8fa;   /* hover-фон светлых кнопок, фон тегов */
+  --ink-900: #0e0f15;   /* основной текст, primary-кнопка, тёмные секции */
+  --ink-800: #20232f;   /* заголовки внутренних страниц, тёмная секция «история» */
+  --ink-750: #25262e;   /* поверхность карточек на тёмном фоне (cookie, popover) */
+  --ink-700: #34353d;   /* hover primary-кнопки */
+  --ink-600: #404455;   /* основной текст абзацев */
+  --ink-500: #535a6d;   /* вторичный текст, пункты навигации */
+  --ink-400: #6b7184;   /* приглушённый текст, подписи, даты */
+  --ink-300: #8b90a2;   /* плейсхолдеры, неактивные метки */
+  --ink-200: #b6bac9;   /* hover-обводка outline-кнопки */
+  --ink-150: #cbccd8;   /* обводка полей ввода */
+  --ink-100: #dfe0ea;   /* базовая обводка, разделители */
+  --ink-75:  #e9eaf2;   /* тонкие разделители в списках */
+  --ink-50:  #f2f2f7;   /* фон боковой колонки мега-меню, pill-табы */
+  --ink-25:  #f7f7fc;   /* hover-фон светлых кнопок, фон тегов */
   --white:   #ffffff;
 
   /* ---------- 2. ЦВЕТ: фоны секций ---------- */
   --bg-page:     #ffffff;
-  --bg-soft:     #f7f9fc;  /* фон продуктовых страниц */
-  --bg-lavender: #eef1fc;  /* фирменный светло-лавандовый фон блоков (каталог, безопасность) */
-  --bg-dark:     #0c0d0e;  /* тёмные секции и футер */
-  --bg-dark-2:   #1a1a1a;  /* вложенные тёмные поверхности */
+  --bg-soft:     #f6f6fb;  /* фон продуктовых страниц */
+  --bg-lavender: #f0effd;  /* фирменный светло-лавандовый фон блоков (каталог, безопасность) */
+  --bg-dark:     #0e0f15;  /* тёмные секции и футер */
+  --bg-dark-2:   #1a1b21;  /* вложенные тёмные поверхности */
 
   /* ---------- 3. ЦВЕТ: бренд и акценты ---------- */
-  --blue-600: #1664ff;   /* бренд-синий: ссылки, активные табы, «brand»-кнопки */
-  --blue-500: #4080ff;   /* hover brand-кнопки */
-  --blue-700: #0e42d2;   /* pressed brand-кнопки */
-  --blue-100: #e8f0ff;   /* фон info-плашек */
-  --blue-50:  #f3f7ff;   /* фон выбранной pill-опции */
-  --blue-tint: rgba(56, 123, 255, .15); /* полупрозрачная подложка иконок */
+  --blue-600: #2f56ec;   /* бренд-синий: ссылки, активные табы, «brand»-кнопки */
+  --blue-500: #5674f4;   /* hover brand-кнопки */
+  --blue-700: #2a3bb4;   /* pressed brand-кнопки */
+  --blue-100: #eaebff;   /* фон info-плашек */
+  --blue-50:  #f5f5ff;   /* фон выбранной pill-опции */
+  --blue-tint: rgba(77, 110, 245, .15); /* полупрозрачная подложка иконок */
 
-  --teal-500: #2eb8bf;   /* акцентная карточка «Безопасность» */
-  --teal-400: #32e5c8;
-  --coral-400: #ff7f66;
-  --pink-400:  #e566ff;
-  --azure-400: #387bff;
+  --teal-500: #18a090;   /* акцентная карточка «Безопасность» */
+  --teal-400: #45dba8;
+  --coral-400: #ff8d58;
+  --pink-400:  #cc5cf2;
+  --azure-400: #4d6ef5;
 
-  --text-dim: #8a909c;  /* приглушённая вторая часть двухтонного заголовка */
+  --text-dim: #8e92a4;  /* приглушённая вторая часть двухтонного заголовка */
 
   /* статусы */
-  --success: #00b42a;  --success-bg: #e8ffea;
-  --value: #147a46;    --value-bg: #e7f5ec;   /* чип выгоды в тарифах */
-  --warning: #ff7d00;  --warning-bg: #fff7e8;
-  --danger:  #f53f3f;  --danger-bg:  #ffece8;
+  --success: #1a9e55;  --success-bg: #e5f6ec;
+  --value: #10704f;    --value-bg: #e0f1ea;   /* чип выгоды в тарифах */
+  --warning: #ea8a14;  --warning-bg: #fff3e2;
+  --danger:  #e3484f;  --danger-bg:  #fdecec;
 
   /* ---------- 4. ГРАДИЕНТЫ (подпись бренда) ---------- */
-  --grad-ai:       linear-gradient(90deg, #ff7f66 0%, #e566ff 33%, #387bff 66%, #32e5c8 100%);
-  --grad-ai-text:  linear-gradient(90deg, #e566ff 0%, #ff7f66 100%);        /* «AI solutions», «AI cloud» */
-  --grad-cool-text:linear-gradient(90deg, #387bff 0%, #34bddd 50%, #32e5c8 100%); /* «Security» */
-  --grad-link:     linear-gradient(90deg, #387bff 0%, #e566ff 100%);        /* ссылка «Try AI…» в шапке */
-  --grad-hot:      linear-gradient(90deg, #fb4214 0%, #fc35a3 100%);        /* бейдж HOT */
-  --grad-nav-line: linear-gradient(90deg, #e566ff 0%, #387bff 100%);        /* подчёркивание активного пункта меню */
-  --grad-brand-btn:linear-gradient(96deg, #1664ff 0%, #7624ff 98%);
-  --grad-hero-bg:  radial-gradient(1200px 600px at 85% 30%, #eef1fc 0%, rgba(238,241,252,0) 60%), linear-gradient(180deg, #fafbfd 0%, #f3f5f9 100%);
-  --grad-cta-band: radial-gradient(60% 120% at 0% 100%, #ffd5cc 0%, rgba(255,213,204,0) 60%),
-                   radial-gradient(50% 120% at 35% 100%, #f4c8f5 0%, rgba(244,200,245,0) 60%),
-                   radial-gradient(50% 120% at 65% 100%, #c9d6ff 0%, rgba(201,214,255,0) 60%),
-                   radial-gradient(50% 120% at 100% 100%, #b8f1e6 0%, rgba(184,241,230,0) 60%),
+  --grad-ai:       linear-gradient(90deg, #ff8d58 0%, #cc5cf2 33%, #4d6ef5 66%, #45dba8 100%);
+  --grad-ai-text:  linear-gradient(90deg, #cc5cf2 0%, #ff8d58 100%);        /* «AI solutions», «AI cloud» */
+  --grad-cool-text:linear-gradient(90deg, #4d6ef5 0%, #3aa8d4 50%, #45dba8 100%); /* «Security» */
+  --grad-link:     linear-gradient(90deg, #4d6ef5 0%, #cc5cf2 100%);        /* ссылка «Try AI…» в шапке */
+  --grad-hot:      linear-gradient(90deg, #ec5b2c 0%, #e5408a 100%);        /* бейдж HOT */
+  --grad-nav-line: linear-gradient(90deg, #cc5cf2 0%, #4d6ef5 100%);        /* подчёркивание активного пункта меню */
+  --grad-brand-btn:linear-gradient(96deg, #2f56ec 0%, #6344e6 98%);
+  --grad-hero-bg:  radial-gradient(1200px 600px at 85% 30%, #f0effd 0%, rgba(240,239,253,0) 60%), linear-gradient(180deg, #fafafd 0%, #f3f3f9 100%);
+  --grad-cta-band: radial-gradient(60% 120% at 0% 100%, #ffdac6 0%, rgba(255,218,198,0) 60%),
+                   radial-gradient(50% 120% at 35% 100%, #e6cbf8 0%, rgba(230,203,248,0) 60%),
+                   radial-gradient(50% 120% at 65% 100%, #c4caf7 0%, rgba(196,202,247,0) 60%),
+                   radial-gradient(50% 120% at 100% 100%, #bdeed9 0%, rgba(189,238,217,0) 60%),
                    #ffffff;
-  --grad-announce: linear-gradient(90deg, #0c0d0e 0%, #1d2129 55%, #1a2a3a 80%, #2a2236 100%);
+  --grad-announce: linear-gradient(90deg, #0e0f15 0%, #20232f 55%, #1b273d 80%, #2d2342 100%);
 
   /* ---------- 5. ТИПОГРАФИКА ---------- */
   --font-sans: "Inter", "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
@@ -129,13 +131,13 @@
   /* ---------- 9. ТЕНИ ---------- */
   --sh-xs: 0 2px 6px rgba(0, 0, 0, .05);
   --sh-sm: 0 1px 3px rgba(0, 0, 0, .1), 0 1px 2px -1px rgba(0, 0, 0, .1); /* активный сегмент, мини-карточки */
-  --sh-card: 0 1px 1px -.5px rgba(18, 43, 165, .04), 0 3px 3px -1.5px rgba(18, 43, 165, .04), 0 6px 6px -3px rgba(18, 43, 165, .04), 0 12px 12px -6px rgba(18, 43, 165, .04); /* слоистая */
-  --sh-card-hover: 0 12px 32px rgba(46, 70, 146, .10);
+  --sh-card: 0 1px 1px -.5px rgba(34, 40, 140, .04), 0 3px 3px -1.5px rgba(34, 40, 140, .04), 0 6px 6px -3px rgba(34, 40, 140, .04), 0 12px 12px -6px rgba(34, 40, 140, .04); /* слоистая */
+  --sh-card-hover: 0 12px 32px rgba(48, 56, 132, .10);
   --sh-featured: 0 22px 44px -26px rgba(0, 0, 0, .45); /* выделенный тариф */
   --sh-menu: 0 5px 15px rgba(0, 0, 0, .05), 0 15px 35px -2px rgba(0, 0, 0, .05);
-  --sh-float: 0 -2px 20px rgba(65, 72, 95, .03), 0 7px 60px rgba(51, 65, 101, .10);
+  --sh-float: 0 -2px 20px rgba(62, 64, 96, .03), 0 7px 60px rgba(52, 56, 104, .10);
   --sh-modal: 0 20px 40px rgba(0, 0, 0, .28);
-  --focus-ring: 0 0 0 3px rgba(22, 100, 255, .35);
+  --focus-ring: 0 0 0 3px rgba(47, 86, 236, .35);
 
   /* ---------- 10. ДВИЖЕНИЕ ---------- */
   --dur-fast: .12s;

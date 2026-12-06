@@ -10,7 +10,7 @@
 /* VOICE: корпоративный tech-маркетинг — уверенный, светлый, много воздуха.
    IDEA: живая витрина дизайн-системы, которая сама выглядит как сайт компании.
    PICTURE: герой с «рамкой выделения» и выровненными стержнями-кристаллами (nematic).
-   COLOUR and TYPE: ink #0C0D0E + белый + лавандовый фон, градиент AI как подпись; Inter 400–700.
+   COLOUR and TYPE: ink #0E0F15 + белый + лавандовый фон, градиент AI как подпись; Inter 400–700.
    LAYOUT: шапка с мега-меню → герой → разделы документации → живые паттерны → футер.
    Стили ниже — ТОЛЬКО для оформления демо-страницы (подписи, образцы). В продакшен не переносить. */
 .ds-subnav { position: sticky; top: var(--header-h); z-index: 90; background: var(--white); border-bottom: 1px solid var(--ink-75); }
@@ -63,14 +63,14 @@
 .motion-dot { position: absolute; left: 4px; top: 4px; width: 28px; height: 28px; border-radius: 50%; background: var(--ink-900); transition: left .9s; }
 .motion-run .motion-dot { left: calc(100% - 32px); }
 /* Контейнер-демо */
-.grid-demo { position: relative; height: 140px; border-radius: var(--r-lg); background: repeating-linear-gradient(90deg, rgba(22,100,255,.08) 0 calc((100% - 11 * 24px) / 12), transparent 0 calc((100% - 11 * 24px) / 12 + 24px)); border: 1px dashed #b9cdfb; display: grid; place-items: center; font-size: 13px; color: var(--blue-600); font-family: var(--font-mono); }
+.grid-demo { position: relative; height: 140px; border-radius: var(--r-lg); background: repeating-linear-gradient(90deg, rgba(47,86,236,.08) 0 calc((100% - 11 * 24px) / 12), transparent 0 calc((100% - 11 * 24px) / 12 + 24px)); border: 1px dashed #b9cdfb; display: grid; place-items: center; font-size: 13px; color: var(--blue-600); font-family: var(--font-mono); }
 /* Иллюстрации-заглушки (в продакшене — фото/рендеры) */
 .art { position: absolute; inset: 0; }
 .art--warm { background: radial-gradient(40% 50% at 72% 30%, #f6b46e 0%, transparent 70%), radial-gradient(45% 60% at 25% 80%, #8a4d2c 0%, transparent 70%), linear-gradient(135deg, #2a1c15 0%, #6e4128 60%, #b87443 100%); }
 .art--rose { background: radial-gradient(40% 45% at 60% 35%, #f3d6e3 0%, transparent 70%), radial-gradient(60% 60% at 20% 90%, #6b3a52 0%, transparent 70%), linear-gradient(160deg, #e9e3ee 0%, #8d6a87 100%); }
 .art--sea { background: radial-gradient(45% 55% at 30% 30%, #9fd6ff 0%, transparent 70%), radial-gradient(50% 60% at 80% 80%, #0d3b7a 0%, transparent 70%), linear-gradient(140deg, #4b8fd8 0%, #0a2453 100%); }
-.art--night { background: radial-gradient(35% 40% at 50% 38%, #39d0ff 0%, rgba(57,208,255,.2) 40%, transparent 70%), radial-gradient(60% 70% at 50% 100%, #5b2c12 0%, transparent 70%), linear-gradient(180deg, #120c0a 0%, #3c2216 100%); }
-.art--blue { background: radial-gradient(60% 70% at 70% 80%, #3aa0ff 0%, transparent 70%), linear-gradient(160deg, #06204f 0%, #0b56d9 70%, #1d8bff 100%); }
+.art--night { background: radial-gradient(35% 40% at 50% 38%, #45c2f0 0%, rgba(69,194,240,.2) 40%, transparent 70%), radial-gradient(60% 70% at 50% 100%, #5b2c12 0%, transparent 70%), linear-gradient(180deg, #120c0a 0%, #3c2216 100%); }
+.art--blue { background: radial-gradient(60% 70% at 70% 80%, #3aa0ff 0%, transparent 70%), linear-gradient(160deg, #06204f 0%, #0b56d9 70%, #3c7ef2 100%); }
 .art--sky { background: radial-gradient(30% 30% at 40% 30%, #ffffff 0%, transparent 60%), radial-gradient(70% 60% at 50% 110%, #0b3a8c 0%, transparent 70%), linear-gradient(180deg, #2d6fe0 0%, #79b8ff 100%); }
 .art--green { background: radial-gradient(60% 40% at 50% 10%, #f1ffd0 0%, transparent 70%), radial-gradient(70% 60% at 30% 100%, #1f5a1a 0%, transparent 70%), linear-gradient(180deg, #c8f29a 0%, #4f9a35 60%, #23561c 100%); }
 .art--pastel-a { background: radial-gradient(60% 70% at 15% 10%, #f6d36b 0%, transparent 60%), radial-gradient(60% 60% at 90% 90%, #5b7cf0 0%, transparent 60%), linear-gradient(135deg, #f3e3f3 0%, #c9c5f6 50%, #7d9cf2 100%); }
@@ -78,9 +78,9 @@
 .art--pastel-c { background: radial-gradient(60% 60% at 30% 20%, #8be8d9 0%, transparent 60%), linear-gradient(150deg, #6fa8ff 0%, #4f6fe0 60%, #9c7cf0 100%); }
 .grain::before { content: ""; position: absolute; inset: 0; opacity: .18; mix-blend-mode: overlay; background-image: radial-gradient(rgba(255,255,255,.7) 1px, transparent 1px); background-size: 3px 3px; }
 /* Герой: рамка выделения */
-.hv { position: absolute; inset: 0; border-radius: var(--r-xl); background-image: linear-gradient(rgba(56,123,255,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(56,123,255,.10) 1px, transparent 1px); background-size: 32px 32px; -webkit-mask-image: radial-gradient(70% 70% at 50% 50%, #000 40%, transparent 100%); mask-image: radial-gradient(70% 70% at 50% 50%, #000 40%, transparent 100%); }
-.hv-frame { position: absolute; left: 12%; right: 12%; top: 30%; bottom: 30%; border: 1.5px solid #387bff; display: grid; place-items: center; background: rgba(56,123,255,.04); }
-.hv-frame::before, .hv-frame::after { content: ""; position: absolute; width: 9px; height: 9px; background: var(--white); border: 1.5px solid #387bff; }
+.hv { position: absolute; inset: 0; border-radius: var(--r-xl); background-image: linear-gradient(rgba(77,110,245,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(77,110,245,.10) 1px, transparent 1px); background-size: 32px 32px; -webkit-mask-image: radial-gradient(70% 70% at 50% 50%, #000 40%, transparent 100%); mask-image: radial-gradient(70% 70% at 50% 50%, #000 40%, transparent 100%); }
+.hv-frame { position: absolute; left: 12%; right: 12%; top: 30%; bottom: 30%; border: 1.5px solid #4d6ef5; display: grid; place-items: center; background: rgba(77,110,245,.04); }
+.hv-frame::before, .hv-frame::after { content: ""; position: absolute; width: 9px; height: 9px; background: var(--white); border: 1.5px solid #4d6ef5; }
 .hv-frame::before { left: -5px; top: -5px; }
 .hv-frame::after { right: -5px; bottom: -5px; }
 .hv-word { font-size: clamp(48px, 7vw, 104px); line-height: 1; font-weight: 700; letter-spacing: -3px; background: var(--grad-ai); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 12px; }
@@ -88,9 +88,9 @@
 .hv-plus::before, .hv-plus::after { content: ""; position: absolute; background: currentColor; }
 .hv-plus::before { left: 7px; top: 0; bottom: 0; width: 1.5px; }
 .hv-plus::after { top: 7px; left: 0; right: 0; height: 1.5px; }
-.hv-handle { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #6b7280; }
+.hv-handle { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #6a6f82; }
 .rods { position: absolute; inset: 8% 6%; display: grid; grid-template-columns: repeat(7, 1fr); gap: 18px 22px; align-content: center; }
-.rods i { display: block; height: 22px; border-radius: 11px; background: var(--grad-ai); transform: rotate(-28deg); opacity: .9; box-shadow: 0 8px 18px rgba(56,123,255,.18); animation: rod 6s var(--ease) infinite alternate; }
+.rods i { display: block; height: 22px; border-radius: 11px; background: var(--grad-ai); transform: rotate(-28deg); opacity: .9; box-shadow: 0 8px 18px rgba(77,110,245,.18); animation: rod 6s var(--ease) infinite alternate; }
 .rods i:nth-child(3n) { animation-delay: -1s; opacity: .7; } .rods i:nth-child(4n) { animation-delay: -2.5s; opacity: .55; } .rods i:nth-child(5n) { animation-delay: -4s; }
 @keyframes rod { from { transform: rotate(-28deg); } to { transform: rotate(-18deg) translateX(4px); } }
 @media (prefers-reduced-motion: reduce) { .rods i { animation: none; } }
@@ -113,7 +113,7 @@
 .tpl__name { font-weight: 600; }
 .tpl__desc { font-size: 13px; line-height: 18px; color: var(--ink-500); }
 .mono-note { font-size: 12px; color: var(--ink-400); }
-.code-block { position: relative; background: var(--ink-900); color: #e6e9ef; border-radius: var(--r-lg); padding: 20px 24px; font-family: var(--font-mono); font-size: 13px; line-height: 20px; overflow-x: auto; white-space: pre; }
+.code-block { position: relative; background: var(--ink-900); color: #e6e7ef; border-radius: var(--r-lg); padding: 20px 24px; font-family: var(--font-mono); font-size: 13px; line-height: 20px; overflow-x: auto; white-space: pre; }
 .code-block .btn { position: absolute; right: 12px; top: 12px; }
 </style>
 </head>
@@ -159,7 +159,7 @@
 
 <!-- ============ АНОНС ============ -->
 <div class="announce" role="region" aria-label="Объявление">
-  <span>Nematic Design System v1.3 — витрина компонентов для разработки сайта</span>
+  <span>Nematic Design System v1.4 — витрина компонентов для разработки сайта</span>
   <a class="announce__cta" href="#templates">Шаблоны страниц</a>
   <button class="announce__close" data-announce-close aria-label="Закрыть объявление"><svg class="icon"><use href="#i-close"/></svg></button>
 </div>
@@ -680,7 +680,7 @@
     <div class="ds-block__title" style="margin-top:72px">Калькулятор экономии</div>
     <div class="calc mt-4" id="calc">
       <div class="card card--bordered stack gap-6" style="padding:28px">
-        <div><div class="t-label">Шаг 1 · Чем пользуетесь сейчас</div><div class="pick-grid mt-4"><button class="pick-tile" data-pressable data-cost="600" aria-pressed="true"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:#4080ff">Т</span>Трекер задач</button><button class="pick-tile" data-pressable data-cost="400" aria-pressed="true"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:#2eb8bf">В</span>Вики</button><button class="pick-tile" data-pressable data-cost="350" aria-pressed="true"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:#7b61ff">Ч</span>Чат</button><button class="pick-tile" data-pressable data-cost="300" aria-pressed="false"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:#ff7d6b">Д</span>Доски</button><button class="pick-tile" data-pressable data-cost="900" aria-pressed="false"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:#14a35c">C</span>CRM</button><button class="pick-tile" data-pressable data-cost="700" aria-pressed="false"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:#f0a020">А</span>Аналитика</button></div></div>
+        <div><div class="t-label">Шаг 1 · Чем пользуетесь сейчас</div><div class="pick-grid mt-4"><button class="pick-tile" data-pressable data-cost="600" aria-pressed="true"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:#5674f4">Т</span>Трекер задач</button><button class="pick-tile" data-pressable data-cost="400" aria-pressed="true"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:#18a090">В</span>Вики</button><button class="pick-tile" data-pressable data-cost="350" aria-pressed="true"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:#7357ee">Ч</span>Чат</button><button class="pick-tile" data-pressable data-cost="300" aria-pressed="false"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:#f7835c">Д</span>Доски</button><button class="pick-tile" data-pressable data-cost="900" aria-pressed="false"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:#19985a">C</span>CRM</button><button class="pick-tile" data-pressable data-cost="700" aria-pressed="false"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:#e6a22c">А</span>Аналитика</button></div></div>
         <div><div class="row" style="justify-content:space-between;align-items:baseline"><label class="t-label" for="people">Шаг 2 · Сотрудников</label><b class="t-h4" data-range-out="people">25</b></div><input class="range mt-4" type="range" id="people" min="5" max="200" step="5" value="25"></div>
       </div>
       <aside class="calc__sum on-dark" aria-live="polite">
@@ -764,7 +764,7 @@
         <h3 class="t-h1">Проверенные контроли и сертификаты</h3>
         <p class="card__desc" style="margin:0">Многоуровневые политики и инфраструктура защищают данные клиентов на каждом шаге.</p>
         <div style="flex:1;min-height:220px;position:relative;display:grid;place-items:center">
-          <svg viewBox="0 0 200 200" width="220" height="220" aria-hidden="true" style="opacity:.95"><g fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"><path d="M100 20l70 26v52c0 44-30 70-70 82-40-12-70-38-70-82V46z"/></g><path d="M100 40l52 19v40c0 34-22 54-52 63-30-9-52-29-52-63V59z" fill="#2a2b2e" stroke="rgba(255,255,255,.15)"/><use href="#logo" x="80" y="88" width="40" height="34" style="color:#e6e9ef"/></svg>
+          <svg viewBox="0 0 200 200" width="220" height="220" aria-hidden="true" style="opacity:.95"><g fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"><path d="M100 20l70 26v52c0 44-30 70-70 82-40-12-70-38-70-82V46z"/></g><path d="M100 40l52 19v40c0 34-22 54-52 63-30-9-52-29-52-63V59z" fill="#2a2b2e" stroke="rgba(255,255,255,.15)"/><use href="#logo" x="80" y="88" width="40" height="34" style="color:#e6e7ef"/></svg>
         </div>
         <a class="btn btn--light" href="#feedback" style="align-self:flex-start">Центр доверия</a>
       </div>
@@ -1028,7 +1028,7 @@
     </div>
 
     <h3 class="t-h3" style="margin:var(--sp-25) 0 var(--sp-6)">Шаблоны по категориям</h3>
-    <div class="cat-tiles"><a class="cat-tile" href="#resources"><span class="cat-tile__icon" style="background:var(--blue-50);color:var(--blue-600)"><svg class="icon"><use href="#i-chart"/></svg></span><span class="cat-tile__name">Маркетинг</span><span class="cat-tile__count">149 шаблонов</span></a><a class="cat-tile" href="#resources"><span class="cat-tile__icon" style="background:#e8f7f8;color:var(--teal-500)"><svg class="icon"><use href="#i-agent"/></svg></span><span class="cat-tile__name">HR и найм</span><span class="cat-tile__count">117 шаблонов</span></a><a class="cat-tile" href="#resources"><span class="cat-tile__icon" style="background:#f3ecff;color:#7624ff"><svg class="icon"><use href="#i-code"/></svg></span><span class="cat-tile__name">Разработка</span><span class="cat-tile__count">105 шаблонов</span></a><a class="cat-tile" href="#resources"><span class="cat-tile__icon" style="background:#fff0ec;color:#e5533d"><svg class="icon"><use href="#i-image"/></svg></span><span class="cat-tile__name">Креатив</span><span class="cat-tile__count">78 шаблонов</span></a><a class="cat-tile" href="#resources"><span class="cat-tile__icon" style="background:var(--value-bg);color:var(--value)"><svg class="icon"><use href="#i-database"/></svg></span><span class="cat-tile__name">Финансы</span><span class="cat-tile__count">30 шаблонов</span></a><a class="cat-tile cat-tile--all" href="#resources"><span class="cat-tile__name">Все<br><span class="cat-tile__count">13 категорий</span></span><svg class="icon"><use href="#i-arrow-right"/></svg></a></div>
+    <div class="cat-tiles"><a class="cat-tile" href="#resources"><span class="cat-tile__icon" style="background:var(--blue-50);color:var(--blue-600)"><svg class="icon"><use href="#i-chart"/></svg></span><span class="cat-tile__name">Маркетинг</span><span class="cat-tile__count">149 шаблонов</span></a><a class="cat-tile" href="#resources"><span class="cat-tile__icon" style="background:#e4f4ef;color:var(--teal-500)"><svg class="icon"><use href="#i-agent"/></svg></span><span class="cat-tile__name">HR и найм</span><span class="cat-tile__count">117 шаблонов</span></a><a class="cat-tile" href="#resources"><span class="cat-tile__icon" style="background:#f1eafe;color:#6344e6"><svg class="icon"><use href="#i-code"/></svg></span><span class="cat-tile__name">Разработка</span><span class="cat-tile__count">105 шаблонов</span></a><a class="cat-tile" href="#resources"><span class="cat-tile__icon" style="background:#fff0e6;color:#de5a36"><svg class="icon"><use href="#i-image"/></svg></span><span class="cat-tile__name">Креатив</span><span class="cat-tile__count">78 шаблонов</span></a><a class="cat-tile" href="#resources"><span class="cat-tile__icon" style="background:var(--value-bg);color:var(--value)"><svg class="icon"><use href="#i-database"/></svg></span><span class="cat-tile__name">Финансы</span><span class="cat-tile__count">30 шаблонов</span></a><a class="cat-tile cat-tile--all" href="#resources"><span class="cat-tile__name">Все<br><span class="cat-tile__count">13 категорий</span></span><svg class="icon"><use href="#i-arrow-right"/></svg></a></div>
 
     <h3 class="t-h3" style="margin:var(--sp-15) 0 var(--sp-6)">Глоссарий</h3>
     <div class="grid grid-3"><a class="term-card" href="#resources"><span class="term-card__title">Что такое ИИ-агент?</span><span class="term-card__desc">Программа, которая сама планирует шаги, вызывает инструменты и доводит задачу до результата.</span><span class="term-card__foot"><span class="t-label">Агенты</span><svg class="icon"><use href="#i-arrow-right"/></svg></span></a><a class="term-card" href="#resources"><span class="term-card__title">Что такое RAG?</span><span class="term-card__desc">Подход, при котором модель отвечает, опираясь на найденные в базе знаний документы.</span><span class="term-card__foot"><span class="t-label">Машинное обучение</span><svg class="icon"><use href="#i-arrow-right"/></svg></span></a><a class="term-card" href="#resources"><span class="term-card__title">Что такое 5G?</span><span class="term-card__desc">Пятое поколение мобильной связи с низкой задержкой и высокой скоростью.</span><span class="term-card__foot"><span class="t-label">Сети</span><svg class="icon"><use href="#i-arrow-right"/></svg></span></a></div>
@@ -1217,7 +1217,7 @@
     ['t-xs t-muted', 'Caption', '12/18 · 400', '12/18', 'Сноски, юридический текст'],
     ['t-kicker', 'Метка значения · моно, синий', '13/18 · 500 · mono · caps', '13/18', 'ROI'],
     ['t-label', 'Метка группы · моно, серый', '13/18 · 500 · mono · caps', '13/18', 'Инженерия'],
-    ['text-dim t-h4', 'Приглушённая часть заголовка', '.text-dim · #8a909c', '—', 'вторая половина фразы'],
+    ['text-dim t-h4', 'Приглушённая часть заголовка', '.text-dim · #8e92a4', '—', 'вторая половина фразы'],
     ['cta-note', 'Подпись под CTA', '12/18 · ink-400', '12/18', 'Без привязки карты.']
   ];
   document.getElementById('specimens').innerHTML = specs.map(([cls, name, d, m, sample]) =>
