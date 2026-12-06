@@ -3,6 +3,7 @@
    Без зависимостей. Все компоненты подключаются через data-атрибуты,
    поэтому любая новая страница получает поведение, просто подключив файл
    в конце <body>. API: window.NM.toast(text), NM.openModal(id), NM.closeModal(id)
+   v1.1: [data-billing], [data-expand], .range, [data-pressable] (события nm:billing, nm:pick)
    ===================================================================== */
 (() => {
   'use strict';
@@ -294,6 +295,54 @@
     const io = new IntersectionObserver((entries) => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
     $$('.reveal').forEach(el => io.observe(el));
   } else { $$('.reveal').forEach(el => el.classList.add('is-visible')); }
+
+  /* ---------- v1.1 Переключатель периода оплаты ----------
+     <div class="seg-toggle" data-billing="#plans"><button data-period="month">…</button><button data-period="year" aria-pressed="true">…</button></div>
+     В области: [data-price data-month="990" data-year="790"] — меняет текст; [data-period-only="year"] — видно только в этом периоде. */
+  $$('[data-billing]').forEach(group => {
+    const scope = (group.dataset.billing && $(group.dataset.billing)) || document;
+    const set = (period) => {
+      $$('[data-period]', group).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.period === period)));
+      $$('[data-price]', scope).forEach(el => {
+        const v = el.dataset[period]; if (v == null || el.textContent === v) return;
+        el.classList.add('is-swapping');
+        setTimeout(() => { el.textContent = v; el.classList.remove('is-swapping'); }, 120);
+      });
+      $$('[data-period-only]', scope).forEach(el => { el.hidden = el.dataset.periodOnly !== period; });
+      group.dispatchEvent(new CustomEvent('nm:billing', { bubbles: true, detail: { period } }));
+    };
+    $$('[data-period]', group).forEach(b => b.addEventListener('click', () => set(b.dataset.period)));
+    const cur = $('[data-period][aria-pressed="true"]', group) || $('[data-period]', group);
+    if (cur) set(cur.dataset.period);
+  });
+
+  /* ---------- v1.1 Раскрывающийся блок ----------
+     <button class="btn btn--tonal" data-expand="compare" aria-expanded="false" data-label-open="Свернуть">Сравнить…</button> + <div id="compare" class="expand" hidden> */
+  $$('[data-expand]').forEach(btn => {
+    const panel = document.getElementById(btn.dataset.expand); if (!panel) return;
+    const label = btn.querySelector('span') || btn; const closed = label.textContent;
+    btn.setAttribute('aria-controls', panel.id);
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open)); panel.hidden = !open;
+      if (btn.dataset.labelOpen) label.textContent = open ? btn.dataset.labelOpen : closed;
+    });
+  });
+
+  /* ---------- v1.1 Ползунок: заливка до бегунка + вывод значения в [data-range-out="id"] ---------- */
+  $$('input.range').forEach(r => {
+    const out = $$('[data-range-out="' + r.id + '"]');
+    const upd = () => { const min = +r.min || 0, max = +r.max || 100; r.style.setProperty('--fill', ((r.value - min) / (max - min) * 100) + '%'); out.forEach(o => o.textContent = r.value); };
+    r.addEventListener('input', upd); upd();
+  });
+
+  /* ---------- v1.1 Нажимаемые плитки (aria-pressed) ---------- */
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-pressable]'); if (!t) return;
+    const on = t.getAttribute('aria-pressed') !== 'true';
+    t.setAttribute('aria-pressed', String(on));
+    t.dispatchEvent(new CustomEvent('nm:pick', { bubbles: true, detail: { on } }));
+  });
 
   window.NM = { toast, openModal, closeModal };
 })();

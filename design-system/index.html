@@ -159,7 +159,7 @@
 
 <!-- ============ АНОНС ============ -->
 <div class="announce" role="region" aria-label="Объявление">
-  <span>Nematic Design System v1.0 — витрина компонентов для разработки сайта</span>
+  <span>Nematic Design System v1.1 — витрина компонентов для разработки сайта</span>
   <a class="announce__cta" href="#templates">Шаблоны страниц</a>
   <button class="announce__close" data-announce-close aria-label="Закрыть объявление"><svg class="icon"><use href="#i-close"/></svg></button>
 </div>
@@ -170,17 +170,17 @@
     <a class="logo" href="#top" aria-label="Nematic — на главную"><svg class="logo__mark"><use href="#logo"/></svg>Nematic</a>
     <nav class="nav" aria-label="Основная навигация">
       <a class="nav__ai" href="#solutions"><svg class="icon"><use href="#i-sparkle"/></svg><span class="text-grad-link">ИИ-решения</span></a>
-      <button class="nav__link" data-mega="mega-products">Продукты</button>
-      <button class="nav__link" data-mega="mega-solutions">Решения</button>
+      <button class="nav__link" data-mega="mega-products">Продукты<svg class="icon"><use href="#i-chevron-down"/></svg></button>
+      <button class="nav__link" data-mega="mega-solutions">Решения<svg class="icon"><use href="#i-chevron-down"/></svg></button>
       <a class="nav__link" href="#pricing">Цены</a>
       <a class="nav__link" href="#docs">Документы</a>
-      <button class="nav__link" data-mega="mega-resources">Ресурсы</button>
+      <button class="nav__link" data-mega="mega-resources">Ресурсы<svg class="icon"><use href="#i-chevron-down"/></svg></button>
     </nav>
     <div class="header__actions">
       <button class="btn-icon btn-icon--sm btn-icon--ghost" data-modal-open="search-modal" aria-label="Поиск"><svg class="icon"><use href="#i-search"/></svg></button>
-      <a href="#feedback">Поддержка</a>
+      <a class="hide-lg" href="#feedback">Поддержка</a>
       <a href="#forms">Отдел продаж</a>
-      <a href="#forms">Войти</a>
+      <a class="btn btn--tonal btn--sm" href="#forms">Войти</a>
       <a class="btn btn--primary btn--sm" href="#forms">Регистрация</a>
     </div>
     <button class="burger" data-drawer-open="drawer" aria-label="Открыть меню"><svg class="icon icon--lg"><use href="#i-menu"/></svg></button>
@@ -304,13 +304,14 @@
     <div data-slide>
       <div class="hero__grid">
         <div class="hero__copy">
-          <div class="hero__eyebrow t-eyebrow text-grad-ai">Nematic Design System</div>
-          <h1 class="t-h1">Один язык для каждой страницы&nbsp;сайта</h1>
+          <a class="pill-badge" href="#pricing" style="margin-bottom:20px"><svg class="icon" style="color:var(--blue-600)"><use href="#i-sparkle"/></svg>Новое в v1.1: тарифы, метрики, бенто<span class="pill-badge__go"><svg class="icon"><use href="#i-arrow-right"/></svg></span></a>
+          <h1 class="t-h1">Один язык <span class="text-dim">для каждой страницы&nbsp;сайта</span></h1>
           <p class="hero__lead">Токены, компоненты и шаблоны, снятые с эталонного корпоративного сайта и собранные в систему. Нажимайте, наводите, раскрывайте — всё ниже работает.</p>
           <div class="hero__actions">
             <a class="btn btn--primary" href="#foundations">Смотреть основы</a>
             <a class="btn btn--secondary" href="#templates">Шаблоны страниц</a>
           </div>
+          <p class="cta-note mt-3">Открытые файлы. Без сборки и зависимостей.</p>
         </div>
         <div class="hero__visual" aria-hidden="true">
           <div class="hv"></div>
@@ -324,7 +325,7 @@
       <div class="hero__grid">
         <div class="hero__copy">
           <div class="hero__eyebrow t-eyebrow text-grad-ai">Порядок в деталях</div>
-          <h1 class="t-h1">Каждый элемент выровнен по общей&nbsp;оси</h1>
+          <h1 class="t-h1">Каждый элемент <span class="text-dim">выровнен по общей&nbsp;оси</span></h1>
           <p class="hero__lead">Как молекулы нематика: независимые компоненты, но одно направление — единые отступы, радиусы и ритм.</p>
           <div class="hero__actions"><a class="btn btn--primary" href="#grid">Сетка и отступы</a></div>
         </div>
@@ -337,7 +338,7 @@
       <div class="hero__grid">
         <div class="hero__copy">
           <div class="hero__eyebrow t-eyebrow text-grad-cool">Готово к сборке</div>
-          <h1 class="t-h1">От компонента до страницы за&nbsp;один промпт</h1>
+          <h1 class="t-h1">От компонента до страницы <span class="text-dim">за&nbsp;один промпт</span></h1>
           <p class="hero__lead">Документ DESIGN-SYSTEM.md описывает правила так, чтобы ИИ-ассистент собирал страницы без отклонений от стиля.</p>
           <div class="hero__actions"><a class="btn btn--primary" href="#templates">Как собирать страницы</a></div>
         </div>
@@ -354,7 +355,7 @@
       <button class="hero-tab" role="tab"><span class="hero-tab__label">Система</span><span class="hero-tab__title">Один язык для всех страниц</span></button>
       <button class="hero-tab" role="tab"><span class="hero-tab__label">Сетка</span><span class="hero-tab__title">Ритм и выравнивание</span></button>
       <button class="hero-tab" role="tab"><span class="hero-tab__label">ИИ-сборка</span><span class="hero-tab__title">Страница за один промпт</span></button>
-      <a class="hero-tab" href="#templates"><span class="hero-tab__label">Шаблоны</span><span class="hero-tab__title">8 типов страниц</span></a>
+      <a class="hero-tab" href="#templates"><span class="hero-tab__label">Шаблоны</span><span class="hero-tab__title">9 типов страниц</span></a>
     </div>
   </div>
 </section>
@@ -362,7 +363,7 @@
 <!-- ============ ПОДНАВИГАЦИЯ ============ -->
 <nav class="ds-subnav" aria-label="Разделы дизайн-системы">
   <div class="container ds-subnav__row">
-    <a href="#foundations">Цвет</a><a href="#type">Типографика</a><a href="#grid">Сетка и отступы</a><a href="#buttons">Кнопки</a><a href="#badges">Бейджи</a><a href="#forms">Формы</a><a href="#navigation">Табы и FAQ</a><a href="#cards">Карточки</a><a href="#solutions">Секции</a><a href="#feedback">Обратная связь</a><a href="#templates">Шаблоны</a>
+    <a href="#foundations">Цвет</a><a href="#type">Типографика</a><a href="#grid">Сетка и отступы</a><a href="#buttons">Кнопки</a><a href="#badges">Бейджи</a><a href="#forms">Формы</a><a href="#navigation">Табы и FAQ</a><a href="#pricing">Цены</a><a href="#cards">Карточки</a><a href="#results">Метрики и отзывы</a><a href="#solutions">Секции</a><a href="#bento">Бенто</a><a href="#feedback">Обратная связь</a><a href="#templates">Шаблоны</a>
   </div>
 </nav>
 
@@ -441,6 +442,17 @@
         <button class="btn btn--brand btn--md" data-loading-demo="Добавлено в расчёт">Добавить в расчёт</button>
         <button class="btn btn--brand" disabled>Недоступно</button>
       </div>
+      <div class="ds-row"><span class="ds-label">Тональные · v1.1</span>
+        <button class="btn btn--tonal">Войти</button>
+        <button class="btn btn--tonal btn--md" data-expand="tonal-demo" aria-expanded="false" data-label-open="Свернуть"><span>Сравнить все возможности</span><svg class="icon"><use href="#i-chevron-down"/></svg></button>
+        <button class="btn btn--primary btn--sm btn--square">Регистрация</button>
+        <button class="btn btn--tonal btn--sm btn--square">Войти</button>
+      </div>
+      <div id="tonal-demo" class="expand" hidden><p class="ds-note" style="margin:0 0 16px">Раскрывающийся блок: кнопка <code>btn--tonal</code> с <code>data-expand="id"</code> показывает <code>.expand</code>, шеврон поворачивается, текст меняется на <code>data-label-open</code>.</p></div>
+      <div class="ds-row"><span class="ds-label">Над и под CTA · v1.1</span>
+        <a class="pill-badge" href="#buttons"><svg class="icon" style="color:var(--blue-600)"><use href="#i-sparkle"/></svg>Анонс над H1<span class="pill-badge__go"><svg class="icon"><use href="#i-arrow-right"/></svg></span></a>
+        <span class="stack" style="gap:6px"><button class="btn btn--primary btn--md">Начать бесплатно</button><span class="cta-note">Без привязки карты.</span></span>
+      </div>
       <div class="ds-row"><span class="ds-label">Ссылки</span>
         <a class="link-arrow" href="#buttons">Смотреть все <svg class="icon"><use href="#i-arrow-right"/></svg></a>
         <a class="link-arrow link-arrow--sm" href="#buttons">Связаться с продажами <svg class="icon"><use href="#i-arrow-right"/></svg></a>
@@ -483,6 +495,8 @@
       <div class="ds-surface">
         <div class="ds-row"><span class="ds-label">HOT</span><span class="badge-hot">HOT</span><span class="catalog-item__title">Агенты <span class="badge-hot">HOT</span> <span class="tag">Агент</span></span></div>
         <div class="ds-row"><span class="ds-label">Теги-категории</span><span class="tag">Вычисления</span><span class="tag">Хранилище</span><span class="tag tag--blue">Видео</span></div>
+        <div class="ds-row"><span class="ds-label">v1.1</span><span class="tag tag--new">New</span><span class="chip-value">Выгода ₽2&nbsp;400</span><span class="assure"><svg class="icon"><use href="#i-shield"/></svg>Возврат 100% в течение 30 дней</span></div>
+        <div class="ds-row"><span class="ds-label">Моно-метки</span><span class="t-kicker">Kicker</span><span class="t-label">Label</span><span class="t-label">ROI · 384%</span></div>
         <div class="ds-row"><span class="ds-label">Статус</span><span class="status">Работает</span><span class="status status--warn">Обслуживание</span><span class="status status--off">Отключено</span></div>
       </div>
       <div class="ds-surface" style="position:relative;overflow:hidden">
@@ -543,6 +557,20 @@
   <div class="container">
     <div class="section-head"><div class="section-head__text"><span class="t-kicker">Компоненты</span><h2 class="t-display">Табы, FAQ, таблица</h2><p class="t-lead">Табы переключаются кликом и стрелками клавиатуры.</p></div></div>
 
+    <div class="ds-block__title">Аудитории (контурные пилюли · v1.1)</div>
+    <div class="tabs tabs--outline mt-4" role="tablist" data-tabs>
+      <button class="tab" role="tab" aria-selected="true" aria-controls="au-1">Разработка</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="au-2" tabindex="-1">Маркетинг</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="au-3" tabindex="-1">Продажи</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="au-4" tabindex="-1">Поддержка</button>
+    </div>
+    <div class="mt-4" style="margin-bottom:56px">
+      <p id="au-1" class="tab-panel t-body">Разработчики получают API, CLI и SDK для пяти языков. <span class="text-dim">Развёртывание за минуты, а не дни.</span></p>
+      <p id="au-2" class="tab-panel t-body" hidden>Маркетинг собирает кампании из готовых шаблонов. <span class="text-dim">Креативы, тексты и отчёты в одном месте.</span></p>
+      <p id="au-3" class="tab-panel t-body" hidden>Продажи видят воронку и подсказки ассистента. <span class="text-dim">Каждая сделка с контекстом.</span></p>
+      <p id="au-4" class="tab-panel t-body" hidden>Поддержка закрывает типовые вопросы автоматически. <span class="text-dim">Сложные — оператору с историей.</span></p>
+    </div>
+
     <div class="ds-block__title">Сценарии (underline-табы)</div>
     <div class="tabs tabs--center mt-4" role="tablist" data-tabs>
       <button class="tab" role="tab" aria-selected="true" aria-controls="sc-1">Поддержка клиентов</button>
@@ -557,7 +585,7 @@
       <div id="sc-4" class="tab-panel" hidden><div class="grid grid-1-2" style="gap:0"><div style="background:#fff;padding:32px" class="stack gap-6"><ul class="checklist t-sm"><li><svg class="icon"><use href="#i-check"/></svg><span><b>Персональный тьютор.</b> Объясняет материал в темпе ученика.</span></li></ul><div class="row gap-3"><a class="btn btn--brand btn--md" href="#forms">Связаться</a></div></div><div style="position:relative;min-height:260px" class="art--sea"></div></div></div>
     </div>
 
-    <div class="grid grid-2 mt-15" style="gap:48px;align-items:start" id="pricing">
+    <div class="grid grid-2 mt-15" style="gap:48px;align-items:start" id="price-table">
       <div>
         <div class="ds-block__title">Тарифы (segmented + таблица)</div>
         <div class="segmented mt-4" role="tablist" data-tabs>
@@ -580,6 +608,99 @@
           <div class="acc-item"><button class="acc-trigger" aria-expanded="false">Как удалить мои данные?<svg class="icon"><use href="#i-chevron-down"/></svg></button><div class="acc-panel"><div><div class="acc-panel__inner">Удалите проект в консоли или напишите в поддержку — данные удаляются в течение 30 дней.</div></div></div></div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7a. ЦЕНЫ (v1.1, по мотивам clickup.com/pricing) ============ -->
+<section class="section section--tight section--soft" id="pricing">
+  <div class="container">
+    <div class="section-head" style="justify-content:center;text-align:center;margin-bottom:32px"><div class="section-head__text" style="margin-inline:auto"><span class="t-kicker">Компоненты · v1.1</span><h2 class="t-display">Тариф для команды <span class="text-dim">любого размера</span></h2></div></div>
+    <div class="billing">
+      <span class="billing__note">Экономия до 20% при оплате за год</span>
+      <div class="seg-toggle" data-billing="#plans" role="group" aria-label="Период оплаты">
+        <button type="button" data-period="month" aria-pressed="false">Помесячно</button>
+        <button type="button" data-period="year" aria-pressed="true">За год <span class="chip-value">−20%</span></button>
+      </div>
+    </div>
+    <div class="plans" id="plans">
+      <article class="plan">
+        <div class="plan__head">
+          <div class="plan__name">Free</div>
+          <p class="plan__for">Для знакомства и личных проектов</p>
+          <div class="plan__price"><span class="plan__amount" data-price data-month="₽0" data-year="₽0">₽0</span></div>
+          <div class="plan__unit">навсегда, без карты</div>
+          <a class="btn btn--tonal btn--md btn--block plan__cta" href="#forms">Начать бесплатно</a>
+        </div>
+        <div class="plan__strip">Основное</div>
+        <div class="plan__body"><ul class="plan__list"><li><svg class="icon"><use href="#i-check"/></svg><span>1 проект и 2 участника</span></li><li><svg class="icon"><use href="#i-check"/></svg><span>100 МБ хранилища</span></li><li><svg class="icon"><use href="#i-check"/></svg><span>Базовые шаблоны страниц</span></li><li><svg class="icon"><use href="#i-check"/></svg><span>Сообщество и документация</span></li></ul></div>
+      </article>
+      <article class="plan">
+        <div class="plan__head">
+          <div class="plan__name">Старт</div>
+          <p class="plan__for">Для небольших команд, которые растут</p>
+          <div class="plan__price"><span class="plan__amount" data-price data-month="₽990" data-year="₽790">₽790</span><span class="plan__old" data-period-only="year">₽990</span></div>
+          <div class="plan__unit">за участника в месяц · оплата за год</div>
+          <a class="btn btn--primary btn--md btn--block plan__cta" href="#forms">Попробовать</a>
+        </div>
+        <div class="plan__strip">Ключевые возможности</div>
+        <div class="plan__body"><div class="plan__plus">Всё из Free, плюс:</div><span class="chip-value" style="justify-self:start">Выгода ₽2&nbsp;400</span><ul class="plan__list"><li><svg class="icon"><use href="#i-check"/></svg><span>Безлимит проектов</span></li><li><svg class="icon"><use href="#i-check"/></svg><span>50 ГБ хранилища</span></li><li><svg class="icon"><use href="#i-check"/></svg><span>Интеграции и API</span></li><li><svg class="icon"><use href="#i-check"/></svg><span>Поддержка в чате</span></li></ul></div>
+      </article>
+      <article class="plan plan--featured">
+        <div class="plan__head">
+          <div class="plan__name">Бизнес<span class="plan__badge">Популярный</span></div>
+          <p class="plan__for">Для компаний с несколькими отделами</p>
+          <div class="plan__price"><span class="plan__amount" data-price data-month="₽1&nbsp;990" data-year="₽1&nbsp;590">₽1&nbsp;590</span><span class="plan__old" data-period-only="year">₽1&nbsp;990</span></div>
+          <div class="plan__unit">за участника в месяц · оплата за год</div>
+          <a class="btn btn--light btn--md btn--block plan__cta" href="#forms">Попробовать 14 дней</a>
+        </div>
+        <div class="plan__strip">Ключевые возможности</div>
+        <div class="plan__body"><div class="plan__plus">Всё из Старт, плюс:</div><span class="chip-value" style="justify-self:start">Выгода ₽4&nbsp;800</span><ul class="plan__list"><li><svg class="icon"><use href="#i-check"/></svg><span>ИИ-ассистент без лимитов</span></li><li><svg class="icon"><use href="#i-check"/></svg><span>SSO и роли доступа</span></li><li><svg class="icon"><use href="#i-check"/></svg><span>Аналитика и отчёты</span></li><li><svg class="icon"><use href="#i-check"/></svg><span>Приоритетная поддержка</span></li></ul></div>
+      </article>
+      <article class="plan">
+        <div class="plan__head">
+          <div class="plan__name">Корпоративный</div>
+          <p class="plan__for">Для крупных организаций и госсектора</p>
+          <div class="plan__price"><span class="plan__amount" data-price data-month="По запросу" data-year="По запросу">По запросу</span></div>
+          <div class="plan__unit">индивидуальные условия</div>
+          <a class="btn btn--primary btn--md btn--block plan__cta" href="#forms">Связаться с продажами</a>
+        </div>
+        <div class="plan__strip">Ключевые возможности</div>
+        <div class="plan__body"><div class="plan__plus">Всё из Бизнес, плюс:</div><ul class="plan__list"><li><svg class="icon"><use href="#i-check"/></svg><span>Выделенный контур</span></li><li><svg class="icon"><use href="#i-check"/></svg><span>SLA 99,95%</span></li><li><svg class="icon"><use href="#i-check"/></svg><span>Персональный менеджер</span></li><li><svg class="icon"><use href="#i-check"/></svg><span>Аудит и соответствие</span></li></ul></div>
+      </article>
+    </div>
+    <div class="plans-foot">
+      <span class="assure"><svg class="icon"><use href="#i-shield"/></svg>Возврат 100% в течение 30 дней</span>
+      <button class="btn btn--tonal btn--md" data-expand="compare" aria-expanded="false" data-label-open="Скрыть сравнение"><span>Сравнить все возможности</span><svg class="icon"><use href="#i-chevron-down"/></svg></button>
+    </div>
+    <div id="compare" class="expand table-wrap mt-6" hidden><table class="table"><thead><tr><th>Возможность</th><th class="num">Free</th><th class="num">Старт</th><th class="num">Бизнес</th><th class="num">Корпоративный</th></tr></thead><tbody>
+      <tr><td>Проекты</td><td class="num">1</td><td class="num">Безлимит</td><td class="num">Безлимит</td><td class="num">Безлимит</td></tr>
+      <tr><td>Хранилище</td><td class="num">100 МБ</td><td class="num">50 ГБ</td><td class="num">500 ГБ</td><td class="num">По запросу</td></tr>
+      <tr><td>ИИ-ассистент</td><td class="num">—</td><td class="num">100 запросов</td><td class="num">Без лимитов</td><td class="num">Без лимитов</td></tr>
+      <tr><td>SSO</td><td class="num">—</td><td class="num">—</td><td class="num">✓</td><td class="num">✓</td></tr>
+    </tbody></table></div>
+
+    <div class="ds-block__title" style="margin-top:72px">Калькулятор экономии</div>
+    <div class="calc mt-4" id="calc">
+      <div class="card card--bordered stack gap-6" style="padding:28px">
+        <div><div class="t-label">Шаг 1 · Чем пользуетесь сейчас</div><div class="pick-grid mt-4"><button class="pick-tile" data-pressable data-cost="600" aria-pressed="true"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:#4080ff">Т</span>Трекер задач</button><button class="pick-tile" data-pressable data-cost="400" aria-pressed="true"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:#2eb8bf">В</span>Вики</button><button class="pick-tile" data-pressable data-cost="350" aria-pressed="true"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:#7b61ff">Ч</span>Чат</button><button class="pick-tile" data-pressable data-cost="300" aria-pressed="false"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:#ff7d6b">Д</span>Доски</button><button class="pick-tile" data-pressable data-cost="900" aria-pressed="false"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:#14a35c">C</span>CRM</button><button class="pick-tile" data-pressable data-cost="700" aria-pressed="false"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:#f0a020">А</span>Аналитика</button></div></div>
+        <div><div class="row" style="justify-content:space-between;align-items:baseline"><label class="t-label" for="people">Шаг 2 · Сотрудников</label><b class="t-h4" data-range-out="people">25</b></div><input class="range mt-4" type="range" id="people" min="5" max="200" step="5" value="25"></div>
+      </div>
+      <aside class="calc__sum on-dark" aria-live="polite">
+        <span class="t-label">Экономия в год</span>
+        <div class="calc__total" id="calc-total">₽0</div>
+        <div class="calc__row"><span>Сейчас в месяц</span><b id="calc-now">₽0</b></div>
+        <div class="calc__row"><span>С Nematic «Старт»</span><b id="calc-nm">₽0</b></div>
+        <a class="btn btn--light btn--md btn--block mt-2" href="#forms">Получить расчёт</a>
+        <span class="cta-note" style="color:rgba(255,255,255,.5)">Цены инструментов — примерные, за участника.</span>
+      </aside>
+    </div>
+
+    <div class="cert-row" style="margin-top:72px">
+      <div class="cert"><span class="cert__seal"><svg class="icon"><use href="#i-shield"/></svg></span><span class="t-label">ISO 27001</span></div>
+      <div class="cert"><span class="cert__seal"><svg class="icon"><use href="#i-lock"/></svg></span><span class="t-label">152-ФЗ</span></div>
+      <div class="cert"><span class="cert__seal"><svg class="icon"><use href="#i-key"/></svg></span><span class="t-label">SOC 2</span></div>
+      <div class="cert"><span class="cert__seal"><svg class="icon"><use href="#i-cloud"/></svg></span><span class="t-label">SLA 99,95%</span></div>
     </div>
   </div>
 </section>
@@ -655,9 +776,9 @@
 </section>
 
 <!-- Кейсы и блог -->
-<section class="section">
+<section class="section" id="results">
   <div class="container">
-    <div class="section-head"><h2 class="t-display">Как компании растут с Nematic</h2><a class="link-arrow" href="#cards">Смотреть все <svg class="icon"><use href="#i-arrow-right"/></svg></a></div>
+    <div class="section-head"><div class="section-head__text"><span class="t-kicker">Результаты</span><h2 class="t-display">Как компании растут <span class="text-dim">с&nbsp;Nematic</span></h2></div><a class="link-arrow" href="#cards">Смотреть все <svg class="icon"><use href="#i-arrow-right"/></svg></a></div>
     <div class="grid grid-2-1">
       <a class="case-card reveal" href="#cards"><span class="case-card__media art--warm grain"></span><span class="case-card__body"><span class="case-card__logo">FoodLine</span><span class="case-card__title">Как ресторанный сервис превратил 20 лет отзывов в ИИ-поиск</span><span class="btn btn--light case-card__cta">Читать кейс</span></span></a>
       <a class="case-card reveal" href="#cards"><span class="case-card__media art--rose grain"></span><span class="case-card__body"><span class="case-card__logo">Vela</span><span class="case-card__title">Цифровой консультант в магазинах электроники</span><span class="btn btn--light case-card__cta">Читать кейс</span></span></a>
@@ -667,12 +788,32 @@
       <a class="case-card reveal" href="#cards"><span class="case-card__media art--night grain"></span><span class="case-card__body"><span class="case-card__logo">Flicks</span><span class="case-card__title">Короткие сериалы для зрителей в 40 странах</span><span class="btn btn--light case-card__cta">Читать кейс</span></span></a>
     </div>
     <p class="mono-note mt-4">Названия компаний и сюжеты — заглушки; в продакшене — реальные кейсы с фотографиями.</p>
-    <h2 class="t-h5 center" style="margin-top:72px">Нам доверяют лидеры рынка</h2>
+    <div class="metrics mt-15 reveal">
+      <div class="metric"><span class="t-label metric__label">ROI</span><span class="metric__value">384%</span><span class="metric__desc">окупаемость за три года (пример)</span></div>
+      <div class="metric"><span class="t-label metric__label">Время</span><span class="metric__value">−40%</span><span class="metric__desc">на подготовку новой страницы</span></div>
+      <div class="metric"><span class="t-label metric__label">Команды</span><span class="metric__value">2 000+</span><span class="metric__desc">работают на платформе</span></div>
+      <div class="metric"><span class="t-label metric__label">Доступность</span><span class="metric__value">99,95%</span><span class="metric__desc">по SLA для тарифа «Бизнес»</span></div>
+    </div>
+    <div class="grid grid-3 mt-6">
+      <a class="metric-card reveal" href="#results"><span class="metric-card__top"><span class="metric-card__logo">Northwind</span><span class="metric-card__go"><svg class="icon"><use href="#i-arrow-right"/></svg></span></span><span><span class="metric-card__value" style="color:var(--blue-600)">3×</span><span class="metric-card__desc d-block">быстрее запуск лендингов</span></span></a>
+      <a class="metric-card reveal" href="#results"><span class="metric-card__top"><span class="metric-card__logo">Lumen Bank</span><span class="metric-card__go"><svg class="icon"><use href="#i-arrow-right"/></svg></span></span><span><span class="metric-card__value" style="color:var(--teal-500)">−55%</span><span class="metric-card__desc d-block">обращений в поддержку</span></span></a>
+      <a class="metric-card reveal" href="#results"><span class="metric-card__top"><span class="metric-card__logo">Orbita</span><span class="metric-card__go"><svg class="icon"><use href="#i-arrow-right"/></svg></span></span><span><span class="metric-card__value" style="color:var(--value)">+28%</span><span class="metric-card__desc d-block">конверсия в заявку</span></span></a>
+    </div>
+    <div class="grid grid-3 mt-6">
+      <figure class="quote-card reveal"><blockquote class="quote-card__text">Мы перестали спорить о кнопках. Новые страницы собираются из готовых блоков за день.</blockquote><figcaption class="quote-card__who"><span class="quote-card__ava art--sea">АК</span><span><span class="quote-card__name d-block">Анна Коваль</span><span class="quote-card__role d-block">Директор по продукту</span></span><span class="quote-card__logo">Northwind</span></figcaption></figure>
+      <figure class="quote-card reveal"><blockquote class="quote-card__text">Двухтонные заголовки и моно-метки сделали сайт спокойнее, а ключевые цифры заметнее.</blockquote><figcaption class="quote-card__who"><span class="quote-card__ava art--rose">ДМ</span><span><span class="quote-card__name d-block">Денис Мирон</span><span class="quote-card__role d-block">Арт-директор</span></span><span class="quote-card__logo">Orbita</span></figcaption></figure>
+      <figure class="quote-card reveal"><blockquote class="quote-card__text">ИИ-ассистент собирает страницу по шаблону и не выходит за рамки системы.</blockquote><figcaption class="quote-card__who"><span class="quote-card__ava art--night">ЕС</span><span><span class="quote-card__name d-block">Елена Савина</span><span class="quote-card__role d-block">Руководитель веб-команды</span></span><span class="quote-card__logo">Kvant</span></figcaption></figure>
+    </div>
+    <div class="logo-row" style="margin-top:72px">
+      <span class="t-label">Нам доверяют лидеры рынка</span>
+      <div class="logo-row__items"><span>Northwind</span><span>Aurora</span><span>Kvant</span><span>Lumen</span><span>Orbita</span></div>
+    </div>
+    <div class="t-label center" style="margin-top:56px">Бегущая лента — для длинного списка</div>
     <div class="marquee mt-8" data-marquee><div class="marquee__track">
       <span class="marquee__item">Northwind</span><span class="marquee__item">Aurora Retail</span><span class="marquee__item">Kvant</span><span class="marquee__item">Lumen Bank</span><span class="marquee__item">Orbita</span><span class="marquee__item">Sever Media</span><span class="marquee__item">Polar Labs</span>
     </div></div>
 
-    <div class="section-head" style="margin-top:var(--section-y)"><h2 class="t-display">Всегда на шаг впереди</h2><a class="link-arrow" href="#cards">Смотреть все <svg class="icon"><use href="#i-arrow-right"/></svg></a></div>
+    <div class="section-head" style="margin-top:var(--section-y)"><h2 class="t-display">Всегда <span class="text-dim">на шаг впереди</span></h2><a class="link-arrow" href="#cards">Смотреть все <svg class="icon"><use href="#i-arrow-right"/></svg></a></div>
     <div class="tabs tabs--pill" role="tablist" data-tabs id="blog-filter" style="margin:-24px 0 32px">
       <button class="tab" role="tab" aria-selected="true" data-filter="all">Все</button>
       <button class="tab" role="tab" aria-selected="false" data-filter="product" tabindex="-1">Продукты</button>
@@ -707,6 +848,26 @@
       <div class="timeline__item reveal"><span class="timeline__dot"></span><div class="timeline__card"><div class="timeline__year">2019</div><p class="timeline__text">Команда начала работу над платформой для бизнес-клиентов (пример текста).</p></div></div>
       <div class="timeline__item reveal"><span class="timeline__dot"></span><div class="timeline__card"><div class="timeline__year">2022</div><p class="timeline__text">Запуск первых облачных продуктов и открытие офисов.</p></div></div>
       <div class="timeline__item reveal"><span class="timeline__dot"></span><div class="timeline__card"><div class="timeline__year">2026</div><p class="timeline__text">Линейка ИИ-решений для ритейла, медиа и финансов.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9a. БЕНТО на вставной плите (v1.1) ============ -->
+<section class="section section--inset bg-dots on-dark" id="bento">
+  <div class="container">
+    <div class="section-head"><div class="section-head__text"><span class="t-kicker">Секции · v1.1</span><h2 class="t-display">Одна платформа. <span class="text-dim">Шесть опор.</span></h2><p class="t-lead">Вставная тёмная плита с полями 12&nbsp;px и радиусом 24, точечная сетка и бенто с волосяными линиями.</p></div></div>
+    <div class="cells">
+      <div class="cell cell--wide"><span class="cell__icon"><svg class="icon"><use href="#i-agent"/></svg></span><span class="t-label">Агенты</span><div class="cell__title">ИИ-агенты, которые доводят задачи до конца</div><p class="cell__desc">Помнят контекст, работают по регламентам и передают сложное человеку.</p></div>
+      <div class="cell"><span class="cell__icon"><svg class="icon"><use href="#i-database"/></svg></span><span class="t-label">Знания</span><div class="cell__title">Единая база</div><p class="cell__desc">Документы, вики и чаты в одном поиске.</p></div>
+      <div class="cell"><span class="cell__icon"><svg class="icon"><use href="#i-chart"/></svg></span><span class="t-label">Аналитика</span><div class="cell__title">Отчёты за минуту</div><p class="cell__desc">Готовые панели по любому процессу.</p></div>
+      <div class="cell"><span class="cell__icon"><svg class="icon"><use href="#i-lock"/></svg></span><span class="t-label">Безопасность</span><div class="cell__title">Контроль доступа</div><p class="cell__desc">SSO, роли и аудит действий.</p></div>
+      <div class="cell"><span class="cell__icon"><svg class="icon"><use href="#i-code"/></svg></span><span class="t-label">API</span><div class="cell__title">Открытый API</div><p class="cell__desc">SDK для пяти языков и вебхуки.</p></div>
+    </div>
+    <div class="metrics" style="margin-top:56px">
+      <div class="metric"><span class="t-label metric__label">Задержка</span><span class="metric__value">40 мс</span><span class="metric__desc">ответ API, медиана</span></div>
+      <div class="metric"><span class="t-label metric__label">Регионы</span><span class="metric__value">12</span><span class="metric__desc">дата-центров</span></div>
+      <div class="metric"><span class="t-label metric__label">Интеграции</span><span class="metric__value">300+</span><span class="metric__desc">готовых коннекторов</span></div>
+      <div class="metric"><span class="t-label metric__label">Поддержка</span><span class="metric__value">24/7</span><span class="metric__desc">на русском языке</span></div>
     </div>
   </div>
 </section>
@@ -825,8 +986,8 @@
 
   // ---- Типографика ----
   const specs = [
-    ['t-display', 'Display / H2 секции', '52/63 · 700 · −1px', '32/40', 'Готовы к росту'],
-    ['t-h1', 'H1 героя', '48/58 · 700 · −1px', '28/38', 'Точное создание, реалистичный результат'],
+    ['t-display', 'Display / H2 секции', '52/60 · 700 · −1.6px', '32/38', 'Готовы к росту'],
+    ['t-h1', 'H1 героя', '48/56 · 700 · −1.4px', '30/36', 'Точное создание, реалистичный результат'],
     ['t-h2', 'H2 внутренних страниц', '38/46 · 700 · −0.5px', '28/36', 'Мы защищаем ваши данные'],
     ['t-h3', 'H3 блока-карточки', '28/36 · 700', '18/26', 'Облачная инфраструктура'],
     ['t-h4', 'H4 карточки', '20/28 · 700', '16/24', 'Текст · Pro'],
@@ -836,8 +997,10 @@
     ['t-body', 'Body', '16/24 · 400', '16/24', 'Основной текст абзацев и описаний карточек.'],
     ['t-sm', 'Small / навигация', '14/22 · 400', '14/22', 'Пункты меню, ссылки футера, подписи полей'],
     ['t-xs t-muted', 'Caption', '12/18 · 400', '12/18', 'Сноски, юридический текст'],
-    ['t-kicker', 'Kicker (синий)', '14/20 · 500', '14/20', 'Истории клиентов'],
-    ['t-caps', 'Caps (только меню)', '14/20 · 500 · uppercase', '—', 'Искусственный интеллект']
+    ['t-kicker', 'Kicker · моно, синий', '13/18 · 500 · mono · caps', '13/18', 'Истории клиентов'],
+    ['t-label', 'Label · моно, серый', '13/18 · 500 · mono · caps', '13/18', 'Нам доверяют'],
+    ['text-dim t-h4', 'Приглушённая часть заголовка', '.text-dim · #8a909c', '—', 'вторая половина фразы'],
+    ['cta-note', 'Подпись под CTA', '12/18 · ink-400', '12/18', 'Без привязки карты.']
   ];
   document.getElementById('specimens').innerHTML = specs.map(([cls, name, d, m, sample]) =>
     `<div class="spec"><div><div class="spec__token">.${esc(cls.split(' ')[0])}</div><div class="t-sm" style="margin-top:4px">${esc(name)}</div></div><div class="${esc(cls)}">${esc(sample)}</div><div class="spec__meta">Desktop ${esc(d)}<br>Mobile ${esc(m)}</div></div>`).join('');
@@ -845,9 +1008,9 @@
   // ---- Отступы / радиусы / тени ----
   const sp = [['--sp-1', 4], ['--sp-2', 8], ['--sp-3', 12], ['--sp-4', 16], ['--sp-5', 20], ['--sp-6', 24], ['--sp-8', 32], ['--sp-10', 40], ['--sp-12', 48], ['--sp-15', 60], ['--sp-16', 64], ['--sp-20', 80], ['--sp-25', 100], ['--sp-30', 120], ['--sp-40', 160]];
   document.getElementById('spacing').innerHTML = sp.map(([n, px]) => `<div class="sp-row"><span>${n}</span><span>${px}px</span><span class="sp-bar" style="width:${px / 160 * 100}%"></span></div>`).join('');
-  const rd = [['--r-xs', '2 · теги'], ['--r-sm', '4 · поля, brand'], ['--r-md', '8 · иконки'], ['--r-lg', '12 · плитки'], ['--r-xl', '16 · карточки'], ['--r-pill', 'pill · кнопки']];
+  const rd = [['--r-xs', '2 · теги'], ['--r-sm', '4 · поля, brand'], ['--r-md', '8 · иконки'], ['--r-lg', '12 · плитки'], ['--r-xl', '16 · карточки'], ['--r-2xl', '24 · плиты'], ['--r-pill', 'pill · кнопки']];
   document.getElementById('radii').innerHTML = rd.map(([n, l]) => `<div class="rad-item"><div style="border-radius:var(${n})"></div><span class="t-mono">${n}</span><span>${l}</span></div>`).join('');
-  const sh = [['--sh-card', 'Карточки продукта'], ['--sh-card-hover', 'Hover карточки'], ['--sh-menu', 'Мега-меню, select'], ['--sh-float', 'Формы, плавающие'], ['--sh-modal', 'Модалки']];
+  const sh = [['--sh-sm', 'Активный сегмент'], ['--sh-card', 'Карточки · слоистая'], ['--sh-card-hover', 'Hover карточки'], ['--sh-menu', 'Мега-меню, select'], ['--sh-float', 'Формы, плавающие'], ['--sh-modal', 'Модалки'], ['--sh-featured', 'Выделенный тариф']];
   document.getElementById('shadows').innerHTML = sh.map(([n, l]) => `<div class="sh-item"><div style="box-shadow:var(${n})"></div><span class="t-mono">${n}</span><span>${l}</span></div>`).join('');
   document.getElementById('motion-run').addEventListener('click', () => document.getElementById('motion').classList.toggle('motion-run'));
 
@@ -855,14 +1018,27 @@
   const tpls = [
     ['Главная', 'Анонс · шапка · герой-слайдер · сплит-панель · каталог · безопасность · карусель · кейсы · логотипы · блог · CTA · футер', ['h:Герой + табы', ':Сплит-панель', 'l:Каталог', 'l:2 акцентные карточки', 'd:Карусель решений', ':Кейсы 2:1', ':Блог 3 колонки', 'g:CTA', 'd:Футер']],
     ['Продукт', 'Герой с иллюстрацией · быстрые ссылки · карточки моделей · тарифы · сценарии-табы · безопасность · возможности', ['h:Герой + ссылки', ':Карточки NEW', ':Тарифы + таблица', ':Табы-сценарии', ':4 фичи', 'd:Футер']],
-    ['Цены', 'Заголовок · селектор продукта и поиск · табы · плашка · регионы-чипы · калькулятор · сноски', ['h:Заголовок + поиск', ':Табы', ':Чипы регионов', ':Таблица/калькулятор', 'd:Футер']],
+    ['Цены', 'Двухтонный H1 · переключатель оплаты · 3–4 тарифа · гарантия · «Сравнить все» · калькулятор · сертификаты · FAQ', ['h:H1 + оплата', ':Тарифы', ':Сравнение', 'd:Калькулятор', ':FAQ']],
     ['Кейс', 'H1 52 · обложка · статья 3 главы · цитата · похожие кейсы · CTA', [':H1 + обложка', ':Текст 760px', ':Похожие 3', 'd:CTA тёмный']],
     ['Блог', 'Главная статья · 3 карточки · фильтр-пилюли · сетка 3 колонки · «Показать ещё»', [':Главная статья', ':Фильтр', ':Сетка 3', 'd:Футер']],
     ['О компании', 'Герой-фото · миссия · фото команды · ценности · логотипы · таймлайн · CTA', ['d:Герой-фото', ':Миссия', 'l:Ценности', 'd:Таймлайн', 'd:Футер']],
     ['Контакты', 'Слева H1 + чек-лист, справа форма-карточка · футер', ['h:H1 + форма', 'd:Футер']],
+    ['Клиенты', 'Двухтонный H1 · ряд метрик · карточки-результаты · отзывы · логотипы · тёмная плита-бенто · CTA', ['h:H1 + метрики', ':Результаты 3', ':Отзывы 3', 'd:Плита-бенто', 'l:CTA']],
     ['Доверие / FAQ', 'Тёмный герой · сертификаты · lifecycle 6 фич · FAQ-аккордеон · тёмный CTA с ресурсами', ['d:Герой', ':Сертификаты', 'l:6 фич', ':FAQ', 'd:CTA']]
   ];
   document.getElementById('tpls').innerHTML = tpls.map(([n, d, blocks]) => `<div class="tpl"><div class="tpl__frame">${blocks.map(b => { const [k, t] = b.split(':'); return `<span class="${esc(k)}">${esc(t)}</span>`; }).join('')}</div><div class="tpl__name">${esc(n)}</div><div class="tpl__desc">${esc(d)}</div></div>`).join('');
+
+  // ---- Калькулятор экономии (v1.1) ----
+  const calc = document.getElementById('calc'), people = document.getElementById('people');
+  const rub = n => '₽' + Math.round(n).toLocaleString('ru-RU');
+  const calcRun = () => {
+    const per = [...calc.querySelectorAll('.pick-tile[aria-pressed="true"]')].reduce((a, t) => a + +t.dataset.cost, 0);
+    const n = +people.value, now = per * n, nm = 790 * n;
+    document.getElementById('calc-now').textContent = rub(now);
+    document.getElementById('calc-nm').textContent = rub(nm);
+    document.getElementById('calc-total').textContent = rub(Math.max(0, now - nm) * 12);
+  };
+  calc.addEventListener('nm:pick', calcRun); people.addEventListener('input', calcRun); calcRun();
 
   // ---- Фильтр блога ----
   document.getElementById('blog-filter').addEventListener('nm:tab', e => {
@@ -874,7 +1050,7 @@
   document.getElementById('toast-btn').addEventListener('click', () => NM.toast('Настройки сохранены'));
 
   // ---- Поиск по разделам ----
-  const index = [['Цвет', '#foundations'], ['Типографика', '#type'], ['Сетка и отступы', '#grid'], ['Радиусы и тени', '#grid'], ['Кнопки', '#buttons'], ['Ссылки', '#buttons'], ['Бейджи и теги', '#badges'], ['Чипы-фильтры', '#badges'], ['Форма и поля', '#forms'], ['Select', '#forms'], ['Чекбокс, радио, переключатель', '#forms'], ['Табы', '#navigation'], ['Таблица цен', '#pricing'], ['FAQ аккордеон', '#navigation'], ['Каталог продуктов', '#cards'], ['Сплит-панель и CLI', '#cards'], ['Кейсы', '#cards'], ['Блог', '#cards'], ['Карусель', '#solutions'], ['Таймлайн', '#solutions'], ['Модальное окно', '#feedback'], ['Уведомление', '#feedback'], ['Шаблоны страниц', '#templates']];
+  const index = [['Цвет', '#foundations'], ['Типографика', '#type'], ['Сетка и отступы', '#grid'], ['Радиусы и тени', '#grid'], ['Кнопки', '#buttons'], ['Ссылки', '#buttons'], ['Бейджи и теги', '#badges'], ['Чипы-фильтры', '#badges'], ['Форма и поля', '#forms'], ['Select', '#forms'], ['Чекбокс, радио, переключатель', '#forms'], ['Табы', '#navigation'], ['Тарифы и переключатель оплаты', '#pricing'], ['Калькулятор экономии', '#pricing'], ['Таблица цен', '#price-table'], ['Метрики', '#results'], ['Отзывы', '#results'], ['Бенто-сетка', '#bento'], ['FAQ аккордеон', '#navigation'], ['Каталог продуктов', '#cards'], ['Сплит-панель и CLI', '#cards'], ['Кейсы', '#cards'], ['Блог', '#cards'], ['Карусель', '#solutions'], ['Таймлайн', '#solutions'], ['Модальное окно', '#feedback'], ['Уведомление', '#feedback'], ['Шаблоны страниц', '#templates']];
   const si = document.getElementById('search-input'), sr = document.getElementById('search-results');
   const render = () => {
     const q = si.value.trim().toLowerCase();
