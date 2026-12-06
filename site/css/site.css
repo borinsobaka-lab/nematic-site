@@ -245,14 +245,12 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 }
 .phone-chip { position: absolute; display: inline-flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-lg);
   background: var(--white); box-shadow: var(--sh-float); font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--ink-900); white-space: nowrap; }
-.phone-chip .icon { width: 18px; height: 18px; color: var(--violet-500); }
+.phone-chip .icon { width: 18px; height: 18px; color: var(--tone, var(--violet-500)); }
 .phone-chip--1 { right: 6%; top: 22%; transform: rotate(-4deg); }
 .phone-chip--2 { left: 6%; bottom: 16%; transform: rotate(5deg); }
-.phone-chip--2 .icon { color: var(--berry-500); }
 .phone-chip--3 { left: 7%; top: 14%; transform: rotate(-6deg); }
-.phone-chip--3 .icon { color: var(--scarlet-400); }
 .phone-chip--4 { right: 7%; bottom: 10%; transform: rotate(4deg); }
-.phone-chip--4 .icon { color: var(--amber-400); }
+
 /* Первый экран направления: та же сцена крупно, квадратом */
 .phone-cover--hero { width: 100%; max-width: 560px; margin-inline: auto; aspect-ratio: 1 / 1; border-radius: var(--r-2xl); }
 .phone-cover--hero .phone { width: 41%; top: 50%; padding: 8px; animation-name: phone-float-hero;
@@ -267,5 +265,22 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .phone-cover--hero .phone-chip--2 { left: 4%; bottom: 22%; }
 .phone-cover--hero .phone-chip--3 { left: 5%; top: 12%; }
 .phone-cover--hero .phone-chip--4 { right: 5%; bottom: 10%; }
-@media (prefers-reduced-motion: reduce) { .phone { animation: none; } }
+/* Окно ноутбука: тот же стеклянный край, наклон меньше, сцена шире */
+.laptop { position: absolute; left: 50%; top: 50%; width: 80%; padding: 5px; border-radius: var(--r-lg);
+  background: rgba(255, 255, 255, .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 30px 60px -24px rgba(14, 15, 21, .35);
+  transform: translate(-50%, -50%) rotateX(20deg) rotateY(-18deg) rotateZ(5deg); transform-style: preserve-3d;
+  animation: laptop-float 7s var(--ease) infinite alternate; }
+.laptop img { display: block; width: 100%; aspect-ratio: 2000 / 1111; object-fit: cover; border-radius: var(--r-md); box-shadow: 0 1px 2px rgba(14, 15, 21, .08); }
+@keyframes laptop-float {
+  from { transform: translate(-50%, -50%) rotateX(20deg) rotateY(-18deg) rotateZ(5deg); }
+  to { transform: translate(-50%, -54%) rotateX(16deg) rotateY(-12deg) rotateZ(4deg); }
+}
+.phone-cover--wide.phone-cover--hero { aspect-ratio: 5 / 4; }
+.phone-cover--wide.phone-cover--hero .laptop { width: 86%; padding: 7px; }
+.phone-cover--wide .phone-chip--1 { top: 12%; }
+.phone-cover--wide .phone-chip--3 { top: 8%; }
+.phone-cover--wide .phone-chip--2 { bottom: 12%; }
+.phone-cover--wide .phone-chip--4 { bottom: 7%; }
+@media (prefers-reduced-motion: reduce) { .phone, .laptop { animation: none; } }
 @media (max-width: 767px) { .phone-cover:not(.phone-cover--hero) .phone { width: 46%; } .phone-cover:not(.phone-cover--hero) .phone-chip { display: none; } .phone-cover--hero .phone-chip { padding: var(--sp-1) var(--sp-2); font-size: var(--fs-xs); } .phone-cover--hero .phone-chip .icon { width: 16px; height: 16px; } }

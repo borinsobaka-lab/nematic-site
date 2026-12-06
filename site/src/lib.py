@@ -78,12 +78,15 @@ def shot(name, caption, kind='screen', cls=''):
             f'<figcaption class="shot__cap">{caption}</figcaption><span class="shot__file">media/{name}.jpg</span></figure>')
 
 
-def phone_cover(src, dir_, alt, chips=(), cls=''):
-    """Скриншот приложения в рамке телефона под углом на градиенте направления."""
-    ch = ''.join(f'<span class="phone-chip phone-chip--{i + 1}">{icon(ic, bold=True)}{t}</span>' for i, (ic, t) in enumerate(chips))
-    return (f'<figure class="phone-cover cover--{dir_}{(" " + cls) if cls else ""}">'
+def phone_cover(src, dir_, alt, chips=(), cls='', device='phone'):
+    """Скриншот продукта в стеклянной рамке под углом на нежной сцене направления.
+    device: phone — телефон, laptop — окно ноутбука. chips: (иконка, подпись, цвет)."""
+    ch = ''.join(f'<span class="phone-chip phone-chip--{i + 1} tone--{tn}">{icon(ic, bold=True)}{t}</span>'
+                 for i, (ic, t, tn) in enumerate(chips))
+    wide = ' phone-cover--wide' if device == 'laptop' else ''
+    return (f'<figure class="phone-cover cover--{dir_}{wide}{(" " + cls) if cls else ""}">'
             f'<span class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></span><span class="stage__rods" aria-hidden="true"></span>'
-            f'<span class="phone"><img src="{src}" alt="{alt}" loading="lazy"></span>{ch}</figure>')
+            f'<span class="{device}"><img src="{src}" alt="{alt}" loading="lazy"></span>{ch}</figure>')
 
 
 def shots(prefix, items, layout='lead'):
