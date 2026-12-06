@@ -44,7 +44,7 @@ WHY = [
 
 
 APP_CHIPS = [('chat', 'ИИ-ассистент', 'violet'), ('handshake', 'Встречи', 'berry'), ('camera-rec', 'Трансляция', 'scarlet'), ('cup', 'Квизы', 'amber')]
-LEARN_CHIPS = [('book', 'База знаний', 'azure'), ('academic', 'Академия', 'teal'), ('user-check', 'Ввод в должность', 'mint'), ('sparkle', 'Курс из документа', 'violet')]
+LEARN_CHIPS = [('book', 'База знаний', 'azure'), ('sparkle', 'Курс из документа', 'violet')]
 LEARN_SHOT = ('media/learning-home.webp', 'Главная сотрудника в платформе обучения: обязательные курсы, сроки и разминка дня')
 APP_SHOT = ('media/app-home.webp', 'Главный экран приложения мероприятия: разделы, новости и ИИ-ассистент')
 
