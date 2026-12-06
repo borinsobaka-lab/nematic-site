@@ -1441,6 +1441,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .chain--tiles .chain__item + .chain__item::before { height: 34px; }
 .chain--tiles .chain__item .icon { width: 34px; height: 34px; }
 .chain-rows { display: grid; justify-items: center; gap: 12px; }
+@media (max-width: 1100px) { .chain--tiles { --chain-gap: 8px; } .chain--tiles .chain__item { width: 52px; height: 52px; } .chain--tiles .chain__item + .chain__item::before { height: 22px; } .chain--tiles .chain__item .icon { width: 24px; height: 24px; } }
 @media (max-width: 600px) { .chain--tiles { --chain-gap: 8px; } .chain--tiles .chain__item { width: 46px; height: 46px; } .chain--tiles .chain__item + .chain__item::before { height: 20px; } .chain--tiles .chain__item .icon { width: 22px; height: 22px; } .chain__item { font-size: 16px; height: 40px; } }
 
 /* ---------- 27. v1.11 — ФИРМЕННЫЙ ЛОАДЕР «НЕМАТИК» ----------
