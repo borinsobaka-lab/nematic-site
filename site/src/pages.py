@@ -728,7 +728,8 @@ def development():
 def product_page(p):
     d = direction('events')
     has_ai = bool(p['ai'])
-    anchors = [('look', 'Как выглядит'), ('overview', 'Возможности')] + ([('how', 'Как работает')] if p['how'] else []) + \
+    from pricing import price_strip, PRODUCT_PRICE
+    anchors = ([('price', 'Цена')] if p['id'] in PRODUCT_PRICE else []) + [('look', 'Как выглядит'), ('overview', 'Возможности')] + ([('how', 'Как работает')] if p['how'] else []) + \
               ([('ai', 'ИИ')] if has_ai else []) + [('related', 'Другие модули'), ('faq', 'Вопросы')]
     hero = f'''<section class="hero hero--dir"><div class="container">
 {crumbs([("Главная", "index.html"), (d["name"], d["href"]), (p["name"], None)])}
@@ -763,14 +764,15 @@ def product_page(p):
     related = section(head('Работает вместе <span class="text-dim">с другими модулями</span>', 'Модули подключаются в приложение мероприятия разделами или работают отдельно.')
                       + link_cards(p['related'], 'plinks plinks--grid'), rel_cls, 'related')
     faq_cls = 'section--soft' if rel_cls == '' else ''
-    main = (hero + look + feats + how + ai + related + faq_section(p['faq'], cls=faq_cls)
+    main = (hero + price_strip(p['id']) + look + feats + how + ai + related + faq_section(p['faq'], cls=faq_cls)
             + lead_section('Обсудим <span class="text-dim">ваше мероприятие</span>',
-                           ['Покажем продукт на живом примере', 'Подберём модули под формат события', 'Рассчитаем стоимость'], 'Мероприятие',
+                           ['Покажем продукт на живом примере', 'Подберём модули под формат события', 'Пришлём расчёт под ваше мероприятие'], 'Мероприятие',
                            'section--soft' if faq_cls == '' else ''))
     return (p['href'], p['name'], p['desc'] + '. Nematic Мероприятия.', main, 'events')
 
 
 def all_pages():
-    pages = [index(), ai_page(), solutions(), contacts(), events(), learning(), studio(), development()]
+    from pricing import pricing
+    pages = [index(), ai_page(), solutions(), contacts(), events(), learning(), studio(), development(), pricing()]
     pages += [product_page(p) for p in PRODUCTS]
     return pages

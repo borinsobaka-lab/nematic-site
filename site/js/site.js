@@ -50,3 +50,73 @@
     sel.querySelectorAll('.select__opt').forEach(o => o.setAttribute('aria-selected', o.dataset.value === t));
   });
 })();
+
+// Калькулятор стоимости [data-price-calc] — та же логика, что лист «Расчёт» в таблице ценообразования:
+// приложение + доплата за участников сверх 500 + мини-сервисы (отдельно 49 000 или разделом приложения 9 900) — умножаются
+// на число мероприятий, и на них действует скидка за пакет; квест на iPad, ИИ, услуги и поддержка идут без скидки.
+(() => {
+  const f = document.querySelector('[data-price-calc]'); if (!f) return;
+  const APP = { none: 0, basic: 119000, full: 199000 }, APP_NAME = { basic: 'Приложение «Базовое»', full: 'Приложение «Полное»' };
+  const SOLO = 49000, IN_APP = 9900, IPAD = 220000, AI = 100, FEE = 10000;
+  const rub = n => Math.round(n).toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₽';
+  const disc = n => n >= 10 ? 25 : n >= 5 ? 15 : n >= 3 ? 10 : 0;
+  const people = f.querySelector('[data-calc-people]');
+  const segVal = name => f.querySelector(`[data-calc-seg="${name}"] [aria-pressed="true"]`).dataset.value;
+  const setSeg = (name, v) => f.querySelectorAll(`[data-calc-seg="${name}"] button`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.value === v)));
+  const qtyVal = el => +el.querySelector('output').textContent;
+  const evEl = f.querySelector('[data-calc-events]');
+  const word = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
+  const row = (t, v, cls = '') => `<div class="calc__row${cls}"><span>${t}</span><b>${v}</b></div>`;
+
+  const calc = () => {
+    const ev = qtyVal(evEl), ppl = +people.value, app = segVal('app'), d = disc(ev);
+    // «В приложении» без приложения не бывает — переводим в «Отдельно» и запираем кнопку
+    f.querySelectorAll('[data-calc-svc]').forEach(l => {
+      const b = l.querySelector('[data-value="app"]'); b.disabled = app === 'none';
+      if (app === 'none' && segVal('svc-' + l.dataset.calcSvc) === 'app') setSeg('svc-' + l.dataset.calcSvc, 'solo');
+    });
+    const prod = [], other = [];
+    if (app !== 'none') {
+      prod.push([APP_NAME[app], APP[app]]);
+      const extra = Math.ceil((ppl - 500) / 500) * FEE;
+      if (extra > 0) prod.push([`Участники сверх 500`, extra]);
+    }
+    f.querySelectorAll('[data-calc-svc]').forEach(l => {
+      const v = segVal('svc-' + l.dataset.calcSvc);
+      if (v === 'solo') prod.push([l.dataset.label, SOLO]);
+      if (v === 'app') prod.push([l.dataset.label + ' · раздел', IN_APP]);
+    });
+    if (f.querySelector('[data-calc-check="ipad"]').checked) other.push(['Квест на iPad', IPAD * ev, ev > 1 ? `${ev} × ${rub(IPAD)}` : '']);
+    if (f.querySelector('[data-calc-check="ai"]').checked) other.push([`ИИ-функции, ${ppl.toLocaleString('ru-RU')} участников`, AI * ppl * ev]);
+    f.querySelectorAll('[data-calc-qty]').forEach(q => { const n = qtyVal(q); if (n) other.push([`${q.dataset.label}: ${n} ${q.dataset.unit === 'час' ? word(n, 'час', 'часа', 'часов') : q.dataset.unit === 'месяц' ? word(n, 'месяц', 'месяца', 'месяцев') : q.dataset.unit === 'смена' ? word(n, 'смена', 'смены', 'смен') : word(n, 'день', 'дня', 'дней')}`, n * +q.dataset.price]); });
+
+    const prodSum = prod.reduce((s, [, v]) => s + v, 0) * ev;
+    const off = Math.round(prodSum * d / 100);
+    const total = prodSum - off + other.reduce((s, [, v]) => s + v, 0);
+    let html = prod.map(([t, v]) => row(t, ev > 1 ? `${ev} × ${rub(v)}` : rub(v))).join('');
+    if (off) html += row(`Скидка за пакет, ${d} %`, '−' + rub(off), ' calc__row--off');
+    html += other.map(([t, v]) => row(t, rub(v))).join('');
+    if (!prod.length && !other.length) html = '<div class="calc__row"><span>Выберите приложение или мини-сервис</span></div>';
+    f.querySelector('[data-calc-rows]').innerHTML = html;
+    f.querySelector('[data-calc-total]').textContent = rub(total);
+    f.querySelector('[data-calc-total2]').textContent = rub(total);
+    f.querySelector('[data-calc-title]').textContent = ev > 1 ? `Итого за ${ev} ${word(ev, 'мероприятие', 'мероприятия', 'мероприятий')}` : 'Итого за 1 мероприятие';
+    f.querySelectorAll('[data-range-out="calc-people"]').forEach(o => o.textContent = ppl.toLocaleString('ru-RU'));
+    const hint = f.querySelector('[data-calc-disc]');
+    if (hint) hint.textContent = d ? `Скидка ${d} %` : ev < 3 ? `Ещё ${3 - ev} — и скидка 10 %` : '';
+  };
+
+  f.addEventListener('click', e => {
+    const b = e.target.closest('[data-calc-seg] button');
+    if (b && !b.disabled) { setSeg(b.parentElement.dataset.calcSeg, b.dataset.value); return calc(); }
+    const s = e.target.closest('.qty button');
+    if (s) {
+      const q = s.parentElement, o = q.querySelector('output'), st = +q.dataset.step || 1;
+      o.textContent = Math.min(+q.dataset.max || 999, Math.max(+q.dataset.min || 0, +o.textContent + st * +s.dataset.d));
+      calc();
+    }
+  });
+  f.addEventListener('input', calc);
+  f.addEventListener('change', calc);
+  calc();
+})();
