@@ -209,7 +209,7 @@ def _mega_directions():
     for i, d in enumerate(DIRECTIONS):
         sel = 'true' if i == 0 else 'false'
         side.append(f'<button class="mega__side-item" role="tab" aria-selected="{sel}" aria-controls="md-{d["id"]}">'
-                    f'<span class="mega__side-name">{tile(d["icon"], dir_=d["id"], cls="icon-tile--xs", bold=True)}{d["short"]}</span> {icon("chevron-right")}</button>')
+                    f'<span class="mega__side-name">{tile(d["icon"], dir_=d["id"], cls="icon-tile--xs", bold=True)}{d["short"]}</span></button>')
         items = []
         for p in d['menu']:
             tag = f' <span class="tag tag--new">{p["tag"]}</span>' if p.get('tag') else ''

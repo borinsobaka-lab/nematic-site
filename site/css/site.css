@@ -222,3 +222,7 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .mega__side-name .icon-tile { flex: none; }
 .mega__side-item .icon-tile .icon { opacity: 1; width: 14px; height: 14px; }
 .mega__side-item > .icon { flex: none; }
+/* Выбранный пункт и так выделен фоном — шеврона в разметке нет: в узкой колонке (масштаб браузера, ноутбук)
+   он наезжал на «Мероприятия». Имя не переносится. */
+.mega__side-name { white-space: nowrap; }
+.mega__split { grid-template-columns: minmax(280px, 418px) 1fr; }
