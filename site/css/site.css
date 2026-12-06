@@ -285,3 +285,19 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 @media (prefers-reduced-motion: reduce) { .phone, .laptop { animation: none; } }
 @media (max-width: 767px) { .phone-cover:not(.phone-cover--hero) .phone { width: 46%; } .phone-cover:not(.phone-cover--hero) .phone-chip { display: none; } .phone-cover--hero .phone-chip { padding: var(--sp-1) var(--sp-2); font-size: var(--fs-xs); } .phone-cover--hero .phone-chip .icon { width: 16px; height: 16px; } }
 .dir-card__cover .laptop { width: 74%; }
+
+/* Пара «ноутбук + телефон»: окно левее, телефон стоит перед ним справа */
+.phone-cover--duo .laptop { left: 44%; width: 74%; }
+.phone-cover--duo .phone { left: auto; right: 6%; top: auto; bottom: 8%; width: 21%; padding: 4px; z-index: 1;
+  transform: rotateX(20deg) rotateY(-18deg) rotateZ(5deg); animation-name: duo-phone-float; animation-delay: -2s;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 24px 48px -16px rgba(14, 15, 21, .45); }
+.phone-cover--duo .phone img { aspect-ratio: 784 / 1698; }
+@keyframes duo-phone-float {
+  from { transform: rotateX(20deg) rotateY(-18deg) rotateZ(5deg); }
+  to { transform: translateY(-5%) rotateX(16deg) rotateY(-12deg) rotateZ(4deg); }
+}
+.dir-card__cover.phone-cover--duo .laptop { width: 70%; }
+.dir-card__cover.phone-cover--duo .phone { width: 17%; bottom: 11%; right: 7%; }
+.phone-cover--duo.phone-cover--hero .laptop { left: 43%; width: 78%; }
+.phone-cover--duo.phone-cover--hero .phone { width: 23%; padding: 6px; right: 5%; bottom: 9%; }
+@media (max-width: 767px) { .phone-cover--duo:not(.phone-cover--hero) .phone { width: 17%; } }

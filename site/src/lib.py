@@ -89,6 +89,14 @@ def phone_cover(src, dir_, alt, chips=(), cls='', device='phone'):
             f'<span class="{device}"><img src="{src}" alt="{alt}"{_img_size(src)} loading="lazy"></span>{ch}</figure>')
 
 
+def duo_cover(desk, mob, dir_, cls=''):
+    """Окно ноутбука и телефон рядом: одна система на десктопе и в телефоне. desk/mob — (путь, alt)."""
+    return (f'<figure class="phone-cover phone-cover--wide phone-cover--duo cover--{dir_}{(" " + cls) if cls else ""}">'
+            f'<span class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></span><span class="stage__rods" aria-hidden="true"></span>'
+            f'<span class="laptop"><img src="{desk[0]}" alt="{desk[1]}"{_img_size(desk[0])} loading="lazy"></span>'
+            f'<span class="phone"><img src="{mob[0]}" alt="{mob[1]}"{_img_size(mob[0])} loading="lazy"></span></figure>')
+
+
 def _img_size(src):
     """width/height картинки из site/ — браузер знает пропорцию до загрузки и рамка не прыгает."""
     try:

@@ -1,7 +1,7 @@
 """Страницы сайта Nematic. Каждая функция возвращает (имя файла, заголовок, описание, разметка main, текущий пункт)."""
 from data import DIRECTIONS, PRODUCTS, ROLES, SCENES, SHOTS, PHOTOS, direction, product, link_item
 from lib import (icon, icon_pair, arrow, btn, checklist, section, head, stage, feature, faq, faq_section,
-                 cta_band, crumbs, lead_section, lead_form, tile, dname, shot, shots, phone_cover)
+                 cta_band, crumbs, lead_section, lead_form, tile, dname, shot, shots, phone_cover, duo_cover)
 
 TONES = ['violet', 'azure', 'berry', 'teal', 'amber', 'scarlet', 'mint', 'coral']
 
@@ -45,6 +45,8 @@ WHY = [
 
 APP_CHIPS = [('chat', 'ИИ-ассистент', 'violet'), ('handshake', 'Встречи', 'berry'), ('camera-rec', 'Трансляция', 'scarlet'), ('cup', 'Квизы', 'amber')]
 LEARN_CHIPS = [('book', 'База знаний', 'azure'), ('sparkle', 'Курс из документа', 'violet')]
+DEV_DESK = ('media/dev-desktop.webp', 'Заказная CRM сети студий: дашборд продаж с выручкой, способами оплаты и топом абонементов')
+DEV_MOB = ('media/dev-mobile.webp', 'Та же CRM в телефоне: расписание занятий на неделю')
 STUDIO_SHOT = ('media/studio-home.webp', 'Интерактивная 3D-сцена с пушистым персонажем: материалы, свет и ветер настраиваются на ходу')
 LEARN_SHOT = ('media/learning-home.webp', 'Главная сотрудника в платформе обучения: обязательные курсы, сроки и разминка дня')
 APP_SHOT = ('media/app-home.webp', 'Главный экран приложения мероприятия: разделы, новости и ИИ-ассистент')
@@ -83,6 +85,8 @@ def index():
             cover = phone_cover(LEARN_SHOT[0], 'learning', LEARN_SHOT[1], LEARN_CHIPS, 'dir-card__cover', 'laptop')
         elif d['id'] == 'studio':
             cover = phone_cover(STUDIO_SHOT[0], 'studio', STUDIO_SHOT[1], (), 'dir-card__cover', 'laptop')
+        elif d['id'] == 'development':
+            cover = duo_cover(DEV_DESK, DEV_MOB, 'development', 'dir-card__cover')
         elif d['id'] == 'events':
             cover = phone_cover('media/app-home.webp', 'events', 'Главный экран приложения мероприятия: разделы, новости и ИИ-ассистент',
                                 APP_CHIPS, 'dir-card__cover')
@@ -520,7 +524,7 @@ def development():
     d = direction('development')
     hero = _dir_hero(d, 'Своя система <span class="text-dim">вместо набора подписок</span>',
                      'Заказная разработка цифровых продуктов — от небольшого сервиса до корпоративной платформы. На той же основе, что и наши продукты: ИИ, данные в России, права доступа.',
-                     btn('Обсудить задачу', '#request') + btn('Что мы делаем', '#types', 'secondary'), scene('development'))
+                     btn('Обсудить задачу', '#request') + btn('Что мы делаем', '#types', 'secondary'), duo_cover(DEV_DESK, DEV_MOB, 'development', 'phone-cover--hero'))
     tasks = section(head('Что закрывает <span class="text-dim">направление</span>')
                     + _tasks([('layers', 'Заменить пять-шесть внешних сервисов одной системой'), ('chart', 'Свести данные из 1С, CRM и рекламы в одну аналитику'),
                               ('smartphone', 'Дать сотрудникам, партнёрам и клиентам свои приложения'), ('shield', 'Перестать зависеть от зарубежных подписок')]), '', 'tasks')
