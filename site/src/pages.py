@@ -43,6 +43,9 @@ WHY = [
 ]
 
 
+APP_CHIPS = [('chat', 'ИИ-ассистент'), ('handshake', 'Встречи'), ('camera-rec', 'Трансляция'), ('cup', 'Квизы')]
+APP_SHOT = ('media/app-home.webp', 'Главный экран приложения мероприятия: разделы, новости и ИИ-ассистент')
+
 COVERS = {'events': 'Приложение мероприятия на телефоне участника', 'learning': 'Платформа обучения: главная сотрудника',
           'studio': 'Кадр из ИИ-ролика или фото с квеста', 'development': 'Корпоративная система, сделанная на заказ'}
 
@@ -75,7 +78,7 @@ def index():
         kind = 'photo' if d['id'] == 'studio' else 'screen'
         if d['id'] == 'events':
             cover = phone_cover('media/app-home.webp', 'events', 'Главный экран приложения мероприятия: разделы, новости и ИИ-ассистент',
-                                [('chat', 'ИИ-ассистент'), ('handshake', 'Встречи'), ('camera-rec', 'Трансляция'), ('cup', 'Квизы')], 'dir-card__cover')
+                                APP_CHIPS, 'dir-card__cover')
         else:
             cover = shot("home-" + d["id"], COVERS[d["id"]], kind, "dir-card__cover")
         cards.append(f'''<article class="card dir-card card-col reveal">
@@ -346,7 +349,8 @@ def events():
     d = direction('events')
     hero = _dir_hero(d, 'Цифровые инструменты <span class="text-dim">для ваших событий</span>',
                      'Приложение мероприятия и модули к нему для конференций, форумов, корпоративных и выездных событий. Начните с одного модуля — остальные подключите, не меняя поставщика.',
-                     btn('Обсудить мероприятие', '#request') + btn('Все модули', '#modules', 'secondary'), scene('app'),
+                     btn('Обсудить мероприятие', '#request') + btn('Все модули', '#modules', 'secondary'),
+                     phone_cover(APP_SHOT[0], 'events', APP_SHOT[1], APP_CHIPS, 'phone-cover--hero'),
                      'От 2 до 2000 участников. Под вашим брендом.')
     tasks = section(head('Что закрывает <span class="text-dim">направление</span>')
                     + _tasks([('ticket', 'Собрать регистрацию и оплату'), ('qr', 'Быстро пропустить людей на входе'),

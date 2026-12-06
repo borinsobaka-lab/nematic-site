@@ -253,5 +253,14 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .phone-chip--3 .icon { color: var(--scarlet-400); }
 .phone-chip--4 { right: 7%; bottom: 10%; transform: rotate(4deg); }
 .phone-chip--4 .icon { color: var(--amber-400); }
+/* Первый экран направления: та же сцена крупно, квадратом */
+.phone-cover--hero { width: 100%; max-width: 560px; margin-inline: auto; aspect-ratio: 1 / 1; border-radius: var(--r-2xl); }
+.phone-cover--hero .phone { width: 42%; top: 13%; padding: 9px; }
+.phone-cover--hero .phone-chip { padding: var(--sp-3) var(--sp-4); font-size: var(--fs-body); border-radius: var(--r-xl); }
+.phone-cover--hero .phone-chip .icon { width: 22px; height: 22px; }
+.phone-cover--hero .phone-chip--1 { right: 4%; top: 30%; }
+.phone-cover--hero .phone-chip--2 { left: 4%; bottom: 22%; }
+.phone-cover--hero .phone-chip--3 { left: 5%; top: 12%; }
+.phone-cover--hero .phone-chip--4 { right: 5%; bottom: 10%; }
 @media (prefers-reduced-motion: reduce) { .phone { animation: none; } }
-@media (max-width: 767px) { .phone { width: 46%; } .phone-chip { display: none; } }
+@media (max-width: 767px) { .phone { width: 46%; } .phone-cover:not(.phone-cover--hero) .phone-chip { display: none; } .phone-cover--hero .phone-chip { padding: var(--sp-1) var(--sp-2); font-size: var(--fs-xs); } .phone-cover--hero .phone-chip .icon { width: 16px; height: 16px; } }
