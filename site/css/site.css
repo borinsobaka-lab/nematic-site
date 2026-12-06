@@ -510,3 +510,19 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 /* Студия: второй скрин широкий (переход между кадрами) — плавающая карточка шире и ниже, окно ноутбука смещено вверх-влево */
 .phone-cover.cover--studio .float-card { width: 54%; right: 4%; bottom: 7%; animation-duration: 5.5s; }
 .phone-cover.cover--studio:has(.float-card) .laptop { left: 44%; top: 44%; }
+/* «Как запускаем мероприятие»: шесть шагов .steps (3×2) — этап, результат шага и сцена с мини-окном внизу карточки */
+.launch .step { gap: var(--sp-2); }
+.launch .step::before { margin-bottom: var(--sp-2); }
+.launch__when { color: var(--ink-400); }
+.launch__result { display: flex; align-items: flex-start; gap: 8px; font-size: var(--fs-sm); line-height: 20px; font-weight: var(--fw-medium); color: var(--ink-900); }
+.launch__result .icon { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--teal-500); }
+.launch .step__media { height: auto; margin-top: auto; padding-top: var(--sp-4); }
+.launch .step__media .stage { border-radius: 0 0 var(--r-xl) var(--r-xl); }
+.launch .stage__window .mini-head { margin-bottom: 8px; justify-content: space-between; }
+.launch .stage__window .mini-bars { height: 64px; margin-top: 6px; }
+.launch .stage__window .mini-bars i { background: color-mix(in oklab, var(--berry-500) 55%, var(--white)); }
+.launch.steps--line .step:nth-child(3n)::after { display: none; }
+@media (max-width: 1023px) { .launch.steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .launch.steps--line .step:nth-child(3n)::after { display: block; } .launch.steps--line .step:nth-child(2n)::after { display: none; } }
+@media (max-width: 767px) { .launch.steps { grid-template-columns: minmax(0, 1fr); } .launch.steps--line .step:nth-child(n)::after { display: none; } }
+.launch .stage { --c1: color-mix(in oklab, var(--d1) 45%, var(--white)); --c2: var(--d1); --c3: var(--d2);
+  --stage-base: linear-gradient(180deg, color-mix(in oklab, var(--d1) 10%, var(--white)) 0%, color-mix(in oklab, var(--d2) 45%, var(--white)) 100%); }
