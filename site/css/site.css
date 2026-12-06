@@ -168,10 +168,10 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .tone-ico { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-md); }
 .tone-ico .icon { width: 16px; height: 16px; }
 
-.tile--events, .dname--events { --d1: var(--violet-500); --d2: var(--berry-500); }
-.tile--learning, .dname--learning { --d1: var(--teal-500); --d2: color-mix(in oklab, var(--teal-500) 55%, var(--azure-400)); }
-.tile--studio, .dname--studio { --d1: var(--scarlet-400); --d2: color-mix(in oklab, var(--amber-400) 80%, var(--scarlet-400)); }
-.tile--development, .dname--development { --d1: var(--azure-400); --d2: color-mix(in oklab, var(--azure-400) 55%, var(--violet-500)); }
+.tile--events, .dname--events, .cover--events { --d1: var(--violet-500); --d2: var(--berry-500); }
+.tile--learning, .dname--learning, .cover--learning { --d1: var(--teal-500); --d2: color-mix(in oklab, var(--teal-500) 55%, var(--azure-400)); }
+.tile--studio, .dname--studio, .cover--studio { --d1: var(--scarlet-400); --d2: color-mix(in oklab, var(--amber-400) 80%, var(--scarlet-400)); }
+.tile--development, .dname--development, .cover--development { --d1: var(--azure-400); --d2: color-mix(in oklab, var(--azure-400) 55%, var(--violet-500)); }
 .icon-tile:is(.tile--events, .tile--learning, .tile--studio, .tile--development) { background: linear-gradient(135deg, var(--d1), var(--d2)); color: var(--white); box-shadow: var(--sh-xs); }
 .icon-tile--xs { width: 24px; height: 24px; border-radius: var(--r-sm); }
 .icon-tile--xs .icon { width: 14px; height: 14px; }
@@ -199,7 +199,7 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .shot__label { font-size: var(--fs-xs); color: var(--ink-400); }
 .shot__cap { font-size: var(--fs-sm); line-height: var(--lh-sm); font-weight: var(--fw-medium); color: var(--ink-800); max-width: 320px; }
 .shot__file { font-size: var(--fs-xs); color: var(--ink-300); }
-.dir-card__cover { aspect-ratio: 16 / 8; margin-bottom: var(--sp-2); }
+.dir-card__cover { aspect-ratio: 16 / 10; margin-bottom: var(--sp-2); }
 
 /* ---- Шапка: «ИИ в продуктах» — та же форма суперэллипса, что у пунктов меню ---- */
 .nav__ai { --sq-h: 32px; position: relative; height: 32px; padding: 0 10px; margin-right: var(--sp-4); border-right: 0; border-radius: calc(var(--sq-h) * var(--btn-round-fb)); transition: background-color var(--dur); }
@@ -226,3 +226,27 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
    он наезжал на «Мероприятия». Имя не переносится. */
 .mega__side-name { white-space: nowrap; }
 .mega__split { grid-template-columns: minmax(280px, 418px) 1fr; }
+
+/* ---- Обложка-телефон: скриншот приложения в рамке под углом на градиенте направления ---- */
+.phone-cover { position: relative; margin: 0; overflow: hidden; border-radius: var(--r-xl); background: linear-gradient(135deg, var(--d1), var(--d2)); perspective: 1200px; isolation: isolate; }
+.phone-cover__glow i { position: absolute; border-radius: 50%; filter: blur(40px); opacity: .55; background: var(--white); z-index: -1; }
+.phone-cover__glow i:first-child { width: 55%; aspect-ratio: 1; left: -12%; top: -30%; opacity: .35; }
+.phone-cover__glow i:last-child { width: 45%; aspect-ratio: 1; right: -10%; bottom: -35%; background: var(--amber-400); opacity: .45; }
+.phone { position: absolute; left: 50%; top: 11%; width: 38%; padding: 2.4%; border-radius: 15% / 7%; background: var(--ink-900);
+  box-shadow: 7px 7px 0 var(--ink-700), var(--sh-modal), 24px 48px 60px -20px rgba(14, 15, 21, .5), inset 0 0 0 1px rgba(255, 255, 255, .18);
+  transform: translateX(-50%) rotateX(26deg) rotateY(-20deg) rotateZ(11deg); transform-style: preserve-3d;
+  animation: phone-float 7s var(--ease) infinite alternate; }
+.phone::before { content: ""; position: absolute; left: 50%; top: 3.2%; width: 28%; height: 2.6%; transform: translateX(-50%); border-radius: var(--r-pill); background: var(--ink-900); z-index: 1; }
+.phone img { display: block; width: 100%; border-radius: 12% / 5.6%; }
+@keyframes phone-float {
+  from { transform: translateX(-50%) translateY(0) rotateX(26deg) rotateY(-20deg) rotateZ(11deg); }
+  to { transform: translateX(-50%) translateY(-4%) rotateX(22deg) rotateY(-13deg) rotateZ(9deg); }
+}
+.phone-chip { position: absolute; display: inline-flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-lg);
+  background: var(--white); box-shadow: var(--sh-float); font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--ink-900); white-space: nowrap; }
+.phone-chip .icon { width: 18px; height: 18px; color: var(--violet-500); }
+.phone-chip--1 { right: 6%; top: 22%; transform: rotate(-4deg); }
+.phone-chip--2 { left: 6%; bottom: 16%; transform: rotate(5deg); }
+.phone-chip--2 .icon { color: var(--berry-500); }
+@media (prefers-reduced-motion: reduce) { .phone { animation: none; } }
+@media (max-width: 767px) { .phone { width: 46%; } .phone-chip { display: none; } }

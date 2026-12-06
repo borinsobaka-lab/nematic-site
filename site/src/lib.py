@@ -78,6 +78,14 @@ def shot(name, caption, kind='screen', cls=''):
             f'<figcaption class="shot__cap">{caption}</figcaption><span class="shot__file">media/{name}.jpg</span></figure>')
 
 
+def phone_cover(src, dir_, alt, chips=(), cls=''):
+    """Скриншот приложения в рамке телефона под углом на градиенте направления."""
+    ch = ''.join(f'<span class="phone-chip phone-chip--{i + 1}">{icon(ic, bold=True)}{t}</span>' for i, (ic, t) in enumerate(chips))
+    return (f'<figure class="phone-cover cover--{dir_}{(" " + cls) if cls else ""}">'
+            f'<span class="phone-cover__glow" aria-hidden="true"><i></i><i></i></span>'
+            f'<span class="phone"><img src="{src}" alt="{alt}" loading="lazy"></span>{ch}</figure>')
+
+
 def shots(prefix, items, layout='lead'):
     """Группа мест: lead — крупное слева и два справа, row — ряд, mosaic — крупное и четыре."""
     figs = ''.join(shot(f'{prefix}-{i + 1}', cap, kind) for i, (kind, cap) in enumerate(items))

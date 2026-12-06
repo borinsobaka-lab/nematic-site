@@ -1,7 +1,7 @@
 """Страницы сайта Nematic. Каждая функция возвращает (имя файла, заголовок, описание, разметка main, текущий пункт)."""
 from data import DIRECTIONS, PRODUCTS, ROLES, SCENES, SHOTS, PHOTOS, direction, product, link_item
 from lib import (icon, icon_pair, arrow, btn, checklist, section, head, stage, feature, faq, faq_section,
-                 cta_band, crumbs, lead_section, lead_form, tile, dname, shot, shots)
+                 cta_band, crumbs, lead_section, lead_form, tile, dname, shot, shots, phone_cover)
 
 TONES = ['violet', 'azure', 'berry', 'teal', 'amber', 'scarlet', 'mint', 'coral']
 
@@ -73,8 +73,13 @@ def index():
         items = d['menu']
         plinks = ''.join(f'<li><a href="{p["href"]}"><span class="tone-ico tone--{p["tone"]}">{icon(p["icon"], bold=True)}</span><span>{p["name"]}</span></a></li>' for p in items)
         kind = 'photo' if d['id'] == 'studio' else 'screen'
+        if d['id'] == 'events':
+            cover = phone_cover('media/app-home.webp', 'events', 'Главный экран приложения мероприятия: разделы, новости и ИИ-ассистент',
+                                [('chat', 'ИИ-ассистент'), ('handshake', 'Встречи')], 'dir-card__cover')
+        else:
+            cover = shot("home-" + d["id"], COVERS[d["id"]], kind, "dir-card__cover")
         cards.append(f'''<article class="card dir-card card-col reveal">
-  {shot("home-" + d["id"], COVERS[d["id"]], kind, "dir-card__cover")}
+  {cover}
   <div class="dir-card__head">{tile(d["icon"], dir_=d["id"], bold=True)}<h3 class="t-h3"><a href="{d["href"]}">{dname(d)}</a>{tag}</h3></div>
   <p class="t-body t-secondary">{d["desc"]}</p>
   <ul class="dir-card__list">{plinks}</ul>
