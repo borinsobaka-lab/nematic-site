@@ -82,7 +82,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .section--soft { background: var(--bg-soft); }
 .section--dark { background: var(--bg-dark); color: var(--white); }
 .section--ink { background: var(--ink-800); color: var(--white); }
-.section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-6); margin-bottom: var(--sp-15); flex-wrap: wrap; }
+.section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-6); margin-bottom: var(--sp-12); flex-wrap: wrap; }
 .section-head > h2 { flex: 1 1 560px; }
 .section-head__text { display: grid; gap: var(--sp-3); max-width: 860px; }
 .section-head--center { justify-content: center; text-align: center; }

@@ -122,8 +122,8 @@
   /* ---------- 7. СЕТКА ---------- */
   --container: 1200px;        /* ширина контента */
   --gutter: 24px;             /* поле по бокам и зазор колонок */
-  --section-y: 160px;         /* вертикальный отступ секции */
-  --section-y-sm: 100px;      /* «плотная» секция */
+  --section-y: 112px;         /* вертикальный отступ секции (v1.21: было 160) */
+  --section-y-sm: 80px;       /* «плотная» секция (v1.21: было 100) */
   --header-h: 60px;
   --announce-h: 40px;
 
@@ -207,8 +207,8 @@
     --fs-h5: 16px;      --lh-h5: 24px;
     --fs-lead: 16px;    --lh-lead: 24px;
     --fs-eyebrow: 20px; --lh-eyebrow: 28px;
-    --section-y: 72px;
-    --section-y-sm: 56px;
+    --section-y: 64px;
+    --section-y-sm: 48px;
     --gutter: 16px;
     --header-h: 56px;
   }
@@ -221,8 +221,8 @@
     --fs-h1: 40px;      --lh-h1: 48px;
     --fs-h2: 32px;      --lh-h2: 40px;
     --fs-h3: 24px;      --lh-h3: 32px;
-    --section-y: 112px;
-    --section-y-sm: 80px;
+    --section-y: 88px;
+    --section-y-sm: 64px;
   }
 }
 
