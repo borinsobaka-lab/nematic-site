@@ -243,7 +243,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .logo { display: inline-flex; align-items: center; gap: 8px; font-size: 20px; font-weight: var(--fw-semibold); letter-spacing: -.3px; color: var(--ink-900); flex: none; }
 .logo__mark { width: 24px; height: 22px; }
 .logo__mark--grad { --logo-fill: url(#nm-logo-grad); }
-.logo__full { width: 142px; height: 26px; display: block; } /* логотип в кривых: знак в градиенте --grad-ai, название — currentColor */
+.logo__full { width: 139px; height: 26px; display: block; } /* логотип в кривых: знак в градиенте --grad-ai, название — currentColor */
 .nav { display: flex; align-items: center; gap: 2px; height: 100%; white-space: nowrap; flex: none; }
 .nav__ai { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-sm); font-weight: var(--fw-medium); padding-right: var(--sp-4); margin-right: 8px; border-right: 1px solid var(--ink-100); height: 24px; }
 .nav__ai .icon { color: var(--azure-400); width: 14px; height: 14px; }
