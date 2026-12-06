@@ -382,3 +382,9 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .sec-tech { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 .sec-tech .tag { background: var(--white); border: 1px solid var(--ink-75); color: var(--ink-700); }
 @media (max-width: 767px) { .sec-facts { grid-template-columns: minmax(0, 1fr); } .sec-fact { padding: var(--sp-6); gap: var(--sp-6); } .sec-chain .chain__item .icon { display: none; } .sec-chain .chain__item--icon .icon { display: block; } }
+
+/* Блоки «заголовок слева — пункты справа»: пункты строками .list-row в карточке, заголовок держится при прокрутке */
+.split-copy > :first-child { position: sticky; top: calc(var(--header-h, 64px) + var(--sp-8)); }
+.point-rows { padding: var(--sp-2) var(--sp-8); }
+.point-rows .list-row { grid-template-columns: 48px minmax(0, 1fr); padding: var(--sp-6) 0; }
+@media (max-width: 767px) { .split-copy > :first-child { position: static; } .point-rows { padding: 0 var(--sp-5); } .point-rows .list-row { grid-template-columns: 40px minmax(0, 1fr); } }

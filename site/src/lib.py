@@ -126,6 +126,15 @@ def btn(text, href, kind='primary', size='', arrow_icon=False, extra=''):
     return f'<a class="btn btn--{kind}{sz}" href="{href}"{extra}>{text}{ic}</a>'
 
 
+def point_rows(items):
+    """Пункты блока «заголовок слева — список справа» строками дизайн-системы (.list-row):
+    значок в рамке, короткий заголовок и пояснение. Читается по заголовкам, а не сплошным списком."""
+    rows = ''.join(f'<div class="list-row"><span class="list-row__icon">{icon(ic)}</span>'
+                   f'<div><div class="list-row__title">{t}</div><p class="list-row__desc">{d}</p></div></div>'
+                   for ic, t, d in items)
+    return f'<div class="card card--bordered point-rows">{rows}</div>'
+
+
 def checklist(items, cls=''):
     lis = ''.join(f'<li>{icon("check")}<span>{t}</span></li>' for t in items)
     return f'<ul class="checklist{(" " + cls) if cls else ""}">{lis}</ul>'
