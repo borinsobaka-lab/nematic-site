@@ -165,7 +165,7 @@ def index():
     faqs = [
         ('Вы только про мероприятия?', 'Нет. У Nematic четыре направления: Мероприятия, Обучение, Студия и Разработка. Каждое работает само по себе, и вы берёте только то, что нужно.'),
         ('Что стало с EVENTBASE и PEOPLEBASE?', 'Это прежние имена. EVENTBASE теперь Nematic Мероприятия, PEOPLEBASE — Nematic Обучение. Продукты, договоры и доступы остаются прежними.'),
-        ('Можно взять только один продукт?', 'Да. Например, только Интерактивы на конференцию. Остальные модули можно подключить позже, не меняя поставщика.'),
+        ('Можно взять только один продукт?', 'Да. Например, только Интерактивы на конференцию. Остальные мини-сервисы можно подключить позже, не меняя поставщика.'),
         ('Где хранятся данные?', 'База, файлы и резервные копии размещены в России, хранение — по требованиям 152-ФЗ. Проекты разных клиентов изолированы друг от друга.'),
         ('Какой искусственный интеллект вы используете?', 'Российский: Сбер (GigaChat) или Яндекс (YandexGPT) — поставщик выбирается для каждого проекта. Данные остаются в России.'),
         ('Можно выпустить продукт под нашим брендом?', 'Да. Логотип, цвета, иконка и свой домен — ваши, подпись Nematic снимается.'),
@@ -342,7 +342,7 @@ def ai_page():
         return (f'<a class="cell ai-mod{" cell--wide glow-corner" if k == 0 else ""}" href="{href}"><div class="ai-mod__top">{t}'
                 f'<span class="ai-mod__badge">{icon("sparkle")}<span class="ai-shimmer">ИИ</span></span></div>'
                 f'<div class="cell__title">{name}</div><p class="cell__desc">{d}</p></a>')
-    roadmap = section(head('ИИ и в других <span class="text-dim">модулях</span>', 'Помогает там, где организатору и автору курсов нужно сэкономить время.')
+    roadmap = section(head('ИИ и в других <span class="text-dim">продуктах</span>', 'Помогает там, где организатору и автору курсов нужно сэкономить время.')
                       + '<div class="cells point-cells ai-mods reveal">' + ''.join(_plan_cell(k, *x) for k, x in enumerate(plans)) + '</div>',
                       'section--soft', 'next')
 
@@ -498,7 +498,7 @@ def _tasks(dir_):
 
 
 def _hub():
-    """Устройство направления «Мероприятия»: приложение → модули → основа (.hub дизайн-системы), связанные «проводами» с бегущим сигналом."""
+    """Устройство направления «Мероприятия»: приложение → мини-сервисы → основа (.hub дизайн-системы), связанные «проводами» с бегущим сигналом."""
     core = ''.join(f'<span class="hub__feat">{icon(ic, bold=True)}{t}</span>' for ic, t in
                    [('calendar', 'Программа'), ('handshake', 'Нетворкинг'), ('cup', 'Баллы и призы')])
     core += f'<span class="hub__feat hub__feat--ai">{icon("sparkle", bold=True)}<span><span class="ai-shimmer">ИИ</span>-помощник</span></span>'
@@ -508,7 +508,7 @@ def _hub():
                                                              ('map', 'Карта'), ('chatbot', 'Чатбот'), ('quest', 'Квесты')]])
     base = ''.join(f'<span class="hub__base-item">{icon(ic)}{t}</span>' for ic, t in
                    [('shield', 'Данные в РФ'), ('wifi', 'Без интернета'), ('pen', 'Ваш бренд')])
-    return f'''<div class="hub cover--events reveal" aria-label="Как устроено: приложение, модули, основа">
+    return f'''<div class="hub cover--events reveal" aria-label="Как устроено: приложение, мини-сервисы, основа">
     <div class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="hub__core"><div class="hub__core-head"><span class="hub__avatar">{icon("smartphone", bold=True)}</span><span><b>Приложение мероприятия</b><small>Центр: всё для участника в одном месте</small></span></div>
       <div class="hub__feats">{core}</div></div>
@@ -521,8 +521,8 @@ def _hub():
 def events():
     d = direction('events')
     hero = _dir_hero(d, 'Цифровые инструменты <span class="text-dim">для ваших событий</span>',
-                     'Приложение мероприятия и модули к нему для конференций, форумов, корпоративных и выездных событий. Начните с одного модуля — остальные подключите, не меняя поставщика.',
-                     btn('Обсудить мероприятие', '#request') + btn('Все модули', '#modules', 'secondary'),
+                     'Приложение мероприятия и мини-сервисы к нему для конференций, форумов, корпоративных и выездных событий. Начните с одного мини-сервиса — остальные подключите, не меняя поставщика.',
+                     btn('Обсудить мероприятие', '#request') + btn('Все мини-сервисы', '#modules', 'secondary'),
                      phone_cover(APP_SHOT[0], 'events', APP_SHOT[1], APP_CHIPS, 'phone-cover--hero'),
                      'От 2 до 2000 участников. Под вашим брендом.')
     tasks = section(head('Что закрывает <span class="text-dim">направление</span>')
@@ -539,7 +539,7 @@ def events():
         f'<a class="catalog-item" href="{p["href"]}">{tile(p["icon"], p["tone"], cls="catalog-item__ico", bold=True)}<span class="catalog-item__title"><span class="catalog-item__name">{p["name"]}</span>'
         f'{icon("arrow-right", "catalog-item__arrow")}</span><span class="catalog-item__desc">{p["desc"]}</span></a>' for p in PRODUCTS[1:])
     modules = section(head('Модули — <span class="text-dim">отдельно или разделом приложения</span>',
-                           'Каждый модуль продаётся сам по себе и подключается в приложение мероприятия как раздел.')
+                           'Каждый мини-сервис продаётся сам по себе и подключается в приложение мероприятия как раздел.')
                       + f'<div class="catalog"><div class="card card--bordered"><div class="catalog__head"><h3 class="t-h3">Модули Nematic <span class="dname dname--events">Мероприятий</span></h3>'
                         f'<p class="t-body mt-3">Регистрация, вовлечение, эфиры, навигация и связь с участниками</p></div>'
                         f'<div class="catalog__grid">{items}</div></div></div>', '', 'modules')
@@ -557,19 +557,19 @@ def events():
     steps = section(head('Как запускаем <span class="text-dim">мероприятие</span>', center=True)
                     + '<div class="steps steps--line">' + ''.join(
                         f'<div class="step"><div class="step__title">{a}</div><p class="step__desc">{b}</p></div>' for a, b in [
-                            ('Подбираем модули', 'Под формат, площадку и число участников.'),
+                            ('Подбираем мини-сервисы', 'Под формат, площадку и число участников.'),
                             ('Собираем в админке', 'Ваш бренд, программа, роли. Прошлый проект копируется целиком.'),
                             ('Проводим и считаем', 'Изменения видны участникам сразу, после события — аналитика и отчёт партнёрам.')]) + '</div>',
                     'section--soft', 'start')
-    faqs = [('Можно начать с одного модуля?', 'Да. Например, с Интерактивов на конференции — остальные модули подключаются позже.'),
+    faqs = [('Можно начать с одного мини-сервиса?', 'Да. Например, с Интерактивов на конференции — остальные мини-сервисы подключаются позже.'),
             ('Работает ли без интернета на площадке?', 'Регистрация на площадке и квест на iPad работают без связи полностью, в приложении без связи открываются выбранные разделы, профиль с QR и картинки.'),
             ('Подходит ли для агентств?', 'Да. Каждый заказчик получает продукт под своим брендом, а проект прошлого события копируется целиком.'),
             ('Можно ли выпустить приложение под нашим брендом?', 'Да. Логотип, цвета, иконка и свой домен — ваши, подпись Nematic снимается.'),
             ('Где хранятся данные участников?', 'База, файлы и резервные копии размещены в России, хранение — по требованиям 152-ФЗ. Проекты разных клиентов изолированы друг от друга.')]
     main = (hero + tasks + core + modules + gallery + ai + steps + faq_section(faqs)
             + lead_section('Обсудим <span class="text-dim">ваше мероприятие</span>',
-                           ['Подберём модули под формат события', 'Покажем приложение на живом примере', 'Рассчитаем стоимость'], 'Мероприятие', ''))
-    return ('events.html', 'Nematic Мероприятия', 'Приложение мероприятия и модули: регистрация и билеты, регистрация на площадке, интерактивы, трансляции, карта площадки, чатбот, квесты.', main, 'events')
+                           ['Подберём мини-сервисы под формат события', 'Покажем приложение на живом примере', 'Рассчитаем стоимость'], 'Мероприятие', ''))
+    return ('events.html', 'Nematic Мероприятия', 'Приложение мероприятия и мини-сервисы: регистрация и билеты, регистрация на площадке, интерактивы, трансляции, карта площадки, чатбот, квесты.', main, 'events')
 
 
 def _ai_block(items, title='<span class="text-grad-ai">ИИ</span> направления', cls='', lead=None):
@@ -634,7 +634,7 @@ def learning():
                       f'<span class="who-card__icon">{icon(i, bold=True)}</span><div class="t-h3">{t}</div><p class="who-card__desc">{d}</p>'
                       f'<div class="who-card__tags">' + ''.join(f'<span>{g}</span>' for g in tags) + '</div></div>'
                       for i, t, d, c, tags in who_items) + '</div>', 'section--soft', 'who')
-    lfaq = [('Можно ли добавить игровые и живые форматы?', 'Да. Интерактивы на тренингах, игровая адаптация, обучающий чатбот и внутренние эфиры подключаются к платформе модулями.'),
+    lfaq = [('Можно ли добавить игровые и живые форматы?', 'Да. Интерактивы на тренингах, игровая адаптация, обучающий чатбот и внутренние эфиры подключаются к платформе как мини-сервисы.'),
             ('Как сотрудники попадают на платформу?', 'По приглашению с QR-кодом или импортом из таблицы. Каждый видит своё подразделение и свои материалы.'),
             ('Можно ли загрузить наши готовые курсы?', 'Да, платформа поддерживает SCORM. Курсы можно собрать и в самой академии: уроки, банк вопросов и тесты.'),
             ('Подходит ли для сетей и франшиз?', 'Да. Подразделения, филиалы и франшизы живут в одной структуре: стандарты общие, а доступ к материалам — у каждого свой.'),
@@ -730,7 +730,7 @@ def product_page(p):
     has_ai = bool(p['ai'])
     from pricing import price_strip, PRODUCT_PRICE
     anchors = ([('price', 'Цена')] if p['id'] in PRODUCT_PRICE else []) + [('look', 'Как выглядит'), ('overview', 'Возможности')] + ([('how', 'Как работает')] if p['how'] else []) + \
-              ([('ai', 'ИИ')] if has_ai else []) + [('related', 'Другие модули'), ('faq', 'Вопросы')]
+              ([('ai', 'ИИ')] if has_ai else []) + [('related', 'Другие мини-сервисы'), ('faq', 'Вопросы')]
     hero = f'''<section class="hero hero--dir"><div class="container">
 {crumbs([("Главная", "index.html"), (d["name"], d["href"]), (p["name"], None)])}
 <div class="hero__grid">
@@ -739,7 +739,7 @@ def product_page(p):
     <h1 class="t-h1">{p["h1"]}</h1>
     <p class="hero__lead">{p["lead"]}</p>
     {checklist(p["points"])}
-    <div class="hero__actions">{btn("Обсудить мероприятие", "#request")}{arrow("Все модули", "events.html#modules")}</div>
+    <div class="hero__actions">{btn("Обсудить мероприятие", "#request")}{arrow("Все мини-сервисы", "events.html#modules")}</div>
   </div>
   <div class="hero__visual hero__visual--stage">{scene(p["scene"])}</div>
 </div></div></section>
@@ -761,12 +761,12 @@ def product_page(p):
         ai = _ai_block([(t, '', s) for t, s in p['ai']], '<span class="text-grad-ai">ИИ</span> в продукте', 'section--soft' if p['how'] else '')
         ai = ai.replace('<p class="t-sm t-secondary"></p>', '')
     rel_cls = '' if (bool(p['how']) == has_ai) else 'section--soft'
-    related = section(head('Работает вместе <span class="text-dim">с другими модулями</span>', 'Модули подключаются в приложение мероприятия разделами или работают отдельно.')
+    related = section(head('Работает вместе <span class="text-dim">с другими мини-сервисами</span>', 'Мини-сервисы подключаются в приложение мероприятия разделами или работают отдельно.')
                       + link_cards(p['related'], 'plinks plinks--grid'), rel_cls, 'related')
     faq_cls = 'section--soft' if rel_cls == '' else ''
     main = (hero + price_strip(p['id']) + look + feats + how + ai + related + faq_section(p['faq'], cls=faq_cls)
             + lead_section('Обсудим <span class="text-dim">ваше мероприятие</span>',
-                           ['Покажем продукт на живом примере', 'Подберём модули под формат события', 'Пришлём расчёт под ваше мероприятие'], 'Мероприятие',
+                           ['Покажем продукт на живом примере', 'Подберём мини-сервисы под формат события', 'Пришлём расчёт под ваше мероприятие'], 'Мероприятие',
                            'section--soft' if faq_cls == '' else ''))
     return (p['href'], p['name'], p['desc'] + '. Nematic Мероприятия.', main, 'events')
 

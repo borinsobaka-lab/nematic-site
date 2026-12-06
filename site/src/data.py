@@ -357,10 +357,10 @@ def _menu(items, tones):
 
 # ------------------------------------------------------------------ направления
 DIRECTIONS = [
-    dict(id='events', href='events.html', short='Мероприятия', name='Nematic Мероприятия', icon='calendar', hero='Приложение и модули для событий',
+    dict(id='events', href='events.html', short='Мероприятия', name='Nematic Мероприятия', icon='calendar', hero='Приложение и мини-сервисы для событий',
          for_whom='Ивент-отделам, агентствам и организаторам',
          task='Собрать регистрацию, быстро пропустить людей, удержать внимание зала и посчитать результат',
-         desc='Приложение мероприятия и модули для конференций, форумов, корпоративных и выездных событий.',
+         desc='Приложение мероприятия и мини-сервисы для конференций, форумов, корпоративных и выездных событий.',
          menu=[dict(href=p['href'], icon=p['icon'], name=p['name'], menu_desc=p['menu_desc'], tag=None, tone=p['tone']) for p in PRODUCTS]),
     dict(id='learning', href='learning.html', short='Обучение', name='Nematic Обучение', icon='academic', tag=None, hero='Платформа обучения сотрудников',
          for_whom='HR, обучению, сетям и франшизам',
