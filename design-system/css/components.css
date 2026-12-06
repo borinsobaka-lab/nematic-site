@@ -61,14 +61,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* Двухтонный заголовок (v1.1): вторая часть приглушена. Основной способ выделения. */
 .text-dim { color: var(--text-dim); }
 .on-dark .text-dim { color: rgba(255, 255, 255, .5); }
-/* v1.24: в заголовке вторая часть — не плоский серый, а серый градиент от тёмного к светлому (приём clickup.com):
-   стык с тёмной частью мягкий, к концу фразы заголовок «тает». clone — у каждой строки переноса свой градиент. */
-:is(h1, h2, h3, .t-display, .t-h1, .t-h2, .cta-band__title) .text-dim {
-  background-image: var(--grad-dim-text);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-:is(.on-dark, .vivid, .section--dark, .section--ink, .card--dark) :is(h1, h2, h3, .t-display, .t-h1, .t-h2, .cta-band__title) .text-dim {
-  background-image: var(--grad-dim-text-on-dark); }
 .cta-note { font-size: var(--fs-xs); line-height: var(--lh-xs); color: var(--ink-400); }
 
 .text-grad, .text-grad-ai, .text-grad-cool, .text-grad-link {
