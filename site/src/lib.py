@@ -357,26 +357,12 @@ def footer():
 
 
 # ---------------------------------------------------------------- страница
-_HEAD_RE = re.compile(r'(<(h[1-3])\b[^>]*>)(.*?)(</\2>)', re.S)
-
-
-def fade_headings(html):
-    """ДС v1.24: заголовок с .text-dim и без цветного слова — содержимое в .t-fade (серый градиент по строкам)."""
-    def wrap(m):
-        inner = m.group(3)
-        if 'text-dim' not in inner or re.search(r'text-grad|dname|t-fade', inner):
-            return m.group(0)
-        return f'{m.group(1)}<span class="t-fade">{inner}</span>{m.group(4)}'
-    return _HEAD_RE.sub(wrap, html)
-
-
 def page(filename, title, description, main, current='', ds='../design-system/'):
     body = f'''{header(current)}
 <main id="main">
 {main}
 </main>
 {footer()}'''
-    body = fade_headings(body)
     sprite, missing = sprite_for(body)
     if missing:
         raise SystemExit(f'{filename}: нет иконок в спрайте: {missing}')
