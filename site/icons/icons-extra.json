@@ -38,5 +38,12 @@
     "pen": "pen",
     "wifi": "wi-fi-router",
     "mailbox": "mailbox"
-  }
+  },
+  "bold": {
+    "calendar": "calendar",
+    "academic": "square-academic-cap",
+    "clapper": "clapperboard-play",
+    "code": "code-square"
+  },
+  "note_bold": "bold: i-<имя>-b — Solar Bold (белые залитые иконки на градиентных плашках направлений)"
 }

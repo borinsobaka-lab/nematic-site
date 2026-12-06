@@ -23,6 +23,8 @@ def main(src):
     for ours, solar in spec['icons'].items():
         out.append('<symbol id="i-%s" viewBox="0 0 %d %d">%s</symbol>' % (ours, size, size, short(icons[solar + '-outline']['body'])))
         out.append('<symbol id="i-%s-a" viewBox="0 0 %d %d">%s</symbol>' % (ours, size, size, short(icons[solar + '-bold-duotone']['body'])))
+    for ours, solar in spec.get('bold', {}).items():
+        out.append('<symbol id="i-%s-b" viewBox="0 0 %d %d">%s</symbol>' % (ours, size, size, short(icons[solar + '-bold']['body'])))
     (HERE / 'extra-sprite.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg">\n<!-- Solar Icon Set by 480 Design, CC BY 4.0 -->\n' + '\n'.join(out) + '\n</svg>\n')
     print('символов:', len(out))
 

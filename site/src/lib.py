@@ -40,9 +40,10 @@ def sprite_for(html):
 
 
 # ---------------------------------------------------------------- помощники
-def icon(name, cls='', bold=False):
-    """Иконка Solar: Outline по умолчанию, bold=True — Bold Duotone (иконки продуктов и направлений)."""
-    return f'<svg class="icon{(" " + cls) if cls else ""}" aria-hidden="true"><use href="#i-{name}{"-a" if bold else ""}"/></svg>'
+def icon(name, cls='', bold=False, solid=False):
+    """Иконка Solar: Outline по умолчанию, bold=True — Bold Duotone (продукты), solid=True — Bold (направления)."""
+    suf = '-b' if solid else ('-a' if bold else '')
+    return f'<svg class="icon{(" " + cls) if cls else ""}" aria-hidden="true"><use href="#i-{name}{suf}"/></svg>'
 
 
 def icon_pair(name, cls=''):
@@ -53,7 +54,7 @@ def icon_pair(name, cls=''):
 def tile(name, tone=None, dir_=None, cls='', bold=False):
     """Иконка на плашке: цвет продукта (tone) или градиент направления (dir_)."""
     mod = f' tile--{dir_}' if dir_ else (f' tone tone--{tone}' if tone else '')
-    return f'<span class="icon-tile{mod}{(" " + cls) if cls else ""}">{icon(name, bold=bold)}</span>'
+    return f'<span class="icon-tile{mod}{(" " + cls) if cls else ""}">{icon(name, bold=bold and not dir_, solid=bool(dir_))}</span>'
 
 
 def dname(d, short=None):
