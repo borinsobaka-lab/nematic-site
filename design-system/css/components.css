@@ -1582,7 +1582,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
    и сцена с окном мини-интерфейса; остальные — заголовок и строка текста, внизу бледная сцена.
    Наведение или фокус открывает карточку, по умолчанию открыта первая ([data-fold] в components.js).
    Цвет сцены — --c1/--c2/--c3, как у .stage. Уже 900 px карточки встают столбиком и открыты все. */
-.fold { --fold-bg: var(--white); --fold-gap: 14px; --fold-r: 28px; --fold-grow: 1.9; --fold-n: 4; --fold-h: 640px; --fold-media-h: 230px;
+.fold { --fold-bg: var(--white); --fold-gap: 14px; --fold-r: 28px; --fold-grow: 1.9; --fold-n: 4; --fold-h: 600px; --fold-media-h: 230px;
   --fold-dur: .6s; --fold-ease: cubic-bezier(.65, 0, .35, 1);
   --c1: #8fd3e6; --c2: #2c3ec8; --c3: #9b3fd0; --rods: rgba(255, 255, 255, .55);
   /* Ширина свёрнутой карточки: по ней верстается шапка, чтобы текст не перестраивался при раскрытии */
@@ -1602,7 +1602,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @supports (corner-shape: squircle) { .fold__inner { --fold-r: 44px; corner-shape: squircle; } }
 .fold__card[aria-expanded="true"] .fold__inner { box-shadow: 0 30px 60px -36px rgba(14, 15, 21, .28); }
 .fold__card:focus-visible .fold__inner { box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--brand); }
-.fold__head { width: var(--fold-col); flex: none; padding: 36px 32px 0; }
+/* Шапка в двух ширинах: узкая копия --peek (по свёрнутой карточке) и полная (по открытой).
+   При раскрытии они сменяют друг друга растворением — текст становится шире, не перетекая на глазах. */
+.fold__head { width: calc(var(--fold-col) * var(--fold-grow)); flex: none; padding: 36px 32px 0;
+  opacity: 0; transition: opacity .25s var(--fold-ease); }
+.fold__head--peek { position: absolute; top: 0; left: 0; width: var(--fold-col); opacity: 1; transition: opacity .4s .15s var(--fold-ease); }
+.fold__card[aria-expanded="true"] .fold__head:not(.fold__head--peek) { opacity: 1; transition: opacity .45s .15s var(--fold-ease); }
+.fold__card[aria-expanded="true"] .fold__head--peek { opacity: 0; transition: opacity .2s var(--fold-ease); }
 .fold__title { margin: 0; font-size: var(--fs-h4); line-height: var(--lh-h4); font-weight: var(--fw-semibold); letter-spacing: -.3px; color: var(--ink-900); text-wrap: balance; }
 .fold__lead { margin: 12px 0 0; color: var(--ink-500); font-size: var(--fs-body); line-height: var(--lh-body); }
 /* Шаги — видны только в открытой карточке; ширина фиксирована, чтобы текст не перетекал во время раскрытия */
@@ -1630,7 +1636,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .fold__who small { display: block; color: var(--ink-400); font-size: var(--fs-xs); line-height: 16px; }
 .fold__msg { margin: 14px 0 0; color: var(--ink-900); font-size: var(--fs-sm); line-height: 20px; }
 /* Узкий ряд: свёрнутые карточки уже, заголовки длиннее по строкам — ряд выше */
-@media (min-width: 901px) and (max-width: 1199px) { .fold { --fold-h: 760px; } }
+@media (min-width: 901px) and (max-width: 1199px) { .fold { --fold-h: 680px; } }
 /* Столбиком: открыты все, перемычка — вертикальная */
 @media (max-width: 900px) {
   .fold { flex-direction: column; height: auto; }
@@ -1638,7 +1644,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .fold__card + .fold__card::before { right: auto; left: 48px; top: auto; bottom: 100%; width: 96px; height: var(--fold-gap);
     background: radial-gradient(circle at 0 50%, transparent calc(var(--fold-gap) / 2 - .5px), var(--fold-bg) calc(var(--fold-gap) / 2)) left / 50% 100% no-repeat,
                 radial-gradient(circle at 100% 50%, transparent calc(var(--fold-gap) / 2 - .5px), var(--fold-bg) calc(var(--fold-gap) / 2)) right / 50% 100% no-repeat; }
-  .fold__head { width: auto; padding: 28px 24px 0; }
+  .fold__head { width: auto; padding: 28px 24px 0; opacity: 1; transition: none; }
+  .fold__head--peek { display: none; }
   .fold__steps { margin: 20px 24px 0; width: auto; max-width: none; }
   .fold__steps, .fold__media .stage__window { opacity: 1; visibility: visible; transform: none; transition: none; }
   .fold__media { position: relative; height: auto; margin-top: 24px; padding: 48px 20px 20px; }
@@ -1646,4 +1653,4 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .fold__media .stage__rods { opacity: 1; }
   .fold__media .stage__window { width: 100%; }
 }
-@media (prefers-reduced-motion: reduce) { .fold__card, .fold__steps, .fold__media .stage__window, .fold__media .stage__bg { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .fold__card, .fold__head, .fold__steps, .fold__media .stage__window, .fold__media .stage__bg { transition: none; } }

@@ -487,6 +487,7 @@ def _tasks(dir_):
         st = ''.join(f'<li><span class="fold__step-ico">{icon(si)}</span>{stx}</li>' for si, stx in steps)
         cards.append(
             f'<article class="fold__card" aria-expanded="{"true" if k == 0 else "false"}"><div class="fold__inner">'
+            f'<div class="fold__head fold__head--peek" aria-hidden="true"><p class="fold__title">{t}</p><p class="fold__lead">{lead}</p></div>'
             f'<div class="fold__head"><h3 class="fold__title">{t}</h3><p class="fold__lead">{lead}</p></div>'
             f'<ul class="fold__steps">{st}</ul>'
             f'<div class="fold__media" aria-hidden="true"><div class="stage__bg"><i></i><i></i><i></i></div><div class="stage__rods"></div>'
