@@ -315,7 +315,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 480px) { .announce__cta { display: none; } }
 
 /* ---------- 7. ГЕРОЙ ---------- */
-.hero { position: relative; background: var(--grad-hero-bg); padding: 120px 0 0; overflow: hidden; }
+.hero { position: relative; background: var(--grad-hero-bg); padding: 64px 0 0; overflow: hidden; }  /* v1.23: было 120 px — первый экран начинался слишком низко */
 .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; min-height: 400px; }
 .hero__copy { display: grid; gap: 20px; justify-items: start; }
 .hero__eyebrow { margin-bottom: 4px; }
@@ -333,7 +333,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero--page { padding: 96px 0 80px; }  /* герой внутренних страниц */
 .hero--image { color: var(--white); background: var(--ink-900); min-height: 440px; display: grid; align-items: center; text-align: center; }
 @media (max-width: 1023px) {
-  .hero { padding-top: 56px; }
+  .hero { padding-top: 40px; }
   .hero__grid { grid-template-columns: minmax(0, 1fr); }
   .hero-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 40px; }
 }
