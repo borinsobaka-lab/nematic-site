@@ -82,7 +82,7 @@ def phone_cover(src, dir_, alt, chips=(), cls=''):
     """Скриншот приложения в рамке телефона под углом на градиенте направления."""
     ch = ''.join(f'<span class="phone-chip phone-chip--{i + 1}">{icon(ic, bold=True)}{t}</span>' for i, (ic, t) in enumerate(chips))
     return (f'<figure class="phone-cover cover--{dir_}{(" " + cls) if cls else ""}">'
-            f'<span class="phone-cover__glow" aria-hidden="true"><i></i><i></i></span>'
+            f'<span class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></span><span class="stage__rods" aria-hidden="true"></span>'
             f'<span class="phone"><img src="{src}" alt="{alt}" loading="lazy"></span>{ch}</figure>')
 
 
