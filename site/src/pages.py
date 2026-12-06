@@ -497,6 +497,30 @@ def _tasks(dir_):
     return f'<div class="fold tasks-fold cover--{dir_} reveal" data-fold>{"".join(cards)}</div>'
 
 
+def _hub():
+    """Устройство направления «Мероприятия»: каналы → приложение → модули → основа, связанные «проводами» с бегущим сигналом."""
+    chans = ''.join(f'<span class="chain__item">{icon(ic)}{t}</span>' for ic, t in
+                    [('smartphone', 'Приложение'), ('tg', 'Telegram и MAX'), ('monitor', 'Большой экран')])
+    core = ''.join(f'<span class="hub__feat">{icon(ic, bold=True)}{t}</span>' for ic, t in
+                   [('calendar', 'Программа'), ('handshake', 'Нетворкинг'), ('cup', 'Баллы и призы')])
+    core += f'<span class="hub__feat hub__feat--ai">{icon("sparkle", bold=True)}<span><span class="ai-shimmer">ИИ</span>-помощник</span></span>'
+    mods = ''.join(f'<a class="hub__mod" href="{p["href"]}">{tile(p["icon"], p["tone"], bold=True)}<span>{n}</span></a>'
+                   for p, n in [(product(i), n) for i, n in [('registration', 'Регистрация'), ('interactive', 'Интерактивы'), ('streams', 'Трансляции'),
+                                                             ('map', 'Карта'), ('chatbot', 'Чатбот'), ('quest', 'Квесты')]])
+    base = ''.join(f'<span class="hub__base-item">{icon(ic)}{t}</span>' for ic, t in
+                   [('shield', 'Данные в РФ'), ('wifi', 'Без интернета'), ('pen', 'Ваш бренд')])
+    return f'''<div class="hub cover--events reveal" aria-label="Как устроено: каналы, приложение, модули, основа">
+    <div class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hub__tier"><span class="hub__label">Каналы</span><div class="chain chain--sm hub__chans">{chans}</div></div>
+    <span class="hub__wire" aria-hidden="true"></span>
+    <div class="hub__core"><div class="hub__core-head"><span class="hub__avatar">{icon("smartphone", bold=True)}</span><span><b>Приложение мероприятия</b><small>Центр: всё для участника в одном месте</small></span></div>
+      <div class="hub__feats">{core}</div></div>
+    <span class="hub__wire" aria-hidden="true"></span>
+    <div class="hub__tier"><span class="hub__label">Модули — отдельно или разделом приложения</span><div class="hub__mods">{mods}</div></div>
+    <div class="hub__base"><span class="hub__label">Основа</span><div class="hub__base-row">{base}</div></div>
+  </div>'''
+
+
 def events():
     d = direction('events')
     hero = _dir_hero(d, 'Цифровые инструменты <span class="text-dim">для ваших событий</span>',
@@ -511,12 +535,8 @@ def events():
   <div class="stack gap-6"><h2 class="t-display">В центре — <span class="text-dim">приложение мероприятия</span></h2>
     <p class="t-lead">{app["lead"]}</p>{checklist(app["points"])}
     <div class="row gap-3">{btn("О приложении", app["href"], "primary", "", True)}</div></div>
-  <div class="arch">
-    <div class="arch__layer"><span class="arch__name">{icon("chat")}Каналы</span><span class="arch__mods"><span class="arch__mod">Приложение</span><span class="arch__mod">Telegram и MAX</span><span class="arch__mod">Большой экран</span></span></div>
-    <div class="arch__layer arch__layer--core"><span class="arch__name">{icon("smartphone")}Приложение</span><span class="arch__mods"><span class="arch__mod arch__mod--accent">Программа</span><span class="arch__mod arch__mod--accent">Нетворкинг</span><span class="arch__mod arch__mod--accent">Баллы и призы</span><span class="arch__mod arch__mod--accent">ИИ-помощник</span></span></div>
-    <div class="arch__layer"><span class="arch__name">{icon("layers")}Модули</span><span class="arch__mods"><span class="arch__mod">Регистрация</span><span class="arch__mod">Интерактивы</span><span class="arch__mod">Трансляции</span><span class="arch__mod">Карта</span><span class="arch__mod">Чатбот</span><span class="arch__mod">Квесты</span></span></div>
-    <div class="arch__layer"><span class="arch__name">{icon("server")}Основа</span><span class="arch__mods"><span class="arch__mod">Данные в РФ</span><span class="arch__mod">Без интернета</span><span class="arch__mod">Ваш бренд</span></span></div>
-  </div>
+  {_hub()}
+</div>
 </div>''', 'section--soft', 'core')
     items = ''.join(
         f'<a class="catalog-item" href="{p["href"]}">{tile(p["icon"], p["tone"], cls="catalog-item__ico", bold=True)}<span class="catalog-item__title"><span class="catalog-item__name">{p["name"]}</span>'
