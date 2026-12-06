@@ -340,15 +340,16 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 
 /* Блок «Данные в России»: четыре факта, которые можно предъявить, и меры защиты под кнопкой (по блоку «Безопасность» сайта EVENTBASE) */
 .sec-facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); }
-.sec-fact { display: flex; flex-direction: column; gap: var(--sp-12); min-height: 400px; padding: var(--sp-10); overflow: hidden; isolation: isolate; }
-.sec-fact__body { display: grid; gap: var(--sp-3); margin-top: auto; }
-.sec-fact__value { font-size: 80px; line-height: 1; font-weight: var(--fw-bold); letter-spacing: -.03em; margin-bottom: var(--sp-4); }
+.sec-fact { display: flex; flex-direction: column; gap: var(--sp-8); padding: var(--sp-8); overflow: hidden; isolation: isolate; }
+.sec-fact__body { display: grid; gap: var(--sp-2); margin-top: auto; }
+/* Цифра — того же размера, что метрики «Нам доверяют» (--fs-stat), а не крупнее всего на сайте */
+.sec-fact__value { font-size: var(--fs-stat); line-height: var(--lh-stat); font-weight: var(--fw-bold); letter-spacing: -1px; margin-bottom: var(--sp-2); }
 .sec-fact--dark .sec-fact__value { background: linear-gradient(180deg, var(--white) 30%, var(--ink-300) 120%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.sec-fact__title { font-size: var(--fs-h4); line-height: var(--lh-h4); font-weight: var(--fw-semibold); }
-.sec-fact__text { margin: 0; max-width: 46ch; color: rgba(255, 255, 255, .8); }
+.sec-fact__title { font-size: var(--fs-body); line-height: var(--lh-body, 24px); font-weight: var(--fw-semibold); }
+.sec-fact__text { margin: 0; max-width: 52ch; font-size: var(--fs-sm); line-height: var(--lh-sm); color: rgba(255, 255, 255, .8); }
 /* Бирюзовые: полоса «молекул» дизайн-системы по верхней трети; чёрные — бирюзовый отсвет из угла */
 .sec-fact--teal { --rods: rgba(255, 255, 255, .14); }
-.sec-fact--teal .stage__rods { top: 18%; height: 108px; }
+.sec-fact--teal .stage__rods { top: 22%; height: 72px; }
 .sec-fact--dark.glow-corner { --gc: 24, 160, 144; }
 /* Цепочки на цветном: полупрозрачные звенья, белые значки */
 .sec-chain { --chain-bg: rgba(255, 255, 255, .18); align-self: flex-start; }
@@ -357,7 +358,7 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 /* 24/7: живая метка и полоса последних проверок, крайняя справа пульсирует */
 .sec-pulse { display: grid; gap: var(--sp-4); }
 .sec-live { justify-self: start; background: rgba(60, 199, 154, .16); color: var(--teal-400); }
-.sec-bars { display: flex; gap: 3px; height: 36px; }
+.sec-bars { display: flex; gap: 3px; height: 28px; }
 .sec-bars i { flex: 1; border-radius: 2px; background: var(--teal-400); opacity: .85; }
 .sec-bars i:nth-child(3n) { height: 88%; align-self: flex-end; }
 .sec-bars i:nth-child(5n + 1) { height: 76%; align-self: flex-end; }
@@ -380,4 +381,4 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .sec-group .icon-tile { background: var(--ink-75); color: var(--ink-900); }
 .sec-tech { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 .sec-tech .tag { background: var(--white); border: 1px solid var(--ink-75); color: var(--ink-700); }
-@media (max-width: 767px) { .sec-facts { grid-template-columns: minmax(0, 1fr); } .sec-fact { min-height: 0; padding: var(--sp-8) var(--sp-6); gap: var(--sp-10); } .sec-fact__value { font-size: 52px; } .sec-chain .chain__item .icon { display: none; } .sec-chain .chain__item--icon .icon { display: block; } }
+@media (max-width: 767px) { .sec-facts { grid-template-columns: minmax(0, 1fr); } .sec-fact { padding: var(--sp-6); gap: var(--sp-6); } .sec-chain .chain__item .icon { display: none; } .sec-chain .chain__item--icon .icon { display: block; } }
