@@ -515,3 +515,5 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 @media (min-width: 1024px) and (min-height: 640px) { .hero--dir:has(+ .anchor-bar) { min-height: calc(100svh - var(--header-h) - var(--announce-h) - 53px); } }
 /* Две основные кнопки шапки — «Демо» и «Обсудить задачу» — крупнее прочих */
 .header__actions .btn { --btn-h: 40px; --btn-px: 18px; }
+/* Итог калькулятора липнет ниже меню второго уровня (.anchor-bar, 53 px), а не прячется под ним */
+.price-calc .calc__sum { top: calc(var(--header-h) + 53px + 24px); }
