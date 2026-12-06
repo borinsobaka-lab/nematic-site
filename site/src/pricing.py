@@ -94,7 +94,7 @@ def calculator():
         <div class="qty" data-calc-events data-step="1" data-max="30" data-min="1"><button type="button" class="btn-icon btn-icon--sm" data-d="-1" aria-label="Меньше">−</button><output>1</output><button type="button" class="btn-icon btn-icon--sm" data-d="1" aria-label="Больше">+</button></div></div>
     </div>
     <div class="calc-step"><div class="t-label">Шаг 2 · Приложение мероприятия</div>
-      {_seg("app", [("none", "Без приложения"), ("basic", "«Базовое» · 119 000 ₽"), ("full", "«Полное» · 199 000 ₽")], "full")}
+      {_seg("app", [("none", "Без приложения"), ("basic", "«Базовое» · 119 000 ₽"), ("full", "«Полное» · 199 000 ₽")], "basic")}
     </div>
     <div class="calc-step"><div class="t-label">Шаг 3 · Мини-сервисы</div>
       <p class="calc-hint">Отдельно — {rub(SOLO)}, разделом приложения — {rub(IN_APP)}</p>
@@ -102,10 +102,10 @@ def calculator():
     </div>
     <div class="calc-step"><div class="t-label">Шаг 4 · Услуги и поддержка</div>{ai}{extras}</div>
   </div>
-  <a class="calc-bar" href="#calc-sum"><span data-calc-title2>Итого</span><b data-calc-total2>199&nbsp;000&nbsp;₽</b></a>
+  <a class="calc-bar" href="#calc-sum"><span data-calc-title2>Итого</span><b data-calc-total2>119&nbsp;000&nbsp;₽</b></a>
   <aside class="calc__sum" id="calc-sum" aria-live="polite">
     <div class="t-label" style="color:rgba(255,255,255,.6)" data-calc-title>Итого за 1 мероприятие</div>
-    <div class="calc__total" data-calc-total>199&nbsp;000&nbsp;₽</div>
+    <div class="calc__total" data-calc-total>119&nbsp;000&nbsp;₽</div>
     <div class="calc__rows" data-calc-rows></div>
     <p class="calc__note">Включая налоги. Расчёт предварительный — точную сумму закрепим в договоре.</p>
     <a class="btn btn--light btn--md btn--block" href="#request">Получить предложение</a>
