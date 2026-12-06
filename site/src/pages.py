@@ -379,7 +379,7 @@ def events():
   </div>
 </div>''', 'section--soft', 'core')
     items = ''.join(
-        f'<a class="catalog-item" href="{p["href"]}"><span class="catalog-item__title"><span class="catalog-item__name">{p["name"]}</span>'
+        f'<a class="catalog-item" href="{p["href"]}">{tile(p["icon"], p["tone"], cls="catalog-item__ico", bold=True)}<span class="catalog-item__title"><span class="catalog-item__name">{p["name"]}</span>'
         f'{icon("arrow-right", "catalog-item__arrow")}</span><span class="catalog-item__desc">{p["desc"]}</span></a>' for p in PRODUCTS[1:])
     modules = section(head('Модули — <span class="text-dim">отдельно или разделом приложения</span>',
                            'Каждый модуль продаётся сам по себе и подключается в приложение мероприятия как раздел.')

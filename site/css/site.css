@@ -333,3 +333,7 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
    рамка же лежала поверх того же фона дважды и выходила светлее. */
 .on-dark .cells, .section--inset:not(.section--soft) .cells { --cells-line: color-mix(in srgb, var(--white) 16%, var(--bg-dark));
   background: var(--cells-line); border-color: var(--cells-line); }
+
+/* Каталог модулей: у каждого пункта — цветная плитка продукта над названием, как в меню, чтобы пункты считывались с первого взгляда */
+.catalog-item__ico { width: 44px; height: 44px; margin-bottom: var(--sp-2); }
+.catalog-item__ico .icon { width: 24px; height: 24px; }
