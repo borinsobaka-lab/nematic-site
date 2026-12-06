@@ -527,3 +527,5 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .launch .stage { --c1: color-mix(in oklab, var(--d1) 45%, var(--white)); --c2: var(--d1); --c3: var(--d2);
   --stage-base: linear-gradient(180deg, color-mix(in oklab, var(--d1) 10%, var(--white)) 0%, color-mix(in oklab, var(--d2) 45%, var(--white)) 100%); }
 .phone-cover--hero.cover--studio:has(.float-card) .laptop { width: 78%; left: 46%; top: 43%; }
+/* Главная, блок «Опыт и возможности»: карточка-призыв рядом с премией (была пунктирная заглушка кейсов) */
+.proof-cta { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: var(--sp-8); border: 1px solid var(--ink-150); border-radius: var(--r-xl); background: var(--white); box-shadow: none; }

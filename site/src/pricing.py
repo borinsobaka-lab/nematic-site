@@ -17,7 +17,7 @@ SERVICES = [
     ('checkin', 'checkin', 'Регистрация на площадке', 'Сканер билетов и отметка входа на устройствах сотрудников'),
     ('interactive', 'interactive', 'Интерактивы', 'Голосования, квизы, облако слов и ещё 9 видов: телефон участника и экран зала'),
     ('map', 'map', 'Карта площадки', 'Карта площадки по ссылке или QR, с приложением — его раздел'),
-    ('chatbot', 'chatbot', 'Чатбот', 'Сценарный бот в Telegram и MAX, с приложением — ещё и переписка внутри него'),
+    ('chatbot', 'chatbot', 'Чат-бот', 'Сценарный бот в Telegram и MAX, с приложением — ещё и переписка внутри него'),
     ('quest', 'quest', 'Квест на смартфонах', 'Квест на телефонах участников: точки, задания, рейтинг'),
 ]
 
@@ -80,7 +80,7 @@ def calculator():
   {_seg("svc-" + k, [("none", "Нет"), ("solo", "Отдельно"), ("app", "В приложении")], "none")}</div>''' for k, pid, n, d in SERVICES)
     ipad = f'''<div class="calc-line"><div class="calc-line__text"><span class="calc-line__name">{tile("gamepad", "amber", cls="calc-line__ico", bold=True)}Командный квест на iPad</span><span class="calc-line__note">ПО и базовый сценарий, от {rub(IPAD)}. Аренда планшетов и выезд — отдельной сметой</span></div>
   <label class="switch"><input type="checkbox" data-calc-check="ipad"><span class="switch__track"></span></label></div>'''
-    ai = f'''<div class="calc-line"><div class="calc-line__text"><span class="calc-line__name"><span><span class="text-grad-ai">ИИ</span>-функции</span></span><span class="calc-line__price">{rub(AI_PER_PERSON)} за участника</span><span class="calc-line__note">Помощник участника, рекомендации, помощник по площадке, ответы ИИ в чатботе</span></div>
+    ai = f'''<div class="calc-line"><div class="calc-line__text"><span class="calc-line__name"><span><span class="text-grad-ai">ИИ</span>-функции</span></span><span class="calc-line__price">{rub(AI_PER_PERSON)} за участника</span><span class="calc-line__note">Помощник участника, рекомендации, помощник по площадке, ответы ИИ в чат-боте</span></div>
   <label class="switch"><input type="checkbox" data-calc-check="ai"><span class="switch__track"></span></label></div>'''
     extras = ''.join(_qty(*e) for e in EXTRAS)
     disc = ', '.join(f'от {n} — {p} %' for n, p in reversed(DISCOUNTS))
@@ -88,7 +88,7 @@ def calculator():
   <div class="card card--bordered calc__steps">
     <div class="calc-step"><div class="t-label">Шаг 1 · Мероприятие</div>
       <div class="calc-line calc-line--range"><div class="calc-line__text"><span class="calc-line__name"><span>Участников: до <output class="calc-out" data-range-out="calc-people">500</output></span></span>
-        <span class="calc-line__note">В цену приложения входит 500 участников, каждые следующие 500 — +{rub(PEOPLE_FEE)}. Мини-сервисы отдельно за участников не доплачивают</span></div>
+        <span class="calc-line__note">В стоимость приложения входят первые 500 участников. Доплата за каждые следующие 500 участников составляет {rub(PEOPLE_FEE)}. При отдельном подключении мини-сервиса доплаты за число участников нет.</span></div>
         <input class="range" type="range" id="calc-people" min="500" max="5000" step="500" value="500" data-calc-people aria-label="Участников"></div>
       <div class="calc-line"><div class="calc-line__text"><span class="calc-line__name">Мероприятий в пакете</span><span class="calc-line__note">Скидка на продукты за пакет: {disc}</span><span class="calc-disc" data-calc-disc></span></div>
         <div class="qty" data-calc-events data-step="1" data-max="30" data-min="1"><button type="button" class="btn-icon btn-icon--sm" data-d="-1" aria-label="Меньше">−</button><output>1</output><button type="button" class="btn-icon btn-icon--sm" data-d="1" aria-label="Больше">+</button></div></div>
@@ -139,4 +139,4 @@ def calc_section(cls='section--soft'):
             'и поддержка в будни 10–19 мск — в цене. Внесение контента и сценарии — по запросу</span></div>')
     return section(head('Калькулятор <span class="text-dim">стоимости</span>',
                         'Приложение «Базовое» — 119&nbsp;000&nbsp;₽, «Полное» — 199&nbsp;000&nbsp;₽, мини-сервис — 49&nbsp;000&nbsp;₽ или 9&nbsp;900&nbsp;₽ разделом приложения. '
-                        'Соберите свой набор — итог пересчитается сразу.') + calculator() + note, cls, 'calc')
+                        'Укажите число участников и выберите нужные мини-сервисы. Калькулятор покажет предварительную стоимость.') + calculator() + note, cls, 'calc')

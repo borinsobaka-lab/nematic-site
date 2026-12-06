@@ -209,7 +209,7 @@ def crumbs(items):
 TOPICS = ['Демо продуктов', 'Мероприятие', 'Обучение сотрудников', 'Видео, сценарий или квест', 'Своя система', 'Для агентства', 'Другое']
 
 
-def lead_form(topic=None, note='Ответим в течение рабочего дня'):
+def lead_form(topic=None, note='Ответим в течение рабочего дня', hint='Формат, сроки, число участников или сотрудников'):
     opts = ''.join(f'<div class="select__opt" role="option" data-value="{t}"'
                    f'{" aria-selected=\"true\"" if t == topic else ""}>{t}</div>' for t in TOPICS)
     val = topic or ''
@@ -225,22 +225,22 @@ def lead_form(topic=None, note='Ответим в течение рабочег�
       <div class="select" data-select><input type="hidden" name="topic" value="{val}"><button type="button" class="select__btn" data-empty="{empty}" data-placeholder="Выберите" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="l-topic"><span class="select__value">{shown}</span>{icon("chevron-down")}</button>
         <div class="select__list" role="listbox">{opts}</div></div>
       <span class="field__error"></span></div>
-    <div class="field span-2"><label class="field__label" for="f-msg">Расскажите о задаче</label><textarea class="textarea" id="f-msg" name="message" data-maxlength="1000" placeholder="Формат, сроки, число участников или сотрудников"></textarea><div class="field__foot"><span class="field__error"></span><span class="field__count" data-count-for="f-msg"></span></div></div>
-    <div class="field span-2" data-required data-msg-required="Без согласия мы не сможем ответить на заявку"><label class="check"><input type="checkbox" name="consent"><span class="check__box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Согласен на обработку персональных данных</label><span class="field__error"></span></div>
+    <div class="field span-2"><label class="field__label" for="f-msg">Расскажите о задаче</label><textarea class="textarea" id="f-msg" name="message" data-maxlength="1000" placeholder="{hint}"></textarea><div class="field__foot"><span class="field__error"></span><span class="field__count" data-count-for="f-msg"></span></div></div>
+    <div class="field span-2" data-required data-msg-required="Без согласия мы не сможем ответить на заявку"><label class="check"><input type="checkbox" name="consent"><span class="check__box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Даю согласие на обработку персональных данных</label><span class="field__error"></span></div>
   </div>
   <button class="btn btn--primary btn--block" type="submit">Отправить заявку</button>
-  <p class="t-xs t-muted">{note}. Нажимая «Отправить заявку», вы принимаете <a class="link" href="#">политику конфиденциальности</a>.</p>
+  <p class="t-xs t-muted">{note}. Для отправки заявки нужно согласие на обработку данных. Ознакомьтесь с <a class="link" href="#">политикой конфиденциальности</a>.</p>
 </form>'''
 
 
-def lead_section(title_html, points, topic=None, cls='section--soft', id_='request'):
+def lead_section(title_html, points, topic=None, cls='section--soft', id_='request', hint='Формат, сроки, число участников или сотрудников'):
     inner = f'''<div class="grid grid-2 lead-grid">
   <div class="stack gap-6">
     <h2 class="t-h1">{title_html}</h2>
     {checklist(points, "t-lead")}
-    <div class="mt-6"><div class="t-h5">Уже работаете с нами?</div><p class="t-sm t-secondary mt-2">Пишите своему менеджеру или в поддержку — контакты в договоре и в админке.</p></div>
+    <div class="mt-6"><div class="t-h5">Уже работаете с нами?</div><p class="t-sm t-secondary mt-2">Свяжитесь со своим менеджером или напишите в поддержку. Контакты указаны в договоре и в панели управления.</p></div>
   </div>
-  {lead_form(topic)}
+  {lead_form(topic, hint=hint)}
 </div>'''
     return section(inner, cls, id_)
 
