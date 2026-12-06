@@ -29,7 +29,7 @@ code, kbd, pre, samp { font-family: inherit; font-size: inherit; font-variant-nu
 h1, h2, h3, h4, h5, h6, p { margin: 0; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 :focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--r-sm); }
-::selection { background: rgba(52, 56, 208, .18); }
+::selection { background: rgba(44, 62, 200, .18); }
 /* v1.5 Иконки — Solar: залитые контуры (fill), цвет — currentColor. Начертание по состоянию — раздел 21. */
 .icon { width: 20px; height: 20px; flex: none; fill: currentColor; stroke: none; }
 .icon--sm { width: 16px; height: 16px; }
@@ -210,7 +210,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .assure .icon { width: 16px; height: 16px; color: var(--value); }
 .badge-new {
   position: absolute; top: 0; right: 0; padding: 3px 10px; border-radius: 0 var(--r-xl) 0 var(--r-xl);
-  background: linear-gradient(90deg, #45dba8, #18a090); color: var(--white); font-size: 12px; font-weight: var(--fw-bold); font-style: italic; letter-spacing: .04em;
+  background: linear-gradient(90deg, var(--violet-500), var(--berry-500)); color: var(--white); font-size: 12px; font-weight: var(--fw-bold); font-style: italic; letter-spacing: .04em;
 }
 .chip {
   display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px; border-radius: var(--r-pill);
@@ -845,8 +845,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* Карточка выгоды с цветной шапкой: значение в шапке, список ниже */
 .benefit { display: flex; flex-direction: column; border-radius: var(--r-xl); overflow: hidden; background: var(--white); border: 1px solid var(--ink-75); }
 .benefit__head { display: grid; gap: 4px; padding: 20px 22px 22px; color: var(--white); background: linear-gradient(135deg, var(--blue-700), var(--blue-500)); }
-.benefit:nth-child(4n+2) .benefit__head { background: linear-gradient(135deg, var(--blue-600), var(--azure-400)); }
-.benefit:nth-child(4n+3) .benefit__head { background: linear-gradient(135deg, var(--blue-700), #1d6f9e); }
+.benefit:nth-child(4n+2) .benefit__head { background: linear-gradient(135deg, var(--violet-500), var(--berry-500)); }
+.benefit:nth-child(4n+3) .benefit__head { background: linear-gradient(135deg, var(--berry-500), var(--scarlet-400)); }
 .benefit:nth-child(4n+4) .benefit__head { background: linear-gradient(135deg, #0f7468, var(--teal-500)); }
 .benefit__over { font-size: var(--fs-sm); color: rgba(255, 255, 255, .8); }
 .benefit__value { font-size: 30px; line-height: 36px; font-weight: var(--fw-bold); letter-spacing: -.6px; }
@@ -1263,9 +1263,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .stage--wide { --stage-ratio: 62%; }
 .stage--sm { --stage-r: 20px; padding: clamp(16px, 7%, 32px); }
 .stage--mint { --c1: #8fd3e6; --c2: #0b72b5; --c3: #ffffff; --stage-base: linear-gradient(180deg, #f1faf6 0%, #c8eedf 50%, #3cc79a 100%); }
-.stage--dusk { --c1: #3438d0; --c2: #0b72b5; --c3: #18a090; --stage-base: linear-gradient(180deg, #13306e 0%, #0d1640 100%); --rods: rgba(143, 211, 230, .28); }
-.stage--sand { --c1: #ffb38a; --c2: #a8dcef; --c3: #ffffff; --stage-base: linear-gradient(180deg, #fdf6ef 0%, #fbe3cf 55%, #f4ab8c 100%); --rods: rgba(255, 255, 255, .6); }
+.stage--dusk { --c1: #2c3ec8; --c2: #9b3fd0; --c3: #e63c6e; --stage-base: linear-gradient(180deg, #13306e 0%, #0d1640 100%); --rods: rgba(143, 211, 230, .28); }
+.stage--sand { --c1: #ffb020; --c2: #ffa3b8; --c3: #ffffff; --stage-base: linear-gradient(180deg, #fdf6ef 0%, #fbe3cf 55%, #f4ab8c 100%); --rods: rgba(255, 255, 255, .6); }
 
+.stage--berry { --c1: #ffb020; --c2: #9b3fd0; --c3: #ff5a4a; --stage-base: linear-gradient(180deg, #fff1f4 0%, #ffd3e2 45%, #e63c6e 100%); --rods: rgba(255, 255, 255, .6); }
 .stage__bg { position: absolute; inset: -12%; z-index: -2; pointer-events: none; }
 .stage__bg i { position: absolute; width: 62%; aspect-ratio: 1; border-radius: 50%; corner-shape: round; filter: blur(44px); opacity: .8; animation: nm-drift-a 17s var(--ease) infinite alternate; }
 .stage__bg i:nth-child(1) { left: -8%; top: -6%; background: var(--c1); }
