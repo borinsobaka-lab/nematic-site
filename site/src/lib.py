@@ -49,6 +49,39 @@ def icon_pair(name, cls=''):
             f'<use class="icon__on" href="#i-{name}-a"/></svg>')
 
 
+def tile(name, tone=None, dir_=None, cls=''):
+    """Иконка на плашке: цвет продукта (tone) или градиент направления (dir_)."""
+    mod = f' tile--{dir_}' if dir_ else (f' tone tone--{tone}' if tone else '')
+    return f'<span class="icon-tile{mod}{(" " + cls) if cls else ""}">{icon(name)}</span>'
+
+
+def dname(d, short=None):
+    """Имя направления: «Nematic» обычным цветом, русское слово — градиентом направления."""
+    return f'Nematic <span class="dname dname--{d["id"]}">{short or d["short"]}</span>'
+
+
+MEDIA_DIR = SITE_DIR / 'media'
+
+
+def shot(name, caption, kind='screen', cls=''):
+    """Место под скриншот или фото. Если в site/media есть файл с этим именем — показываем его."""
+    for ext in ('webp', 'jpg', 'jpeg', 'png'):
+        f = MEDIA_DIR / f'{name}.{ext}'
+        if f.exists():
+            return (f'<figure class="shot{(" " + cls) if cls else ""}"><img src="media/{f.name}" alt="{caption}" loading="lazy">'
+                    f'<figcaption class="shot__cap">{caption}</figcaption></figure>')
+    label, ic = ('Фото', 'camera') if kind == 'photo' else ('Скриншот', 'monitor')
+    return (f'<figure class="shot shot--empty shot--{kind}{(" " + cls) if cls else ""}">'
+            f'<span class="shot__ico">{icon(ic)}</span><span class="shot__label">{label}</span>'
+            f'<figcaption class="shot__cap">{caption}</figcaption><span class="shot__file">media/{name}.jpg</span></figure>')
+
+
+def shots(prefix, items, layout='lead'):
+    """Группа мест: lead — крупное слева и два справа, row — ряд, mosaic — крупное и четыре."""
+    figs = ''.join(shot(f'{prefix}-{i + 1}', cap, kind) for i, (kind, cap) in enumerate(items))
+    return f'<div class="shots shots--{layout}">{figs}</div>'
+
+
 def arrow(text, href, cls=''):
     return f'<a class="link-arrow{(" " + cls) if cls else ""}" href="{href}">{text} {icon("arrow-right", "icon--arrow")}</a>'
 
@@ -87,8 +120,8 @@ def stage(window, label, variant='', wide=False, demo=None, interval=1400, small
             f'<div class="{w}" aria-hidden="true">{window}</div></div>')
 
 
-def feature(ic, title, text):
-    return (f'<div class="feature"><span class="icon-tile">{icon(ic)}</span>'
+def feature(ic, title, text, tone=None):
+    return (f'<div class="feature">{tile(ic, tone)}'
             f'<div class="t-h5">{title}</div><p class="t-sm t-secondary">{text}</p></div>')
 
 
@@ -174,15 +207,15 @@ def _mega_directions():
     for i, d in enumerate(DIRECTIONS):
         sel = 'true' if i == 0 else 'false'
         side.append(f'<button class="mega__side-item" role="tab" aria-selected="{sel}" aria-controls="md-{d["id"]}">'
-                    f'{d["short"]} {icon("chevron-right")}</button>')
+                    f'<span class="mega__side-name">{tile(d["icon"], dir_=d["id"], cls="icon-tile--xs")}{d["short"]}</span> {icon("chevron-right")}</button>')
         items = []
         for p in d['menu']:
             tag = f' <span class="tag tag--new">{p["tag"]}</span>' if p.get('tag') else ''
-            items.append(f'<a class="mega__item" href="{p["href"]}"><span class="mega__item-icon">{icon(p["icon"])}</span>'
+            items.append(f'<a class="mega__item" href="{p["href"]}"><span class="mega__item-icon tone tone--{p["tone"]}">{icon(p["icon"])}</span>'
                          f'<span><span class="mega__item-title">{p["name"]}{tag}</span>'
                          f'<span class="mega__item-desc">{p["menu_desc"]}</span></span></a>')
         hidden = '' if i == 0 else ' hidden'
-        panels.append(f'<div id="md-{d["id"]}"{hidden}><div class="mega__group-title t-caps">{d["name"]}</div>'
+        panels.append(f'<div id="md-{d["id"]}"{hidden}><div class="mega__group-title t-caps">{dname(d)}</div>'
                       f'<div class="mega__grid">{"".join(items)}</div>'
                       f'<div class="mega__more">{arrow("Всё о направлении", d["href"], "link-arrow--sm")}</div></div>')
     return (f'<div class="mega" id="mega-directions" role="region" aria-label="Направления"><div class="mega__split" data-mega-tabs>'

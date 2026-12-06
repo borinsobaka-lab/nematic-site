@@ -30,6 +30,8 @@ if __name__ == '__main__':
         n = build(dist, 'design-system/')
         for sub in ('css', 'js'):
             shutil.copytree(HERE / sub, dist / sub)
+        if (HERE / 'media').is_dir():
+            shutil.copytree(HERE / 'media', dist / 'media')
         ds = dist / 'design-system'
         for sub in ('css', 'js'):
             shutil.copytree(lib.DS_DIR / sub, ds / sub)
