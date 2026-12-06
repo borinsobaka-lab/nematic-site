@@ -1241,3 +1241,203 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .avatar-group .avatar { box-shadow: 0 0 0 2px var(--white); }
 .avatar-group .avatar + .avatar { margin-left: calc(var(--s) * -.25); }
 .on-dark .avatar-group .avatar { box-shadow: 0 0 0 2px var(--bg-dark); }
+
+/* ---------- 26. v1.9 — СЦЕНЫ, ТУР, ЛЕНТА ФУНКЦИЙ, ЦЕПОЧКИ (приёмы calendly.com, своя гамма и свой мотив) ----------
+   .stage — сцена для иллюстрации: суперэллипс с живым градиентом (плывущие размытые пятна), полосой
+   «молекул» (наклонные палочки — мотив нематика) и белым «окном» мини-интерфейса в стеклянной рамке.
+   [data-demo] — окно само проигрывает сценарий: шаги data-step="0…N" (см. components.js). */
+@property --nm-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+
+.stage {
+  --stage-r: 32px; --c1: #0b72b5; --c2: #18a090; --c3: #ffffff;
+  --stage-base: linear-gradient(180deg, #e3f1f8 0%, #8fd3e6 52%, #0b72b5 100%);
+  --rods: rgba(255, 255, 255, .55);
+  --stage-ratio: 100%;
+  position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center;
+  padding: clamp(20px, 9%, 56px); border-radius: var(--stage-r); background: var(--stage-base);
+}
+/* Пропорция задаётся распоркой, а не aspect-ratio: если окно выше сцены, сцена вырастет, а не обрежет его */
+.stage::before { content: ""; grid-area: 1 / 1; width: 1px; padding-top: var(--stage-ratio); }
+.stage > :not(.stage__bg):not(.stage__rods) { grid-area: 1 / 1; }
+@supports (corner-shape: squircle) { .stage { --stage-r: 48px; } .stage--sm { --stage-r: 30px; } }
+.stage--wide { --stage-ratio: 62%; }
+.stage--sm { --stage-r: 20px; padding: clamp(16px, 7%, 32px); }
+.stage--mint { --c1: #8fd3e6; --c2: #0b72b5; --c3: #ffffff; --stage-base: linear-gradient(180deg, #f1faf6 0%, #c8eedf 50%, #3cc79a 100%); }
+.stage--dusk { --c1: #3438d0; --c2: #0b72b5; --c3: #18a090; --stage-base: linear-gradient(180deg, #13306e 0%, #0d1640 100%); --rods: rgba(143, 211, 230, .28); }
+.stage--sand { --c1: #ffb38a; --c2: #a8dcef; --c3: #ffffff; --stage-base: linear-gradient(180deg, #fdf6ef 0%, #fbe3cf 55%, #f4ab8c 100%); --rods: rgba(255, 255, 255, .6); }
+
+.stage__bg { position: absolute; inset: -12%; z-index: -2; pointer-events: none; }
+.stage__bg i { position: absolute; width: 62%; aspect-ratio: 1; border-radius: 50%; corner-shape: round; filter: blur(44px); opacity: .8; animation: nm-drift-a 17s var(--ease) infinite alternate; }
+.stage__bg i:nth-child(1) { left: -8%; top: -6%; background: var(--c1); }
+.stage__bg i:nth-child(2) { right: -12%; top: 26%; background: var(--c2); animation-name: nm-drift-b; animation-duration: 21s; }
+.stage__bg i:nth-child(3) { left: 18%; bottom: -14%; background: var(--c3); animation-name: nm-drift-c; animation-duration: 24s; }
+@keyframes nm-drift-a { to { transform: translate(20%, 16%) scale(1.15); } }
+@keyframes nm-drift-b { to { transform: translate(-22%, 12%) scale(.88); } }
+@keyframes nm-drift-c { to { transform: translate(14%, -20%) scale(1.12); } }
+
+/* Полоса «молекул»: наклонные палочки плывут вбок — фирменный мотив (не вертикальные столбики) */
+.stage__rods {
+  position: absolute; left: -360px; right: -360px; top: 37%; height: 28%; z-index: -1; pointer-events: none;
+  background-color: var(--rods);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Crect x='7' y='15' width='22' height='6' rx='3' transform='rotate(-28 18 18)'/%3E%3C/svg%3E") 0 0 / 36px 36px repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Crect x='7' y='15' width='22' height='6' rx='3' transform='rotate(-28 18 18)'/%3E%3C/svg%3E") 0 0 / 36px 36px repeat;
+  animation: nm-rods 26s linear infinite;
+}
+@keyframes nm-rods { to { transform: translateX(360px); } }
+
+/* Окно мини-интерфейса со стеклянной рамкой */
+.stage__window {
+  position: relative; width: 100%; max-width: 400px; padding: 22px; background: var(--white); color: var(--ink-900);
+  border-radius: var(--r-xl); text-align: left; font-size: var(--fs-sm); line-height: 20px;
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, .5), 0 30px 60px -24px rgba(14, 15, 21, .45);
+}
+.stage--dusk .stage__window { box-shadow: 0 0 0 6px rgba(255, 255, 255, .12), 0 30px 60px -24px rgba(0, 0, 0, .7); }
+.stage__window--sm { max-width: 300px; padding: 16px; }
+.stage { container-type: inline-size; }
+/* Узкая сцена (колонка в 3 ряда, мобильный): окно компактнее, чтобы сцена оставалась квадратной */
+@container (max-width: 420px) {
+  .stage__window { padding: 16px; font-size: 13px; line-height: 18px; box-shadow: 0 0 0 5px rgba(255, 255, 255, .5), 0 20px 40px -20px rgba(14, 15, 21, .45); }
+  .mini-title { font-size: 16px; line-height: 22px; margin-bottom: 8px; }
+  .mini-head { margin-bottom: 10px; }
+  .mini-row { padding: 7px 0; }
+  .mini-person { padding: 3px 0; }
+  .mini-title + .mini-row { padding-top: 0; }
+  .mini-msg { padding: 8px 10px; }
+  .mini-thread { gap: 8px; }
+  .mini-big { font-size: 26px; line-height: 32px; }
+  .mini-bars { height: 76px; }
+  .mini-chips span { height: 26px; font-size: 12px; }
+}
+.stage__float { position: absolute; z-index: 2; }
+
+@media (prefers-reduced-motion: reduce) { .stage__bg i, .stage__rods { animation: none; } }
+
+/* ---- Мини-интерфейс внутри окна (.mini-*) — упрощённые элементы, не настоящие поля ---- */
+.mini-title { font-size: 18px; line-height: 24px; font-weight: var(--fw-bold); margin-bottom: 14px; }
+.mini-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-weight: var(--fw-semibold); }
+.mini-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--ink-75); color: var(--ink-600); }
+.mini-row:first-of-type { border-top: 0; }
+.mini-select { --sq-h: 32px; position: relative; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px 0 12px; border: 1px solid var(--ink-150); border-radius: calc(var(--sq-h) * var(--btn-round-fb)); color: var(--ink-900); font-weight: var(--fw-medium); white-space: nowrap; }
+@supports (corner-shape: squircle) { .mini-select { border-radius: calc(var(--sq-h) * var(--btn-round)); } }
+.mini-select .icon { width: 14px; height: 14px; color: var(--ink-400); transition: transform var(--dur); }
+.mini-select__b { display: none; }
+.mini-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 3; min-width: 150px; padding: 4px; background: var(--white); border-radius: var(--r-md); box-shadow: var(--sh-menu), 0 0 0 1px var(--ink-75); opacity: 0; transform: translateY(-4px); transition: opacity .25s, transform .25s var(--ease); pointer-events: none; }
+.mini-list span { display: block; padding: 6px 10px; border-radius: var(--r-sm); transition: background-color .2s, color .2s; }
+.mini-switch { position: relative; flex: none; width: 36px; height: 22px; border-radius: 11px; corner-shape: round; background: var(--ink-150); transition: background-color .3s; }
+.mini-switch::after { content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; corner-shape: round; background: var(--white); box-shadow: var(--sh-xs); transition: transform .3s var(--ease); }
+.mini-person { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
+.mini-person b { font-weight: var(--fw-semibold); color: var(--ink-900); }
+.mini-person small { margin-left: auto; color: var(--ink-400); font-size: 12px; }
+.mini-msg { max-width: 88%; padding: 10px 12px; border-radius: var(--r-lg); background: var(--ink-25); color: var(--ink-800); }
+.mini-msg--me { margin-left: auto; background: var(--blue-600); color: var(--white); }
+.mini-thread { display: grid; gap: 10px; }
+.mini-slot { display: grid; }
+.mini-slot > * { grid-area: 1 / 1; }
+.mini-typing { display: inline-flex; gap: 4px; align-self: start; width: max-content; padding: 12px; border-radius: var(--r-lg); background: var(--ink-25); }
+.mini-typing i { width: 6px; height: 6px; border-radius: 50%; corner-shape: round; background: var(--ink-300); animation: nm-typing 1s infinite; }
+.mini-typing i:nth-child(2) { animation-delay: .15s; } .mini-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes nm-typing { 50% { transform: translateY(-3px); background: var(--ink-500); } }
+.mini-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.mini-chips span { --sq-h: 28px; display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: calc(var(--sq-h) * var(--btn-round-fb)); background: var(--blue-50); color: var(--blue-600); font-size: 13px; font-weight: var(--fw-medium); }
+@supports (corner-shape: squircle) { .mini-chips span { border-radius: calc(var(--sq-h) * var(--btn-round)); } }
+.mini-bars { display: flex; align-items: flex-end; gap: 8px; height: 96px; margin-top: 14px; }
+.mini-bars i { flex: 1; height: 18%; border-radius: 6px 6px 3px 3px; background: var(--blue-100); transition: height .9s var(--ease), background-color .4s; }
+.mini-big { font-size: 32px; line-height: 38px; font-weight: var(--fw-bold); letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
+.mini-check { display: flex; align-items: center; gap: 10px; padding: 7px 0; color: var(--ink-700); }
+.mini-check .icon { width: 18px; height: 18px; color: var(--teal-500); }
+
+/* Шаги сценария. [data-on="N"] — появляется с шага N и остаётся; [data-only="N"] — виден только на шаге N */
+[data-demo] [data-on], [data-demo] [data-only] { opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s var(--ease); }
+[data-step="1"] [data-on="1"], [data-step="2"] :is([data-on="1"], [data-on="2"]), [data-step="3"] :is([data-on="1"], [data-on="2"], [data-on="3"]),
+[data-step="4"] :is([data-on="1"], [data-on="2"], [data-on="3"], [data-on="4"]), [data-step="5"] [data-on],
+[data-step="1"] [data-only="1"], [data-step="2"] [data-only="2"], [data-step="3"] [data-only="3"] { opacity: 1; transform: none; }
+/* сценарий «Доступ»: 1 — список открыт, 2 — пункт подсвечен, 3 — выбран, 4 — переключатель включён */
+:is([data-step="1"], [data-step="2"]) .mini-list { opacity: 1; transform: none; }
+:is([data-step="1"], [data-step="2"]) .mini-select .icon { transform: rotate(180deg); }
+[data-step="2"] .mini-list span:nth-child(2) { background: var(--blue-50); color: var(--blue-600); }
+:is([data-step="3"], [data-step="4"]) .mini-select__a { display: none; }
+:is([data-step="3"], [data-step="4"]) .mini-select__b { display: inline; }
+[data-step="4"] .mini-switch { background: var(--blue-600); }
+[data-step="4"] .mini-switch::after { transform: translateX(14px); }
+/* сценарий «Метрика»: 1+ — столбики растут, 2 — последний подсвечен */
+[data-demo]:not([data-step="0"]) .mini-bars i { height: var(--h); }
+[data-step="2"] .mini-bars i:last-child { background: var(--blue-600); }
+.stage:not([data-demo]) .mini-bars i { height: var(--h); }
+
+/* ---- Продуктовый тур: вкладки-иконки, активная «перетекает» в карточку, кольцо показывает автосмену ---- */
+.tour { --tour-dur: 6000ms; --tour-gap: 18px; display: grid; justify-items: center; }
+.tour__tabs { display: flex; gap: 12px; margin-bottom: var(--tour-gap); }
+.tour__tab {
+  position: relative; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 18px;
+  background: rgba(255, 255, 255, .55); border: 1px solid var(--ink-100); color: var(--ink-500); transition: background-color var(--dur), color var(--dur), border-color var(--dur);
+}
+@supports (corner-shape: squircle) { .tour__tab { border-radius: 26px; } }
+.tour__tab .icon { width: 26px; height: 26px; }
+.tour__tab:hover { background: var(--white); color: var(--ink-900); }
+.tour__tab[aria-selected="true"] { background: var(--white); border-color: var(--white); color: var(--blue-600); }
+.tour__tab[aria-selected="true"]::before {
+  content: ""; position: absolute; inset: -6px; padding: 2px; border-radius: inherit;
+  background: conic-gradient(var(--blue-600) calc(var(--nm-p) * 1%), var(--ink-100) 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: nm-tour var(--tour-dur) linear forwards;
+}
+.tour.is-paused .tour__tab::before { animation-play-state: paused; }
+@keyframes nm-tour { from { --nm-p: 0; } to { --nm-p: 100; } }
+/* «Шейка» — вогнутая перемычка от вкладки к карточке */
+.tour__tab[aria-selected="true"]::after {
+  content: ""; position: absolute; left: 50%; top: calc(100% + 1px); width: 30px; height: calc(var(--tour-gap) + 1px); translate: -50% 0;
+  background: radial-gradient(circle at 0 50%, transparent 10px, var(--white) 10.5px) left / 50% 100% no-repeat,
+              radial-gradient(circle at 100% 50%, transparent 10px, var(--white) 10.5px) right / 50% 100% no-repeat;
+}
+.tour__panel { width: 100%; }
+.tour__card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px; align-items: center; padding: 40px; background: var(--white); border-radius: var(--r-2xl); box-shadow: var(--sh-card); }
+.tour__name { display: flex; align-items: center; gap: 12px; }
+.tour__name .icon-tile { flex: none; }
+@media (max-width: 900px) { .tour__card { grid-template-columns: 1fr; gap: 28px; padding: 24px; } }
+@media (prefers-reduced-motion: reduce) { .tour__tab[aria-selected="true"]::before { animation: none; --nm-p: 100; } }
+
+/* ---- Лента функций: список слева, «липкая» сцена справа меняется по прокрутке ---- */
+.fscroll { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 80px; align-items: start; }
+.fscroll__item { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; min-height: 200px; padding: 32px 0; border-top: 1px solid var(--ink-100); align-content: start; }
+.fscroll__item:last-child { border-bottom: 1px solid var(--ink-100); }
+.fscroll__head { display: flex; align-items: center; gap: 12px; text-align: left; font-size: 20px; line-height: 28px; font-weight: var(--fw-semibold); color: var(--ink-300); transition: color var(--dur); }
+.fscroll__head .icon { width: 24px; height: 24px; }
+.fscroll__item p { grid-column: 1; margin: 0; color: var(--ink-300); transition: color var(--dur); }
+.fscroll__item .btn-icon { grid-column: 2; grid-row: 1 / span 2; align-self: center; visibility: hidden; }
+.fscroll__item[aria-current="true"] .fscroll__head { color: var(--ink-900); }
+.fscroll__item[aria-current="true"] p { color: var(--ink-600); }
+.fscroll__item[aria-current="true"] .btn-icon { visibility: visible; }
+.fscroll__media { position: sticky; top: calc(var(--header-h) + 64px); display: grid; }
+.fscroll__panel { grid-area: 1 / 1; opacity: 0; transform: scale(.98); transition: opacity .45s, transform .45s var(--ease); pointer-events: none; }
+.fscroll__panel.is-active { opacity: 1; transform: none; pointer-events: auto; }
+@media (max-width: 900px) {
+  .fscroll { grid-template-columns: 1fr; gap: 24px; }
+  .fscroll__media { position: relative; top: 0; order: -1; }
+  .fscroll__item { min-height: 0; padding: 20px 0; }
+}
+
+/* ---- Цепочка: элементы, соединённые вогнутыми перемычками (подписи, интеграции, шаги) ---- */
+.chain { --chain-bg: var(--white); --chain-gap: 10px; display: inline-flex; align-items: center; gap: var(--chain-gap); }
+.chain__item {
+  position: relative; display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px;
+  background: var(--chain-bg); color: var(--ink-900); border-radius: 14px; font-size: 20px; font-weight: var(--fw-semibold); letter-spacing: -.2px; white-space: nowrap;
+}
+@supports (corner-shape: squircle) { .chain__item { border-radius: 20px; } }
+.chain__item + .chain__item::before {
+  content: ""; position: absolute; right: 100%; top: 50%; width: var(--chain-gap); height: 22px; translate: 0 -50%;
+  background: radial-gradient(circle at 50% 0, transparent 6.5px, var(--chain-bg) 7px) top / 100% 50% no-repeat,
+              radial-gradient(circle at 50% 100%, transparent 6.5px, var(--chain-bg) 7px) bottom / 100% 50% no-repeat;
+}
+.chain__item .icon { width: 24px; height: 24px; color: var(--blue-600); }
+.chain__item--icon { width: 48px; padding: 0; justify-content: center; }
+.chain--sm .chain__item { height: 36px; padding: 0 12px; font-size: 15px; }
+.chain--sm .chain__item--icon { width: 36px; padding: 0; }
+.chain--tiles { --chain-bg: var(--white); --chain-gap: 12px; }
+.chain--muted { --chain-bg: var(--ink-50); } /* на белом фоне */
+.chain--tiles .chain__item { width: 88px; height: 88px; padding: 0; justify-content: center; border-radius: 22px; }
+@supports (corner-shape: squircle) { .chain--tiles .chain__item { border-radius: 32px; } }
+.chain--tiles .chain__item + .chain__item::before { height: 34px; }
+.chain--tiles .chain__item .icon { width: 34px; height: 34px; }
+.chain-rows { display: grid; justify-items: center; gap: 12px; }
+@media (max-width: 600px) { .chain--tiles { --chain-gap: 8px; } .chain--tiles .chain__item { width: 46px; height: 46px; } .chain--tiles .chain__item + .chain__item::before { height: 20px; } .chain--tiles .chain__item .icon { width: 22px; height: 22px; } .chain__item { font-size: 16px; height: 40px; } }

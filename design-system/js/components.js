@@ -7,6 +7,7 @@
    v1.1: [data-billing], [data-expand], .range, [data-pressable] (события nm:billing, nm:pick)
    v1.2: [data-spy] (якорная панель, оглавление), [data-countdown], [data-sticky-bar], [data-pagination] (событие nm:page)
    v1.5: NM.icon, [data-side-nav]
+   v1.9: [data-demo] (сценарий в окне сцены), [data-tour] (продуктовый тур), [data-fscroll] (лента функций)
    v1.6: единые состояния — aria-busy (NM.busy), aria-disabled (клик гасится), проверка форм с текстами ошибок, [data-count-for]
    ===================================================================== */
 (() => {
@@ -527,6 +528,67 @@
     nums.forEach((b, i) => b.addEventListener('click', () => go(i)));
     $$('[data-step]', pg).forEach(b => b.addEventListener('click', () => go(cur() + +b.dataset.step)));
     go(Math.max(0, cur()));
+  });
+
+  /* ---------- v1.9 Сцены: [data-demo="N"] проигрывает шаги 0…N по кругу, пока сцена видна ---------- */
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $$('[data-demo]').forEach(st => {
+    const last = parseInt(st.dataset.demo, 10) || 3;
+    const every = parseInt(st.dataset.demoInterval, 10) || 1400;
+    if (reduce) { st.dataset.step = st.dataset.demoStatic || last; return; }
+    st.dataset.step = 0;
+    let t = 0;
+    const run = on => { clearInterval(t); if (on) t = setInterval(() => { const n = +st.dataset.step + 1; st.dataset.step = n > last ? 0 : n; }, every); };
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => run(e.isIntersecting)), { threshold: .3 }).observe(st);
+    else run(true);
+  });
+
+  /* ---------- v1.9 Продуктовый тур: [data-tour="мс"] — вкладки-иконки с автосменой, пауза при наведении ---------- */
+  $$('[data-tour]').forEach(root => {
+    const tabs = $$('.tour__tab', root);
+    const dur = parseInt(root.dataset.tour, 10) || 6000;
+    root.style.setProperty('--tour-dur', dur + 'ms');
+    let i = 0, timer = 0, hover = false, seen = false;
+    const go = (n, focus) => {
+      i = (n + tabs.length) % tabs.length;
+      tabs.forEach((t, k) => {
+        t.setAttribute('aria-selected', 'false'); t.tabIndex = k === i ? 0 : -1;
+        const p = document.getElementById(t.getAttribute('aria-controls')); if (p) p.hidden = k !== i;
+      });
+      void root.offsetWidth; // перезапуск кольца
+      tabs[i].setAttribute('aria-selected', 'true');
+      if (focus) tabs[i].focus();
+      clearTimeout(timer);
+      if (!reduce && !hover && seen) timer = setTimeout(() => go(i + 1), dur);
+    };
+    tabs.forEach((t, k) => {
+      t.addEventListener('click', () => go(k));
+      t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); go(k + d, true); } });
+    });
+    const pause = () => { hover = true; clearTimeout(timer); root.classList.add('is-paused'); };
+    root.addEventListener('mouseenter', pause);
+    root.addEventListener('focusin', pause);
+    root.addEventListener('mouseleave', () => { if (root.contains(document.activeElement)) return; hover = false; root.classList.remove('is-paused'); go(i); });
+    root.addEventListener('focusout', e => { if (root.contains(e.relatedTarget)) return; hover = false; root.classList.remove('is-paused'); go(i); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; if (seen && !hover) go(i); else clearTimeout(timer); }), { threshold: .4 }).observe(root);
+    else seen = true;
+    go(0);
+  });
+
+  /* ---------- v1.9 Лента функций: [data-fscroll] — пункт у середины экрана становится текущим, сцена справа меняется ---------- */
+  $$('[data-fscroll]').forEach(root => {
+    const items = $$('.fscroll__item', root);
+    const panels = $$('.fscroll__panel', root);
+    const set = n => {
+      items.forEach((it, k) => it.setAttribute('aria-current', k === n ? 'true' : 'false'));
+      panels.forEach((p, k) => { p.classList.toggle('is-active', k === n); p.setAttribute('aria-hidden', k === n ? 'false' : 'true'); });
+    };
+    items.forEach((it, k) => { const h = $('.fscroll__head', it); if (h) h.addEventListener('click', () => set(k)); });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) set(items.indexOf(e.target)); }), { rootMargin: '-45% 0px -50% 0px' });
+      items.forEach(it => io.observe(it));
+    }
+    set(0);
   });
 
   window.NM = { toast, openModal, closeModal, icon, busy, messages: MSG, validateField: f => checkField(f) };
