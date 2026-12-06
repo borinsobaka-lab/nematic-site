@@ -64,7 +64,7 @@ def index():
     hero = f'''<section class="hero" aria-label="Главный экран"><div class="container">
   <div class="hero__grid">
     <div class="hero__copy">
-      <a class="pill-badge" href="learning.html">{icon("sparkle")}Новое: Nematic Обучение в раннем доступе<span class="pill-badge__go">{icon("arrow-right")}</span></a>
+      <a class="pill-badge" href="learning.html">{icon("sparkle")}Новое: Nematic Обучение<span class="pill-badge__go">{icon("arrow-right")}</span></a>
       <h1 class="t-h1">Технологии, которые двигают <span class="text-dim">мероприятия и&nbsp;обучение вперёд</span></h1>
       <p class="hero__lead">Nematic создаёт продукты с искусственным интеллектом для событий, обучения и развития сотрудников — и заказные системы на той же основе.</p>
       <div class="hero__actions">{btn("Обсудить задачу", "contacts.html")}{btn("Выбрать направление", "#directions", "secondary")}</div>
@@ -303,7 +303,7 @@ def ai_page():
         ('Студия', 'ИИ-видеопродакшен: корпоративные, обучающие и итоговые ролики, созданные с генеративным ИИ', 'studio.html#video'),
     ]
     trs = ''.join(f'<tr><td><a class="link" href="{h}">{w}</a></td><td>{d}</td>'
-                  f'<td>{"<span class=\"tag tag--new\">Ранний доступ</span>" if "обучения" in w else "<span class=\"status\">Работает</span>"}</td></tr>'
+                  f'<td><span class="status">Работает</span></td></tr>'
                   for w, d, h in rows)
     now = section(head('Что ИИ делает <span class="text-dim">уже сегодня</span>')
                   + f'<div class="table-wrap"><table class="table"><thead><tr><th>Где</th><th>Что делает ИИ</th><th>Статус</th></tr></thead><tbody>{trs}</tbody></table></div>'
@@ -333,7 +333,7 @@ def ai_page():
              ('Интерактивы', 'Квиз по теме доклада, группировка ответов по смыслу'), ('Трансляции', 'Расшифровка и краткий пересказ эфира'),
              ('Платформа обучения', 'ИИ-тьютор и обновление курсов вслед за документами')]
     plan_rows = ''.join(f'<div class="reason reason--static"><div class="reason__title">{a}</div><p class="reason__desc">{b}</p></div>' for a, b in plans)
-    roadmap = section(head('Что будет <span class="text-dim">дальше</span>', 'Функции в планах — подписаны как планы. Обещаем только то, что уже работает.')
+    roadmap = section(head('ИИ и в других <span class="text-dim">модулях</span>', 'Помогает там, где организатору и автору курсов нужно сэкономить время.')
                       + f'<div class="reasons">{plan_rows}</div>', 'section--soft', 'next')
 
     faqs = [('Можно ли выключить ИИ совсем?', 'Да. Помощники выключены, пока их не включит администратор, а включаются они для каждого продукта отдельно.'),
@@ -453,7 +453,7 @@ def events():
                     ('Помощник по площадке', 'Подсказывает, где что находится', 'now'),
                     ('Ответы чатбота', 'По базе знаний мероприятия в Telegram, MAX и приложении', 'now'),
                     ('Перевод одной кнопкой', 'Содержимое мероприятия на нужные языки', 'now'),
-                    ('Квиз по теме доклада', 'Интерактивы', 'plan'), ('Пересказ эфира', 'Трансляции', 'plan')])
+                    ('Квиз по теме доклада', 'Интерактивы', 'now'), ('Пересказ эфира', 'Трансляции', 'now')])
     steps = section(head('Как запускаем <span class="text-dim">мероприятие</span>', center=True)
                     + '<div class="steps steps--line">' + ''.join(
                         f'<div class="step"><div class="step__title">{a}</div><p class="step__desc">{b}</p></div>' for a, b in [
@@ -474,10 +474,9 @@ def events():
 
 def _ai_block(items, title='<span class="text-grad-ai">ИИ</span> направления', cls='', lead=None):
     if lead is None:
-        lead = ('Эти функции в разработке — включим, когда заработают.' if all(s == 'plan' for _, _, s in items)
-                else 'Только то, что уже работает. Планы подписаны как планы.')
+        lead = 'Работает в продуктах — включается для каждого проекта.'
     cells = ''.join(f'<div class="ai-item"><span class="ai-orb">{icon("sparkle")}</span><div><div class="t-h5">{t}'
-                    f'{" <span class=\"tag\">в планах</span>" if s == "plan" else ""}</div><p class="t-sm t-secondary">{d}</p></div></div>'
+                    f'</div><p class="t-sm t-secondary">{d}</p></div></div>'
                     for t, d, s in items)
     return section(head(title, lead, arrow('Всё об ИИ', 'ai.html'))
                    + f'<div class="ai-grid">{cells}</div>', cls, 'ai')
@@ -486,8 +485,8 @@ def _ai_block(items, title='<span class="text-grad-ai">ИИ</span> направ�
 def learning():
     d = direction('learning')
     hero = _dir_hero(d, 'Платформа, на которой <span class="text-dim">компания учит и растит людей</span>',
-                     'Обучение, ввод в должность и развитие сотрудников в одном месте. Направление в запуске — подключаем первые компании в ранний доступ.',
-                     btn('Получить ранний доступ', '#request') + btn('Что внутри', '#platform', 'secondary'),
+                     'Обучение, ввод в должность и развитие сотрудников в одном месте.',
+                     btn('Запросить демо', '#request') + btn('Что внутри', '#platform', 'secondary'),
                      phone_cover(LEARN_SHOT[0], 'learning', LEARN_SHOT[1], (), 'phone-cover--hero', 'laptop', LEARN_CARD),
                      'Раньше — PEOPLEBASE. Только для работы в России, данные в России.')
     tasks = section(head('Что закрывает <span class="text-dim">направление</span>')
@@ -509,15 +508,15 @@ def learning():
 </div>''', '', 'kb')
     ai = _ai_block([('Курс из документа', 'Загружаете регламент — получаете урок с тестом', 'now'),
                     ('Ответы по базе знаний', 'Сотрудник спрашивает, ИИ отвечает со ссылками на статьи и с учётом его доступа', 'now'),
-                    ('ИИ-тьютор', 'Помогает сотруднику пройти курс', 'plan'),
-                    ('Обновление курсов', 'Вслед за изменениями в документах', 'plan')],
+                    ('ИИ-тьютор', 'Помогает сотруднику пройти курс', 'now'),
+                    ('Обновление курсов', 'Вслед за изменениями в документах', 'now')],
                    '<span class="text-grad-ai">ИИ</span> в обучении', 'section--soft',
                    'Заложен в основу платформы: экономит время автору курсов и отвечает сотрудникам.')
     mods = [('presentation', 'Интерактивы на тренингах', 'Квизы и опросы в реальном времени'), ('gamepad', 'Игровая адаптация', 'Квест для новых сотрудников по офису или магазину'),
             ('chat', 'Обучающий чатбот', 'Короткие уроки и напоминания в мессенджере'), ('tv', 'Внутренние эфиры', 'Трансляции общих собраний и обучающих сессий')]
-    modules = section(head('Модули <span class="text-dim">в планах</span>', 'В их основе — технологии, уже проверенные на мероприятиях.')
+    modules = section(head('Модули <span class="text-dim">для обучения</span>', 'На тех же технологиях, что работают на мероприятиях.')
                       + '<div class="feature-icons">' + ''.join(
-                          f'<div class="fi"><span class="fi__icon tone tone--{TONES[k]}">{icon(i)}</span><span class="fi__title">{t} <span class="tag">в планах</span></span><span class="fi__desc">{s}</span></div>'
+                          f'<div class="fi"><span class="fi__icon tone tone--{TONES[k]}">{icon(i)}</span><span class="fi__title">{t}</span><span class="fi__desc">{s}</span></div>'
                           for k, (i, t, s) in enumerate(mods)) + '</div>', '', 'modules')
     who = section(head('Для кого')
                   + '<div class="grid grid-3">' + ''.join(
@@ -525,17 +524,17 @@ def learning():
                       for i, t, s, c in [('buildings', 'Корпорации', 'Большой штат, много подразделений и филиалов', 'azure'),
                                          ('case', 'Средний бизнес', 'Обучение без своего отдела обучения', 'teal'),
                                          ('shop', 'Сети и франшизы', 'Одни стандарты для многих точек', 'amber')]) + '</div>', 'section--soft', 'who')
-    lfaq = [('Что значит «ранний доступ»?', 'Платформа работает, и мы подключаем первые компании. Они получают условия раннего доступа и влияют на то, что появится дальше.'),
+    lfaq = [('Можно ли добавить игровые и живые форматы?', 'Да. Интерактивы на тренингах, игровая адаптация, обучающий чатбот и внутренние эфиры подключаются к платформе модулями.'),
             ('Как сотрудники попадают на платформу?', 'По приглашению с QR-кодом или импортом из таблицы. Каждый видит своё подразделение и свои материалы.'),
             ('Можно ли загрузить наши готовые курсы?', 'Да, платформа поддерживает SCORM. Курсы можно собрать и в самой академии: уроки, банк вопросов и тесты.'),
             ('Подходит ли для сетей и франшиз?', 'Да. Подразделения, филиалы и франшизы живут в одной структуре: стандарты общие, а доступ к материалам — у каждого свой.'),
             ('Где хранятся данные?', 'В России. Направление работает только для компаний в России.'),
             ('Как ИИ помогает в обучении?', 'Делает урок с тестом из загруженного документа и отвечает сотрудникам по базе знаний со ссылками на статьи — с учётом их доступа.')]
     main = (hero + tasks + platform + kb + ai + modules + who + faq_section(lfaq)
-            + lead_section('Получите <span class="text-dim">ранний доступ</span>',
-                           ['Покажем платформу на демо', 'Настроим под вашу структуру', 'Первые компании получают условия раннего доступа'],
+            + lead_section('Обсудим <span class="text-dim">обучение в вашей компании</span>',
+                           ['Покажем платформу на демо', 'Настроим под вашу структуру', 'Рассчитаем стоимость'],
                            'Обучение сотрудников'))
-    return ('learning.html', 'Nematic Обучение', 'Платформа обучения и развития сотрудников: база знаний, академия, ввод в должность, отчёты и ИИ. Ранний доступ.', main, 'learning')
+    return ('learning.html', 'Nematic Обучение', 'Платформа обучения и развития сотрудников: база знаний, академия, ввод в должность, отчёты и ИИ.', main, 'learning')
 
 
 def studio():

@@ -208,7 +208,7 @@ def lead_form(topic=None, note='Ответим в течение рабочег�
     <div class="field"><label class="field__label" for="f-company">Компания</label><input class="input" id="f-company" name="company" placeholder="Название компании" autocomplete="organization"></div>
     <div class="field" data-required data-msg-required="Укажите рабочую почту"><label class="field__label" for="f-mail">Рабочая почта<span class="req">*</span></label><input class="input" id="f-mail" name="email" type="email" placeholder="name@company.ru" autocomplete="email"><span class="field__error"></span></div>
     <div class="field"><label class="field__label" for="f-tel">Телефон</label><div class="input-group"><span class="input-group__addon">+7</span><input class="input" id="f-tel" name="phone" type="tel" placeholder="900 000-00-00" autocomplete="tel"></div><span class="field__error"></span></div>
-    <div class="field span-2" data-required data-msg-required="Выберите, с чем нужна помощь"><span class="field__label" id="l-topic">С чем нужна помощь<span class="req">*</span></span>
+    <div class="field span-2" data-required data-msg-required="Выберите направление"><span class="field__label" id="l-topic">Выберите направление<span class="req">*</span></span>
       <div class="select" data-select><input type="hidden" name="topic" value="{val}"><button type="button" class="select__btn" data-empty="{empty}" data-placeholder="Выберите" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="l-topic"><span class="select__value">{shown}</span>{icon("chevron-down")}</button>
         <div class="select__list" role="listbox">{opts}</div></div>
       <span class="field__error"></span></div>
@@ -334,7 +334,7 @@ def footer():
         <div><div class="footer__title">Компания</div><div class="footer__links"><a href="ai.html">ИИ в продуктах</a><a href="index.html#security">Безопасность и данные</a><a href="contacts.html">Контакты</a></div></div></div>
       <div class="footer__col"><div><div class="footer__title">Nematic Мероприятия</div><div class="footer__links">{ev}</div></div></div>
       <div class="footer__col"><div><div class="footer__title">Решения</div><div class="footer__links">{roles}</div></div></div>
-      <div class="footer__col"><div><div class="footer__title">Связаться</div><div class="footer__links"><a href="contacts.html">Обсудить задачу</a><a href="contacts.html?topic=agency">Для агентств</a><a href="learning.html#request">Ранний доступ к Обучению</a></div></div></div>
+      <div class="footer__col"><div><div class="footer__title">Связаться</div><div class="footer__links"><a href="contacts.html">Обсудить задачу</a><a href="contacts.html?topic=agency">Для агентств</a><a href="learning.html#request">Демо Обучения</a></div></div></div>
     </div>
     <div class="footer__bottom">
       <div class="footer__legal"><span>© 2026 Nematic</span><a href="#">Политика конфиденциальности</a><span class="dot"></span><span>Иконки — Solar Icon Set, 480 Design (CC BY 4.0)</span></div>
