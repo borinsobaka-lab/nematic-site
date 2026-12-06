@@ -29,7 +29,7 @@ code, kbd, pre, samp { font-family: inherit; font-size: inherit; font-variant-nu
 h1, h2, h3, h4, h5, h6, p { margin: 0; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 :focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--r-sm); }
-::selection { background: rgba(47, 86, 236, .18); }
+::selection { background: rgba(52, 56, 208, .18); }
 /* v1.5 Иконки — Solar: залитые контуры (fill), цвет — currentColor. Начертание по состоянию — раздел 21. */
 .icon { width: 20px; height: 20px; flex: none; fill: currentColor; stroke: none; }
 .icon--sm { width: 16px; height: 16px; }
@@ -57,7 +57,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .t-kicker { color: var(--blue-600); }
 .t-label, .t-caps { color: var(--ink-400); }
 .on-dark .t-label, .on-dark .t-caps { color: rgba(255, 255, 255, .55); }
-.on-dark .t-kicker { color: #97a9f8; }
+.on-dark .t-kicker { color: var(--blue-on-dark); }
 /* Двухтонный заголовок (v1.1): вторая часть приглушена. Основной способ выделения. */
 .text-dim { color: var(--text-dim); }
 .on-dark .text-dim { color: rgba(255, 255, 255, .5); }
@@ -70,6 +70,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .text-grad-cool { background-image: var(--grad-cool-text); }
 .text-grad-link { background-image: var(--grad-link); }
 .text-grad { background-image: var(--grad-ai); background-size: 200% 100%; }
+/* v1.8: на тёмном фоне тёмные концы гаммы не читаются — светлый вариант */
+:is(.on-dark, .section--dark, .section--ink, .section--inset:not(.section--soft), .card--dark) :is(.text-grad-ai, .text-grad-cool, .text-grad-link) { background-image: var(--grad-text-on-dark); }
 .on-dark { color: var(--white); }
 .on-dark .t-body, .on-dark .t-lead, .on-dark .t-muted { color: rgba(255, 255, 255, .7); }
 
@@ -383,7 +385,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* Строка списка (модель/тариф/услуга) */
 .list-row { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 12px 16px; align-items: center; padding: 28px 0; border-bottom: 1px dashed var(--ink-100); }
 .list-row:last-child { border-bottom: 0; }
-.list-row__icon { width: 48px; height: 48px; border-radius: var(--r-md); border: 1px solid var(--ink-75); display: grid; place-items: center; color: var(--pink-400); background: var(--white); }
+.list-row__icon { width: 48px; height: 48px; border-radius: var(--r-md); border: 1px solid var(--ink-75); display: grid; place-items: center; color: var(--blue-600); background: var(--white); }
 .list-row__title { font-size: var(--fs-h4); line-height: var(--lh-h4); font-weight: var(--fw-bold); }
 .list-row__desc { color: var(--ink-600); margin-top: 2px; }
 .list-row__meta { text-align: right; font-size: 13px; line-height: 18px; color: var(--ink-400); white-space: nowrap; transition: opacity var(--dur); }
@@ -627,7 +629,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .tooltip__bubble { position: absolute; bottom: calc(100% + 8px); left: 50%; translate: -50% 4px; padding: 6px 10px; border-radius: var(--r-sm); background: var(--ink-900); color: var(--white); font-size: 12px; line-height: 16px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--dur), translate var(--dur) var(--ease); }
 .tooltip:hover .tooltip__bubble, .tooltip:focus-within .tooltip__bubble { opacity: 1; translate: -50% 0; }
 
-.fab { position: fixed; right: 32px; bottom: 32px; z-index: 90; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--white); color: var(--pink-400); box-shadow: var(--sh-float), 0 0 0 1px var(--ink-100); transition: transform var(--dur) var(--ease-spring); }
+.fab { position: fixed; right: 32px; bottom: 32px; z-index: 90; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--white); color: var(--blue-600); box-shadow: var(--sh-float), 0 0 0 1px var(--ink-100); transition: transform var(--dur) var(--ease-spring); }
 .fab:hover { transform: scale(1.06); }
 
 /* ---------- 13. ФУТЕР ---------- */
@@ -702,9 +704,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .plan--featured .plan__old { color: rgba(255, 255, 255, .4); }
 .plan--featured .plan__strip { background: rgba(255, 255, 255, .08); }
 .plan--featured .plan__list li { color: rgba(255, 255, 255, .82); }
-.plan--featured .plan__list .icon { color: #97a9f8; }
+.plan--featured .plan__list .icon { color: var(--blue-on-dark); }
 .plan--featured .plan__badge { background: rgba(255, 255, 255, .12); color: var(--white); }
-.plan--featured .chip-value { background: rgba(42, 166, 114, .18); color: #86dcb0; }
+.plan--featured .chip-value { background: rgba(60, 199, 154, .16); color: #7fe0b4; }
 .plans-foot { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px 16px; margin-top: var(--sp-8); }
 [data-price] { transition: opacity var(--dur); }
 [data-price].is-swapping { opacity: 0; }
@@ -725,7 +727,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .metric__value { font-size: var(--fs-stat); line-height: var(--lh-stat); font-weight: var(--fw-bold); letter-spacing: -1px; font-variant-numeric: tabular-nums; }
 .metric__desc { margin-top: auto; font-size: var(--fs-sm); line-height: 20px; color: var(--ink-500); }
 .on-dark .metrics, .on-dark .metric { border-color: rgba(255, 255, 255, .14); }
-.on-dark .metric__label { color: #97a9f8; }
+.on-dark .metric__label { color: var(--blue-on-dark); }
 .on-dark .metric__desc { color: rgba(255, 255, 255, .6); }
 @media (max-width: 1023px) { .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } .metric:nth-child(3) { border-left: 0; padding-left: 0; } .metric:nth-child(n+3) { border-top: 1px solid var(--ink-75); } }
 @media (max-width: 480px) { .metrics { grid-template-columns: minmax(0, 1fr); } .metric { border-left: 0; padding-left: 0; } .metric + .metric { border-top: 1px solid var(--ink-75); } }
@@ -753,7 +755,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .on-dark .cells { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .12); }
 .on-dark .cell { background: var(--ink-900); }
 .on-dark .cell:hover { background: #17181f; }
-.on-dark .cell__icon { background: rgba(255, 255, 255, .08); color: #97a9f8; }
+.on-dark .cell__icon { background: rgba(255, 255, 255, .08); color: var(--blue-on-dark); }
 .on-dark .cell__desc { color: rgba(255, 255, 255, .6); }
 @media (max-width: 1023px) { .cells { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cell--wide { grid-column: span 2; } }
 @media (max-width: 767px) { .cells { grid-template-columns: minmax(0, 1fr); } .cell--wide { grid-column: auto; } .cell { min-height: 0; } }
@@ -763,7 +765,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .quote-card__text { margin: 0; font-size: var(--fs-h5); line-height: 28px; font-weight: var(--fw-medium); letter-spacing: -.2px; color: var(--ink-900); }
 .quote-card__text::before { content: "«"; } .quote-card__text::after { content: "»"; }
 .quote-card__who { display: flex; align-items: center; gap: 12px; margin-top: auto; }
-.quote-card__ava { width: 44px; height: 44px; border-radius: 50%; /* суперэллипс — раздел 24 */ flex: none; display: grid; place-items: center; color: var(--white); font-weight: var(--fw-semibold); font-size: 15px; }
+.quote-card__ava { width: 44px; height: 44px; border-radius: 50%; flex: none; display: grid; place-items: center; color: var(--white); font-weight: var(--fw-semibold); font-size: 15px; }
 .quote-card__name { font-size: var(--fs-sm); font-weight: var(--fw-semibold); line-height: 20px; }
 .quote-card__role { font-size: var(--fs-xs); color: var(--ink-400); line-height: 18px; }
 .quote-card__logo { margin-left: auto; font-weight: var(--fw-bold); color: var(--ink-300); letter-spacing: -.2px; }
@@ -844,7 +846,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .benefit { display: flex; flex-direction: column; border-radius: var(--r-xl); overflow: hidden; background: var(--white); border: 1px solid var(--ink-75); }
 .benefit__head { display: grid; gap: 4px; padding: 20px 22px 22px; color: var(--white); background: linear-gradient(135deg, var(--blue-700), var(--blue-500)); }
 .benefit:nth-child(4n+2) .benefit__head { background: linear-gradient(135deg, var(--blue-600), var(--azure-400)); }
-.benefit:nth-child(4n+3) .benefit__head { background: linear-gradient(135deg, #2a3bb4, #6344e6); }
+.benefit:nth-child(4n+3) .benefit__head { background: linear-gradient(135deg, var(--blue-700), #1d6f9e); }
 .benefit:nth-child(4n+4) .benefit__head { background: linear-gradient(135deg, #0f7468, var(--teal-500)); }
 .benefit__over { font-size: var(--fs-sm); color: rgba(255, 255, 255, .8); }
 .benefit__value { font-size: 30px; line-height: 36px; font-weight: var(--fw-bold); letter-spacing: -.6px; }
@@ -1207,21 +1209,21 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
    Фирменная форма Nematic. Любой скруглённый прямоугольник — плашка, карточка, модалка, диалог, тост,
    поповер, меню, поле, медиа, тег — рисуется суперэллипсом, а не обычным скруглением. Правило общее,
    поэтому новый компонент получает форму сам. Радиусы при этом берутся из шкалы (в @supports они ×1,5).
-   Аватары — тоже суперэллипс (v1.7.1, .avatar). Исключения — круги-контролы и значки: точки, радио,
-   переключатель, ползунок, спиннеры, круглые кнопки-стрелки в карточках. Для своего круга добавьте класс .is-round. */
+   Исключения — круги: аватары (.avatar), точки, радио, переключатель, ползунок, спиннеры,
+   круглые кнопки-стрелки в карточках. Для своего круга добавьте класс .is-round. */
 @supports (corner-shape: squircle) {
   *, *::before, *::after { corner-shape: var(--surface-corner); }
   .plan { --plan-r: 30px; }
   .is-round, .is-round::before, .is-round::after,
   .status::before, .timeline__dot, .timeline::before, .radio__box, .switch__track, .switch__track::after,
-  .footer__legal .dot, .metric-card__go, .cert__seal, .range, .pick-tile__check,
+  .footer__legal .dot, .metric-card__go, .cert__seal, .avatar, .quote-card__ava, .range, .pick-tile__check,
   .step::before, .guide-card li a::before, .reason__go, .rating__legend span::before, .live-dot::before,
   .replay-card__play, .spinner, .btn:is(.is-loading, [aria-busy="true"])::after,
   .btn-icon[aria-busy="true"]::after, .field-busy[aria-busy="true"]::after { corner-shape: round; }
 }
 
 /* ---------- 25. v1.7.1 — АВАТАР ----------
-   Форма — суперэллипс (border-radius 50 % + corner-shape: squircle; без поддержки — круг).
+   Форма — круг (v1.8: аватары остаются круглыми, суперэллипс к ним не применяется).
    Фото: <span class="avatar"><img src="…" alt="Имя"></span>. Без фото — инициалы: <span class="avatar">АК</span>.
    Размеры: --xs 24 (списки, таблицы), --sm 32 (меню, комментарии), обычный 40, --lg 56 (профиль), --xl 80 (страница профиля).
    Группа: .avatar-group — аватары с наложением и белой обводкой; последний — «+N». */
