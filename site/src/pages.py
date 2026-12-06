@@ -45,6 +45,7 @@ WHY = [
 
 APP_CHIPS = [('chat', 'ИИ-ассистент', 'violet'), ('handshake', 'Встречи', 'berry'), ('camera-rec', 'Трансляция', 'scarlet'), ('cup', 'Квизы', 'amber')]
 LEARN_CHIPS = [('book', 'База знаний', 'azure'), ('sparkle', 'Курс из документа', 'violet')]
+STUDIO_SHOT = ('media/studio-home.webp', 'Интерактивная 3D-сцена с пушистым персонажем: материалы, свет и ветер настраиваются на ходу')
 LEARN_SHOT = ('media/learning-home.webp', 'Главная сотрудника в платформе обучения: обязательные курсы, сроки и разминка дня')
 APP_SHOT = ('media/app-home.webp', 'Главный экран приложения мероприятия: разделы, новости и ИИ-ассистент')
 
@@ -80,6 +81,8 @@ def index():
         kind = 'photo' if d['id'] == 'studio' else 'screen'
         if d['id'] == 'learning':
             cover = phone_cover(LEARN_SHOT[0], 'learning', LEARN_SHOT[1], LEARN_CHIPS, 'dir-card__cover', 'laptop')
+        elif d['id'] == 'studio':
+            cover = phone_cover(STUDIO_SHOT[0], 'studio', STUDIO_SHOT[1], (), 'dir-card__cover', 'laptop')
         elif d['id'] == 'events':
             cover = phone_cover('media/app-home.webp', 'events', 'Главный экран приложения мероприятия: разделы, новости и ИИ-ассистент',
                                 APP_CHIPS, 'dir-card__cover')
@@ -478,7 +481,8 @@ def studio():
     d = direction('studio')
     hero = _dir_hero(d, 'ИИ-видео, сценарии и игры, <span class="text-dim">которые вовлекают</span>',
                      'Создаём ролики с помощью генеративного ИИ, придумываем корпоративные программы и проводим квесты под ключ. Работаем как самостоятельное направление и наполняем продукты других направлений.',
-                     btn('Рассчитать проект', '#request') + btn('Услуги', '#services', 'secondary'), scene('studio'))
+                     btn('Рассчитать проект', '#request') + btn('Услуги', '#services', 'secondary'),
+                     phone_cover(STUDIO_SHOT[0], 'studio', STUDIO_SHOT[1], (), 'phone-cover--hero', 'laptop'))
     tasks = section(head('Что закрывает <span class="text-dim">направление</span>')
                     + _tasks([('star', 'Сделать событие запоминающимся'), ('clapper', 'Объяснить сложное через видео'),
                               ('team', 'Сплотить команду'), ('case', 'Рассказать о компании снаружи и внутри')]), '', 'tasks')

@@ -86,7 +86,17 @@ def phone_cover(src, dir_, alt, chips=(), cls='', device='phone'):
     wide = ' phone-cover--wide' if device == 'laptop' else ''
     return (f'<figure class="phone-cover cover--{dir_}{wide}{(" " + cls) if cls else ""}">'
             f'<span class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></span><span class="stage__rods" aria-hidden="true"></span>'
-            f'<span class="{device}"><img src="{src}" alt="{alt}" loading="lazy"></span>{ch}</figure>')
+            f'<span class="{device}"><img src="{src}" alt="{alt}"{_img_size(src)} loading="lazy"></span>{ch}</figure>')
+
+
+def _img_size(src):
+    """width/height картинки из site/ — браузер знает пропорцию до загрузки и рамка не прыгает."""
+    try:
+        from PIL import Image
+        w, h = Image.open(SITE_DIR / src).size
+        return f' width="{w}" height="{h}"'
+    except Exception:
+        return ''
 
 
 def shots(prefix, items, layout='lead'):
