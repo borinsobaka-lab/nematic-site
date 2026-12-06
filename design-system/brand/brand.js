@@ -34,6 +34,10 @@ window.NM_BRAND = {
     { id: 'photo-02',                group: 'Фото',           title: 'Фото 2',                         file: 'photos/photo-02.jpg',               spec: 'JPG от 1500 × 1000, 3 : 2',                      status: 'placeholder' },
     { id: 'photo-03',                group: 'Фото',           title: 'Фото 3',                         file: 'photos/photo-03.jpg',               spec: 'JPG от 1500 × 1000, 3 : 2',                      status: 'placeholder' },
     { id: 'email-logo',              group: 'Письма',         title: 'Логотип для писем',              file: 'email/email-logo.png',              spec: 'PNG 280 × 64 (в письме 140 × 32), белый фон',    status: 'ready' },
+    { id: 'logo-ru',                 group: 'Вариации',       title: 'Название по-русски',             file: 'variants/logo-horizontal-ru.svg',          spec: 'SVG, «Нематик» для светлого фона; -inverse — для тёмного, logo-mono-ru — один цвет', status: 'ready' },
+    { id: 'app-icon-light',          group: 'Вариации',       title: 'Иконка приложения, светлая',     file: 'variants/app-icon-light.png',              spec: 'PNG 512 × 512 (+ SVG): белая плитка, знак в градиенте', status: 'ready' },
+    { id: 'app-icon-gradient',       group: 'Вариации',       title: 'Иконка приложения, градиентная', file: 'variants/app-icon-gradient.png',           spec: 'PNG 512 × 512 (+ SVG): плитка в градиенте, белый знак', status: 'ready' },
+    { id: 'favicon-gradient',        group: 'Вариации',       title: 'Фавикон в градиенте',            file: 'variants/favicon-gradient.svg',            spec: 'SVG 32 × 32 и ICO: плитка в градиенте, белый знак', status: 'ready' },
     { id: 'email-hero',              group: 'Письма',         title: 'Обложка письма',                 file: 'email/email-hero.png',              spec: 'PNG или JPG 1200 × 600 (в письме 600 × 300)',    status: 'placeholder' }
   ]
 };

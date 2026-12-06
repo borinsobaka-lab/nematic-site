@@ -84,12 +84,12 @@ def grad(gid, x1, y1, x2, y2):
 
 
 # ---------- название ----------
-def wordmark():
-    """Путь «Nematic» при высоте прописной 100: базовая линия y=100, левый край глифа x=0."""
+def wordmark(text='Nematic'):
+    """Путь названия (по умолчанию «Nematic») при высоте прописной 100: базовая линия y=100, левый край глифа x=0."""
     font = TTFont(FONT)
     upm, cap = font['head'].unitsPerEm, font['OS/2'].sCapHeight
     hbf = hb.Font(hb.Face(hb.Blob.from_file_path(FONT)))
-    buf = hb.Buffer(); buf.add_str('Nematic'); buf.guess_segment_properties()
+    buf = hb.Buffer(); buf.add_str(text); buf.guess_segment_properties()
     hb.shape(hbf, buf, {'kern': True, 'liga': True})
     gs, order = font.getGlyphSet(), font.getGlyphOrder()
     k = 100 / cap
@@ -115,21 +115,21 @@ def svg(view, body, w=None, h=None):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view}"{size}>{body}</svg>\n'
 
 
-def horizontal(text_fill, mark_fill):
-    word, ww = wordmark()
+def horizontal(text_fill, mark_fill, text='Nematic'):
+    word, ww = wordmark(text)
     oy = 50 - MARK_H / 2
     md, mw = mark_d(MARK_H, 0, oy)
     W = mw + GAP + ww
     defs = f'<defs>{grad("nm-g", 0, oy + MARK_H, mw, oy)}</defs>' if mark_fill == 'grad' else ''
     fill = 'url(#nm-g)' if mark_fill == 'grad' else mark_fill
-    body = (f'<title>Nematic</title>{defs}<path fill="{fill}" d="{md}"/>'
+    body = (f'<title>{text}</title>{defs}<path fill="{fill}" d="{md}"/>'
             f'<path fill="{text_fill}" transform="translate({n(mw + GAP)} 0)" d="{word}"/>')
     # 1 единица = 0,22 px при высоте 28 px
     return svg(f'0 {n(oy)} {n(W)} {MARK_H}', body, W * 28 / MARK_H, 28), W / MARK_H
 
 
-def mark(fill, size=100, pad=0, square=False, bg=None):
-    """Знак; square — в квадрате size с полями pad."""
+def mark(fill, size=100, pad=0, square=False, bg=None, radius=0):
+    """Знак; square — в квадрате size с полями pad; bg — цвет или 'grad' (плитка в градиенте); radius — скругление плитки."""
     if square:
         inner = size - 2 * pad
         x0, y0, x1, y1 = rods_bbox()
@@ -141,8 +141,12 @@ def mark(fill, size=100, pad=0, square=False, bg=None):
         W = H = size
     else:
         md, w = mark_d(size); ox = oy = 0; h = size; W, H = w, size
-    defs = f'<defs>{grad("nm-g", ox, oy + h, ox + w, oy)}</defs>' if fill == 'grad' else ''
-    back = f'<rect width="{n(W)}" height="{n(H)}" fill="{bg}"/>' if bg else ''
+    defs = grad('nm-g', ox, oy + h, ox + w, oy) if fill == 'grad' else ''
+    if bg == 'grad':
+        defs += grad('nm-bg', 0, H, W, 0)
+    defs = f'<defs>{defs}</defs>' if defs else ''
+    rx = f' rx="{n(radius)}"' if radius else ''
+    back = f'<rect width="{n(W)}" height="{n(H)}"{rx} fill="{"url(#nm-bg)" if bg == "grad" else bg}"/>' if bg else ''
     f = 'url(#nm-g)' if fill == 'grad' else fill
     return svg(f'0 0 {n(W)} {n(H)}', f'{defs}{back}<path fill="{f}" d="{md}"/>', W, H)
 
@@ -181,6 +185,22 @@ def main():
     png(tile(192, 44), 192, 192, os.path.join(HERE, 'favicon/icon-192.png'), bg=INK)
     png(tile(512, 118), 512, 512, os.path.join(HERE, 'favicon/icon-512.png'), bg=INK)
     png(tile(512, 150), 512, 512, os.path.join(HERE, 'favicon/icon-maskable-512.png'), bg=INK)
+
+    # Вариации — brand/variants/: название по-русски, иконки на светлом и в градиенте, фавикон в градиенте
+    os.makedirs(os.path.join(HERE, 'variants'), exist_ok=True)
+    write('variants/logo-horizontal-ru.svg', horizontal(INK, 'grad', 'Нематик')[0])
+    write('variants/logo-horizontal-ru-inverse.svg', horizontal(WHITE, 'grad', 'Нематик')[0])
+    write('variants/logo-mono-ru.svg', horizontal('#000000', '#000000', 'Нематик')[0])
+    for name, fill, bg in (('light', 'grad', WHITE), ('gradient', WHITE, 'grad'), ('dark', 'grad', INK)):
+        icon = mark(fill, 512, pad=118, square=True, bg=bg)
+        write(f'variants/app-icon-{name}.svg', icon)
+        png(icon, 512, 512, os.path.join(HERE, f'variants/app-icon-{name}.png'), bg=None if bg == 'grad' else bg)
+    fav_g = mark(WHITE, 32, pad=5, square=True, bg='grad', radius=7)
+    write('variants/favicon-gradient.svg', fav_g)
+    icons = [png(fav_g, s, s, os.path.join(HERE, f'variants/_fav{s}.png')) for s in (16, 32, 48)]
+    icons[2].save(os.path.join(HERE, 'variants/favicon-gradient.ico'), sizes=[(16, 16), (32, 32), (48, 48)], append_images=icons[:2])
+    for s in (16, 32, 48):
+        os.remove(os.path.join(HERE, f'variants/_fav{s}.png'))
 
     # Логотип для писем: 280 × 64 (в письме 140 × 32), белый фон, логотип высотой 40 px
     lh = 40; lw = lh * ratio
