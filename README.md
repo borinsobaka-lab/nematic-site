@@ -1,0 +1,21 @@
+# Nematic — сайт компании
+
+## Дизайн-система
+
+Всё, что нужно для вёрстки страниц, лежит в [`design-system/`](design-system/):
+
+| Файл | Что это |
+|---|---|
+| [`DESIGN-SYSTEM.md`](design-system/DESIGN-SYSTEM.md) | Правила: цвет, типографика, сетка, компоненты, шаблоны страниц, промпт и чек-лист для ИИ |
+| [`index.html`](design-system/index.html) | Живая демо-страница со всеми компонентами — откройте в браузере и проверьте взаимодействия |
+| [`css/tokens.css`](design-system/css/tokens.css) | Дизайн-токены (CSS-переменные) |
+| [`css/components.css`](design-system/css/components.css) | Классы компонентов |
+| [`js/components.js`](design-system/js/components.js) | Поведение компонентов (меню, табы, аккордеон, формы, модалки…) |
+
+Локальный просмотр демо:
+
+```bash
+cd design-system && python3 -m http.server 8080
+```
+
+Затем откройте http://localhost:8080.

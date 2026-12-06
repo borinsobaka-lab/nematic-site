@@ -1,0 +1,175 @@
+/* =====================================================================
+   NEMATIC DESIGN SYSTEM — TOKENS  v1.0
+   Единственный источник правды для цветов, шрифтов, отступов, радиусов,
+   теней и анимаций. Компоненты (components.css) используют ТОЛЬКО эти
+   переменные. Не пишите «сырые» hex-значения в коде страниц.
+   Стилистический референс: byteplus.com (замеры 12/2026).
+   ===================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  color-scheme: light;
+
+  /* ---------- 1. ЦВЕТ: нейтральные (ink) ---------- */
+  --ink-900: #0c0d0e;   /* основной текст, primary-кнопка, тёмные секции */
+  --ink-800: #1d2129;   /* заголовки внутренних страниц, тёмная секция «история» */
+  --ink-750: #212327;   /* поверхность карточек на тёмном фоне (cookie, popover) */
+  --ink-700: #303132;   /* hover primary-кнопки */
+  --ink-600: #42464e;   /* основной текст абзацев */
+  --ink-500: #4e5969;   /* вторичный текст, пункты навигации */
+  --ink-400: #737a87;   /* приглушённый текст, подписи, даты */
+  --ink-300: #86909c;   /* плейсхолдеры, неактивные метки */
+  --ink-200: #b8bfc8;   /* hover-обводка outline-кнопки */
+  --ink-150: #c9cdd4;   /* обводка полей ввода */
+  --ink-100: #dde2e9;   /* базовая обводка, разделители */
+  --ink-75:  #eaedf1;   /* тонкие разделители в списках */
+  --ink-50:  #f1f3f5;   /* фон боковой колонки мега-меню, pill-табы */
+  --ink-25:  #f6f8fa;   /* hover-фон светлых кнопок, фон тегов */
+  --white:   #ffffff;
+
+  /* ---------- 2. ЦВЕТ: фоны секций ---------- */
+  --bg-page:     #ffffff;
+  --bg-soft:     #f7f9fc;  /* фон продуктовых страниц */
+  --bg-lavender: #eef1fc;  /* фирменный светло-лавандовый фон блоков (каталог, безопасность) */
+  --bg-dark:     #0c0d0e;  /* тёмные секции и футер */
+  --bg-dark-2:   #1a1a1a;  /* вложенные тёмные поверхности */
+
+  /* ---------- 3. ЦВЕТ: бренд и акценты ---------- */
+  --blue-600: #1664ff;   /* бренд-синий: ссылки, активные табы, «brand»-кнопки */
+  --blue-500: #4080ff;   /* hover brand-кнопки */
+  --blue-700: #0e42d2;   /* pressed brand-кнопки */
+  --blue-100: #e8f0ff;   /* фон info-плашек */
+  --blue-50:  #f3f7ff;   /* фон выбранной pill-опции */
+  --blue-tint: rgba(56, 123, 255, .15); /* полупрозрачная подложка иконок */
+
+  --teal-500: #2eb8bf;   /* акцентная карточка «Безопасность» */
+  --teal-400: #32e5c8;
+  --coral-400: #ff7f66;
+  --pink-400:  #e566ff;
+  --azure-400: #387bff;
+
+  /* статусы */
+  --success: #00b42a;  --success-bg: #e8ffea;
+  --warning: #ff7d00;  --warning-bg: #fff7e8;
+  --danger:  #f53f3f;  --danger-bg:  #ffece8;
+
+  /* ---------- 4. ГРАДИЕНТЫ (подпись бренда) ---------- */
+  --grad-ai:       linear-gradient(90deg, #ff7f66 0%, #e566ff 33%, #387bff 66%, #32e5c8 100%);
+  --grad-ai-text:  linear-gradient(90deg, #e566ff 0%, #ff7f66 100%);        /* «AI solutions», «AI cloud» */
+  --grad-cool-text:linear-gradient(90deg, #387bff 0%, #34bddd 50%, #32e5c8 100%); /* «Security» */
+  --grad-link:     linear-gradient(90deg, #387bff 0%, #e566ff 100%);        /* ссылка «Try AI…» в шапке */
+  --grad-hot:      linear-gradient(90deg, #fb4214 0%, #fc35a3 100%);        /* бейдж HOT */
+  --grad-nav-line: linear-gradient(90deg, #e566ff 0%, #387bff 100%);        /* подчёркивание активного пункта меню */
+  --grad-brand-btn:linear-gradient(96deg, #1664ff 0%, #7624ff 98%);
+  --grad-hero-bg:  radial-gradient(1200px 600px at 85% 30%, #eef1fc 0%, rgba(238,241,252,0) 60%), linear-gradient(180deg, #fafbfd 0%, #f3f5f9 100%);
+  --grad-cta-band: radial-gradient(60% 120% at 0% 100%, #ffd5cc 0%, rgba(255,213,204,0) 60%),
+                   radial-gradient(50% 120% at 35% 100%, #f4c8f5 0%, rgba(244,200,245,0) 60%),
+                   radial-gradient(50% 120% at 65% 100%, #c9d6ff 0%, rgba(201,214,255,0) 60%),
+                   radial-gradient(50% 120% at 100% 100%, #b8f1e6 0%, rgba(184,241,230,0) 60%),
+                   #ffffff;
+  --grad-announce: linear-gradient(90deg, #0c0d0e 0%, #1d2129 55%, #1a2a3a 80%, #2a2236 100%);
+
+  /* ---------- 5. ТИПОГРАФИКА ---------- */
+  --font-sans: "Inter", "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Source Code Pro", Menlo, Consolas, monospace;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* Шкала (desktop ≥1024). Мобильные значения — в @media ниже. */
+  --fs-display: 52px;  --lh-display: 63px;  --ls-display: -1px;    /* H2 секций главной */
+  --fs-h1:      48px;  --lh-h1:      58px;  --ls-h1:      -1px;    /* H1 героя */
+  --fs-h2:      38px;  --lh-h2:      46px;  --ls-h2:      -0.5px;  /* H2 внутренних страниц */
+  --fs-h3:      28px;  --lh-h3:      36px;  --ls-h3:      0;       /* заголовок карточки-блока */
+  --fs-h4:      20px;  --lh-h4:      28px;  --ls-h4:      0;       /* заголовок карточки */
+  --fs-h5:      18px;  --lh-h5:      26px;  --ls-h5:      0;       /* подзаголовок, заголовок кейса */
+  --fs-lead:    18px;  --lh-lead:    28px;
+  --fs-body:    16px;  --lh-body:    24px;
+  --fs-sm:      14px;  --lh-sm:      22px;
+  --fs-xs:      12px;  --lh-xs:      18px;
+  --fs-eyebrow: 28px;  --lh-eyebrow: 36px;                         /* градиентный надзаголовок героя */
+
+  /* ---------- 6. ОТСТУПЫ (шаг 4px) ---------- */
+  --sp-1: 4px;   --sp-2: 8px;   --sp-3: 12px;  --sp-4: 16px;
+  --sp-5: 20px;  --sp-6: 24px;  --sp-8: 32px;  --sp-10: 40px;
+  --sp-12: 48px; --sp-15: 60px; --sp-16: 64px; --sp-20: 80px;
+  --sp-25: 100px; --sp-30: 120px; --sp-40: 160px;
+
+  /* ---------- 7. СЕТКА ---------- */
+  --container: 1200px;        /* ширина контента */
+  --gutter: 24px;             /* поле по бокам и зазор колонок */
+  --section-y: 160px;         /* вертикальный отступ секции */
+  --section-y-sm: 100px;      /* «плотная» секция */
+  --header-h: 60px;
+  --announce-h: 40px;
+
+  /* ---------- 8. РАДИУСЫ ---------- */
+  --r-xs: 2px;      /* теги-категории */
+  --r-sm: 4px;      /* поля ввода, brand-кнопки, бейдж HOT */
+  --r-md: 8px;      /* иконки-плитки, пункты меню */
+  --r-lg: 12px;     /* плитки внутри карточек, popover */
+  --r-xl: 16px;     /* все крупные карточки и медиа */
+  --r-pill: 1000px; /* кнопки, чипы, переключатель языка */
+
+  /* ---------- 9. ТЕНИ ---------- */
+  --sh-xs: 0 2px 6px rgba(0, 0, 0, .05);
+  --sh-card: 0 3px 8px rgba(46, 70, 146, .05);
+  --sh-card-hover: 0 12px 32px rgba(46, 70, 146, .10);
+  --sh-menu: 0 5px 15px rgba(0, 0, 0, .05), 0 15px 35px -2px rgba(0, 0, 0, .05);
+  --sh-float: 0 -2px 20px rgba(65, 72, 95, .03), 0 7px 60px rgba(51, 65, 101, .10);
+  --sh-modal: 0 20px 40px rgba(0, 0, 0, .28);
+  --focus-ring: 0 0 0 3px rgba(22, 100, 255, .35);
+
+  /* ---------- 10. ДВИЖЕНИЕ ---------- */
+  --dur-fast: .12s;
+  --dur: .2s;
+  --dur-slow: .3s;
+  --dur-reveal: .6s;
+  --ease: cubic-bezier(.34, .69, .1, 1);      /* выпадающие меню, раскрытия */
+  --ease-spring: cubic-bezier(.3, 1.3, .3, 1); /* поповеры, тосты */
+  --ease-linear: linear;
+
+  /* ---------- 11. Z-INDEX ---------- */
+  --z-header: 100;
+  --z-menu: 110;
+  --z-drawer: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+}
+
+/* Мобильная шкала (<768px) — значения сняты с мобильной версии референса */
+@media (max-width: 767px) {
+  :root {
+    --fs-display: 32px; --lh-display: 40px; --ls-display: -0.5px;
+    --fs-h1: 28px;      --lh-h1: 38px;      --ls-h1: -0.5px;
+    --fs-h2: 28px;      --lh-h2: 36px;      --ls-h2: -0.3px;
+    --fs-h3: 18px;      --lh-h3: 26px;
+    --fs-h4: 16px;      --lh-h4: 24px;
+    --fs-h5: 16px;      --lh-h5: 24px;
+    --fs-lead: 16px;    --lh-lead: 24px;
+    --fs-eyebrow: 20px; --lh-eyebrow: 28px;
+    --section-y: 72px;
+    --section-y-sm: 56px;
+    --gutter: 16px;
+    --header-h: 56px;
+  }
+}
+
+/* Планшет (768–1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --fs-display: 40px; --lh-display: 48px;
+    --fs-h1: 40px;      --lh-h1: 48px;
+    --fs-h2: 32px;      --lh-h2: 40px;
+    --fs-h3: 24px;      --lh-h3: 32px;
+    --section-y: 112px;
+    --section-y-sm: 80px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0s; --dur: 0s; --dur-slow: 0s; --dur-reveal: 0s; }
+}
