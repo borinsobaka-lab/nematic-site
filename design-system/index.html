@@ -78,9 +78,9 @@
 .tab-mock__tab .icon { width: 12px; height: 12px; color: var(--ink-400); }
 .tab-mock__bar { height: 36px; background: var(--white); border-radius: 0 10px 10px 10px; }
 .link-preview { display: flex; gap: 10px; max-width: 420px; padding: 12px; border-radius: 14px; background: var(--white); box-shadow: var(--sh-card); }
-.link-preview__bar { flex: none; width: 3px; border-radius: 2px; background: var(--blue-600); }
+.link-preview__bar { flex: none; width: 3px; border-radius: 2px; background: var(--brand); }
 .link-preview__body { display: grid; gap: 4px; min-width: 0; font-size: 14px; line-height: 20px; }
-.link-preview__site { color: var(--blue-600); font-weight: 600; }
+.link-preview__site { color: var(--brand); font-weight: 600; }
 .link-preview__title { font-weight: 600; color: var(--ink-900); }
 .link-preview__desc { color: var(--ink-600); }
 .link-preview img { margin-top: 6px; width: 100%; border-radius: 8px; }
@@ -113,11 +113,14 @@
 .st-card { background: var(--white); border-radius: var(--r-xl); padding: 24px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 22px; color: var(--ink-600); }
 .st-card p { margin: 0; }
 .st-card__name { font-size: 18px; line-height: 26px; font-weight: 700; color: var(--ink-900); }
-.st-card__how { font: 500 12px/18px var(--font-sans); color: var(--blue-600); }
+.st-card__how { font: 500 12px/18px var(--font-sans); color: var(--brand); }
 .st-card__tok { margin-top: auto; font: 500 11px/16px var(--font-sans); color: var(--ink-400); padding-top: 10px; border-top: 1px solid var(--ink-75); }
 .st-busy { display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: flex-end; }
 .st-busy__item { display: grid; gap: 10px; justify-items: start; }
 .st-busy__item .ds-label { width: auto; }
+.grad-demo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grad-demo .ds-label { width: auto; }
+@media (max-width: 760px) { .grad-demo { grid-template-columns: 1fr; } }
 .st-loader { display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center; }
 .st-busy__item--wide { flex: 1 1 260px; }
 .st-errors td { vertical-align: top; font-size: 14px; }
@@ -128,14 +131,14 @@
 .ic-state { background: var(--white); border-radius: var(--r-xl); padding: 24px; display: grid; gap: 8px; align-content: start; }
 .ic-state__row { display: flex; gap: 20px; color: var(--ink-700); margin-bottom: 8px; }
 .ic-state__row .icon { width: 28px; height: 28px; }
-.ic-state--on .ic-state__row { color: var(--blue-600); }
+.ic-state--on .ic-state__row { color: var(--brand); }
 .ic-group__title { font-size: 16px; font-weight: 600; margin-bottom: 12px; }
 .ic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; }
 .ic { display: grid; justify-items: center; gap: 10px; padding: 18px 8px 14px; background: var(--white); border: 0; border-radius: var(--r-lg); cursor: pointer; color: var(--ink-900); transition: box-shadow var(--dur) var(--ease); }
 .ic:hover { box-shadow: var(--sh-card-hover); }
 .ic__pair { display: flex; gap: 14px; }
 .ic__pair .icon { width: 24px; height: 24px; }
-.ic__pair .icon + .icon { color: var(--blue-600); }
+.ic__pair .icon + .icon { color: var(--brand); }
 .ic__name { font: 500 12px/16px var(--font-sans); color: var(--ink-500); }
 @media (max-width: 900px) { .ic-states { grid-template-columns: 1fr; } }
 .ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
@@ -158,7 +161,7 @@
 @media (max-width: 420px) { .sw--wide { grid-column: auto; } }
 /* Типографика */
 .spec { display: grid; grid-template-columns: 170px minmax(0, 1fr) 200px; gap: 8px 24px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--ink-75); }
-.spec__token { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--blue-600); }
+.spec__token { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--brand); }
 .spec__meta { font-size: 12px; line-height: 18px; color: var(--ink-400); font-variant-numeric: tabular-nums; }
 @media (max-width: 900px) { .spec { grid-template-columns: minmax(0, 1fr); } }
 /* Отступы/радиусы/тени */
@@ -173,7 +176,7 @@
 .motion-dot { corner-shape: round; position: absolute; left: 4px; top: 4px; width: 28px; height: 28px; border-radius: 50%; background: var(--ink-900); transition: left .9s; }
 .motion-run .motion-dot { left: calc(100% - 32px); }
 /* Контейнер-демо */
-.grid-demo { position: relative; height: 140px; border-radius: var(--r-lg); background: repeating-linear-gradient(90deg, rgba(11,114,181,.07) 0 calc((100% - 11 * 24px) / 12), transparent 0 calc((100% - 11 * 24px) / 12 + 24px)); border: 1px dashed rgba(11,114,181,.35); display: grid; place-items: center; font-size: 13px; color: var(--blue-600); font-variant-numeric: tabular-nums; }
+.grid-demo { position: relative; height: 140px; border-radius: var(--r-lg); background: repeating-linear-gradient(90deg, rgba(11,114,181,.07) 0 calc((100% - 11 * 24px) / 12), transparent 0 calc((100% - 11 * 24px) / 12 + 24px)); border: 1px dashed rgba(11,114,181,.35); display: grid; place-items: center; font-size: 13px; color: var(--brand); font-variant-numeric: tabular-nums; }
 /* Иллюстрации-заглушки (в продакшене — фото/рендеры) */
 .art { position: absolute; inset: 0; }
 .art--warm { background: radial-gradient(40% 50% at 72% 30%, #f6b46e 0%, transparent 70%), radial-gradient(45% 60% at 25% 80%, #8a4d2c 0%, transparent 70%), linear-gradient(135deg, #2a1c15 0%, #6e4128 60%, #b87443 100%); }
@@ -189,8 +192,8 @@
 .grain::before { content: ""; position: absolute; inset: 0; opacity: .18; mix-blend-mode: overlay; background-image: radial-gradient(rgba(255,255,255,.7) 1px, transparent 1px); background-size: 3px 3px; }
 /* Герой: рамка выделения */
 .hv { position: absolute; inset: 0; border-radius: var(--r-xl); background-image: linear-gradient(rgba(14,15,21,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(14,15,21,.06) 1px, transparent 1px); background-size: 32px 32px; -webkit-mask-image: radial-gradient(70% 70% at 50% 50%, #000 40%, transparent 100%); mask-image: radial-gradient(70% 70% at 50% 50%, #000 40%, transparent 100%); }
-.hv-frame { position: absolute; left: 12%; right: 12%; top: 30%; bottom: 30%; border: 1.5px solid var(--blue-600); display: grid; place-items: center; background: rgba(255,255,255,.7); }
-.hv-frame::before, .hv-frame::after { content: ""; position: absolute; width: 9px; height: 9px; background: var(--white); border: 1.5px solid var(--blue-600); }
+.hv-frame { position: absolute; left: 12%; right: 12%; top: 30%; bottom: 30%; border: 1.5px solid var(--brand); display: grid; place-items: center; background: rgba(255,255,255,.7); }
+.hv-frame::before, .hv-frame::after { content: ""; position: absolute; width: 9px; height: 9px; background: var(--white); border: 1.5px solid var(--brand); }
 .hv-frame::before { left: -5px; top: -5px; }
 .hv-frame::after { right: -5px; bottom: -5px; }
 .hv-word { font-size: clamp(48px, 7vw, 104px); line-height: 1; font-weight: 700; letter-spacing: -3px; background: var(--grad-ai); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 12px; }
@@ -211,9 +214,9 @@
 /* Мини-UI в карточках решений */
 .sol-ui { display: grid; justify-items: center; gap: 22px; width: 76%; }
 .sol-icons { display: flex; gap: 22px; }
-.sol-icons span { width: 46px; height: 46px; border-radius: 10px; background: var(--white); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.08); color: var(--blue-600); }
+.sol-icons span { width: 46px; height: 46px; border-radius: 10px; background: var(--white); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.08); color: var(--brand); }
 .sol-input { width: 100%; height: 48px; border-radius: 24px; background: var(--white); display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 18px; font-size: 14px; font-weight: 600; color: var(--ink-900); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
-.sol-input i { corner-shape: round; width: 26px; height: 26px; border-radius: 50%; background: var(--blue-600); display: grid; place-items: center; color: #fff; }
+.sol-input i { corner-shape: round; width: 26px; height: 26px; border-radius: 50%; background: var(--brand); display: grid; place-items: center; color: #fff; }
 .sol-tags { display: flex; gap: 14px; font-size: 13px; color: rgba(255,255,255,.85); flex-wrap: wrap; justify-content: center; }
 /* Шаблоны страниц */
 #tpls { grid-auto-rows: auto; row-gap: 40px; }
@@ -379,7 +382,7 @@
 
 <!-- ============ АНОНС ============ -->
 <div class="announce" role="region" aria-label="Объявление">
-  <span>Nematic Design System v1.16 — витрина компонентов для разработки сайта</span>
+  <span>Nematic Design System v1.17 — витрина компонентов для разработки сайта</span>
   <a class="announce__cta" href="#templates">Шаблоны страниц</a>
   <button class="announce__close" data-announce-close aria-label="Закрыть объявление"><svg class="icon"><use href="#i-close"/></svg></button>
 </div>
@@ -389,7 +392,7 @@
   <div class="container header__inner">
     <a class="logo" href="#top" aria-label="Nematic — на главную"><svg class="logo__mark"><use href="#logo"/></svg>Nematic</a>
     <nav class="nav" aria-label="Основная навигация">
-      <a class="nav__ai" href="#solutions"><svg class="icon"><use href="#i-sparkle"/></svg><span class="text-grad-link">ИИ-решения</span></a>
+      <a class="nav__ai" href="#solutions"><svg class="icon"><use href="#i-sparkle"/></svg><span class="ai-shimmer">ИИ-решения</span></a>
       <button class="nav__link" data-mega="mega-products">Продукты<svg class="icon"><use href="#i-chevron-down"/></svg></button>
       <button class="nav__link" data-mega="mega-solutions">Решения<svg class="icon"><use href="#i-chevron-down"/></svg></button>
       <a class="nav__link" href="#pricing">Цены</a>
@@ -524,7 +527,7 @@
     <div data-slide>
       <div class="hero__grid">
         <div class="hero__copy">
-          <a class="pill-badge" href="#icons" style="margin-bottom:20px"><svg class="icon" style="color:var(--blue-600)"><use href="#i-sparkle"/></svg>Новое в v1.5: фирменные иконки<span class="pill-badge__go"><svg class="icon"><use href="#i-arrow-right"/></svg></span></a>
+          <a class="pill-badge" href="#icons" style="margin-bottom:20px"><svg class="icon" style="color:var(--brand)"><use href="#i-sparkle"/></svg>Новое в v1.5: фирменные иконки<span class="pill-badge__go"><svg class="icon"><use href="#i-arrow-right"/></svg></span></a>
           <h1 class="t-h1">Один язык <span class="text-dim">для каждой страницы&nbsp;сайта</span></h1>
           <p class="hero__lead">Токены, компоненты и шаблоны для сайта Nematic и всех продуктов четырёх направлений — от приложения мероприятия до заказных систем. Нажимайте, наводите, раскрывайте — всё ниже работает.</p>
           <div class="hero__actions">
@@ -564,7 +567,7 @@
           <div class="ui-stack">
             <div class="ui-win" style="left:0;top:8%;width:62%"><div class="ui-line" style="width:40%;background:var(--ink-900);height:10px"></div><div class="ui-line"></div><div class="ui-line" style="width:80%"></div><div style="display:flex;gap:8px;margin-top:6px"><span class="btn btn--primary btn--sm">Кнопка</span><span class="btn btn--secondary btn--sm">Вторая</span></div></div>
             <div class="ui-win" style="right:0;top:34%;width:52%"><div class="row gap-2"><span class="badge-hot">HOT</span><span class="tag">Компонент</span></div><div class="ui-line"></div><div class="ui-line" style="width:60%"></div></div>
-            <span class="ui-pill" style="position:absolute;left:12%;bottom:6%"><svg class="icon icon--sm" style="color:var(--blue-600)"><use href="#i-sparkle"/></svg>Собрать страницу</span>
+            <span class="ui-pill" style="position:absolute;left:12%;bottom:6%"><svg class="icon icon--sm" style="color:var(--brand)"><use href="#i-sparkle"/></svg>Собрать страницу</span>
           </div>
         </div>
       </div>
@@ -678,13 +681,25 @@
 <!-- ============ 1. ЦВЕТ ============ -->
 <section class="section section--tight" id="foundations">
   <div class="container">
-    <div class="section-head"><div class="section-head__text"><h2 class="t-display">Цвет</h2><p class="t-lead">Чёрно-белая основа, синий для действий в продуктовом контексте и градиент ИИ как подпись бренда. Нажмите на образец — HEX скопируется.</p></div></div>
+    <div class="section-head"><div class="section-head__text"><h2 class="t-display">Цвет</h2><p class="t-lead">Монохромная основа: фирменный цвет — тёмный, кнопки и выбранное — тёмные. Цвет приходит из градиентов, иллюстраций и сцен. Нажмите на образец — HEX скопируется.</p></div></div>
     <div class="ds-block"><div class="ds-block__title">Нейтральные (ink)</div><div class="sw-grid" id="sw-ink"></div></div>
     <div class="ds-block"><div class="ds-block__title">Фоны секций</div><div class="sw-grid" id="sw-bg"></div></div>
     <div class="ds-block"><div class="ds-block__title">Бренд и акценты</div><div class="sw-grid" id="sw-brand"></div></div>
     <div class="ds-block"><div class="ds-block__title">Статусы</div><div class="sw-grid" id="sw-status"></div></div>
     <div class="ds-block"><div class="ds-block__title">Градиенты</div><div class="sw-grid" id="sw-grad"></div>
       <p class="ds-note">Градиент — только для выделения 1–3 слов в заголовке, надзаголовка героя, бейджа HOT и фона финального CTA. Никогда — для фона кнопок или крупных плашек.</p></div>
+    <div class="ds-block"><div class="ds-block__title">Градиенты в деле (v1.17)</div>
+      <p class="ds-note" style="margin-top:0">Интерфейс монохромный, фирменный цвет — тёмный. Цвет приходит из градиентов, иллюстраций и сцен. На экране — не больше двух ярких приёмов.</p>
+      <div class="grad-demo">
+        <div class="ds-surface"><div class="ds-label">.text-fade — заголовок первого экрана</div><div class="t-h1 text-fade" style="margin-top:12px">Мероприятия нового поколения</div></div>
+        <div class="ds-surface ds-surface--dark on-dark"><div class="ds-label">.text-fade на тёмном</div><div class="t-h1 text-fade" style="margin-top:12px">ИИ во всей экосистеме</div></div>
+        <div class="ds-surface"><div class="ds-label">.ai-shimmer и .ai-orb — знак ИИ</div><div class="row gap-4" style="margin-top:16px;align-items:center"><span class="ai-orb ai-orb--lg ai-orb--glow"><svg class="icon"><use href="#i-sparkle"/></svg></span><span class="t-h4 ai-shimmer">ИИ-помощник подбирает доклады…</span></div></div>
+        <div class="ds-surface"><div class="ds-label">.btn--ai — одна на страницу · .num-grad</div><div class="row gap-6" style="margin-top:16px;align-items:center"><a class="btn btn--ai" href="#pricing">Спросить ИИ-помощника</a><span class="metric__value num-grad">+78%</span></div></div>
+        <div class="grad-ring grad-ring--glow" style="border-radius:var(--r-xl);padding:28px"><div class="ds-label">.grad-ring --glow — главная карточка экрана</div><div class="t-h4" style="margin-top:12px">Ближайший вебинар: форум за две недели</div><p class="t-sm t-secondary mt-2">12 дек · 18:00 МСК</p></div>
+        <div class="vivid" style="border-radius:var(--r-xl);padding:28px"><div class="ds-label" style="color:rgba(255,255,255,.75)">.vivid — финальный призыв, подложка</div><div class="t-h3" style="margin-top:12px">Проведите событие с ИИ-помощником</div></div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -756,7 +771,7 @@
 <!-- ============ 4. КНОПКИ ============ -->
 <section class="section section--tight" id="buttons">
   <div class="container">
-    <div class="section-head"><div class="section-head__text"><h2 class="t-display">Кнопки и ссылки</h2><p class="t-lead">Все кнопки — суперэллипсы: углы плавно переходят в стороны. Два регистра различаются цветом: маркетинговый — чёрная и белая, продуктовый — синие (страницы продуктов, цены, формы).</p></div></div>
+    <div class="section-head"><div class="section-head__text"><h2 class="t-display">Кнопки и ссылки</h2><p class="t-lead">Все кнопки — суперэллипсы: углы плавно переходят в стороны. Регистр один: главная кнопка тёмная, второстепенная — белая с обводкой или серая. Градиентная <code>.btn--ai</code> — одна на страницу.</p></div></div>
     <div class="ds-surface">
       <div class="ds-row"><span class="ds-label">Маркетинг</span>
         <button class="btn btn--primary">Начать бесплатно <svg class="icon icon--arrow"><use href="#i-arrow-right"/></svg></button>
@@ -771,7 +786,7 @@
         <button class="btn btn--primary btn--xl">xl · 56</button>
         <button class="btn btn--secondary btn--md">md · 36</button>
       </div>
-      <div class="ds-row"><span class="ds-label">Продукт · brand</span>
+      <div class="ds-row"><span class="ds-label">brand = primary</span>
         <button class="btn btn--brand">Попробовать</button>
         <button class="btn btn--brand-outline">Скачать PDF</button>
         <button class="btn btn--quiet btn--md">Подробнее</button>
@@ -786,7 +801,7 @@
       </div>
       <div id="tonal-demo" class="expand" hidden><p class="ds-note" style="margin:0 0 16px">Раскрывающийся блок: кнопка <code>btn--tonal</code> с <code>data-expand="id"</code> показывает <code>.expand</code>, шеврон поворачивается, текст меняется на <code>data-label-open</code>.</p></div>
       <div class="ds-row"><span class="ds-label">Над и под CTA · v1.1</span>
-        <a class="pill-badge" href="#buttons"><svg class="icon" style="color:var(--blue-600)"><use href="#i-sparkle"/></svg>Анонс над H1<span class="pill-badge__go"><svg class="icon"><use href="#i-arrow-right"/></svg></span></a>
+        <a class="pill-badge" href="#buttons"><svg class="icon" style="color:var(--brand)"><use href="#i-sparkle"/></svg>Анонс над H1<span class="pill-badge__go"><svg class="icon"><use href="#i-arrow-right"/></svg></span></a>
         <span class="stack" style="gap:6px"><button class="btn btn--primary btn--md">Начать бесплатно</button><span class="cta-note">Без привязки карты.</span></span>
       </div>
       <div class="ds-row"><span class="ds-label">Ссылки</span>
@@ -856,7 +871,7 @@
           <li><svg class="icon"><use href="#i-check"/></svg>Покажем приложение под вашим брендом</li>
           <li><svg class="icon"><use href="#i-check"/></svg>Рассчитаем стоимость за 1 день</li>
         </ul>
-        <div class="mt-6"><div class="t-h5">Технический вопрос?</div><a class="link-arrow mt-2" href="#feedback" style="color:var(--blue-600)">Написать в поддержку <svg class="icon"><use href="#i-chevron-right"/></svg></a></div>
+        <div class="mt-6"><div class="t-h5">Технический вопрос?</div><a class="link-arrow mt-2" href="#feedback" style="color:var(--brand)">Написать в поддержку <svg class="icon"><use href="#i-chevron-right"/></svg></a></div>
         <div class="ds-surface stack gap-4 mt-6">
           <div class="ds-block__title">Остальные элементы</div>
           <div class="input-search"><svg class="icon"><use href="#i-search"/></svg><input class="input" placeholder="Поиск по модулям" aria-label="Поиск"></div>
@@ -901,7 +916,7 @@
 
     <div class="ds-block">
       <div class="ds-block__title">Правила</div>
-      <div class="st-cards"><div class="st-card"><div class="st-card__name">Обычное</div><code class="st-card__how">—</code><p>Базовый вид компонента — как в его разделе. Ничего не подсвечено.</p><code class="st-card__tok">токены компонента</code></div><div class="st-card"><div class="st-card__name">Наведение</div><code class="st-card__how">:hover</code><p>Фон или рамка на один шаг шкалы темнее, стрелки сдвигаются на 3–4 px. Начертание иконки не меняется. На тач-экранах hover нет — важное не прячем за ним.</p><code class="st-card__tok">--ink-200, --ink-25, --dur</code></div><div class="st-card"><div class="st-card__name">Фокус</div><code class="st-card__how">:focus-visible</code><p>Кольцо 3 px вокруг элемента той же формы. Поле — синяя рамка и мягкое кольцо. На тёмном и цветном фоне кольцо белое. Убирать фокус без замены нельзя.</p><div class="st-card__tok">--focus-ring, --field-ring, --focus-ring-on-dark</div></div><div class="st-card"><div class="st-card__name">Нажатие</div><code class="st-card__how">:active</code><p>Уменьшение до 98 % и фон на тон темнее; brand — --blue-700. Длится, пока палец или кнопка мыши прижаты.</p><div class="st-card__tok">--state-press-scale</div></div><div class="st-card"><div class="st-card__name">Выбрано</div><code class="st-card__how">aria-selected · aria-pressed · aria-current · :checked</code><p>Мягкое — светло-синий фон и синий текст (меню, контурные табы, опции, плитки). Сильное — синяя заливка и белый текст (чипы-фильтры, табы-пилюли). Иконка становится Bold Duotone.</p><div class="st-card__tok">--state-selected-bg, --state-selected-fg, --state-selected-strong</div></div><div class="st-card"><div class="st-card__name">Неактивно</div><code class="st-card__how">disabled · aria-disabled="true"</code><p>Серый фон, серый текст, курсор «запрещено», без hover. Прозрачность не используем. Рядом объясняем, почему недоступно.</p><div class="st-card__tok">--state-disabled-bg, --state-disabled-fg, --state-disabled-border</div></div><div class="st-card"><div class="st-card__name">Загрузка</div><code class="st-card__how">aria-busy="true" · NM.busy()</code><p>Кнопка — спиннер вместо текста, ширина не меняется, второй клик невозможен. Поле — спиннер справа. Блок — .spinner и «Загружаем…».</p><div class="st-card__tok">.spinner</div></div><div class="st-card"><div class="st-card__name">Ошибка</div><code class="st-card__how">aria-invalid="true" · .field.is-invalid</code><p>Красная рамка, мягкое красное кольцо, под полем иконка и текст: что сделать. Появляется после ухода с поля, исчезает сразу после исправления.</p><div class="st-card__tok">--state-error, --field-ring-danger, --focus-ring-danger</div></div></div>
+      <div class="st-cards"><div class="st-card"><div class="st-card__name">Обычное</div><code class="st-card__how">—</code><p>Базовый вид компонента — как в его разделе. Ничего не подсвечено.</p><code class="st-card__tok">токены компонента</code></div><div class="st-card"><div class="st-card__name">Наведение</div><code class="st-card__how">:hover</code><p>Фон или рамка на один шаг шкалы темнее, стрелки сдвигаются на 3–4 px. Начертание иконки не меняется. На тач-экранах hover нет — важное не прячем за ним.</p><code class="st-card__tok">--ink-200, --ink-25, --dur</code></div><div class="st-card"><div class="st-card__name">Фокус</div><code class="st-card__how">:focus-visible</code><p>Кольцо 3 px вокруг элемента той же формы. Поле — тёмная рамка и мягкое кольцо. На тёмном и цветном фоне кольцо белое. Убирать фокус без замены нельзя.</p><div class="st-card__tok">--focus-ring, --field-ring, --focus-ring-on-dark</div></div><div class="st-card"><div class="st-card__name">Нажатие</div><code class="st-card__how">:active</code><p>Уменьшение до 98 % и фон на тон темнее; тёмная кнопка — --brand-pressed. Длится, пока палец или кнопка мыши прижаты.</p><div class="st-card__tok">--state-press-scale</div></div><div class="st-card"><div class="st-card__name">Выбрано</div><code class="st-card__how">aria-selected · aria-pressed · aria-current · :checked</code><p>Мягкое — светло-серый фон и тёмный текст (меню, контурные табы, опции, плитки). Сильное — тёмная заливка и белый текст (чипы-фильтры, табы-пилюли). Иконка становится Bold Duotone.</p><div class="st-card__tok">--state-selected-bg, --state-selected-fg, --state-selected-strong</div></div><div class="st-card"><div class="st-card__name">Неактивно</div><code class="st-card__how">disabled · aria-disabled="true"</code><p>Серый фон, серый текст, курсор «запрещено», без hover. Прозрачность не используем. Рядом объясняем, почему недоступно.</p><div class="st-card__tok">--state-disabled-bg, --state-disabled-fg, --state-disabled-border</div></div><div class="st-card"><div class="st-card__name">Загрузка</div><code class="st-card__how">aria-busy="true" · NM.busy()</code><p>Кнопка — спиннер вместо текста, ширина не меняется, второй клик невозможен. Поле — спиннер справа. Блок — .spinner и «Загружаем…».</p><div class="st-card__tok">.spinner</div></div><div class="st-card"><div class="st-card__name">Ошибка</div><code class="st-card__how">aria-invalid="true" · .field.is-invalid</code><p>Красная рамка, мягкое красное кольцо, под полем иконка и текст: что сделать. Появляется после ухода с поля, исчезает сразу после исправления.</p><div class="st-card__tok">--state-error, --field-ring-danger, --focus-ring-danger</div></div></div>
     </div>
 
     <div class="ds-block">
@@ -992,7 +1007,7 @@
       <button class="tab" role="tab" aria-selected="false" aria-controls="sc-4" tabindex="-1">Корпоратив</button>
     </div>
     <div class="mt-6" style="background:var(--bg-soft);border-radius:var(--r-lg);overflow:hidden">
-      <div id="sc-1" class="tab-panel"><div class="grid grid-1-2" style="gap:0"><div style="background:#fff;padding:32px" class="stack gap-6"><ul class="checklist t-sm"><li><svg class="icon"><use href="#i-check"/></svg><span><b>ИИ-помощник участника.</b> Подскажет, где идёт доклад, и соберёт личную программу.</span></li><li><svg class="icon"><use href="#i-check"/></svg><span><b>Интерактивы на экране.</b> Голосования и квизы выводятся прямо в зал.</span></li></ul><div class="row gap-3"><a class="btn btn--brand btn--md" href="#forms">Связаться</a><a class="btn btn--quiet btn--md" href="#cards">Подробнее</a></div></div><div style="position:relative;min-height:260px" class="art--pastel-c"><div style="position:absolute;inset:0;display:grid;place-items:center"><span class="ui-pill"><svg class="icon icon--sm" style="color:var(--blue-600)"><use href="#i-chat"/></svg>Где следующий доклад?</span></div></div></div></div>
+      <div id="sc-1" class="tab-panel"><div class="grid grid-1-2" style="gap:0"><div style="background:#fff;padding:32px" class="stack gap-6"><ul class="checklist t-sm"><li><svg class="icon"><use href="#i-check"/></svg><span><b>ИИ-помощник участника.</b> Подскажет, где идёт доклад, и соберёт личную программу.</span></li><li><svg class="icon"><use href="#i-check"/></svg><span><b>Интерактивы на экране.</b> Голосования и квизы выводятся прямо в зал.</span></li></ul><div class="row gap-3"><a class="btn btn--brand btn--md" href="#forms">Связаться</a><a class="btn btn--quiet btn--md" href="#cards">Подробнее</a></div></div><div style="position:relative;min-height:260px" class="art--pastel-c"><div style="position:absolute;inset:0;display:grid;place-items:center"><span class="ui-pill"><svg class="icon icon--sm" style="color:var(--brand)"><use href="#i-chat"/></svg>Где следующий доклад?</span></div></div></div></div>
       <div id="sc-2" class="tab-panel" hidden><div class="grid grid-1-2" style="gap:0"><div style="background:#fff;padding:32px" class="stack gap-6"><ul class="checklist t-sm"><li><svg class="icon"><use href="#i-check"/></svg><span><b>Работает без интернета.</b> Программа, карта и билеты доступны офлайн.</span></li><li><svg class="icon"><use href="#i-check"/></svg><span><b>Регистрация на площадке.</b> Сканирование бейджей на входах — без связи.</span></li></ul><div class="row gap-3"><a class="btn btn--brand btn--md" href="#forms">Связаться</a></div></div><div style="position:relative;min-height:260px" class="art--pastel-a"></div></div></div>
       <div id="sc-3" class="tab-panel" hidden><div class="grid grid-1-2" style="gap:0"><div style="background:#fff;padding:32px" class="stack gap-6"><ul class="checklist t-sm"><li><svg class="icon"><use href="#i-check"/></svg><span><b>Квизы на тренинге.</b> Вопросы по ходу занятия и итоги в отчёт.</span></li></ul><div class="row gap-3"><a class="btn btn--brand btn--md" href="#forms">Связаться</a></div></div><div style="position:relative;min-height:260px" class="art--pastel-b"></div></div></div>
       <div id="sc-4" class="tab-panel" hidden><div class="grid grid-1-2" style="gap:0"><div style="background:#fff;padding:32px" class="stack gap-6"><ul class="checklist t-sm"><li><svg class="icon"><use href="#i-check"/></svg><span><b>Сценарий и квест под ключ.</b> Студия придумает программу и проведёт игру.</span></li></ul><div class="row gap-3"><a class="btn btn--brand btn--md" href="#forms">Связаться</a></div></div><div style="position:relative;min-height:260px" class="art--sea"></div></div></div>
@@ -1065,7 +1080,7 @@
           <p class="plan__for">Для корпораций, сетей и франшиз</p>
           <div class="plan__price"><span class="plan__amount" data-price data-month="₽1&nbsp;990" data-year="₽1&nbsp;590">₽1&nbsp;590</span><span class="plan__old" data-period-only="year">₽1&nbsp;990</span></div>
           <div class="plan__unit">за сотрудника в месяц · оплата за год</div>
-          <a class="btn btn--light btn--md btn--block plan__cta" href="#forms">Ранний доступ</a>
+          <a class="btn btn--ai btn--md btn--block plan__cta" href="#forms">Ранний доступ</a>
         </div>
         <div class="plan__strip">Ключевые возможности</div>
         <div class="plan__body"><div class="plan__plus">Всё из Старт, плюс:</div><span class="chip-value" style="justify-self:start">Выгода ₽4&nbsp;800</span><ul class="plan__list"><li><svg class="icon"><use href="#i-check"/></svg><span>ИИ-помощник автора курсов</span></li><li><svg class="icon"><use href="#i-check"/></svg><span>Филиалы и франшизы</span></li><li><svg class="icon"><use href="#i-check"/></svg><span>Единый вход (SSO)</span></li><li><svg class="icon"><use href="#i-check"/></svg><span>Приоритетная поддержка</span></li></ul></div>
@@ -1096,7 +1111,7 @@
     <div class="ds-block__title" style="margin-top:72px">Калькулятор экономии</div>
     <div class="calc mt-4" id="calc">
       <div class="card card--bordered stack gap-6" style="padding:28px">
-        <div><div class="t-label">Шаг 1 · Чем пользуетесь сейчас</div><div class="pick-grid mt-4"><button class="pick-tile" data-pressable data-cost="600" aria-pressed="true"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:var(--azure-400)">С</span>Система обучения</button><button class="pick-tile" data-pressable data-cost="400" aria-pressed="true"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:#18a090">Б</span>База знаний</button><button class="pick-tile" data-pressable data-cost="350" aria-pressed="true"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:var(--blue-600)">О</span>Опросы и тесты</button><button class="pick-tile" data-pressable data-cost="300" aria-pressed="false"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:var(--coral-400)">В</span>Вебинары</button><button class="pick-tile" data-pressable data-cost="900" aria-pressed="false"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:#19985a">Ч</span>Бот-напоминания</button><button class="pick-tile" data-pressable data-cost="700" aria-pressed="false"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:#e6a22c">К</span>Кадровый портал</button></div></div>
+        <div><div class="t-label">Шаг 1 · Чем пользуетесь сейчас</div><div class="pick-grid mt-4"><button class="pick-tile" data-pressable data-cost="600" aria-pressed="true"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:var(--azure-400)">С</span>Система обучения</button><button class="pick-tile" data-pressable data-cost="400" aria-pressed="true"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:#18a090">Б</span>База знаний</button><button class="pick-tile" data-pressable data-cost="350" aria-pressed="true"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:var(--brand)">О</span>Опросы и тесты</button><button class="pick-tile" data-pressable data-cost="300" aria-pressed="false"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:var(--coral-400)">В</span>Вебинары</button><button class="pick-tile" data-pressable data-cost="900" aria-pressed="false"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:#19985a">Ч</span>Бот-напоминания</button><button class="pick-tile" data-pressable data-cost="700" aria-pressed="false"><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:#e6a22c">К</span>Кадровый портал</button></div></div>
         <div><div class="row" style="justify-content:space-between;align-items:baseline"><label class="t-label" for="people">Шаг 2 · Сотрудников обучается</label><b class="t-h4" data-range-out="people">25</b></div><input class="range mt-4" type="range" id="people" min="5" max="200" step="5" value="25"></div>
       </div>
       <aside class="calc__sum on-dark" aria-live="polite">
@@ -1167,7 +1182,7 @@
       </div>
       <div class="split-panel__main">
         <div class="section-head" style="margin-bottom:8px;align-items:center"><h3 class="t-h3">Новое в модулях</h3><a class="link-arrow link-arrow--sm" href="#cards">Все модули <svg class="icon"><use href="#i-arrow-right"/></svg></a></div>
-        <div class="list-row"><span class="list-row__icon" style="color:var(--blue-600)"><svg class="icon"><use href="#i-list-check"/></svg></span><div><div class="list-row__title">Интерактивы · 2.0</div><div class="list-row__desc">Квизы с ИИ-вопросами и облако слов</div></div><div class="list-row__meta">от <b>₽30&nbsp;000</b><br>за мероприятие</div><div class="list-row__actions"><a class="btn btn--secondary btn--md" href="#docs">Демо</a><a class="btn btn--primary btn--md" href="#docs">Подробнее</a></div></div>
+        <div class="list-row"><span class="list-row__icon" style="color:var(--brand)"><svg class="icon"><use href="#i-list-check"/></svg></span><div><div class="list-row__title">Интерактивы · 2.0</div><div class="list-row__desc">Квизы с ИИ-вопросами и облако слов</div></div><div class="list-row__meta">от <b>₽30&nbsp;000</b><br>за мероприятие</div><div class="list-row__actions"><a class="btn btn--secondary btn--md" href="#docs">Демо</a><a class="btn btn--primary btn--md" href="#docs">Подробнее</a></div></div>
         <div class="list-row"><span class="list-row__icon"><svg class="icon"><use href="#i-play"/></svg></span><div><div class="list-row__title">Трансляции · 3.0</div><div class="list-row__desc">Эфир из нескольких залов и запись</div></div><div class="list-row__meta">от <b>₽45&nbsp;000</b> / зал</div><div class="list-row__actions"><a class="btn btn--secondary btn--md" href="#docs">Демо</a><a class="btn btn--primary btn--md" href="#docs">Подробнее</a></div></div>
         <div class="list-row"><span class="list-row__icon"><svg class="icon"><use href="#i-chat"/></svg></span><div><div class="list-row__title">Чатбот · 1.5</div><div class="list-row__desc">Telegram, MAX и приложение — один сценарий</div></div><div class="list-row__meta">от <b>₽20&nbsp;000</b> / мес.</div><div class="list-row__actions"><a class="btn btn--secondary btn--md" href="#docs">Демо</a><a class="btn btn--primary btn--md" href="#docs">Подробнее</a></div></div>
         <p class="mono-note">Наведите на строку — цены сменятся кнопками. Цены — пример.</p>
@@ -1219,7 +1234,7 @@
       <div class="metric"><span class="t-label metric__label">Вовлечённость</span><span class="metric__value">78%</span><span class="metric__desc">гостей участвуют в интерактивах</span></div>
     </div>
     <div class="grid grid-3 mt-6">
-      <a class="metric-card reveal" href="#results"><span class="metric-card__top"><span class="metric-card__logo">Ритм</span><span class="metric-card__go"><svg class="icon"><use href="#i-arrow-right"/></svg></span></span><span><span class="metric-card__value" style="color:var(--blue-600)">3×</span><span class="metric-card__desc d-block">быстрее регистрация на входе</span></span></a>
+      <a class="metric-card reveal" href="#results"><span class="metric-card__top"><span class="metric-card__logo">Ритм</span><span class="metric-card__go"><svg class="icon"><use href="#i-arrow-right"/></svg></span></span><span><span class="metric-card__value" style="color:var(--brand)">3×</span><span class="metric-card__desc d-block">быстрее регистрация на входе</span></span></a>
       <a class="metric-card reveal" href="#results"><span class="metric-card__top"><span class="metric-card__logo">Пекарня 24</span><span class="metric-card__go"><svg class="icon"><use href="#i-arrow-right"/></svg></span></span><span><span class="metric-card__value" style="color:var(--teal-500)">6 → 1</span><span class="metric-card__desc d-block">внешних сервисов заменила своя система</span></span></a>
       <a class="metric-card reveal" href="#results"><span class="metric-card__top"><span class="metric-card__logo">Орбита</span><span class="metric-card__go"><svg class="icon"><use href="#i-arrow-right"/></svg></span></span><span><span class="metric-card__value" style="color:var(--value)">+28%</span><span class="metric-card__desc d-block">гостей пришли на второй день форума</span></span></a>
     </div>
@@ -1258,7 +1273,7 @@
   <div class="carousel" data-carousel>
     <div class="carousel__track">
       <article class="solution-card"><div class="solution-card__media art--pastel-a"><div class="sol-ui"><div class="sol-icons"><span><svg class="icon"><use href="#i-wave"/></svg></span><span><svg class="icon"><use href="#i-play"/></svg></span><span><svg class="icon"><use href="#i-image"/></svg></span></div><div class="sol-input">Соберите мне программу<i><svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></i></div><div class="sol-tags"><span>Конференции</span><span>Форумы</span><span>Выездные</span></div></div></div><h3 class="solution-card__title">Ивент-агентствам</h3><p class="solution-card__desc">Приложение, регистрация и интерактивы под брендом каждого клиента — на одной платформе.</p><a class="link-arrow mt-2" href="#forms" style="color:#fff">Связаться с продажами <svg class="icon"><use href="#i-arrow-right"/></svg></a></article>
-      <article class="solution-card"><div class="solution-card__media art--pastel-b"><div class="sol-ui"><div class="sol-tags"><span>Адаптация</span><span>Академия</span></div><div class="sol-input" style="width:auto;padding:0 22px;gap:10px;justify-content:flex-start"><svg class="icon icon--sm" style="color:var(--blue-600)"><use href="#i-search"/></svg>Квест для новичка</div></div></div><h3 class="solution-card__title">HR и обучению</h3><p class="solution-card__desc">Академия с курсами, база знаний и игровая адаптация для офисов, сетей и франшиз.</p><a class="link-arrow mt-2" href="#forms" style="color:#fff">Связаться с продажами <svg class="icon"><use href="#i-arrow-right"/></svg></a></article>
+      <article class="solution-card"><div class="solution-card__media art--pastel-b"><div class="sol-ui"><div class="sol-tags"><span>Адаптация</span><span>Академия</span></div><div class="sol-input" style="width:auto;padding:0 22px;gap:10px;justify-content:flex-start"><svg class="icon icon--sm" style="color:var(--brand)"><use href="#i-search"/></svg>Квест для новичка</div></div></div><h3 class="solution-card__title">HR и обучению</h3><p class="solution-card__desc">Академия с курсами, база знаний и игровая адаптация для офисов, сетей и франшиз.</p><a class="link-arrow mt-2" href="#forms" style="color:#fff">Связаться с продажами <svg class="icon"><use href="#i-arrow-right"/></svg></a></article>
       <article class="solution-card"><div class="solution-card__media art--pastel-c"><div class="sol-ui"><div class="sol-input">Эфир для всей компании<i><svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></i></div></div></div><h3 class="solution-card__title">Внутренним коммуникациям</h3><p class="solution-card__desc">Общие собрания, эфиры и чатбот в мессенджерах — сотрудники в курсе, где бы ни работали.</p><a class="link-arrow mt-2" href="#forms" style="color:#fff">Связаться с продажами <svg class="icon"><use href="#i-arrow-right"/></svg></a></article>
       <article class="solution-card"><div class="solution-card__media art--sky grain"></div><h3 class="solution-card__title">Маркетингу</h3><p class="solution-card__desc">Конференции для клиентов, имиджевые ролики и игровые программы от Студии.</p><a class="link-arrow mt-2" href="#forms" style="color:#fff">Связаться с продажами <svg class="icon"><use href="#i-arrow-right"/></svg></a></article>
       <article class="solution-card"><div class="solution-card__media art--blue grain"><div class="sol-ui"><div class="sol-tags"><span>Портал</span><span>CRM</span><span>Аналитика</span></div><div class="sol-input">Своя система вместо шести подписок<i><svg class="icon"><use href="#i-arrow-right"/></svg></i></div></div></div><h3 class="solution-card__title">Руководителям и ИТ</h3><p class="solution-card__desc">Порталы, CRM, аналитика и приложения на наработках наших продуктов — быстрее и надёжнее разработки с чистого листа.</p><a class="link-arrow mt-2" href="#forms" style="color:#fff">Обсудить задачу <svg class="icon"><use href="#i-arrow-right"/></svg></a></article>
@@ -1288,7 +1303,7 @@
         <div class="stage stage--berry" data-demo="3" data-demo-interval="1500" role="img" aria-label="Пример: ИИ-помощник участника">
           <div class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></div><div class="stage__rods" aria-hidden="true"></div>
           <div class="stage__window" aria-hidden="true">
-            <div class="mini-head"><span class="icon-tile" style="width:32px;height:32px"><svg class="icon"><use href="#i-sparkle"/></svg></span>ИИ-помощник<span class="tag" style="margin-left:auto">Форум 2026</span></div>
+            <div class="mini-head"><span class="ai-orb"><svg class="icon"><use href="#i-sparkle"/></svg></span>ИИ-помощник<span class="tag" style="margin-left:auto">Форум 2026</span></div>
             <div class="mini-thread">
               <div class="mini-msg mini-msg--me">Что интересного после обеда?</div>
               <div class="mini-slot"><div class="mini-typing" data-only="1"><i></i><i></i><i></i></div><div class="mini-msg" data-on="2">В 15:00 доклад про ИИ в HR, зал Б.</div></div>
@@ -1378,7 +1393,7 @@
         </div></div><div class="fscroll__panel"><div class="stage  stage--dusk" role="img" aria-label="Пример регистрации на площадке"><div class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></div><div class="stage__rods" aria-hidden="true"></div><div class="stage__window stage__window--sm" aria-hidden="true"><div class="mini-check"><svg class="icon"><use href="#i-check-circle"/></svg>Вход А — 412 гостей</div><div class="mini-check"><svg class="icon"><use href="#i-check-circle"/></svg>Вход Б — 268 гостей</div><div class="mini-check"><svg class="icon"><use href="#i-check-circle"/></svg>Без связи: 3 скана ждут отправки</div></div></div></div><div class="fscroll__panel"><div class="stage stage--mint" data-demo="3" data-demo-static="3" data-demo-interval="1500" role="img" aria-label="Пример: ИИ-помощник участника">
           <div class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></div><div class="stage__rods" aria-hidden="true"></div>
           <div class="stage__window" aria-hidden="true">
-            <div class="mini-head"><span class="icon-tile" style="width:32px;height:32px"><svg class="icon"><use href="#i-sparkle"/></svg></span>ИИ-помощник<span class="tag" style="margin-left:auto">Форум 2026</span></div>
+            <div class="mini-head"><span class="ai-orb"><svg class="icon"><use href="#i-sparkle"/></svg></span>ИИ-помощник<span class="tag" style="margin-left:auto">Форум 2026</span></div>
             <div class="mini-thread">
               <div class="mini-msg mini-msg--me">Что интересного после обеда?</div>
               <div class="mini-slot"><div class="mini-typing" data-only="1"><i></i><i></i><i></i></div><div class="mini-msg" data-on="2">В 15:00 доклад про ИИ в HR, зал Б.</div></div>
@@ -1407,11 +1422,11 @@
   <div class="container">
     <div class="section-head"><div class="section-head__text"><h2 class="t-display">Четыре направления. <span class="text-dim">Один технологический уровень.</span></h2><p class="t-lead">Сильные стороны экосистемы. Вставная тёмная плита с полями 12&nbsp;px, точечная сетка и бенто с волосяными линиями.</p></div></div>
     <div class="cells">
-      <div class="cell cell--wide"><span class="cell__icon"><svg class="icon"><use href="#i-agent"/></svg></span><div class="cell__title">ИИ в продуктах, а не для галочки</div><p class="cell__desc">Помощник по мероприятию и площадке, рекомендации с объяснением выбора, голосовой ввод, переводы одной кнопкой.</p></div>
-      <div class="cell"><span class="cell__icon"><svg class="icon"><use href="#i-database"/></svg></span><div class="cell__title">Собственная разработка</div><p class="cell__desc">Новые функции выходят регулярно, без чужого подрядчика.</p></div>
-      <div class="cell"><span class="cell__icon"><svg class="icon"><use href="#i-chart"/></svg></span><div class="cell__title">Российский ИИ на выбор</div><p class="cell__desc">GigaChat или YandexGPT, данные в России по 152-ФЗ.</p></div>
-      <div class="cell"><span class="cell__icon"><svg class="icon"><use href="#i-lock"/></svg></span><div class="cell__title">Под брендом клиента</div><p class="cell__desc">Фирменный стиль заказчика, наша подпись снимается.</p></div>
-      <div class="cell"><span class="cell__icon"><svg class="icon"><use href="#i-code"/></svg></span><div class="cell__title">Работает без интернета</div><p class="cell__desc">Регистрация, приложение и квест не встают, когда пропадает связь.</p></div>
+      <div class="cell cell--wide glow-corner"><span class="cell__icon"><svg class="icon"><use href="#i-agent"/></svg></span><div class="cell__title">ИИ в продуктах, а не для галочки</div><p class="cell__desc">Помощник по мероприятию и площадке, рекомендации с объяснением выбора, голосовой ввод, переводы одной кнопкой.</p></div>
+      <div class="cell glow-corner glow-corner--berry"><span class="cell__icon"><svg class="icon"><use href="#i-database"/></svg></span><div class="cell__title">Собственная разработка</div><p class="cell__desc">Новые функции выходят регулярно, без чужого подрядчика.</p></div>
+      <div class="cell glow-corner glow-corner--amber"><span class="cell__icon"><svg class="icon"><use href="#i-chart"/></svg></span><div class="cell__title">Российский ИИ на выбор</div><p class="cell__desc">GigaChat или YandexGPT, данные в России по 152-ФЗ.</p></div>
+      <div class="cell glow-corner glow-corner--ocean"><span class="cell__icon"><svg class="icon"><use href="#i-lock"/></svg></span><div class="cell__title">Под брендом клиента</div><p class="cell__desc">Фирменный стиль заказчика, наша подпись снимается.</p></div>
+      <div class="cell glow-corner glow-corner--ultra"><span class="cell__icon"><svg class="icon"><use href="#i-code"/></svg></span><div class="cell__title">Работает без интернета</div><p class="cell__desc">Регистрация, приложение и квест не встают, когда пропадает связь.</p></div>
     </div>
     <div class="metrics" style="margin-top:56px">
       <div class="metric"><span class="t-label metric__label">Офлайн</span><span class="metric__value">100%</span><span class="metric__desc">ключевых функций без связи</span></div>
@@ -1556,7 +1571,7 @@
       </div>
     </div>
 
-    <div class="cta-card" style="margin-top:var(--sp-25)"><h2 class="t-h2">Проведите первое событие. <span class="text-dim">До 100 гостей — бесплатно.</span></h2><a class="btn btn--primary" href="#forms">Начать бесплатно</a><span class="cta-note">Без привязки карты.</span></div>
+    <div class="cta-card vivid" style="margin-top:var(--sp-25)"><h2 class="t-h2">Проведите первое событие. <span class="text-dim">До 100 гостей — бесплатно.</span></h2><a class="btn btn--primary" href="#forms">Начать бесплатно</a><span class="cta-note">Без привязки карты.</span></div>
   </div>
 </section>
 
@@ -1581,7 +1596,7 @@
     </div>
 
     <h3 class="t-h3" style="margin:var(--sp-25) 0 var(--sp-6)">Шаблоны по категориям</h3>
-    <div class="cat-tiles"><a class="cat-tile" href="#resources"><span class="cat-tile__icon" style="background:var(--blue-50);color:var(--blue-600)"><svg class="icon"><use href="#i-chart"/></svg></span><span class="cat-tile__name">Конференции</span><span class="cat-tile__count">48 шаблонов</span></a><a class="cat-tile" href="#resources"><span class="cat-tile__icon" style="background:#e4f4ef;color:var(--teal-500)"><svg class="icon"><use href="#i-agent"/></svg></span><span class="cat-tile__name">Адаптация</span><span class="cat-tile__count">36 шаблонов</span></a><a class="cat-tile" href="#resources"><span class="cat-tile__icon" style="background:var(--blue-50);color:var(--blue-600)"><svg class="icon"><use href="#i-code"/></svg></span><span class="cat-tile__name">Корпоративы</span><span class="cat-tile__count">31 шаблон</span></a><a class="cat-tile" href="#resources"><span class="cat-tile__icon" style="background:#fff0e6;color:#de5a36"><svg class="icon"><use href="#i-image"/></svg></span><span class="cat-tile__name">Квизы</span><span class="cat-tile__count">64 шаблона</span></a><a class="cat-tile" href="#resources"><span class="cat-tile__icon" style="background:var(--value-bg);color:var(--value)"><svg class="icon"><use href="#i-database"/></svg></span><span class="cat-tile__name">Квесты</span><span class="cat-tile__count">22 шаблона</span></a><a class="cat-tile cat-tile--all" href="#resources"><span class="cat-tile__name">Все<br><span class="cat-tile__count">8 категорий</span></span><svg class="icon"><use href="#i-arrow-right"/></svg></a></div>
+    <div class="cat-tiles"><a class="cat-tile" href="#resources"><span class="cat-tile__icon" style="background:var(--brand-soft);color:var(--brand)"><svg class="icon"><use href="#i-chart"/></svg></span><span class="cat-tile__name">Конференции</span><span class="cat-tile__count">48 шаблонов</span></a><a class="cat-tile" href="#resources"><span class="cat-tile__icon" style="background:#e4f4ef;color:var(--teal-500)"><svg class="icon"><use href="#i-agent"/></svg></span><span class="cat-tile__name">Адаптация</span><span class="cat-tile__count">36 шаблонов</span></a><a class="cat-tile" href="#resources"><span class="cat-tile__icon" style="background:var(--brand-soft);color:var(--brand)"><svg class="icon"><use href="#i-code"/></svg></span><span class="cat-tile__name">Корпоративы</span><span class="cat-tile__count">31 шаблон</span></a><a class="cat-tile" href="#resources"><span class="cat-tile__icon" style="background:#fff0e6;color:#de5a36"><svg class="icon"><use href="#i-image"/></svg></span><span class="cat-tile__name">Квизы</span><span class="cat-tile__count">64 шаблона</span></a><a class="cat-tile" href="#resources"><span class="cat-tile__icon" style="background:var(--value-bg);color:var(--value)"><svg class="icon"><use href="#i-database"/></svg></span><span class="cat-tile__name">Квесты</span><span class="cat-tile__count">22 шаблона</span></a><a class="cat-tile cat-tile--all" href="#resources"><span class="cat-tile__name">Все<br><span class="cat-tile__count">8 категорий</span></span><svg class="icon"><use href="#i-arrow-right"/></svg></a></div>
 
     <h3 class="t-h3" style="margin:var(--sp-15) 0 var(--sp-6)">Глоссарий</h3>
     <div class="grid grid-3"><a class="term-card" href="#resources"><span class="term-card__title">Что такое нетворкинг в приложении?</span><span class="term-card__desc">Раздел, где участники находят друг друга по интересам и назначают встречи на площадке.</span><span class="term-card__foot"><span class="t-label">Мероприятия</span><svg class="icon"><use href="#i-arrow-right"/></svg></span></a><a class="term-card" href="#resources"><span class="term-card__title">Что такое мульти-евент?</span><span class="term-card__desc">Серия мероприятий, которые открываются по одной ссылке в одном приложении.</span><span class="term-card__foot"><span class="t-label">Мероприятия</span><svg class="icon"><use href="#i-arrow-right"/></svg></span></a><a class="term-card" href="#resources"><span class="term-card__title">Что такое облако слов?</span><span class="term-card__desc">Интерактив, где ответы зала складываются в картинку: чем чаще слово, тем оно крупнее.</span><span class="term-card__foot"><span class="t-label">Интерактивы</span><svg class="icon"><use href="#i-arrow-right"/></svg></span></a></div>
@@ -1744,7 +1759,7 @@
   const swatches = {
     'sw-ink': [['--ink-900', 'Текст, primary-кнопка, тёмные секции'], ['--ink-800', 'Заголовки внутренних страниц'], ['--ink-700', 'Hover primary'], ['--ink-600', 'Основной текст абзацев'], ['--ink-500', 'Вторичный текст'], ['--ink-400', 'Подписи, даты'], ['--ink-300', 'Плейсхолдеры'], ['--ink-200', 'Hover-обводка'], ['--ink-150', 'Обводка полей'], ['--ink-100', 'Обводка, разделители'], ['--ink-75', 'Тонкие разделители'], ['--ink-50', 'Фон меню, шапка таблиц'], ['--ink-25', 'Hover-фон, теги']],
     'sw-bg': [['--bg-page', 'Основной фон'], ['--bg-soft', 'Альтернирующие секции, каталог, продукты'], ['--bg-dark', 'Тёмные секции, футер'], ['--ink-800', 'Тёмный CTA внутренних страниц']],
-    'sw-brand': [['--blue-600', 'Ссылки, активные табы, brand-кнопки'], ['--blue-500', 'Hover brand'], ['--blue-700', 'Pressed brand'], ['--blue-50', 'Выбранная опция'], ['--teal-500', 'Акцентная карточка'], ['--violet-500', 'Градиент'], ['--berry-500', 'Градиент, HOT'], ['--scarlet-400', 'Градиент, HOT'], ['--amber-400', 'Градиент'], ['--azure-400', 'Холодный градиент'], ['--teal-400', 'Иконки на тёмном'], ['--pink-200', 'Градиент на тёмном'], ['--blue-on-dark', 'Акцент на тёмном']],
+    'sw-brand': [['--brand', 'Фирменный: кнопки, ссылки, выбранное'], ['--brand-hover', 'Наведение'], ['--brand-soft', 'Выбранный пункт, опция'], ['--brand-soft-strong', 'Инфо-плашка, иконки'], ['--teal-500', 'Акцентная карточка'], ['--violet-500', 'Градиент'], ['--berry-500', 'Градиент, HOT'], ['--scarlet-400', 'Градиент, HOT'], ['--amber-400', 'Градиент'], ['--azure-400', 'Холодный градиент'], ['--teal-400', 'Иконки на тёмном'], ['--pink-200', 'Градиент на тёмном'], ['--on-dark-accent', 'Акцент на тёмном']],
     'sw-status': [['--success', 'Успех'], ['--warning', 'Предупреждение'], ['--danger', 'Ошибка, обязательное поле']],
     'sw-grad': [['--grad-ai', 'Подпись бренда'], ['--grad-ai-text', 'Слова «ИИ» в заголовках'], ['--grad-cool-text', '«Безопасность»'], ['--grad-hot', 'Бейдж HOT'], ['--grad-nav-line', 'Линия активного меню'], ['--grad-cta-band', 'Фон финального CTA']]
   };
@@ -1833,7 +1848,7 @@
       ['Список', '.select__btn', '<div class="select" style="width:116px"><button type="button" class="select__btn{C}"{A}><span class="select__value">Россия</span><svg class="icon"><use href="#i-chevron-down"/></svg></button></div>', { dis: ' disabled', err: ' aria-invalid="true"', noPress: 1 }],
       ['Флажок', '.check', '<label class="check{C}"><input type="checkbox"{F}{A}><span class="check__box">' + TICK + '</span>Согласен</label>', { sel: ' checked', dis: ' disabled', err: 'ERRCHECK', noPress: 1 }],
       ['Переключатель', '.switch', '<label class="switch{C}"><input type="checkbox"{F}{A}><span class="switch__track"></span>Вкл.</label>', { sel: ' checked', dis: ' disabled', noPress: 1 }],
-      ['Плитка выбора', '.pick-tile', '<button class="pick-tile{C}" style="width:112px"{A}><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:var(--blue-600)">Б</span>Регистрация</button>', { sel: ' aria-pressed="true"', dis: ' disabled' }]
+      ['Плитка выбора', '.pick-tile', '<button class="pick-tile{C}" style="width:112px"{A}><span class="pick-tile__check"><svg class="icon"><use href="#i-check"/></svg></span><span class="pick-tile__ico" style="background:var(--brand)">Б</span>Регистрация</button>', { sel: ' aria-pressed="true"', dis: ' disabled' }]
     ];
     const cell = (tpl, o, col) => {
       if (col === 'pressed' && o.noPress) return '<span class="st-na">—</span>';
@@ -1870,7 +1885,7 @@
     ['t-body', 'Body', '16/24 · 400', '16/24', 'Основной текст абзацев и описаний карточек.'],
     ['t-sm', 'Small / навигация', '14/22 · 400', '14/22', 'Пункты меню, ссылки футера, подписи полей'],
     ['t-xs t-muted', 'Caption', '12/18 · 400', '12/18', 'Сноски, юридический текст'],
-    ['t-kicker', 'Метка значения · капс, синий', '13/18 · 500 · caps', '13/18', 'ROI'],
+    ['t-kicker', 'Метка значения · капс, тёмный', '13/18 · 500 · caps', '13/18', 'ROI'],
     ['t-label', 'Метка группы · капс, серый', '13/18 · 500 · caps', '13/18', 'Мероприятия'],
     ['text-dim t-h4', 'Приглушённая часть заголовка', '.text-dim · #8e92a4', '—', 'вторая половина фразы'],
     ['cta-note', 'Подпись под CTA', '12/18 · ink-400', '12/18', 'До 100 гостей — бесплатно.']
