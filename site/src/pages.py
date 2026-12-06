@@ -44,7 +44,7 @@ WHY = [
 
 
 APP_CHIPS = [('chat', 'ИИ-ассистент', 'violet'), ('handshake', 'Встречи', 'berry'), ('camera-rec', 'Трансляция', 'scarlet'), ('cup', 'Квизы', 'amber')]
-LEARN_CHIPS = [('book', 'База знаний', 'azure'), ('sparkle', 'Курс из документа', 'violet')]
+LEARN_CARD = ('media/learning-course.webp', 'Карточка курса «Как опубликовать мобильное приложение в сторах»: пройдено 80%, срок прошёл')
 DEV_DESK = ('media/dev-desktop.webp', 'Заказная CRM сети студий: дашборд продаж с выручкой, способами оплаты и топом абонементов')
 DEV_MOB = ('media/dev-mobile.webp', 'Та же CRM в телефоне: расписание занятий на неделю')
 STUDIO_SHOT = ('media/studio-home.webp', 'Интерактивная 3D-сцена с пушистым персонажем: материалы, свет и ветер настраиваются на ходу')
@@ -82,7 +82,7 @@ def index():
         plinks = ''.join(f'<li><a href="{p["href"]}"><span class="tone-ico tone--{p["tone"]}">{icon(p["icon"], bold=True)}</span><span>{p["name"]}</span></a></li>' for p in items)
         kind = 'photo' if d['id'] == 'studio' else 'screen'
         if d['id'] == 'learning':
-            cover = phone_cover(LEARN_SHOT[0], 'learning', LEARN_SHOT[1], LEARN_CHIPS, 'dir-card__cover', 'laptop')
+            cover = phone_cover(LEARN_SHOT[0], 'learning', LEARN_SHOT[1], (), 'dir-card__cover', 'laptop', LEARN_CARD)
         elif d['id'] == 'studio':
             cover = phone_cover(STUDIO_SHOT[0], 'studio', STUDIO_SHOT[1], (), 'dir-card__cover', 'laptop')
         elif d['id'] == 'development':
@@ -431,7 +431,7 @@ def learning():
     hero = _dir_hero(d, 'Платформа, на которой <span class="text-dim">компания учит и растит людей</span>',
                      'Обучение, ввод в должность и развитие сотрудников в одном месте. Направление в запуске — подключаем первые компании в ранний доступ.',
                      btn('Получить ранний доступ', '#request') + btn('Что внутри', '#platform', 'secondary'),
-                     phone_cover(LEARN_SHOT[0], 'learning', LEARN_SHOT[1], LEARN_CHIPS, 'phone-cover--hero', 'laptop'),
+                     phone_cover(LEARN_SHOT[0], 'learning', LEARN_SHOT[1], (), 'phone-cover--hero', 'laptop', LEARN_CARD),
                      'Раньше — PEOPLEBASE. Только для работы в России, данные в России.')
     tasks = section(head('Что закрывает <span class="text-dim">направление</span>')
                     + _tasks([('user-check', 'Быстро ввести новичка в должность'), ('book', 'Держать знания компании в одном месте'),

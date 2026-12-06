@@ -302,3 +302,13 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .phone-cover--duo.phone-cover--hero .laptop { left: 43%; width: 78%; }
 .phone-cover--duo.phone-cover--hero .phone { width: 23%; padding: 6px; right: 5%; bottom: 9%; }
 @media (max-width: 767px) { .phone-cover--duo:not(.phone-cover--hero) .phone { width: 17%; } }
+
+/* Карточка из интерфейса продукта поверх окна (у обучения — курс с прогрессом): окно левее, карточка справа внизу */
+.phone-cover:has(.float-card) .laptop { left: 44%; }
+.float-card { position: absolute; right: 6%; bottom: 8%; width: 26%; z-index: 1; border-radius: var(--r-lg); overflow: hidden;
+  box-shadow: var(--sh-float), 0 24px 48px -16px rgba(14, 15, 21, .35);
+  transform: rotate(4deg); animation: float-card 6s var(--ease) infinite alternate; animation-delay: -1.5s; }
+.float-card img { display: block; width: 100%; height: auto; }
+@keyframes float-card { from { transform: rotate(4deg); } to { transform: translateY(-6%) rotate(2deg); } }
+.phone-cover--hero .float-card { width: 30%; right: 5%; bottom: 9%; border-radius: var(--r-xl); }
+@media (prefers-reduced-motion: reduce) { .float-card { animation: none; } }
