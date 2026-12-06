@@ -275,7 +275,7 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .laptop img { display: block; width: 100%; height: auto; border-radius: var(--r-md); box-shadow: 0 1px 2px rgba(14, 15, 21, .08); }
 @keyframes laptop-float {
   from { transform: translate(-50%, -50%) rotateX(20deg) rotateY(-18deg) rotateZ(5deg); }
-  to { transform: translate(-50%, -54%) rotateX(16deg) rotateY(-12deg) rotateZ(4deg); }
+  to { transform: translate(-50%, var(--lift, -54%)) rotateX(var(--rx2, 16deg)) rotateY(var(--ry2, -12deg)) rotateZ(var(--rz2, 4deg)); }
 }
 .phone-cover--wide.phone-cover--hero { aspect-ratio: 5 / 4; }
 .phone-cover--wide.phone-cover--hero .laptop { width: 86%; padding: 7px; }
@@ -312,3 +312,12 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 @keyframes float-card { from { transform: rotate(4deg); } to { transform: translateY(-6%) rotate(2deg); } }
 .phone-cover--hero .float-card { width: 30%; right: 5%; bottom: 9%; border-radius: var(--r-xl); }
 @media (prefers-reduced-motion: reduce) { .float-card { animation: none; } }
+
+/* Обложки направлений плавают каждая по-своему: свой темп, своя фаза и свой размах качания.
+   Ключевые кадры ноутбука берут конечную точку из переменных, у телефона и карточки — свой темп. */
+.phone-cover.cover--events .phone { animation-duration: 7s; }
+.phone-cover.cover--learning .laptop { animation-duration: 9s; animation-delay: -3s; --lift: -52.5%; --rx2: 18deg; --ry2: -14deg; --rz2: 3deg; }
+.phone-cover.cover--learning .float-card { animation-duration: 5s; animation-delay: -2.5s; }
+.phone-cover.cover--studio .laptop { animation-duration: 6s; animation-delay: -1s; --lift: -56%; --rx2: 15deg; --ry2: -9deg; --rz2: 6.5deg; }
+.phone-cover.cover--development .laptop { animation-duration: 8s; animation-delay: -5s; --lift: -53%; --rx2: 17deg; --ry2: -15deg; --rz2: 2.5deg; }
+.phone-cover.cover--development .phone { animation-duration: 5.5s; animation-delay: -4s; }
