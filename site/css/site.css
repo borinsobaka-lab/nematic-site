@@ -107,7 +107,9 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .tasks .task:hover { box-shadow: var(--sh-card-hover); transform: translateY(-2px); }
 .task__top { display: flex; align-items: center; justify-content: space-between; }
 .task__num { font-size: var(--fs-stat); line-height: var(--lh-stat); font-weight: var(--fw-bold); letter-spacing: -1px;
-  background: linear-gradient(90deg, var(--d1), var(--d2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  color: var(--ink-150); transition: color var(--dur) var(--ease); }
+.tasks .task:hover .task__num { color: var(--ink-900); }
+.task__top .icon-tile { background: var(--ink-75); color: var(--ink-900); }
 .task__text { margin: 0; font-size: var(--fs-h5); line-height: var(--lh-h5); font-weight: var(--fw-semibold); color: var(--ink-900); }
 .core, .split-copy, .role-block { gap: var(--sp-16); align-items: center; }
 .split-copy { align-items: start; }
