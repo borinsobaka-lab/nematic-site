@@ -1,0 +1,315 @@
+"""Общие куски страниц сайта Nematic: спрайт, шапка, меню, футер, помощники разметки.
+
+Всё собирается из классов дизайн-системы (design-system/css/components.css).
+Свои стили — только site/css/site.css и только через токены.
+"""
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]          # корень репозитория nematic-site
+DS_DIR = ROOT / 'design-system'
+SITE_DIR = ROOT / 'site'
+
+from data import DIRECTIONS, PRODUCTS, ROLES, direction, product  # noqa: E402
+
+
+# ---------------------------------------------------------------- спрайт
+def _load_sprite():
+    s = (DS_DIR / 'index.html').read_text()
+    a = s.index('<svg width="0" height="0"')
+    b = s.index('</svg>', s.index('<!-- NM-ICONS:END -->'))
+    block = s[a:b]
+    defs = re.search(r'<defs>.*?</defs>', block, re.S).group(0)
+    syms = {m.group(1): m.group(0) for m in re.finditer(r'(?s)<symbol id="([^"]+)".*?</symbol>', block)}
+    extra = (SITE_DIR / 'icons' / 'extra-sprite.svg').read_text()
+    for m in re.finditer(r'(?s)<symbol id="([^"]+)".*?</symbol>', extra):
+        syms.setdefault(m.group(1), m.group(0))
+    return defs, syms
+
+
+DEFS, SYMBOLS = _load_sprite()
+
+
+def sprite_for(html):
+    used = set(re.findall(r'href="#((?:i-|logo)[a-z0-9-]*)"', html)) | {'logo', 'logo-full'}
+    missing = sorted(u for u in used if u not in SYMBOLS and not u.startswith(('p-', 'sec-')))
+    body = '\n'.join(SYMBOLS[u] for u in sorted(used) if u in SYMBOLS)
+    return ('<svg width="0" height="0" style="position:absolute" aria-hidden="true">\n'
+            '<!-- Иконки: Solar Icon Set, 480 Design (CC BY 4.0). Логотип и соцсети — свои. -->\n'
+            + DEFS + '\n' + body + '\n</svg>'), missing
+
+
+# ---------------------------------------------------------------- помощники
+def icon(name, cls=''):
+    return f'<svg class="icon{(" " + cls) if cls else ""}" aria-hidden="true"><use href="#i-{name}"/></svg>'
+
+
+def icon_pair(name, cls=''):
+    return (f'<svg class="icon{(" " + cls) if cls else ""}" aria-hidden="true"><use class="icon__off" href="#i-{name}"/>'
+            f'<use class="icon__on" href="#i-{name}-a"/></svg>')
+
+
+def arrow(text, href, cls=''):
+    return f'<a class="link-arrow{(" " + cls) if cls else ""}" href="{href}">{text} {icon("arrow-right", "icon--arrow")}</a>'
+
+
+def btn(text, href, kind='primary', size='', arrow_icon=False, extra=''):
+    sz = f' btn--{size}' if size else ''
+    ic = ' ' + icon('arrow-right', 'icon--arrow') if arrow_icon else ''
+    return f'<a class="btn btn--{kind}{sz}" href="{href}"{extra}>{text}{ic}</a>'
+
+
+def checklist(items, cls=''):
+    lis = ''.join(f'<li>{icon("check")}<span>{t}</span></li>' for t in items)
+    return f'<ul class="checklist{(" " + cls) if cls else ""}">{lis}</ul>'
+
+
+def section(inner, cls='', id_=''):
+    idattr = f' id="{id_}"' if id_ else ''
+    return f'<section class="section{(" " + cls) if cls else ""}"{idattr}>\n<div class="container">\n{inner}\n</div>\n</section>'
+
+
+def head(title_html, lead='', right='', center=False):
+    lead_html = f'<p class="t-lead">{lead}</p>' if lead else ''
+    c = ' section-head--center' if center else ''
+    return (f'<div class="section-head{c}"><div class="section-head__text"><h2 class="t-display">{title_html}</h2>'
+            f'{lead_html}</div>{right}</div>')
+
+
+def stage(window, label, variant='', wide=False, demo=None, interval=1400, small=False, static=None):
+    cls = 'stage' + (f' stage--{variant}' if variant else '') + (' stage--wide' if wide else '')
+    d = f' data-demo="{demo}" data-demo-interval="{interval}"' if demo else ''
+    if static is not None:
+        d += f' data-demo-static="{static}"'
+    w = 'stage__window stage__window--sm' if small else 'stage__window'
+    return (f'<div class="{cls}"{d} role="img" aria-label="{label}">'
+            f'<div class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></div><div class="stage__rods" aria-hidden="true"></div>'
+            f'<div class="{w}" aria-hidden="true">{window}</div></div>')
+
+
+def feature(ic, title, text):
+    return (f'<div class="feature"><span class="icon-tile">{icon(ic)}</span>'
+            f'<div class="t-h5">{title}</div><p class="t-sm t-secondary">{text}</p></div>')
+
+
+def faq(items, single=False):
+    rows = []
+    for q, a in items:
+        rows.append(f'<div class="acc-item"><button class="acc-trigger" aria-expanded="false">{q}{icon("chevron-down")}</button>'
+                    f'<div class="acc-panel"><div><div class="acc-panel__inner">{a}</div></div></div></div>')
+    mode = '"single"' if single else ''
+    return f'<div class="accordion" data-accordion{("=" + mode) if mode else ""}>' + ''.join(rows) + '</div>'
+
+
+def faq_section(items, title='Частые <span class="text-dim">вопросы</span>', cls=''):
+    inner = (f'<div class="faq-wrap"><h2 class="t-display center">{title}</h2>'
+             f'<div class="mt-10">{faq(items)}</div></div>')
+    return section(inner, cls, 'faq')
+
+
+def cta_band(title_html, lead, text='Обсудить задачу', href='contacts.html'):
+    return (f'<section class="cta-band"><div class="container">'
+            f'<h2 class="cta-band__title">{title_html}</h2>'
+            f'<p class="cta-band__lead t-body">{lead}</p>'
+            f'{btn(text, href, arrow_icon=True)}</div></section>')
+
+
+def crumbs(items):
+    parts = []
+    for i, (t, h) in enumerate(items):
+        if h:
+            parts.append(f'<a href="{h}">{t}</a>')
+        else:
+            parts.append(f'<span aria-current="page">{t}</span>')
+        if i < len(items) - 1:
+            parts.append(icon('chevron-right', 'icon--sm'))
+    return f'<nav class="crumbs" aria-label="Вы здесь">{"".join(parts)}</nav>'
+
+
+TOPICS = ['Мероприятие', 'Обучение сотрудников', 'Видео, сценарий или квест', 'Своя система', 'Для агентства', 'Другое']
+
+
+def lead_form(topic=None, note='Ответим в течение рабочего дня'):
+    opts = ''.join(f'<div class="select__opt" role="option" data-value="{t}"'
+                   f'{" aria-selected=\"true\"" if t == topic else ""}>{t}</div>' for t in TOPICS)
+    val = topic or ''
+    shown = topic or 'Выберите'
+    empty = 'false' if topic else 'true'
+    return f'''<form class="form-card" data-validate="Заявка отправлена. Это макет — данные пока никуда не уходят">
+  <div class="form-grid">
+    <div class="field" data-required data-msg-required="Укажите имя"><label class="field__label" for="f-name">Имя<span class="req">*</span></label><input class="input" id="f-name" name="name" placeholder="Как к вам обращаться" autocomplete="name"><span class="field__error"></span></div>
+    <div class="field"><label class="field__label" for="f-company">Компания</label><input class="input" id="f-company" name="company" placeholder="Название компании" autocomplete="organization"></div>
+    <div class="field" data-required data-msg-required="Укажите рабочую почту"><label class="field__label" for="f-mail">Рабочая почта<span class="req">*</span></label><input class="input" id="f-mail" name="email" type="email" placeholder="name@company.ru" autocomplete="email"><span class="field__error"></span></div>
+    <div class="field"><label class="field__label" for="f-tel">Телефон</label><div class="input-group"><span class="input-group__addon">+7</span><input class="input" id="f-tel" name="phone" type="tel" placeholder="900 000-00-00" autocomplete="tel"></div><span class="field__error"></span></div>
+    <div class="field span-2" data-required data-msg-required="Выберите, с чем нужна помощь"><span class="field__label" id="l-topic">С чем нужна помощь<span class="req">*</span></span>
+      <div class="select" data-select><input type="hidden" name="topic" value="{val}"><button type="button" class="select__btn" data-empty="{empty}" data-placeholder="Выберите" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="l-topic"><span class="select__value">{shown}</span>{icon("chevron-down")}</button>
+        <div class="select__list" role="listbox">{opts}</div></div>
+      <span class="field__error"></span></div>
+    <div class="field span-2"><label class="field__label" for="f-msg">Расскажите о задаче</label><textarea class="textarea" id="f-msg" name="message" data-maxlength="1000" placeholder="Формат, сроки, число участников или сотрудников"></textarea><div class="field__foot"><span class="field__error"></span><span class="field__count" data-count-for="f-msg"></span></div></div>
+    <div class="field span-2" data-required data-msg-required="Без согласия мы не сможем ответить на заявку"><label class="check"><input type="checkbox" name="consent"><span class="check__box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Согласен на обработку персональных данных</label><span class="field__error"></span></div>
+  </div>
+  <button class="btn btn--primary btn--block" type="submit">Отправить заявку</button>
+  <p class="t-xs t-muted">{note}. Нажимая «Отправить заявку», вы принимаете <a class="link" href="#">политику конфиденциальности</a>.</p>
+</form>'''
+
+
+def lead_section(title_html, points, topic=None, cls='section--soft', id_='request'):
+    inner = f'''<div class="grid grid-2 lead-grid">
+  <div class="stack gap-6">
+    <h2 class="t-h1">{title_html}</h2>
+    {checklist(points, "t-lead")}
+    <div class="mt-6"><div class="t-h5">Уже работаете с нами?</div><p class="t-sm t-secondary mt-2">Пишите своему менеджеру или в поддержку — контакты в договоре и в админке.</p></div>
+  </div>
+  {lead_form(topic)}
+</div>'''
+    return section(inner, cls, id_)
+
+
+# ---------------------------------------------------------------- шапка и меню
+LOGO = '<svg class="logo__full" viewBox="0 0 685.77 128" role="img" aria-label="Nematic"><use href="#logo-full"/></svg>'
+
+
+def _mega_directions():
+    side, panels = [], []
+    for i, d in enumerate(DIRECTIONS):
+        sel = 'true' if i == 0 else 'false'
+        side.append(f'<button class="mega__side-item" role="tab" aria-selected="{sel}" aria-controls="md-{d["id"]}">'
+                    f'{d["short"]} {icon("chevron-right")}</button>')
+        items = []
+        for p in d['menu']:
+            tag = f' <span class="tag tag--new">{p["tag"]}</span>' if p.get('tag') else ''
+            items.append(f'<a class="mega__item" href="{p["href"]}"><span class="mega__item-icon">{icon(p["icon"])}</span>'
+                         f'<span><span class="mega__item-title">{p["name"]}{tag}</span>'
+                         f'<span class="mega__item-desc">{p["menu_desc"]}</span></span></a>')
+        hidden = '' if i == 0 else ' hidden'
+        panels.append(f'<div id="md-{d["id"]}"{hidden}><div class="mega__group-title t-caps">{d["name"]}</div>'
+                      f'<div class="mega__grid">{"".join(items)}</div>'
+                      f'<div class="mega__more">{arrow("Всё о направлении", d["href"], "link-arrow--sm")}</div></div>')
+    return (f'<div class="mega" id="mega-directions" role="region" aria-label="Направления"><div class="mega__split" data-mega-tabs>'
+            f'<div class="mega__side" role="tablist" aria-orientation="vertical">{"".join(side)}'
+            f'<div class="mega__side-foot">{arrow("Все направления", "index.html#directions")}</div></div>'
+            f'<div class="mega__main">{"".join(panels)}</div></div></div>')
+
+
+def _mega_roles():
+    items = ''.join(f'<a class="mega__item" href="solutions.html#{r["id"]}"><span class="mega__item-icon">{icon(r["icon"])}</span>'
+                    f'<span><span class="mega__item-title">{r["title"]}</span><span class="mega__item-desc">{r["menu_desc"]}</span></span></a>'
+                    for r in ROLES)
+    return (f'<div class="mega" id="mega-roles" role="region" aria-label="Решения"><div class="container mega__pad">'
+            f'<div class="mega__group-title t-caps">Решения по ролям</div><div class="mega__grid">{items}</div></div></div>')
+
+
+def header(current=''):
+    def cur(key):
+        return ' aria-current="page"' if key == current else ''
+    return f'''<a class="skip-link" href="#main">Перейти к содержимому</a>
+<div class="announce" role="region" aria-label="Объявление">
+  <span>EVENTBASE и PEOPLEBASE теперь Nematic Мероприятия и Nematic Обучение</span>
+  <a class="announce__cta" href="index.html#faq">Что изменилось</a>
+  <button class="announce__close" data-announce-close aria-label="Закрыть объявление">{icon("close")}</button>
+</div>
+<header class="header">
+  <div class="container header__inner">
+    <a class="logo" href="index.html" aria-label="Nematic — на главную">{LOGO}</a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a class="nav__ai" href="ai.html"{cur("ai")}>{icon("sparkle")}<span class="ai-shimmer">ИИ в продуктах</span></a>
+      <button class="nav__link" data-mega="mega-directions">Направления{icon("chevron-down")}</button>
+      <button class="nav__link" data-mega="mega-roles">Решения{icon("chevron-down")}</button>
+      <a class="nav__link" href="events.html"{cur("events")}>Мероприятия</a>
+      <a class="nav__link" href="learning.html"{cur("learning")}>Обучение</a>
+      <a class="nav__link" href="studio.html"{cur("studio")}>Студия</a>
+      <a class="nav__link" href="development.html"{cur("development")}>Разработка</a>
+    </nav>
+    <div class="header__actions">
+      <a class="hide-lg" href="contacts.html"{cur("contacts")}>Контакты</a>
+      <a class="btn btn--primary btn--sm" href="contacts.html">Обсудить задачу</a>
+    </div>
+    <button class="burger" data-drawer-open="drawer" aria-label="Открыть меню">{icon("menu", "icon--lg")}</button>
+  </div>
+  {_mega_directions()}
+  {_mega_roles()}
+</header>
+<div class="mega-backdrop"></div>
+{drawer()}'''
+
+
+def drawer():
+    groups = []
+    for d in DIRECTIONS:
+        links = f'<a class="t-body" href="{d["href"]}" data-drawer-close><b>Обзор направления</b></a>' + ''.join(
+            f'<a class="t-body" href="{p["href"]}" data-drawer-close>{p["name"]}</a>' for p in d['menu'])
+        groups.append(f'<div class="acc-item"><button class="acc-trigger" aria-expanded="false">{d["name"]} {icon("chevron-down")}</button>'
+                      f'<div class="acc-panel"><div><div class="drawer__links">{links}</div></div></div></div>')
+    roles = ''.join(f'<a class="t-body" href="solutions.html#{r["id"]}" data-drawer-close>{r["title"]}</a>' for r in ROLES)
+    groups.append(f'<div class="acc-item"><button class="acc-trigger" aria-expanded="false">Решения по ролям {icon("chevron-down")}</button>'
+                  f'<div class="acc-panel"><div><div class="drawer__links">{roles}</div></div></div></div>')
+    groups.append(f'<div class="acc-item"><a class="acc-trigger" href="ai.html" data-drawer-close>ИИ в продуктах</a></div>')
+    groups.append(f'<div class="acc-item"><a class="acc-trigger" href="contacts.html" data-drawer-close>Контакты</a></div>')
+    return f'''<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Меню">
+  <div class="drawer__head"><a class="logo" href="index.html" aria-label="Nematic — на главную">{LOGO}</a>
+    <button class="btn-icon btn-icon--sm btn-icon--ghost" data-drawer-close aria-label="Закрыть меню">{icon("close")}</button></div>
+  <div class="drawer__body"><div class="accordion" data-accordion="single" style="border-top:0">{"".join(groups)}</div></div>
+  <div class="drawer__foot"><a class="btn btn--primary btn--md drawer__cta" href="contacts.html" data-drawer-close>Обсудить задачу</a></div>
+</aside>'''
+
+
+def footer():
+    dirs = ''.join(f'<a href="{d["href"]}">{d["name"]}</a>' for d in DIRECTIONS)
+    ev = ''.join(f'<a href="{p["href"]}">{p["name"]}</a>' for p in direction('events')['menu'])
+    roles = ''.join(f'<a href="solutions.html#{r["id"]}">{r["title"]}</a>' for r in ROLES)
+    return f'''<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand"><a class="logo" href="index.html" style="color:var(--white)" aria-label="Nematic — на главную"><svg class="logo__full" style="height:32px" viewBox="0 0 685.77 128" role="img" aria-label="Nematic"><use href="#logo-full"/></svg></a>
+        <p class="footer__about">Технологии для мероприятий, обучения и развития сотрудников — с искусственным интеллектом внутри.</p>
+        <div class="footer__social"><a href="#" aria-label="Telegram">{'<svg class="icon"><use href="#i-tg"/></svg>'}</a><a href="#" aria-label="YouTube">{'<svg class="icon"><use href="#i-yt"/></svg>'}</a></div></div>
+      <div class="footer__col"><div><div class="footer__title">Направления</div><div class="footer__links">{dirs}</div></div>
+        <div><div class="footer__title">Компания</div><div class="footer__links"><a href="ai.html">ИИ в продуктах</a><a href="index.html#security">Безопасность и данные</a><a href="contacts.html">Контакты</a></div></div></div>
+      <div class="footer__col"><div><div class="footer__title">Nematic Мероприятия</div><div class="footer__links">{ev}</div></div></div>
+      <div class="footer__col"><div><div class="footer__title">Решения</div><div class="footer__links">{roles}</div></div></div>
+      <div class="footer__col"><div><div class="footer__title">Связаться</div><div class="footer__links"><a href="contacts.html">Обсудить задачу</a><a href="contacts.html?topic=agency">Для агентств</a><a href="learning.html#request">Ранний доступ к Обучению</a></div></div></div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__legal"><span>© 2026 Nematic</span><a href="#">Политика конфиденциальности</a><span class="dot"></span><span>Иконки — Solar Icon Set, 480 Design (CC BY 4.0)</span></div>
+    </div>
+  </div>
+</footer>'''
+
+
+# ---------------------------------------------------------------- страница
+def page(filename, title, description, main, current='', ds='../design-system/'):
+    body = f'''{header(current)}
+<main id="main">
+{main}
+</main>
+{footer()}'''
+    sprite, missing = sprite_for(body)
+    if missing:
+        raise SystemExit(f'{filename}: нет иконок в спрайте: {missing}')
+    full_title = title if title.startswith('Nematic') else f'{title} — Nematic'
+    return f'''<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{full_title}</title>
+<meta name="description" content="{description}">
+<meta property="og:title" content="{full_title}">
+<meta property="og:description" content="{description}">
+<meta property="og:image" content="{ds}brand/og/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e0f15">
+<link rel="icon" href="{ds}brand/favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{ds}brand/favicon/apple-touch-icon.png">
+<link rel="stylesheet" href="{ds}css/tokens.css">
+<link rel="stylesheet" href="{ds}css/components.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+{sprite}
+{body}
+<script src="{ds}js/components.js" defer></script>
+<script src="js/site.js" defer></script>
+</body>
+</html>
+'''
