@@ -411,17 +411,6 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .mod-card .chain__item.tone .icon { color: color-mix(in oklab, var(--tone) 72%, var(--ink-900)); }
 .mod-card .chain__item + .chain__item.tone::before { --chain-bg: color-mix(in oklab, var(--tone) 18%, var(--white)); }
 
-/* «Для кого»: цветная карточка с пятнами сцены (.stage__bg) и капсулами того, что получает */
-.who-card { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: var(--sp-3); align-content: start; padding: var(--sp-8);
-  border-radius: var(--r-xl); background: color-mix(in oklab, var(--tone) 14%, var(--white));
-  --c1: color-mix(in oklab, var(--tone) 40%, var(--white)); --c2: color-mix(in oklab, var(--tone) 22%, var(--white)); --c3: var(--white); }
-.who-card .stage__bg { opacity: .9; }
-.who-card__icon { width: 56px; height: 56px; display: grid; place-items: center; margin-bottom: var(--sp-6); border-radius: var(--r-lg); background: var(--white);
-  box-shadow: var(--sh-card); color: color-mix(in oklab, var(--tone) 80%, var(--ink-900)); }
-.who-card__icon .icon { width: 28px; height: 28px; }
-.who-card__desc { margin: 0; color: var(--ink-700); }
-.who-card__tags { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); }
-.who-card__tags span { padding: 6px 12px; border-radius: var(--r-pill); background: rgba(255, 255, 255, .75); font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--ink-800); }
 
 /* ИИ в других модулях: ячейки-ссылки с плиткой продукта и бегущим бликом «ИИ» (.ai-shimmer) */
 .ai-mods { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -448,8 +437,7 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .feat-cells .cell:hover { background: var(--ink-25); }
 
 @media (max-width: 1023px) { .mod-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ai-mods { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 767px) { .mod-cards, .ai-mods { grid-template-columns: minmax(0, 1fr); } .who-card { padding: var(--sp-6); } .ai-mods .cell--wide { grid-column: auto; } }
-
+@media (max-width: 767px) { .mod-cards, .ai-mods { grid-template-columns: minmax(0, 1fr); } 
 /* Задачи направления — .fold из дизайн-системы, цвет сцены — градиент направления */
 .tasks-fold { --c1: color-mix(in oklab, var(--d1) 55%, var(--white)); --c2: var(--d1); --c3: var(--d2); --fold-bg: var(--white); }
 .section:not(.section--soft) .tasks-fold { --fold-bg: var(--ink-25); }
@@ -517,3 +505,5 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .header__actions .btn { --btn-h: 40px; --btn-px: 18px; }
 /* Итог калькулятора липнет ниже меню второго уровня (.anchor-bar, 53 px), а не прячется под ним */
 .price-calc .calc__sum { top: calc(var(--header-h) + 53px + 24px); }
+/* «Для кого» в Обучении — ячейки .cells со списком-галочками .plan__list дизайн-системы */
+.who-cells .plan__list { margin-top: var(--sp-2); }

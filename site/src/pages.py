@@ -637,10 +637,9 @@ def learning():
                  ('case', 'Средний бизнес', 'Обучение без своего отдела обучения', 'teal', ['Курс из документа', 'Ввод в должность', 'База знаний']),
                  ('shop', 'Сети и франшизы', 'Одни стандарты для многих точек', 'amber', ['Стандарты сети', 'Отметка «Ознакомлен»', 'Сертификаты'])]
     who = section(head('Для кого', 'Платформа подстраивается под размер и устройство компании.')
-                  + '<div class="grid grid-3 who-cards">' + ''.join(
-                      f'<div class="who-card tone--{c} reveal"><span class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></span>'
-                      f'<span class="who-card__icon">{icon(i, bold=True)}</span><div class="t-h3">{t}</div><p class="who-card__desc">{d}</p>'
-                      f'<div class="who-card__tags">' + ''.join(f'<span>{g}</span>' for g in tags) + '</div></div>'
+                  + '<div class="cells cells--light feat-cells who-cells reveal">' + ''.join(
+                      f'<div class="cell">{tile(i, c, bold=True)}<div class="cell__title">{t}</div><p class="cell__desc">{d}</p>'
+                      f'<ul class="plan__list">' + ''.join(f'<li>{icon("check")}<span>{g}</span></li>' for g in tags) + '</ul></div>'
                       for i, t, d, c, tags in who_items) + '</div>', 'section--soft', 'who')
     lfaq = [('Можно ли добавить игровые и живые форматы?', 'Да. Интерактивы на тренингах, игровая адаптация, обучающий чатбот и внутренние эфиры подключаются к платформе как мини-сервисы.'),
             ('Как сотрудники попадают на платформу?', 'По приглашению с QR-кодом или импортом из таблицы. Каждый видит своё подразделение и свои материалы.'),
