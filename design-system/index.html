@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/components.css">
 <style>
-/* VOICE: Nematic — мероприятия, обучение, студия; ИИ во всех продуктах. Уверенно, светло, много воздуха.
+/* VOICE: Nematic — мероприятия, обучение, студия, разработка; ИИ во всех продуктах. Уверенно, светло, много воздуха.
    IDEA: живая витрина дизайн-системы, которая сама выглядит как сайт компании.
    PICTURE: герой с «рамкой выделения» и выровненными стержнями-кристаллами (nematic).
    COLOUR and TYPE: ink #0E0F15 + белый + светло-серый фон, градиент AI как подпись; Inter 400–700.
@@ -377,7 +377,7 @@
 
 <!-- ============ АНОНС ============ -->
 <div class="announce" role="region" aria-label="Объявление">
-  <span>Nematic Design System v1.13 — витрина компонентов для разработки сайта</span>
+  <span>Nematic Design System v1.14 — витрина компонентов для разработки сайта</span>
   <a class="announce__cta" href="#templates">Шаблоны страниц</a>
   <button class="announce__close" data-announce-close aria-label="Закрыть объявление"><svg class="icon"><use href="#i-close"/></svg></button>
 </div>
@@ -411,6 +411,7 @@
         <button class="mega__side-item" role="tab" aria-selected="true" aria-controls="mp-1">Мероприятия <svg class="icon"><use href="#i-chevron-right"/></svg></button>
         <button class="mega__side-item" role="tab" aria-selected="false" aria-controls="mp-2">Обучение <svg class="icon"><use href="#i-chevron-right"/></svg></button>
         <button class="mega__side-item" role="tab" aria-selected="false" aria-controls="mp-3">Студия <svg class="icon"><use href="#i-chevron-right"/></svg></button>
+        <button class="mega__side-item" role="tab" aria-selected="false" aria-controls="mp-4">Разработка <svg class="icon"><use href="#i-chevron-right"/></svg></button>
         <div class="mega__side-foot"><a class="link-arrow" href="#cards">Все продукты <svg class="icon"><use href="#i-arrow-right"/></svg></a></div>
       </div>
       <div class="mega__main">
@@ -423,13 +424,19 @@
         <div id="mp-2" hidden>
           <div class="mega__group-title t-caps">Nematic Обучение</div>
           <div class="mega__grid">
-            <a class="mega__item" href="#cards"><span class="mega__item-icon"><svg class="icon"><use href="#i-book"/></svg></span><span><span class="mega__item-title">Платформа обучения</span><span class="mega__item-desc">Структура компании, роли, база знаний и академия</span></span></a><a class="mega__item" href="#cards"><span class="mega__item-icon"><svg class="icon"><use href="#i-list-check"/></svg></span><span><span class="mega__item-title">Квизы и опросы</span><span class="mega__item-desc">Вопросы и тесты на тренингах и вебинарах · скоро</span></span></a><a class="mega__item" href="#cards"><span class="mega__item-icon"><svg class="icon"><use href="#i-rocket"/></svg></span><span><span class="mega__item-title">Игровая адаптация</span><span class="mega__item-desc">Квест для новых сотрудников · скоро</span></span></a>
+            <a class="mega__item" href="#cards"><span class="mega__item-icon"><svg class="icon"><use href="#i-book"/></svg></span><span><span class="mega__item-title">Платформа обучения <span class="tag tag--new">Скоро</span></span><span class="mega__item-desc">Академия, база знаний и ввод в должность · ранний доступ</span></span></a><a class="mega__item" href="#cards"><span class="mega__item-icon"><svg class="icon"><use href="#i-list-check"/></svg></span><span><span class="mega__item-title">Квизы и опросы</span><span class="mega__item-desc">Вопросы и тесты на тренингах · в планах</span></span></a><a class="mega__item" href="#cards"><span class="mega__item-icon"><svg class="icon"><use href="#i-rocket"/></svg></span><span><span class="mega__item-title">Игровая адаптация</span><span class="mega__item-desc">Квест для новых сотрудников · в планах</span></span></a>
           </div>
         </div>
         <div id="mp-3" hidden>
           <div class="mega__group-title t-caps">Nematic Студия</div>
           <div class="mega__grid">
             <a class="mega__item" href="#cards"><span class="mega__item-icon"><svg class="icon"><use href="#i-play"/></svg></span><span><span class="mega__item-title">Видеопродакшен</span><span class="mega__item-desc">Имиджевые ролики, обучающие курсы, репортажи</span></span></a><a class="mega__item" href="#cards"><span class="mega__item-icon"><svg class="icon"><use href="#i-star"/></svg></span><span><span class="mega__item-title">Сценарии и программы</span><span class="mega__item-desc">Корпоративные праздники, тимбилдинги, игры</span></span></a><a class="mega__item" href="#cards"><span class="mega__item-icon"><svg class="icon"><use href="#i-map-point"/></svg></span><span><span class="mega__item-title">Квесты под ключ</span><span class="mega__item-desc">Командная игра по площадке или городу</span></span></a>
+          </div>
+        </div>
+        <div id="mp-4" hidden>
+          <div class="mega__group-title t-caps">Nematic Разработка</div>
+          <div class="mega__grid">
+            <a class="mega__item" href="#cards"><span class="mega__item-icon"><svg class="icon"><use href="#i-users"/></svg></span><span><span class="mega__item-title">Корпоративные порталы</span><span class="mega__item-desc">База знаний, обучение, задачи, чаты, оргструктура</span></span></a><a class="mega__item" href="#cards"><span class="mega__item-icon"><svg class="icon"><use href="#i-chart"/></svg></span><span><span class="mega__item-title">Аналитика и интеграции</span><span class="mega__item-desc">Данные из 1С, CRM и рекламных кабинетов в одних отчётах</span></span></a><a class="mega__item" href="#cards"><span class="mega__item-icon"><svg class="icon"><use href="#i-wallet"/></svg></span><span><span class="mega__item-title">CRM и учётные системы</span><span class="mega__item-desc">Клиенты, продажи, расписание, смены, касса</span></span></a><a class="mega__item" href="#cards"><span class="mega__item-icon"><svg class="icon"><use href="#i-phone"/></svg></span><span><span class="mega__item-title">Приложения для клиентов</span><span class="mega__item-desc">Мобильные и веб-приложения: запись, кабинет, уведомления</span></span></a><a class="mega__item" href="#cards"><span class="mega__item-icon"><svg class="icon"><use href="#i-chat"/></svg></span><span><span class="mega__item-title">Небольшие сервисы</span><span class="mega__item-desc">Квиз-лендинги, чат-боты, внутренние инструменты</span></span></a><a class="mega__item" href="#cards"><span class="mega__item-icon"><svg class="icon"><use href="#i-server"/></svg></span><span><span class="mega__item-title">Инфраструктура</span><span class="mega__item-desc">Серверы в России, нагрузочные тесты, автообновления</span></span></a>
           </div>
         </div>
       </div>
@@ -439,12 +446,13 @@
   <!-- Мега-меню: Решения (одна сетка) -->
   <div class="mega" id="mega-solutions" role="region" aria-label="Решения">
     <div class="container" style="padding-block:44px 52px">
-      <div class="mega__group-title t-caps">По задачам</div>
+      <div class="mega__group-title t-caps">По ролям</div>
       <div class="mega__grid">
         <a class="mega__item" href="#solutions"><span class="mega__item-icon"><svg class="icon"><use href="#i-users"/></svg></span><span><span class="mega__item-title">Ивент-агентствам</span><span class="mega__item-desc">Приложение и интерактивы под брендом каждого клиента</span></span></a>
         <a class="mega__item" href="#solutions"><span class="mega__item-icon"><svg class="icon"><use href="#i-book"/></svg></span><span><span class="mega__item-title">HR и обучению</span><span class="mega__item-desc">Академия, адаптация и квизы для сотрудников</span></span></a>
         <a class="mega__item" href="#solutions"><span class="mega__item-icon"><svg class="icon"><use href="#i-chat"/></svg></span><span><span class="mega__item-title">Внутренним коммуникациям</span><span class="mega__item-desc">Эфиры, чатбот и вовлекающие форматы</span></span></a>
         <a class="mega__item" href="#solutions"><span class="mega__item-icon"><svg class="icon"><use href="#i-star"/></svg></span><span><span class="mega__item-title">Маркетингу</span><span class="mega__item-desc">Конференции, ролики и игровые программы для клиентов</span></span></a>
+        <a class="mega__item" href="#solutions"><span class="mega__item-icon"><svg class="icon"><use href="#i-code"/></svg></span><span><span class="mega__item-title">Руководителям и ИТ</span><span class="mega__item-desc">Своя система вместо набора внешних сервисов</span></span></a>
       </div>
     </div>
   </div>
@@ -490,11 +498,11 @@
     <div class="accordion" data-accordion="single" style="border-top:0">
       <div class="acc-item"><button class="acc-trigger" aria-expanded="false">Продукты <svg class="icon"><use href="#i-chevron-down"/></svg></button>
         <div class="acc-panel"><div><div class="drawer__links">
-          <a class="t-body" href="#cards" data-drawer-close>Nematic Мероприятия</a><a class="t-body" href="#cards" data-drawer-close>Nematic Обучение</a><a class="t-body" href="#cards" data-drawer-close>Nematic Студия</a>
+          <a class="t-body" href="#cards" data-drawer-close>Nematic Мероприятия</a><a class="t-body" href="#cards" data-drawer-close>Nematic Обучение</a><a class="t-body" href="#cards" data-drawer-close>Nematic Студия</a><a class="t-body" href="#cards" data-drawer-close>Nematic Разработка</a>
         </div></div></div></div>
       <div class="acc-item"><button class="acc-trigger" aria-expanded="false">Решения <svg class="icon"><use href="#i-chevron-down"/></svg></button>
         <div class="acc-panel"><div><div class="drawer__links">
-          <a class="t-body" href="#solutions" data-drawer-close>Ивент-агентствам</a><a class="t-body" href="#solutions" data-drawer-close>HR и обучению</a><a class="t-body" href="#solutions" data-drawer-close>Внутренним коммуникациям</a><a class="t-body" href="#solutions" data-drawer-close>Маркетингу</a>
+          <a class="t-body" href="#solutions" data-drawer-close>Ивент-агентствам</a><a class="t-body" href="#solutions" data-drawer-close>HR и обучению</a><a class="t-body" href="#solutions" data-drawer-close>Внутренним коммуникациям</a><a class="t-body" href="#solutions" data-drawer-close>Маркетингу</a><a class="t-body" href="#solutions" data-drawer-close>Руководителям и ИТ</a>
         </div></div></div></div>
       <div class="acc-item"><a class="acc-trigger" href="#pricing" data-drawer-close>Цены</a></div>
       <div class="acc-item"><a class="acc-trigger" href="#docs" data-drawer-close>Документация</a></div>
@@ -516,7 +524,7 @@
         <div class="hero__copy">
           <a class="pill-badge" href="#icons" style="margin-bottom:20px"><svg class="icon" style="color:var(--blue-600)"><use href="#i-sparkle"/></svg>Новое в v1.5: фирменные иконки<span class="pill-badge__go"><svg class="icon"><use href="#i-arrow-right"/></svg></span></a>
           <h1 class="t-h1">Один язык <span class="text-dim">для каждой страницы&nbsp;сайта</span></h1>
-          <p class="hero__lead">Токены, компоненты и шаблоны для сайта Nematic и всех продуктов экосистемы — от приложения мероприятия до академии. Нажимайте, наводите, раскрывайте — всё ниже работает.</p>
+          <p class="hero__lead">Токены, компоненты и шаблоны для сайта Nematic и всех продуктов четырёх направлений — от приложения мероприятия до заказных систем. Нажимайте, наводите, раскрывайте — всё ниже работает.</p>
           <div class="hero__actions">
             <a class="btn btn--primary" href="#foundations">Смотреть основы</a>
             <a class="btn btn--secondary" href="#templates">Шаблоны страниц</a>
@@ -608,7 +616,7 @@
     <div class="ds-block">
       <div class="ds-block__title">Фавикон и иконки приложения</div>
       <div class="brand-grid brand-grid--fav">
-        <figure class="brand-fig" data-asset="favicon-svg"><div class="brand-fig__stage brand-fig__stage--soft"><div class="tab-mock"><div class="tab-mock__tab"><img src="brand/favicon/favicon.svg" alt="" width="16" height="16"><span>Nematic — мероприятия, обучение, студия</span><svg class="icon"><use href="#i-close"/></svg></div><div class="tab-mock__bar"></div></div></div><figcaption class="brand-fig__cap"><span><b>Фавикон во вкладке</b><code></code></span><span class="brand-fig__status"></span></figcaption></figure><figure class="brand-fig" data-asset="apple-touch-icon"><div class="brand-fig__stage "><img src="brand/favicon/apple-touch-icon.png" alt="" class="brand-ios" width="90" height="90"></div><figcaption class="brand-fig__cap"><span><b>iOS, 180 px</b><code></code></span><span class="brand-fig__status"></span></figcaption></figure><figure class="brand-fig" data-asset="icon-192"><div class="brand-fig__stage "><img src="brand/favicon/icon-192.png" alt="" width="96" height="96" style="border-radius:20px"></div><figcaption class="brand-fig__cap"><span><b>Android, 192 px</b><code></code></span><span class="brand-fig__status"></span></figcaption></figure><figure class="brand-fig" data-asset="icon-maskable"><div class="brand-fig__stage "><img src="brand/favicon/icon-maskable-512.png" alt="" width="96" height="96" style="border-radius:50%;corner-shape:round"></div><figcaption class="brand-fig__cap"><span><b>Маска (круг)</b><code></code></span><span class="brand-fig__status"></span></figcaption></figure>
+        <figure class="brand-fig" data-asset="favicon-svg"><div class="brand-fig__stage brand-fig__stage--soft"><div class="tab-mock"><div class="tab-mock__tab"><img src="brand/favicon/favicon.svg" alt="" width="16" height="16"><span>Nematic — мероприятия, обучение, студия, разработка</span><svg class="icon"><use href="#i-close"/></svg></div><div class="tab-mock__bar"></div></div></div><figcaption class="brand-fig__cap"><span><b>Фавикон во вкладке</b><code></code></span><span class="brand-fig__status"></span></figcaption></figure><figure class="brand-fig" data-asset="apple-touch-icon"><div class="brand-fig__stage "><img src="brand/favicon/apple-touch-icon.png" alt="" class="brand-ios" width="90" height="90"></div><figcaption class="brand-fig__cap"><span><b>iOS, 180 px</b><code></code></span><span class="brand-fig__status"></span></figcaption></figure><figure class="brand-fig" data-asset="icon-192"><div class="brand-fig__stage "><img src="brand/favicon/icon-192.png" alt="" width="96" height="96" style="border-radius:20px"></div><figcaption class="brand-fig__cap"><span><b>Android, 192 px</b><code></code></span><span class="brand-fig__status"></span></figcaption></figure><figure class="brand-fig" data-asset="icon-maskable"><div class="brand-fig__stage "><img src="brand/favicon/icon-maskable-512.png" alt="" width="96" height="96" style="border-radius:50%;corner-shape:round"></div><figcaption class="brand-fig__cap"><span><b>Маска (круг)</b><code></code></span><span class="brand-fig__status"></span></figcaption></figure>
       </div>
       <p class="ds-note">Остальные файлы — <code>favicon.ico</code>, <code>icon-512.png</code>, <code>site.webmanifest</code> — в той же папке; как подключить, написано в <code>brand/README.md</code>.</p>
     </div>
@@ -621,7 +629,7 @@
         </div>
         <div class="stack gap-4">
           <div class="t-label">Так ссылку увидят в мессенджере</div>
-          <div class="link-preview"><div class="link-preview__bar"></div><div class="link-preview__body"><div class="link-preview__site">Nematic</div><div class="link-preview__title">Экосистема технологий и контента для компаний</div><div class="link-preview__desc">Мероприятия, обучение и вовлечение сотрудников — в одном окне.</div><img src="brand/og/og-default.png" alt=""></div></div>
+          <div class="link-preview"><div class="link-preview__bar"></div><div class="link-preview__body"><div class="link-preview__site">Nematic</div><div class="link-preview__title">Технологии для мероприятий и обучения — с ИИ внутри</div><div class="link-preview__desc">Мероприятия, обучение, видео и заказная разработка.</div><img src="brand/og/og-default.png" alt=""></div></div>
           <p class="ds-note">Мессенджеры обрезают края и уменьшают картинку до 300–500 px: текст на превью — крупный, в центральной зоне 1000 × 500.</p>
         </div>
       </div>
@@ -866,7 +874,7 @@
           <div class="field"><label class="field__label" for="f-tel">Телефон</label><div class="input-group"><span class="input-group__addon">+7</span><input class="input" id="f-tel" type="tel" placeholder="900 000-00-00" autocomplete="tel"></div></div>
           <div class="field span-2" data-required data-msg-required="Выберите тему обращения"><span class="field__label" id="l-help">Чем мы можем помочь?<span class="req">*</span></span>
             <div class="select" data-select><input type="hidden" name="topic"><button type="button" class="select__btn" data-empty="true" data-placeholder="Выберите" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="l-help"><span class="select__value">Выберите</span><svg class="icon"><use href="#i-chevron-down"/></svg></button>
-              <div class="select__list" role="listbox"><div class="select__opt" role="option">Мероприятие</div><div class="select__opt" role="option">Обучение сотрудников</div><div class="select__opt" role="option">Видео или квест</div><div class="select__opt" role="option">Для агентства</div></div></div>
+              <div class="select__list" role="listbox"><div class="select__opt" role="option">Мероприятие</div><div class="select__opt" role="option">Обучение сотрудников</div><div class="select__opt" role="option">Видео или квест</div><div class="select__opt" role="option">Своя система</div><div class="select__opt" role="option">Для агентства</div></div></div>
             <span class="field__error"></span></div>
           <div class="field span-2"><label class="field__label sr-only" for="f-msg">Сообщение</label><textarea class="textarea" id="f-msg" data-maxlength="1000" placeholder="Формат, даты, число участников"></textarea><div class="field__foot"><span class="field__error"></span><span class="field__count" data-count-for="f-msg"></span></div></div>
           <div class="field span-2" data-required data-msg-required="Без согласия мы не сможем ответить на заявку"><label class="check"><input type="checkbox"><span class="check__box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Согласен на обработку персональных данных</label><span class="field__error"></span></div>
@@ -1006,9 +1014,9 @@
         <div class="ds-block__title">FAQ (аккордеон)</div>
         <div class="accordion mt-4" data-accordion>
           <div class="acc-item is-open"><button class="acc-trigger" aria-expanded="true">Можно ли выпустить приложение под нашим брендом?<svg class="icon"><use href="#i-chevron-down"/></svg></button><div class="acc-panel"><div><div class="acc-panel__inner">Да. Логотип, цвета и иконка — ваши, а в сторах приложение может выйти под вашим аккаунтом разработчика.</div></div></div></div>
-          <div class="acc-item"><button class="acc-trigger" aria-expanded="false">Где хранятся данные участников?<svg class="icon"><use href="#i-chevron-down"/></svg></button><div class="acc-panel"><div><div class="acc-panel__inner">В России, в соответствии со 152-ФЗ. ИИ-функции работают на российских моделях — поставщика можно выбрать.</div></div></div></div>
+          <div class="acc-item"><button class="acc-trigger" aria-expanded="false">Где хранятся данные участников?<svg class="icon"><use href="#i-chevron-down"/></svg></button><div class="acc-panel"><div><div class="acc-panel__inner">В России, в соответствии со 152-ФЗ. Поставщик ИИ выбирается для каждого проекта: Сбер (GigaChat), Яндекс (YandexGPT) или Anthropic (Claude).</div></div></div></div>
           <div class="acc-item"><button class="acc-trigger" aria-expanded="false">Работает ли приложение без интернета?<svg class="icon"><use href="#i-chevron-down"/></svg></button><div class="acc-panel"><div><div class="acc-panel__inner">Да. Программа, карта площадки, билеты и сканирование бейджей работают без связи и синхронизируются, когда сеть появится.</div></div></div></div>
-          <div class="acc-item"><button class="acc-trigger" aria-expanded="false">Сколько занимает запуск?<svg class="icon"><use href="#i-chevron-down"/></svg></button><div class="acc-panel"><div><div class="acc-panel__inner">Приложение из готовых модулей — от двух недель. Сложные сценарии и интеграции обсуждаем отдельно.</div></div></div></div>
+          <div class="acc-item"><button class="acc-trigger" aria-expanded="false">Вы только про мероприятия?<svg<svg class="icon"><use href="#i-chevron-down"/></svg></button><div class="acc-panel"><div><div class="acc-panel__inner">Нет. У Nematic четыре направления: Мероприятия, Обучение, Студия и Разработка — каждое работает само по себе, и вы берёте только то, что нужно.</div></div></div></div>
         </div>
       </div>
     </div>
@@ -1018,9 +1026,9 @@
 <!-- ============ 7a. ЦЕНЫ (v1.1, по мотивам clickup.com/pricing) ============ -->
 <section class="section section--tight" id="pricing">
   <div class="container">
-    <div class="section-head" style="justify-content:center;text-align:center;margin-bottom:32px"><div class="section-head__text" style="margin-inline:auto"><h2 class="t-display">Nematic Обучение <span class="text-dim">для компании любого размера</span></h2></div></div>
+    <div class="section-head" style="justify-content:center;text-align:center;margin-bottom:32px"><div class="section-head__text" style="margin-inline:auto"><h2 class="t-display">Nematic Обучение <span class="text-dim">— ранний доступ</span></h2></div></div>
     <div class="billing">
-      <span class="billing__note">Экономия до 20% при оплате за год</span>
+      <span class="billing__note">Направление в запуске · экономия до 20% при оплате за год</span>
       <div class="seg-toggle" data-billing="#plans" role="group" aria-label="Период оплаты">
         <button type="button" data-period="month" aria-pressed="false">Помесячно</button>
         <button type="button" data-period="year" aria-pressed="true">За год <span class="chip-value">−20%</span></button>
@@ -1055,7 +1063,7 @@
           <p class="plan__for">Для корпораций, сетей и франшиз</p>
           <div class="plan__price"><span class="plan__amount" data-price data-month="₽1&nbsp;990" data-year="₽1&nbsp;590">₽1&nbsp;590</span><span class="plan__old" data-period-only="year">₽1&nbsp;990</span></div>
           <div class="plan__unit">за сотрудника в месяц · оплата за год</div>
-          <a class="btn btn--light btn--md btn--block plan__cta" href="#forms">Попробовать 14 дней</a>
+          <a class="btn btn--light btn--md btn--block plan__cta" href="#forms">Ранний доступ</a>
         </div>
         <div class="plan__strip">Ключевые возможности</div>
         <div class="plan__body"><div class="plan__plus">Всё из Старт, плюс:</div><span class="chip-value" style="justify-self:start">Выгода ₽4&nbsp;800</span><ul class="plan__list"><li><svg class="icon"><use href="#i-check"/></svg><span>ИИ-помощник автора курсов</span></li><li><svg class="icon"><use href="#i-check"/></svg><span>Филиалы и франшизы</span></li><li><svg class="icon"><use href="#i-check"/></svg><span>Единый вход (SSO)</span></li><li><svg class="icon"><use href="#i-check"/></svg><span>Приоритетная поддержка</span></li></ul></div>
@@ -1103,7 +1111,7 @@
       <div class="cert"><span class="cert__seal"><svg class="icon"><use href="#i-shield"/></svg></span><span class="t-label">ISO 27001</span></div>
       <div class="cert"><span class="cert__seal"><svg class="icon"><use href="#i-lock"/></svg></span><span class="t-label">152-ФЗ</span></div>
       <div class="cert"><span class="cert__seal"><svg class="icon"><use href="#i-key"/></svg></span><span class="t-label">Данные в РФ</span></div>
-      <div class="cert"><span class="cert__seal"><svg class="icon"><use href="#i-cloud"/></svg></span><span class="t-label">Российские ИИ-модели</span></div>
+      <div class="cert"><span class="cert__seal"><svg class="icon"><use href="#i-cloud"/></svg></span><span class="t-label">Российский ИИ на выбор</span></div>
     </div>
   </div>
 </section>
@@ -1125,11 +1133,22 @@
         </div>
       </div>
       <div class="card reveal">
-        <div class="catalog__head"><h3 class="t-h3">Nematic Обучение и Студия</h3><p class="t-body mt-3">Платформа обучения персонала и контент для вовлечения сотрудников и гостей</p></div>
+        <div class="catalog__head"><h3 class="t-h3">Nematic Обучение и Студия</h3><p class="t-body mt-3">Платформа, на которой компания учит и развивает сотрудников, и видео, сценарии и игры от своей Студии</p></div>
         <div class="catalog__grid">
-          <a class="catalog-item" href="#cards"><span class="catalog-item__title"><span class="catalog-item__name">Платформа обучения</span><span class="badge-hot">HOT</span><span class="tag">Обучение</span><svg class="icon catalog-item__arrow"><use href="#i-arrow-right"/></svg></span><span class="catalog-item__desc">Структура компании, роли, база знаний и академия с курсами</span></a>
+          <a class="catalog-item" href="#cards"><span class="catalog-item__title"><span class="catalog-item__name">Платформа обучения</span><span class="tag tag--new">Ранний доступ</span><svg class="icon catalog-item__arrow"><use href="#i-arrow-right"/></svg></span><span class="catalog-item__desc">Академия, база знаний, ввод в должность и отчёты; ИИ делает урок с тестом из документа</span></a>
           <a class="catalog-item" href="#cards"><span class="catalog-item__title"><span class="catalog-item__name">Видеопродакшен</span><span class="tag">Студия</span><svg class="icon catalog-item__arrow"><use href="#i-arrow-right"/></svg></span><span class="catalog-item__desc">Имиджевые ролики, обучающие курсы и репортажи с мероприятий</span></a>
           <a class="catalog-item" href="#cards"><span class="catalog-item__title"><span class="catalog-item__name">Квесты под ключ</span><span class="tag">Студия</span><svg class="icon catalog-item__arrow"><use href="#i-arrow-right"/></svg></span><span class="catalog-item__desc">Командная игра с планшетами по площадке или городу</span></a>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="catalog__head"><h3 class="t-h3">Nematic Разработка</h3><p class="t-body mt-3">Заказные системы любого масштаба на наработках наших продуктов — с ИИ, данными в России и правами доступа</p></div>
+        <div class="catalog__grid">
+          <a class="catalog-item" href="#cards"><span class="catalog-item__title"><span class="catalog-item__name">Корпоративные порталы</span><svg class="icon catalog-item__arrow"><use href="#i-arrow-right"/></svg></span><span class="catalog-item__desc">База знаний, обучение, задачи, чаты и оргструктура в одной системе</span></a>
+          <a class="catalog-item" href="#cards"><span class="catalog-item__title"><span class="catalog-item__name">Аналитика и интеграции</span><svg class="icon catalog-item__arrow"><use href="#i-arrow-right"/></svg></span><span class="catalog-item__desc">Данные из 1С, CRM и рекламных кабинетов — в отчётах и оповещениях</span></a>
+          <a class="catalog-item" href="#cards"><span class="catalog-item__title"><span class="catalog-item__name">CRM и учётные системы</span><svg class="icon catalog-item__arrow"><use href="#i-arrow-right"/></svg></span><span class="catalog-item__desc">Клиенты, продажи, расписание, персонал и касса</span></a>
+          <a class="catalog-item" href="#cards"><span class="catalog-item__title"><span class="catalog-item__name">Приложения для клиентов</span><svg class="icon catalog-item__arrow"><use href="#i-arrow-right"/></svg></span><span class="catalog-item__desc">Вход без пароля, запись, личный кабинет, уведомления</span></a>
+          <a class="catalog-item" href="#cards"><span class="catalog-item__title"><span class="catalog-item__name">Небольшие сервисы</span><svg class="icon catalog-item__arrow"><use href="#i-arrow-right"/></svg></span><span class="catalog-item__desc">Квиз-лендинги, чат-боты и внутренние инструменты отделов</span></a>
+          <a class="catalog-item" href="#cards"><span class="catalog-item__title"><span class="catalog-item__name">Инфраструктура</span><svg class="icon catalog-item__arrow"><use href="#i-arrow-right"/></svg></span><span class="catalog-item__desc">Серверы в России, нагрузочные тесты, непрерывные обновления</span></a>
         </div>
       </div>
     </div>
@@ -1184,28 +1203,28 @@
     <div class="section-head"><div class="section-head__text"><h2 class="t-display">Как клиенты работают <span class="text-dim">с&nbsp;Nematic</span></h2></div><a class="link-arrow" href="#cards">Смотреть все <svg class="icon"><use href="#i-arrow-right"/></svg></a></div>
     <div class="grid grid-2-1">
       <a class="case-card reveal" href="#cards"><span class="case-card__media art--warm grain"></span><span class="case-card__body"><span class="case-card__logo">Северсталь-Х</span><span class="case-card__title">Форум на 3 000 гостей: регистрация, приложение и интерактивы за две недели</span><span class="btn btn--light case-card__cta">Читать кейс</span></span></a>
-      <a class="case-card reveal" href="#cards"><span class="case-card__media art--rose grain"></span><span class="case-card__body"><span class="case-card__logo">Ритм</span><span class="case-card__title">Академия для 400 магазинов сети: от адаптации до аттестации</span><span class="btn btn--light case-card__cta">Читать кейс</span></span></a>
+      <a class="case-card reveal" href="#cards"><span class="case-card__media art--rose grain"></span><span class="case-card__body"><span class="case-card__logo">Ритм</span><span class="case-card__title">Корпоративный портал вместо шести подписок</span><span class="btn btn--light case-card__cta">Читать кейс</span></span></a>
     </div>
     <div class="grid grid-1-2 mt-6">
-      <a class="case-card reveal" href="#cards"><span class="case-card__media art--sea grain"></span><span class="case-card__body"><span class="case-card__logo">Пекарня 24</span><span class="case-card__title">Серия обучающих роликов для франшизы</span><span class="btn btn--light case-card__cta">Читать кейс</span></span></a>
+      <a class="case-card reveal" href="#cards"><span class="case-card__media art--sea grain"></span><span class="case-card__body"><span class="case-card__logo">Пекарня 24</span><span class="case-card__title">Итоговый ролик форума за сутки</span><span class="btn btn--light case-card__cta">Читать кейс</span></span></a>
       <a class="case-card reveal" href="#cards"><span class="case-card__media art--night grain"></span><span class="case-card__body"><span class="case-card__logo">Орбита</span><span class="case-card__title">Городской квест для 600 сотрудников</span><span class="btn btn--light case-card__cta">Читать кейс</span></span></a>
     </div>
-    <p class="mono-note mt-4">Названия компаний и сюжеты — заглушки; в продакшене — реальные кейсы с фотографиями.</p>
+    <p class="mono-note mt-4">Названия компаний, сюжеты и цифры — заглушки. Реальные кейсы, цифры и логотипы даёт компания (раздел 1.0 документации).</p>
     <div class="metrics mt-15 reveal">
       <div class="metric"><span class="t-label metric__label">События</span><span class="metric__value">1 200+</span><span class="metric__desc">мероприятий в приложении (пример)</span></div>
       <div class="metric"><span class="t-label metric__label">Участники</span><span class="metric__value">850 тыс.</span><span class="metric__desc">гостей прошли регистрацию</span></div>
-      <div class="metric"><span class="t-label metric__label">Обучение</span><span class="metric__value">60 тыс.</span><span class="metric__desc">сотрудников учатся на платформе</span></div>
+      <div class="metric"><span class="t-label metric__label">Направления</span><span class="metric__value">4</span><span class="metric__desc">мероприятия, обучение, студия, разработка</span></div>
       <div class="metric"><span class="t-label metric__label">Вовлечённость</span><span class="metric__value">78%</span><span class="metric__desc">гостей участвуют в интерактивах</span></div>
     </div>
     <div class="grid grid-3 mt-6">
       <a class="metric-card reveal" href="#results"><span class="metric-card__top"><span class="metric-card__logo">Ритм</span><span class="metric-card__go"><svg class="icon"><use href="#i-arrow-right"/></svg></span></span><span><span class="metric-card__value" style="color:var(--blue-600)">3×</span><span class="metric-card__desc d-block">быстрее регистрация на входе</span></span></a>
-      <a class="metric-card reveal" href="#results"><span class="metric-card__top"><span class="metric-card__logo">Пекарня 24</span><span class="metric-card__go"><svg class="icon"><use href="#i-arrow-right"/></svg></span></span><span><span class="metric-card__value" style="color:var(--teal-500)">−40%</span><span class="metric-card__desc d-block">времени на адаптацию новичков</span></span></a>
+      <a class="metric-card reveal" href="#results"><span class="metric-card__top"><span class="metric-card__logo">Пекарня 24</span><span class="metric-card__go"><svg class="icon"><use href="#i-arrow-right"/></svg></span></span><span><span class="metric-card__value" style="color:var(--teal-500)">6 → 1</span><span class="metric-card__desc d-block">внешних сервисов заменила своя система</span></span></a>
       <a class="metric-card reveal" href="#results"><span class="metric-card__top"><span class="metric-card__logo">Орбита</span><span class="metric-card__go"><svg class="icon"><use href="#i-arrow-right"/></svg></span></span><span><span class="metric-card__value" style="color:var(--value)">+28%</span><span class="metric-card__desc d-block">гостей пришли на второй день форума</span></span></a>
     </div>
     <div class="grid grid-3 mt-6">
       <figure class="quote-card reveal"><blockquote class="quote-card__text">Регистрация, программа и голосования теперь в одном приложении — гости больше не теряются между ссылками.</blockquote><figcaption class="quote-card__who"><span class="quote-card__ava art--sea">АК</span><span><span class="quote-card__name d-block">Анна Коваль</span><span class="quote-card__role d-block">Руководитель ивент-отдела</span></span><span class="quote-card__logo">Ритм</span></figcaption></figure>
-      <figure class="quote-card reveal"><blockquote class="quote-card__text">Новички проходят адаптацию как квест — и через неделю знают, к кому идти с любым вопросом.</blockquote><figcaption class="quote-card__who"><span class="quote-card__ava art--rose">ДМ</span><span><span class="quote-card__name d-block">Денис Мирон</span><span class="quote-card__role d-block">Директор по персоналу</span></span><span class="quote-card__logo">Орбита</span></figcaption></figure>
-      <figure class="quote-card reveal"><blockquote class="quote-card__text">Студия сняла курс, а платформа сразу раздала его по филиалам. Один подрядчик вместо трёх.</blockquote><figcaption class="quote-card__who"><span class="quote-card__ava art--night">ЕС</span><span><span class="quote-card__name d-block">Елена Савина</span><span class="quote-card__role d-block">Руководитель обучения</span></span><span class="quote-card__logo">Квант</span></figcaption></figure>
+      <figure class="quote-card reveal"><blockquote class="quote-card__text">Портал заменил нам шесть подписок: база знаний, задачи и аналитика теперь в одной системе.</blockquote><figcaption class="quote-card__who"><span class="quote-card__ava art--rose">ДМ</span><span><span class="quote-card__name d-block">Денис Мирон</span><span class="quote-card__role d-block">ИТ-директор</span></span><span class="quote-card__logo">Орбита</span></figcaption></figure>
+      <figure class="quote-card reveal"><blockquote class="quote-card__text">Студия придумала квест, а приложение мероприятия провело его без связи на площадке — ни одна команда не потерялась.</blockquote><figcaption class="quote-card__who"><span class="quote-card__ava art--night">ЕС</span><span><span class="quote-card__name d-block">Елена Савина</span><span class="quote-card__role d-block">Руководитель внутренних коммуникаций</span></span><span class="quote-card__logo">Квант</span></figcaption></figure>
     </div>
     <div class="logo-row" style="margin-top:72px">
       <span class="t-label">С нами проводят события и учат сотрудников</span>
@@ -1276,31 +1295,31 @@
     </div>
 
     <h3 class="t-h3" style="margin-top:96px">Продуктовый тур</h3>
-    <p class="t-body t-secondary mt-3" style="max-width:640px">Вкладки-иконки сменяются сами; кольцо вокруг активной показывает, сколько осталось. Наведение ставит паузу. Активная вкладка «перетекает» в карточку.</p>
+    <p class="t-body t-secondary mt-3" style="max-width:640px">Четыре направления Nematic. Вкладки-иконки сменяются сами; кольцо вокруг активной показывает, сколько осталось. Наведение ставит паузу. Активная вкладка «перетекает» в карточку.</p>
     <div class="tour mt-8" data-tour="6000">
-      <div class="tour__tabs" role="tablist" aria-label="Продукты Nematic"><button class="tour__tab" type="button" role="tab" id="tour-t0" aria-controls="tour-p0" aria-selected="true" aria-label="Приложение"><svg class="icon"><use class="icon__off" href="#i-agent"/><use class="icon__on" href="#i-agent-a"/></svg></button><button class="tour__tab" type="button" role="tab" id="tour-t1" aria-controls="tour-p1" aria-selected="false" aria-label="ИИ-помощник"><svg class="icon"><use class="icon__off" href="#i-sparkle"/><use class="icon__on" href="#i-sparkle-a"/></svg></button><button class="tour__tab" type="button" role="tab" id="tour-t2" aria-controls="tour-p2" aria-selected="false" aria-label="Обучение"><svg class="icon"><use class="icon__off" href="#i-book"/><use class="icon__on" href="#i-book-a"/></svg></button><button class="tour__tab" type="button" role="tab" id="tour-t3" aria-controls="tour-p3" aria-selected="false" aria-label="Студия"><svg class="icon"><use class="icon__off" href="#i-play"/><use class="icon__on" href="#i-play-a"/></svg></button></div>
+      <div class="tour__tabs" role="tablist" aria-label="Направления Nematic"><button class="tour__tab" type="button" role="tab" id="tour-t0" aria-controls="tour-p0" aria-selected="true" aria-label="Мероприятия"><svg class="icon"><use class="icon__off" href="#i-agent"/><use class="icon__on" href="#i-agent-a"/></svg></button><button class="tour__tab" type="button" role="tab" id="tour-t1" aria-controls="tour-p1" aria-selected="false" aria-label="Обучение"><svg class="icon"><use class="icon__off" href="#i-book"/><use class="icon__on" href="#i-book-a"/></svg></button><button class="tour__tab" type="button" role="tab" id="tour-t2" aria-controls="tour-p2" aria-selected="false" aria-label="Студия"><svg class="icon"><use class="icon__off" href="#i-play"/><use class="icon__on" href="#i-play-a"/></svg></button><button class="tour__tab" type="button" role="tab" id="tour-t3" aria-controls="tour-p3" aria-selected="false" aria-label="Разработка"><svg class="icon"><use class="icon__off" href="#i-code"/><use class="icon__on" href="#i-code-a"/></svg></button></div>
         <div class="tour__panel" id="tour-p0" role="tabpanel" aria-labelledby="tour-t0">
           <div class="tour__card">
-            <div><div class="tour__name"><span class="icon-tile"><svg class="icon"><use href="#i-agent"/></svg></span><h3 class="t-h3">Приложение</h3></div><p class="t-body t-secondary mt-4">Программа, нетворкинг, чаты и баллы — в приложении под брендом клиента.</p><a class="link-arrow mt-6" href="#stages">Подробнее <svg class="icon icon--arrow"><use href="#i-arrow-right"/></svg></a></div>
-            <div class="stage stage--wide" role="img" aria-label="Пример экрана приложения"><div class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></div><div class="stage__rods" aria-hidden="true"></div><div class="stage__window stage__window--sm" aria-hidden="true"><div class="mini-big" style="font-size:26px;line-height:32px">1&nbsp;860 гостей</div><div class="mini-bars" style="height:72px"><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:63%"></i><i style="--h:76%"></i><i style="--h:94%"></i></div></div></div>
+            <div><div class="tour__name"><span class="icon-tile"><svg class="icon"><use href="#i-agent"/></svg></span><h3 class="t-h3">Nematic Мероприятия</h3></div><p class="t-body t-secondary mt-4">Приложение участника и модули: регистрация, интерактивы, трансляции, карта площадки, чатбот.</p><a class="link-arrow mt-6" href="#stages">Подробнее <svg class="icon icon--arrow"><use href="#i-arrow-right"/></svg></a></div>
+            <div class="stage stage--wide" role="img" aria-label="Пример: ИИ-помощник участника"><div class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></div><div class="stage__rods" aria-hidden="true"></div><div class="stage__window stage__window--sm" aria-hidden="true"><div class="mini-thread"><div class="mini-msg mini-msg--me">С кем мне встретиться?</div><div class="mini-msg">Три участника из ритейла, слоты в 12:30 и 16:00.</div></div></div></div>
           </div>
         </div>
         <div class="tour__panel" id="tour-p1" role="tabpanel" aria-labelledby="tour-t1" hidden>
           <div class="tour__card">
-            <div><div class="tour__name"><span class="icon-tile"><svg class="icon"><use href="#i-sparkle"/></svg></span><h3 class="t-h3">ИИ-помощник</h3></div><p class="t-body t-secondary mt-4">Подсказывает участникам доклады и встречи, отвечает на вопросы о программе.</p><a class="link-arrow mt-6" href="#stages">Подробнее <svg class="icon icon--arrow"><use href="#i-arrow-right"/></svg></a></div>
-            <div class="stage stage--wide stage--mint" role="img" aria-label="Пример диалога с ИИ-помощником"><div class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></div><div class="stage__rods" aria-hidden="true"></div><div class="stage__window stage__window--sm" aria-hidden="true"><div class="mini-thread"><div class="mini-msg mini-msg--me">С кем мне встретиться?</div><div class="mini-msg">Три участника из ритейла, слоты в 12:30 и 16:00.</div></div></div></div>
+            <div><div class="tour__name"><span class="icon-tile"><svg class="icon"><use href="#i-book"/></svg></span><h3 class="t-h3">Nematic Обучение</h3></div><p class="t-body t-secondary mt-4">Платформа, на которой компания учит, вводит в должность и развивает сотрудников. Ранний доступ.</p><a class="link-arrow mt-6" href="#stages">Подробнее <svg class="icon icon--arrow"><use href="#i-arrow-right"/></svg></a></div>
+            <div class="stage stage--wide stage--mint" role="img" aria-label="Пример: курсы в академии"><div class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></div><div class="stage__rods" aria-hidden="true"></div><div class="stage__window stage__window--sm" aria-hidden="true"><div class="mini-check"><svg class="icon"><use href="#i-check-circle"/></svg>Курс «Первый день»</div><div class="mini-check"><svg class="icon"><use href="#i-check-circle"/></svg>База знаний сети</div><div class="mini-check"><svg class="icon"><use href="#i-check-circle"/></svg>Урок с тестом из регламента</div></div></div>
           </div>
         </div>
         <div class="tour__panel" id="tour-p2" role="tabpanel" aria-labelledby="tour-t2" hidden>
           <div class="tour__card">
-            <div><div class="tour__name"><span class="icon-tile"><svg class="icon"><use href="#i-book"/></svg></span><h3 class="t-h3">Обучение</h3></div><p class="t-body t-secondary mt-4">Академия, база знаний и роли для всей компании — от офиса до франшизы.</p><a class="link-arrow mt-6" href="#stages">Подробнее <svg class="icon icon--arrow"><use href="#i-arrow-right"/></svg></a></div>
-            <div class="stage stage--wide stage--dusk" role="img" aria-label="Пример курсов в академии"><div class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></div><div class="stage__rods" aria-hidden="true"></div><div class="stage__window stage__window--sm" aria-hidden="true"><div class="mini-check"><svg class="icon"><use href="#i-check-circle"/></svg>Курс «Первый день»</div><div class="mini-check"><svg class="icon"><use href="#i-check-circle"/></svg>База знаний сети</div><div class="mini-check"><svg class="icon"><use href="#i-check-circle"/></svg>Аттестация продавцов</div></div></div>
+            <div><div class="tour__name"><span class="icon-tile"><svg class="icon"><use href="#i-play"/></svg></span><h3 class="t-h3">Nematic Студия</h3></div><p class="t-body t-secondary mt-4">Видеопродакшен, сценарии корпоративных событий и квесты под ключ.</p><a class="link-arrow mt-6" href="#stages">Подробнее <svg class="icon icon--arrow"><use href="#i-arrow-right"/></svg></a></div>
+            <div class="stage stage--wide stage--sand" role="img" aria-label="Пример: проекты Студии"><div class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></div><div class="stage__rods" aria-hidden="true"></div><div class="stage__window stage__window--sm" aria-hidden="true"><div class="chain chain--sm" style="--chain-bg:var(--ink-25)"><span class="chain__item chain__item--icon"><svg class="icon"><use href="#i-play"/></svg></span><span class="chain__item chain__item--icon"><svg class="icon"><use href="#i-doc"/></svg></span><span class="chain__item chain__item--icon"><svg class="icon"><use href="#i-map-point"/></svg></span><span class="chain__item chain__item--icon"><svg class="icon"><use href="#i-star"/></svg></span></div><p class="t-xs t-muted" style="margin:12px 0 0">ролик · сценарий · квест · праздник</p></div></div>
           </div>
         </div>
         <div class="tour__panel" id="tour-p3" role="tabpanel" aria-labelledby="tour-t3" hidden>
           <div class="tour__card">
-            <div><div class="tour__name"><span class="icon-tile"><svg class="icon"><use href="#i-play"/></svg></span><h3 class="t-h3">Студия</h3></div><p class="t-body t-secondary mt-4">Снимаем ролики и курсы, пишем сценарии и проводим квесты под ключ.</p><a class="link-arrow mt-6" href="#stages">Подробнее <svg class="icon icon--arrow"><use href="#i-arrow-right"/></svg></a></div>
-            <div class="stage stage--wide stage--sand" role="img" aria-label="Пример проектов Студии"><div class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></div><div class="stage__rods" aria-hidden="true"></div><div class="stage__window stage__window--sm" aria-hidden="true"><div class="chain chain--sm" style="--chain-bg:var(--ink-25)"><span class="chain__item chain__item--icon"><svg class="icon"><use href="#i-play"/></svg></span><span class="chain__item chain__item--icon"><svg class="icon"><use href="#i-book"/></svg></span><span class="chain__item chain__item--icon"><svg class="icon"><use href="#i-doc"/></svg></span><span class="chain__item chain__item--icon"><svg class="icon"><use href="#i-map-point"/></svg></span></div><p class="t-xs t-muted" style="margin:12px 0 0">ролик, курс, сценарий, квест</p></div></div>
+            <div><div class="tour__name"><span class="icon-tile"><svg class="icon"><use href="#i-code"/></svg></span><h3 class="t-h3">Nematic Разработка</h3></div><p class="t-body t-secondary mt-4">Порталы, CRM, аналитика и приложения любого масштаба — на наработках наших продуктов.</p><a class="link-arrow mt-6" href="#stages">Подробнее <svg class="icon icon--arrow"><use href="#i-arrow-right"/></svg></a></div>
+            <div class="stage stage--wide stage--dusk" role="img" aria-label="Пример: модули корпоративного портала"><div class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></div><div class="stage__rods" aria-hidden="true"></div><div class="stage__window stage__window--sm" aria-hidden="true"><div class="mini-check"><svg class="icon"><use href="#i-check-circle"/></svg>Данные из 1С и CRM</div><div class="mini-check"><svg class="icon"><use href="#i-check-circle"/></svg>База знаний и задачи</div><div class="mini-check"><svg class="icon"><use href="#i-check-circle"/></svg>Приложение для клиентов</div></div></div>
           </div>
         </div>
     </div>
@@ -1368,13 +1387,14 @@
 
 <!-- ============ 9. СЕКЦИИ: тёмная карусель ============ -->
 <section class="section section--dark" id="solutions">
-  <div class="container"><div class="section-head on-dark" style="align-items:center"><h2 class="t-display">Мероприятия, обучение и вовлечение <span class="text-grad-ai">с ИИ внутри</span></h2><div class="carousel__nav"><button class="btn-icon btn-icon--dark" data-prev aria-label="Назад"><svg class="icon icon--lg"><use href="#i-arrow-left"/></svg></button><button class="btn-icon btn-icon--dark" data-next aria-label="Вперёд"><svg class="icon icon--lg"><use href="#i-arrow-right"/></svg></button></div></div></div>
+  <div class="container"><div class="section-head on-dark" style="align-items:center"><h2 class="t-display">Решения по ролям — <span class="text-grad-ai">с ИИ внутри</span></h2><div class="carousel__nav"><button class="btn-icon btn-icon--dark" data-prev aria-label="Назад"><svg class="icon icon--lg"><use href="#i-arrow-left"/></svg></button><button class="btn-icon btn-icon--dark" data-next aria-label="Вперёд"><svg class="icon icon--lg"><use href="#i-arrow-right"/></svg></button></div></div></div>
   <div class="carousel" data-carousel>
     <div class="carousel__track">
       <article class="solution-card"><div class="solution-card__media art--pastel-a"><div class="sol-ui"><div class="sol-icons"><span><svg class="icon"><use href="#i-wave"/></svg></span><span><svg class="icon"><use href="#i-play"/></svg></span><span><svg class="icon"><use href="#i-image"/></svg></span></div><div class="sol-input">Соберите мне программу<i><svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></i></div><div class="sol-tags"><span>Конференции</span><span>Форумы</span><span>Выездные</span></div></div></div><h3 class="solution-card__title">Ивент-агентствам</h3><p class="solution-card__desc">Приложение, регистрация и интерактивы под брендом каждого клиента — на одной платформе.</p><a class="link-arrow mt-2" href="#forms" style="color:#fff">Связаться с продажами <svg class="icon"><use href="#i-arrow-right"/></svg></a></article>
       <article class="solution-card"><div class="solution-card__media art--pastel-b"><div class="sol-ui"><div class="sol-tags"><span>Адаптация</span><span>Академия</span></div><div class="sol-input" style="width:auto;padding:0 22px;gap:10px;justify-content:flex-start"><svg class="icon icon--sm" style="color:var(--blue-600)"><use href="#i-search"/></svg>Квест для новичка</div></div></div><h3 class="solution-card__title">HR и обучению</h3><p class="solution-card__desc">Академия с курсами, база знаний и игровая адаптация для офисов, сетей и франшиз.</p><a class="link-arrow mt-2" href="#forms" style="color:#fff">Связаться с продажами <svg class="icon"><use href="#i-arrow-right"/></svg></a></article>
       <article class="solution-card"><div class="solution-card__media art--pastel-c"><div class="sol-ui"><div class="sol-input">Эфир для всей компании<i><svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></i></div></div></div><h3 class="solution-card__title">Внутренним коммуникациям</h3><p class="solution-card__desc">Общие собрания, эфиры и чатбот в мессенджерах — сотрудники в курсе, где бы ни работали.</p><a class="link-arrow mt-2" href="#forms" style="color:#fff">Связаться с продажами <svg class="icon"><use href="#i-arrow-right"/></svg></a></article>
       <article class="solution-card"><div class="solution-card__media art--sky grain"></div><h3 class="solution-card__title">Маркетингу</h3><p class="solution-card__desc">Конференции для клиентов, имиджевые ролики и игровые программы от Студии.</p><a class="link-arrow mt-2" href="#forms" style="color:#fff">Связаться с продажами <svg class="icon"><use href="#i-arrow-right"/></svg></a></article>
+      <article class="solution-card"><div class="solution-card__media art--blue grain"><div class="sol-ui"><div class="sol-tags"><span>Портал</span><span>CRM</span><span>Аналитика</span></div><div class="sol-input">Своя система вместо шести подписок<i><svg class="icon"><use href="#i-arrow-right"/></svg></i></div></div></div><h3 class="solution-card__title">Руководителям и ИТ</h3><p class="solution-card__desc">Порталы, CRM, аналитика и приложения на наработках наших продуктов — быстрее и надёжнее разработки с чистого листа.</p><a class="link-arrow mt-2" href="#forms" style="color:#fff">Обсудить задачу <svg class="icon"><use href="#i-arrow-right"/></svg></a></article>
     </div>
   </div>
 </section>
@@ -1382,7 +1402,7 @@
 <!-- Таймлайн -->
 <section class="section section--tight" id="history">
   <div class="container">
-    <div class="section-head"><div class="section-head__text"><h2 class="t-display">Наша история <span class="text-dim">— от первого форума до экосистемы</span></h2><p class="t-lead">Лента этапов: год, сцена с подписью, событие и одна ключевая цифра. Цвет линии меняется по фирменному переливу, текущий этап отмечен «живой» молекулой.</p></div></div>
+    <div class="section-head"><div class="section-head__text"><h2 class="t-display">Наша история <span class="text-dim">— от первого форума до четырёх направлений</span></h2><p class="t-lead">Лента этапов: год, сцена с подписью, событие и одна ключевая цифра. Цвет линии меняется по фирменному переливу, текущий этап отмечен «живой» молекулой.</p></div></div>
     <div class="history">
       <article class="history__item reveal">
         <div class="history__year">2019</div>
@@ -1400,16 +1420,16 @@
       </article>
       <article class="history__item reveal">
         <div class="history__year">2023</div>
-        <div class="stage stage--wide stage--sm stage--dusk" role="img" aria-label="Обучение и Студия"><div class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></div><div class="stage__rods" aria-hidden="true"></div><div class="chain chain--sm"><span class="chain__item chain__item--icon"><svg class="icon"><use href="#i-book"/></svg></span><span class="chain__item">3 направления</span></div></div>
-        <h3 class="history__title">Обучение и Студия</h3>
-        <p class="history__text">Платформа обучения для корпораций и сетей, видеопродакшен, сценарии и квесты под ключ.</p>
-        <div class="history__stat"><b>3</b>направления</div>
+        <div class="stage stage--wide stage--sm stage--dusk" role="img" aria-label="Студия и Разработка"><div class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></div><div class="stage__rods" aria-hidden="true"></div><div class="chain chain--sm"><span class="chain__item chain__item--icon"><svg class="icon"><use href="#i-book"/></svg></span><span class="chain__item">4 направления</span></div></div>
+        <h3 class="history__title">Студия и Разработка</h3>
+        <p class="history__text">Видеопродакшен, сценарии и квесты под ключ; заказные порталы, CRM и аналитика на наших наработках.</p>
+        <div class="history__stat"><b>4</b>направления</div>
       </article>
       <article class="history__item history__item--now reveal">
         <div class="history__year">2026<span class="tag tag--blue">Сейчас</span></div>
         <div class="stage stage--wide stage--sm stage--berry" role="img" aria-label="ИИ в каждом продукте"><div class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></div><div class="stage__rods" aria-hidden="true"></div><div class="chain chain--sm"><span class="chain__item chain__item--icon"><svg class="icon"><use href="#i-sparkle"/></svg></span><span class="chain__item">ИИ везде</span></div></div>
         <h3 class="history__title">ИИ в каждом продукте</h3>
-        <p class="history__text">ИИ-помощник в приложении, чатбот с ответами ИИ и рекомендации — во всех продуктах экосистемы.</p>
+        <p class="history__text">ИИ-помощник и рекомендации в приложении, ответы ИИ в чатботе, переводы в админке. Nematic Обучение — в раннем доступе.</p>
         <div class="history__stat"><b>850 тыс.</b>участников и сотрудников</div>
       </article>
     </div>
@@ -1420,13 +1440,13 @@
 <!-- ============ 9a. БЕНТО на вставной плите (v1.1) ============ -->
 <section class="section section--inset bg-dots on-dark" id="bento">
   <div class="container">
-    <div class="section-head"><div class="section-head__text"><h2 class="t-display">Одна команда. <span class="text-dim">Три направления.</span></h2><p class="t-lead">Сильные стороны экосистемы. Вставная тёмная плита с полями 12&nbsp;px, точечная сетка и бенто с волосяными линиями.</p></div></div>
+    <div class="section-head"><div class="section-head__text"><h2 class="t-display">Четыре направления. <span class="text-dim">Один технологический уровень.</span></h2><p class="t-lead">Сильные стороны экосистемы. Вставная тёмная плита с полями 12&nbsp;px, точечная сетка и бенто с волосяными линиями.</p></div></div>
     <div class="cells">
-      <div class="cell cell--wide"><span class="cell__icon"><svg class="icon"><use href="#i-agent"/></svg></span><div class="cell__title">ИИ в каждом продукте</div><p class="cell__desc">Помощник участника, чатбот с ответами ИИ, рекомендации и подсказки авторам курсов.</p></div>
-      <div class="cell"><span class="cell__icon"><svg class="icon"><use href="#i-database"/></svg></span><div class="cell__title">Одно окно</div><p class="cell__desc">Пришли за мероприятием — остались с обучением и контентом.</p></div>
-      <div class="cell"><span class="cell__icon"><svg class="icon"><use href="#i-chart"/></svg></span><div class="cell__title">Технологии и контент</div><p class="cell__desc">Не только платформа: снимаем курсы, пишем сценарии, придумываем игры.</p></div>
-      <div class="cell"><span class="cell__icon"><svg class="icon"><use href="#i-lock"/></svg></span><div class="cell__title">Под брендом клиента</div><p class="cell__desc">Приложения и платформы — в фирменном стиле заказчика.</p></div>
-      <div class="cell"><span class="cell__icon"><svg class="icon"><use href="#i-code"/></svg></span><div class="cell__title">Данные в России</div><p class="cell__desc">Хранение по 152-ФЗ, российские ИИ-модели на выбор.</p></div>
+      <div class="cell cell--wide"><span class="cell__icon"><svg class="icon"><use href="#i-agent"/></svg></span><div class="cell__title">ИИ в продуктах, а не для галочки</div><p class="cell__desc">Помощник по мероприятию и площадке, рекомендации с объяснением выбора, голосовой ввод, переводы одной кнопкой.</p></div>
+      <div class="cell"><span class="cell__icon"><svg class="icon"><use href="#i-database"/></svg></span><div class="cell__title">Собственная разработка</div><p class="cell__desc">Новые функции выходят регулярно, без чужого подрядчика.</p></div>
+      <div class="cell"><span class="cell__icon"><svg class="icon"><use href="#i-chart"/></svg></span><div class="cell__title">Российский ИИ на выбор</div><p class="cell__desc">GigaChat или YandexGPT, данные в России по 152-ФЗ.</p></div>
+      <div class="cell"><span class="cell__icon"><svg class="icon"><use href="#i-lock"/></svg></span><div class="cell__title">Под брендом клиента</div><p class="cell__desc">Фирменный стиль заказчика, наша подпись снимается.</p></div>
+      <div class="cell"><span class="cell__icon"><svg class="icon"><use href="#i-code"/></svg></span><div class="cell__title">Работает без интернета</div><p class="cell__desc">Регистрация, приложение и квест не встают, когда пропадает связь.</p></div>
     </div>
     <div class="metrics" style="margin-top:56px">
       <div class="metric"><span class="t-label metric__label">Офлайн</span><span class="metric__value">100%</span><span class="metric__desc">ключевых функций без связи</span></div>
@@ -1523,7 +1543,7 @@
           <tr><th scope="row"><span class="compare__name">Без интернета</span><span class="compare__hint">Программа, билеты и сканирование на площадке</span></th><td class="is-us"><svg class="icon"><use href="#i-check"/></svg>Работает</td><td>Только с сетью</td></tr>
           <tr><th scope="row"><span class="compare__name">Интерактивы</span><span class="compare__hint">Голосования, квизы, облако слов</span></th><td class="is-us"><svg class="icon"><use href="#i-check"/></svg>Включены</td><td><svg class="icon"><use href="#i-check"/></svg>Включены</td></tr>
           <tr class="compare__group"><th><span class="t-label">Возможности</span></th><td class="is-us"></td><td></td></tr>
-          <tr><th scope="row"><span class="compare__name">ИИ-помощник участника</span><span class="compare__hint">Ответы о программе и рекомендации</span></th><td class="is-us"><svg class="icon"><use href="#i-check"/></svg>Включён<small>российские модели</small></td><td>Нет</td></td></tr>
+          <tr><th scope="row"><span class="compare__name">ИИ-помощник участника</span><span class="compare__hint">Ответы о программе и рекомендации</span></th><td class="is-us"><svg class="icon"><use href="#i-check"/></svg>Включён<small>GigaChat, YandexGPT или Claude</small></td><td>Нет</td></td></tr>
           <tr><th scope="row"><span class="compare__name">Чатбот</span><span class="compare__hint">Telegram, MAX и приложение</span></th><td class="is-us"><svg class="icon"><use href="#i-check"/></svg>Один сценарий на три канала</td><td>Только Telegram</td></tr>
           <tr><th scope="row"><span class="compare__name">Контент</span><span class="compare__hint">Ролики, сценарии, квесты</span></th><td class="is-us"><svg class="icon"><use href="#i-check"/></svg>Студия Nematic</td><td>Сторонний подрядчик</td></tr>
         </tbody>
@@ -1640,8 +1660,8 @@
           <div class="cert-row" style="justify-content:flex-start;margin-top:24px"><div class="cert"><span class="cert__seal"><svg class="icon"><use href="#i-shield"/></svg></span><span class="t-label">ISO 27001</span></div><div class="cert"><span class="cert__seal"><svg class="icon"><use href="#i-lock"/></svg></span><span class="t-label">152-ФЗ</span></div><div class="cert"><span class="cert__seal"><svg class="icon"><use href="#i-key"/></svg></span><span class="t-label">Данные в РФ</span></div></div></section>
         <section id="sec-data"><h2 class="t-h2">Защита данных</h2><p class="t-body t-muted mt-4">Данные участников и сотрудников шифруются при передаче и хранении. Доступ к ним — по ролям и записывается в журнал.</p></section>
         <section id="sec-dc"><h2 class="t-h2">Хранение в России</h2><p class="t-body t-muted mt-4">Все данные хранятся в России, по 152-ФЗ. Резервные копии — на двух независимых площадках.</p></section>
-        <section id="sec-ai"><h2 class="t-h2">ИИ и приватность</h2><p class="t-body t-muted mt-4">ИИ-функции работают на российских моделях — поставщика можно выбрать. Данные клиентов не используются для обучения моделей.</p>
-          <ul class="checklist t-sm mt-6"><li><svg class="icon"><use href="#i-check"/></svg><span>Без обучения на ваших данных</span></li><li><svg class="icon"><use href="#i-check"/></svg><span>Российские поставщики ИИ на выбор</span></li><li><svg class="icon"><use href="#i-check"/></svg><span>ИИ видит только то, что доступно пользователю</span></li></ul></section>
+        <section id="sec-ai"><h2 class="t-h2">ИИ и приватность</h2><p class="t-body t-muted mt-4">Поставщик ИИ выбирается для каждого проекта: GigaChat, YandexGPT или Claude. Российские поставщики держат данные в России. Помощник отвечает только по материалам мероприятия или компании.</p>
+          <ul class="checklist t-sm mt-6"><li><svg class="icon"><use href="#i-check"/></svg><span>Ответы только по вашим материалам</span></li><li><svg class="icon"><use href="#i-check"/></svg><span>Помощников включает администратор</span></li><li><svg class="icon"><use href="#i-check"/></svg><span>Дневной лимит запросов — расходы предсказуемы</span></li></ul></section>
       </div>
       <nav class="toc" data-spy aria-label="Оглавление" style="top:calc(var(--header-h) + 76px)"><a href="#sec-compliance">Соответствие</a><a href="#sec-data">Защита данных</a><a href="#sec-dc">Хранение в России</a><a href="#sec-ai">ИИ и приватность</a></nav>
     </div>
@@ -1696,8 +1716,8 @@
 <section class="cta-band">
   <div class="container">
     <h2 class="cta-band__title">Проведите событие <span class="text-grad-ai">с ИИ-помощником</span> уже в этом сезоне</h2>
-    <p class="cta-band__lead t-body" style="color:var(--ink-900)">Мероприятия, обучение и контент для сотрудников — одна команда и одна технологическая основа.</p>
-    <a class="btn btn--primary" href="#forms">Начать бесплатно <svg class="icon icon--arrow"><use href="#i-arrow-right"/></svg></a>
+    <p class="cta-band__lead t-body" style="color:var(--ink-900)">Продукты с искусственным интеллектом для событий, обучения и развития сотрудников — и заказные системы на той же основе.</p>
+    <a class="btn btn--primary" href="#forms">Обсудить задачу <svg class="icon icon--arrow"><use href="#i-arrow-right"/></svg></a>
   </div>
 </section>
 </main>
@@ -1708,7 +1728,7 @@
     <div class="footer__top">
       <div class="footer__brand"><a class="logo" href="#top" style="color:#fff" aria-label="Nematic"><svg class="logo__mark" style="width:42px;height:36px"><use href="#logo"/></svg></a>
         <div class="footer__social"><a href="#top" aria-label="LinkedIn"><svg class="icon"><use href="#i-in"/></svg></a><a href="#top" aria-label="Telegram"><svg class="icon"><use href="#i-tg"/></svg></a><a href="#top" aria-label="YouTube"><svg class="icon"><use href="#i-yt"/></svg></a><a href="#top" aria-label="X"><svg class="icon"><use href="#i-x"/></svg></a></div></div>
-      <div class="footer__col"><div><div class="footer__title">Направления</div><div class="footer__links"><a href="#cards">Все продукты</a><a href="#pricing">Цены</a></div></div><div><div class="footer__title">Разработчикам</div><div class="footer__links"><a href="#docs">Документация</a><a href="#docs">API</a><a href="#docs">SDK</a></div></div></div>
+      <div class="footer__col"><div><div class="footer__title">Направления</div><div class="footer__links"><a href="#cards">Nematic Мероприятия</a><a href="#cards">Nematic Обучение</a><a href="#cards">Nematic Студия</a><a href="#cards">Nematic Разработка</a><a href="#pricing">Цены</a></div></div><div><div class="footer__title">Разработчикам</div><div class="footer__links"><a href="#docs">Документация</a><a href="#docs">API</a><a href="#docs">SDK</a></div></div></div>
       <div class="footer__col"><div><div class="footer__title">Изучать</div><div class="footer__links"><a href="#cards">Первое событие бесплатно</a><a href="#cards">Истории клиентов</a><a href="#cards">Академия</a><a href="#cards">Блог</a></div></div></div>
       <div class="footer__col"><div><div class="footer__title">Сообщество</div><div class="footer__links"><a href="#cards">Партнёрам</a><a href="#cards">События</a></div></div><div><div class="footer__title">Компания</div><div class="footer__links"><a href="#cards">О нас</a><a href="#cards">Центр доверия</a><a href="#cards">Вакансии</a></div></div></div>
       <div class="footer__col"><div><div class="footer__title">Поддержка</div><div class="footer__links"><a href="#forms">Отдел продаж</a><a href="#feedback">Техподдержка</a><a href="#cards">Карта сайта</a></div></div></div>
@@ -1904,7 +1924,7 @@
 
   // ---- Шаблоны ----
   const tpls = [
-    ['Главная', 'Анонс · шапка · герой-слайдер · сплит-панель · три направления · данные в РФ · карусель задач · кейсы · логотипы · блог · CTA · футер', ['h:Герой + табы', ':Сплит-панель', 'l:Каталог', 'l:2 акцентные карточки', 'd:Карусель решений', ':Кейсы 2:1', ':Блог 3 колонки', 'g:CTA', 'd:Футер']],
+    ['Главная', 'Шапка · первый экран с ИИ · четыре направления · ИИ во всей экосистеме · решения по ролям · почему мы · доказательства · данные · FAQ · заявка · футер', ['h:Первый экран + сцена', 'l:4 направления', ':ИИ в экосистеме', 'd:Решения по ролям', 'd:Почему мы', ':Доказательства', 'l:Данные', ':FAQ', 'g:Заявка']],
     ['Продукт', 'Герой со сценой · быстрые ссылки · модули · цены · сценарии-табы · данные в РФ · возможности', ['h:Герой + ссылки', ':Модули NEW', ':Тарифы + таблица', ':Табы-сценарии', ':4 фичи', 'd:Футер']],
     ['Цены', 'Двухтонный H1 · переключатель оплаты · 3–4 тарифа · гарантия · «Сравнить все» · калькулятор · сертификаты · FAQ', ['h:H1 + оплата', ':Тарифы', ':Сравнение', 'd:Калькулятор', ':FAQ']],
     ['Кейс', 'H1 52 · обложка · статья 3 главы · цитата · похожие кейсы · CTA', [':H1 + обложка', ':Текст 760px', ':Похожие 3', 'd:CTA тёмный']],
@@ -1953,7 +1973,7 @@
   document.getElementById('toast-btn').addEventListener('click', () => NM.toast('Программа обновлена'));
 
   // ---- Поиск по разделам ----
-  const index = [['Цвет', '#foundations'], ['Типографика', '#type'], ['Сетка и отступы', '#grid'], ['Радиусы и тени', '#grid'], ['Кнопки', '#buttons'], ['Ссылки', '#buttons'], ['Бейджи и теги', '#badges'], ['Чипы-фильтры', '#badges'], ['Форма и поля', '#forms'], ['Select', '#forms'], ['Чекбокс, радио, переключатель', '#forms'], ['Табы', '#navigation'], ['Тарифы и переключатель оплаты', '#pricing'], ['Калькулятор экономии', '#pricing'], ['Таблица цен', '#price-table'], ['Метрики', '#results'], ['Отзывы', '#results'], ['Бенто-сетка', '#bento'], ['Якорная панель', '#product'], ['Вертикальные табы', '#product'], ['Архитектура', '#product'], ['Шаги', '#product'], ['Таблица сравнения', '#compare'], ['Оценки и причины', '#compare'], ['Библиотека и фильтры', '#resources'], ['Пагинация', '#resources'], ['Глоссарий', '#resources'], ['Вебинары и отсчёт', '#resources'], ['Вакансии', '#company'], ['Оглавление', '#company'], ['Вход', '#company'], ['FAQ аккордеон', '#navigation'], ['Каталог продуктов', '#cards'], ['Сплит-панель и ссылка', '#cards'], ['Кейсы', '#cards'], ['Блог', '#cards'], ['Карусель', '#solutions'], ['История компании', '#history'], ['Модальное окно', '#feedback'], ['Уведомление', '#feedback'], ['Шаблоны страниц', '#templates']];
+  const index = [['Цвет', '#foundations'], ['Типографика', '#type'], ['Сетка и отступы', '#grid'], ['Радиусы и тени', '#grid'], ['Кнопки', '#buttons'], ['Ссылки', '#buttons'], ['Бейджи и теги', '#badges'], ['Чипы-фильтры', '#badges'], ['Форма и поля', '#forms'], ['Select', '#forms'], ['Чекбокс, радио, переключатель', '#forms'], ['Табы', '#navigation'], ['Тарифы и переключатель оплаты', '#pricing'], ['Калькулятор экономии', '#pricing'], ['Таблица цен', '#price-table'], ['Метрики', '#results'], ['Отзывы', '#results'], ['Бенто-сетка', '#bento'], ['Якорная панель', '#product'], ['Вертикальные табы', '#product'], ['Архитектура', '#product'], ['Шаги', '#product'], ['Таблица сравнения', '#compare'], ['Оценки и причины', '#compare'], ['Библиотека и фильтры', '#resources'], ['Пагинация', '#resources'], ['Глоссарий', '#resources'], ['Вебинары и отсчёт', '#resources'], ['Вакансии', '#company'], ['Оглавление', '#company'], ['Вход', '#company'], ['FAQ аккордеон', '#navigation'], ['Каталог продуктов', '#cards'], ['Сплит-панель и ссылка', '#cards'], ['Тур по направлениям', '#stages'], ['Кейсы', '#cards'], ['Блог', '#cards'], ['Карусель', '#solutions'], ['История компании', '#history'], ['Модальное окно', '#feedback'], ['Уведомление', '#feedback'], ['Шаблоны страниц', '#templates']];
   const si = document.getElementById('search-input'), sr = document.getElementById('search-results');
   const render = () => {
     const q = si.value.trim().toLowerCase();
