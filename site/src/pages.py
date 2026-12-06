@@ -696,7 +696,7 @@ def studio():
     hero = _dir_hero(d, 'ИИ-видео, сценарии и игры, <span class="text-dim">которые вовлекают</span>',
                      'Создаём ролики с помощью генеративного ИИ, придумываем корпоративные программы и проводим квесты под ключ. Работаем как самостоятельное направление и наполняем продукты других направлений.',
                      btn('Рассчитать проект', '#request') + btn('Услуги', '#services', 'secondary'),
-                     phone_cover(STUDIO_SHOT[0], 'studio', STUDIO_SHOT[1], (), 'phone-cover--hero', 'laptop'))
+                     phone_cover(STUDIO_SHOT[0], 'studio', STUDIO_SHOT[1], (), 'phone-cover--hero', 'laptop', STUDIO_CARD))
     tasks = section(head('Что закрывает <span class="text-dim">направление</span>')
                     + _tasks('studio'), '', 'tasks')
     services = [('video', 'clapper', '<span class="text-grad-ai">ИИ</span>-видеопродакшен', 'Корпоративные и имиджевые ролики, обучающие видеокурсы и итоговые ролики мероприятий — создаём с помощью генеративного ИИ.', None),

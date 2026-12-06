@@ -526,3 +526,4 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 @media (max-width: 767px) { .launch.steps { grid-template-columns: minmax(0, 1fr); } .launch.steps--line .step:nth-child(n)::after { display: none; } }
 .launch .stage { --c1: color-mix(in oklab, var(--d1) 45%, var(--white)); --c2: var(--d1); --c3: var(--d2);
   --stage-base: linear-gradient(180deg, color-mix(in oklab, var(--d1) 10%, var(--white)) 0%, color-mix(in oklab, var(--d2) 45%, var(--white)) 100%); }
+.phone-cover--hero.cover--studio:has(.float-card) .laptop { width: 78%; left: 46%; top: 43%; }
