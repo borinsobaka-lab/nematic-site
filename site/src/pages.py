@@ -502,6 +502,7 @@ def _hub():
     core = ''.join(f'<span class="hub__feat">{icon(ic, bold=True)}{t}</span>' for ic, t in
                    [('calendar', 'Программа'), ('handshake', 'Нетворкинг'), ('cup', 'Баллы и призы')])
     core += f'<span class="hub__feat hub__feat--ai">{icon("sparkle", bold=True)}<span><span class="ai-shimmer">ИИ</span>-помощник</span></span>'
+    core += '<span class="hub__feat hub__feat--more">+ 30 других модулей</span>'
     mods = ''.join(f'<a class="hub__mod" href="{p["href"]}">{tile(p["icon"], p["tone"], bold=True)}<span>{n}</span></a>'
                    for p, n in [(product(i), n) for i, n in [('registration', 'Регистрация'), ('interactive', 'Интерактивы'), ('streams', 'Трансляции'),
                                                              ('map', 'Карта'), ('chatbot', 'Чатбот'), ('quest', 'Квесты')]])
@@ -512,7 +513,7 @@ def _hub():
     <div class="hub__core"><div class="hub__core-head"><span class="hub__avatar">{icon("smartphone", bold=True)}</span><span><b>Приложение мероприятия</b><small>Центр: всё для участника в одном месте</small></span></div>
       <div class="hub__feats">{core}</div></div>
     <span class="hub__wire" aria-hidden="true"></span>
-    <div class="hub__tier"><span class="hub__label">Модули — отдельно или разделом приложения</span><div class="hub__mods">{mods}</div></div>
+    <div class="hub__tier"><span class="hub__label">Мини-сервисы — отдельно или разделом приложения</span><div class="hub__mods">{mods}</div></div>
     <div class="hub__base"><span class="hub__label">Основа</span><div class="hub__base-row">{base}</div></div>
   </div>'''
 

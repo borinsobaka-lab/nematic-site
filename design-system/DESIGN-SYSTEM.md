@@ -988,7 +988,7 @@ Hover: название подчёркнуто, стрелка проявляе�
 
 ### 8.53 Схема устройства `.hub` (v1.22)
 
-Как устроен продукт или направление — сверху вниз на светлой сцене: **ядро** `.hub__core` (белая карточка-окно со стеклянной рамкой: значок в градиенте, название, подпись и 2×2 разделов `.hub__feat`), **«провод»** `.hub__wire` с бегущей точкой сигнала, **модули** `.hub__mods` (3 колонки, на телефоне 2; каждый — ссылка с плиткой своего цвета: `--tone` у `.icon-tile`, и названием), **основа** `.hub__base` — тёмная полоса во всю ширину внизу. Подписи ярусов — `.hub__label`. Цвет сцены, тени ядра и сигнала — `--d1/--d2`.
+Как устроен продукт или направление — сверху вниз на светлой сцене: **ядро** `.hub__core` (белая карточка-окно со стеклянной рамкой: значок в градиенте, название, подпись и 2×2 разделов `.hub__feat`; строка «+ ещё N» во всю ширину — `.hub__feat--more`), **«провод»** `.hub__wire` с бегущей точкой сигнала, **модули** `.hub__mods` (3 колонки, на телефоне 2; каждый — ссылка с плиткой своего цвета: `--tone` у `.icon-tile`, и названием), **основа** `.hub__base` — тёмная полоса во всю ширину внизу. Подписи ярусов — `.hub__label`. Цвет сцены, тени ядра и сигнала — `--d1/--d2`.
 
 Где уместно: продающая страница направления или продукта — «в центре приложение, вокруг модули, под всем основа». Для технической документации остаётся табличная `.arch` (8.33). Один ИИ-раздел среди `.hub__feat` можно отметить `.ai-shimmer`. При `prefers-reduced-motion` сигнал не бежит.
 
@@ -997,9 +997,9 @@ Hover: название подчёркнуто, стрелка проявляе�
   <div class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="hub__core"><div class="hub__core-head"><span class="hub__avatar"><svg class="icon"><use href="#i-phone-a"/></svg></span>
     <span><b>Приложение мероприятия</b><small>Центр: всё для участника</small></span></div>
-    <div class="hub__feats"><span class="hub__feat"><svg class="icon"><use href="#i-calendar-a"/></svg>Программа</span>…</div></div>
+    <div class="hub__feats"><span class="hub__feat"><svg class="icon"><use href="#i-calendar-a"/></svg>Программа</span>…<span class="hub__feat hub__feat--more">+ 30 других модулей</span></div></div>
   <span class="hub__wire" aria-hidden="true"></span>
-  <div class="hub__tier"><span class="hub__label">Модули</span>
+  <div class="hub__tier"><span class="hub__label">Мини-сервисы</span>
     <div class="hub__mods"><a class="hub__mod" href="…"><span class="icon-tile" style="--tone:var(--azure-400)"><svg class="icon"><use href="#i-card-a"/></svg></span><span>Регистрация</span></a>…</div></div>
   <div class="hub__base"><span class="hub__label">Основа</span>
     <div class="hub__base-row"><span class="hub__base-item"><svg class="icon"><use href="#i-shield"/></svg>Данные в РФ</span>…</div></div>
