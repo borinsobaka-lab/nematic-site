@@ -498,9 +498,7 @@ def _tasks(dir_):
 
 
 def _hub():
-    """Устройство направления «Мероприятия»: каналы → приложение → модули → основа, связанные «проводами» с бегущим сигналом."""
-    chans = ''.join(f'<span class="chain__item">{icon(ic)}{t}</span>' for ic, t in
-                    [('smartphone', 'Приложение'), ('tg', 'Telegram и MAX'), ('monitor', 'Большой экран')])
+    """Устройство направления «Мероприятия»: приложение → модули → основа (.hub дизайн-системы), связанные «проводами» с бегущим сигналом."""
     core = ''.join(f'<span class="hub__feat">{icon(ic, bold=True)}{t}</span>' for ic, t in
                    [('calendar', 'Программа'), ('handshake', 'Нетворкинг'), ('cup', 'Баллы и призы')])
     core += f'<span class="hub__feat hub__feat--ai">{icon("sparkle", bold=True)}<span><span class="ai-shimmer">ИИ</span>-помощник</span></span>'
@@ -509,10 +507,8 @@ def _hub():
                                                              ('map', 'Карта'), ('chatbot', 'Чатбот'), ('quest', 'Квесты')]])
     base = ''.join(f'<span class="hub__base-item">{icon(ic)}{t}</span>' for ic, t in
                    [('shield', 'Данные в РФ'), ('wifi', 'Без интернета'), ('pen', 'Ваш бренд')])
-    return f'''<div class="hub cover--events reveal" aria-label="Как устроено: каналы, приложение, модули, основа">
+    return f'''<div class="hub cover--events reveal" aria-label="Как устроено: приложение, модули, основа">
     <div class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="hub__tier"><span class="hub__label">Каналы</span><div class="chain chain--sm hub__chans">{chans}</div></div>
-    <span class="hub__wire" aria-hidden="true"></span>
     <div class="hub__core"><div class="hub__core-head"><span class="hub__avatar">{icon("smartphone", bold=True)}</span><span><b>Приложение мероприятия</b><small>Центр: всё для участника в одном месте</small></span></div>
       <div class="hub__feats">{core}</div></div>
     <span class="hub__wire" aria-hidden="true"></span>

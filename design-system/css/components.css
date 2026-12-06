@@ -1654,3 +1654,51 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .fold__media .stage__window { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .fold__card, .fold__head, .fold__steps, .fold__media .stage__window, .fold__media .stage__bg { transition: none; } }
+
+/* ---------- 33. v1.22 — СХЕМА УСТРОЙСТВА `.hub` ----------
+   Сцена с ярусами сверху вниз: центральная карточка-окно продукта с разделами, «провод» с бегущим сигналом,
+   плитки модулей (цвет — --tone у .icon-tile), тёмная полоса основы. Цвет сцены и значка ядра — --d1/--d2. */
+.hub { --d1: var(--violet-500); --d2: var(--berry-500); position: relative; isolation: isolate; overflow: hidden; display: grid; justify-items: center; padding: var(--sp-8); border-radius: var(--r-2xl);
+  background: linear-gradient(180deg, var(--white), color-mix(in oklab, var(--d1) 10%, var(--white)));
+  box-shadow: inset 0 0 0 1px var(--ink-75);
+  --c1: color-mix(in oklab, var(--d1) 35%, var(--white)); --c2: color-mix(in oklab, var(--d2) 30%, var(--white)); --c3: var(--white); }
+@supports (corner-shape: squircle) { .hub { border-radius: 48px; corner-shape: squircle; } }
+.hub .stage__bg { z-index: -1; opacity: .7; }
+.hub__tier { display: grid; justify-items: center; gap: var(--sp-3); width: 100%; }
+.hub__label { font-size: var(--fs-xs); line-height: 16px; font-weight: var(--fw-semibold); color: var(--ink-400); }
+/* Провод между ярусами: точка сигнала бежит сверху вниз */
+.hub__wire { position: relative; width: 2px; height: 36px; background: color-mix(in oklab, var(--d1) 25%, var(--ink-100)); border-radius: 2px; }
+.hub__wire::after { content: ""; position: absolute; left: 50%; top: 0; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--d1), var(--d2)); box-shadow: 0 0 10px var(--d1); animation: hub-signal 2.4s var(--float-ease, cubic-bezier(.45, 0, .55, 1)) infinite; }
+@keyframes hub-signal { 0% { top: -6px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+.hub__core { width: 100%; max-width: 440px; padding: var(--sp-5); border-radius: var(--r-xl); background: var(--white);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, .6), 0 30px 60px -30px color-mix(in oklab, var(--d1) 55%, transparent); }
+.hub__core-head { display: flex; align-items: center; gap: var(--sp-3); }
+.hub__core-head b { display: block; font-size: var(--fs-body); line-height: 22px; font-weight: var(--fw-semibold); color: var(--ink-900); }
+.hub__core-head small { display: block; font-size: var(--fs-xs); line-height: 16px; color: var(--ink-400); }
+.hub__avatar { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; color: var(--white); background: linear-gradient(135deg, var(--d1), var(--d2)); }
+.hub__avatar .icon { width: 22px; height: 22px; }
+.hub__feats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); margin-top: var(--sp-4); }
+.hub__feat { display: flex; align-items: center; gap: var(--sp-2); padding: 10px 12px; border-radius: var(--r-lg); background: var(--ink-25); font-size: var(--fs-sm); line-height: 20px; font-weight: var(--fw-semibold); color: var(--ink-900); }
+.hub__feat .icon { flex: none; width: 18px; height: 18px; color: var(--ink-900); }
+.hub__mods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); width: 100%; max-width: 440px; }
+.hub__mod { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); padding: 12px 8px 10px; text-align: center; border-radius: var(--r-lg); background: rgba(255, 255, 255, .8);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 1px 2px rgba(14, 15, 21, .05); font-size: var(--fs-sm); line-height: 20px; font-weight: var(--fw-medium); color: var(--ink-900);
+  text-decoration: none; transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.hub__mod:hover { transform: translateY(-2px); box-shadow: var(--sh-card-hover); }
+.hub__mod .icon-tile { flex: none; width: 36px; height: 36px; border-radius: 11px;
+  background: color-mix(in oklab, var(--tone, var(--ink-400)) 18%, var(--white)); color: color-mix(in oklab, var(--tone, var(--ink-400)) 72%, var(--ink-900)); }
+.hub__mod .icon-tile .icon { width: 18px; height: 18px; }
+.hub__mod > span:last-child { max-width: 100%; }
+.hub__base { display: grid; justify-items: center; gap: var(--sp-3); width: calc(100% + 2 * var(--sp-8)); margin: var(--sp-8) calc(-1 * var(--sp-8)) calc(-1 * var(--sp-8));
+  padding: var(--sp-5) var(--sp-8) var(--sp-6); background: var(--bg-dark); }
+.hub__base .hub__label { color: rgba(255, 255, 255, .5); }
+.hub__base-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2) var(--sp-6); }
+.hub__base-item { display: inline-flex; align-items: center; gap: var(--sp-2); color: var(--white); font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+.hub__base-item .icon { width: 18px; height: 18px; color: var(--on-dark-accent); }
+@media (max-width: 600px) {
+  .hub { padding: var(--sp-5); }
+  .hub__mods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hub__base { width: calc(100% + 2 * var(--sp-5)); margin: var(--sp-6) calc(-1 * var(--sp-5)) calc(-1 * var(--sp-5)); padding-inline: var(--sp-5); }
+  }
+@media (prefers-reduced-motion: reduce) { .hub__wire::after { animation: none; opacity: 0; } }
