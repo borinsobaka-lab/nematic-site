@@ -12,6 +12,7 @@
 | [`css/components.css`](design-system/css/components.css) | Классы компонентов |
 | [`js/components.js`](design-system/js/components.js) | Поведение компонентов (меню, табы, аккордеон, формы, модалки…) |
 | [`icons/`](design-system/icons/) | Фирменные иконки — набор Solar: спрайт (Outline и Bold Duotone), список и сборщик |
+| [`brand/`](design-system/brand/) | Фирменный стиль: логотип, фавиконы, превью ссылок, иллюстрации, фото, письма (сейчас заглушки — см. `brand/README.md`) |
 
 Локальный просмотр демо:
 

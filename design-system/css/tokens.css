@@ -1,5 +1,5 @@
 /* =====================================================================
-   NEMATIC DESIGN SYSTEM — TOKENS  v1.5
+   NEMATIC DESIGN SYSTEM — TOKENS  v1.6
    Единственный источник правды для цветов, шрифтов, отступов, радиусов,
    теней и анимаций. Компоненты (components.css) используют ТОЛЬКО эти
    переменные. Не пишите «сырые» hex-значения в коде страниц.
@@ -138,6 +138,22 @@
   --sh-float: 0 -2px 20px rgba(62, 64, 96, .03), 0 7px 60px rgba(52, 56, 104, .10);
   --sh-modal: 0 20px 40px rgba(0, 0, 0, .28);
   --focus-ring: 0 0 0 3px rgba(47, 86, 236, .35);
+
+  /* ---------- СОСТОЯНИЯ (v1.6) — одни и те же для всех элементов, см. раздел 23 components.css ---------- */
+  --focus-ring-danger: 0 0 0 3px rgba(227, 72, 79, .3);   /* фокус на поле с ошибкой */
+  --focus-ring-on-dark: 0 0 0 3px rgba(255, 255, 255, .55); /* фокус на тёмном и цветном фоне */
+  --field-ring: 0 0 0 3px rgba(47, 86, 236, .12);          /* поле в фокусе (мягкое кольцо + синяя рамка) */
+  --field-ring-danger: 0 0 0 3px rgba(227, 72, 79, .12);   /* поле с ошибкой */
+  --state-disabled-bg: var(--ink-50);
+  --state-disabled-fg: var(--ink-300);
+  --state-disabled-border: var(--ink-75);
+  --state-readonly-bg: var(--ink-25);
+  --state-selected-bg: var(--blue-50);    /* мягкое выделение: меню, контурные табы, опции, плитки */
+  --state-selected-fg: var(--blue-600);
+  --state-selected-strong: var(--blue-600); /* сильное выделение: чипы-фильтры, табы-пилюли (белый текст) */
+  --state-press-scale: .98;               /* нажатие: кнопки, чипы, плитки */
+  --state-error: var(--danger);
+  --state-error-bg: var(--danger-bg);
 
   /* ---------- 10. ДВИЖЕНИЕ ---------- */
   --dur-fast: .12s;

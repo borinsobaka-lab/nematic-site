@@ -2,9 +2,12 @@
    NEMATIC DESIGN SYSTEM — BEHAVIOUR  v1.0
    Без зависимостей. Все компоненты подключаются через data-атрибуты,
    поэтому любая новая страница получает поведение, просто подключив файл
-   в конце <body>. API: window.NM.toast(text), NM.openModal(id), NM.closeModal(id), NM.icon(name, opts)
+   в конце <body>. API: window.NM.toast(text), NM.openModal(id), NM.closeModal(id), NM.icon(name, opts),
+   NM.busy(el, on), NM.messages (тексты ошибок), NM.validateField(field)
    v1.1: [data-billing], [data-expand], .range, [data-pressable] (события nm:billing, nm:pick)
    v1.2: [data-spy] (якорная панель, оглавление), [data-countdown], [data-sticky-bar], [data-pagination] (событие nm:page)
+   v1.5: NM.icon, [data-side-nav]
+   v1.6: единые состояния — aria-busy (NM.busy), aria-disabled (клик гасится), проверка форм с текстами ошибок, [data-count-for]
    ===================================================================== */
 (() => {
   'use strict';
@@ -166,8 +169,7 @@
       opts.forEach(x => x.setAttribute('aria-selected', x === o));
       label.textContent = o.textContent.trim(); btn.dataset.empty = 'false';
       if (input) { input.value = o.dataset.value || o.textContent.trim(); input.dispatchEvent(new Event('change', { bubbles: true })); }
-      sel.closest('.field')?.classList.remove('is-invalid');
-      close(); btn.focus();
+            close(); btn.focus();
     };
     btn.addEventListener('click', () => sel.classList.contains('is-open') ? close() : open());
     opts.forEach(o => o.addEventListener('click', () => choose(o)));
@@ -255,10 +257,20 @@
     $$('.drawer.is-open').forEach(d => { d.classList.remove('is-open'); document.body.style.overflow = ''; });
   });
 
+  /* ---------- v1.6 Загрузка: NM.busy(el, true|false) — aria-busy, спиннер вместо текста, ширина не прыгает ---------- */
+  function busy(el, on) {
+    if (!el) return;
+    if (on) { el.style.minWidth = el.offsetWidth + 'px'; el.setAttribute('aria-busy', 'true'); el.classList.add('is-loading'); }
+    else { el.removeAttribute('aria-busy'); el.classList.remove('is-loading'); el.style.minWidth = ''; }
+  }
+
+  /* ---------- v1.6 Неактивные элементы с aria-disabled="true": клик и Enter ничего не делают (элемент остаётся в порядке Tab) ---------- */
+  document.addEventListener('click', e => { const d = e.target.closest('[aria-disabled="true"]'); if (d) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+
   /* ---------- Кнопки с состоянием загрузки (демо) ---------- */
   $$('[data-loading-demo]').forEach(b => b.addEventListener('click', () => {
-    b.classList.add('is-loading'); b.setAttribute('aria-busy', 'true');
-    setTimeout(() => { b.classList.remove('is-loading'); b.removeAttribute('aria-busy'); toast(b.dataset.loadingDemo || 'Готово'); }, 1400);
+    busy(b, true);
+    setTimeout(() => { busy(b, false); toast(b.dataset.loadingDemo || 'Готово'); }, 1400);
   }));
 
   /* ---------- Чипы-фильтры ---------- */
@@ -271,37 +283,138 @@
     }));
   });
 
-  /* ---------- Валидация форм ---------- */
+  /* ---------- v1.6 Проверка форм: <form data-validate="Текст тоста об успехе"> ----------
+     Правила берутся из разметки: data-required на .field, type="email" | "tel", minlength, maxlength, min, max,
+     pattern (+ data-msg-pattern), data-match="#id". Свой текст для правила — data-msg-<правило> на .field.
+     Ошибка показывается после ухода с поля (blur), исправление — сразу при вводе. При отправке фокус уходит
+     на первое поле с ошибкой; при 3+ ошибках над формой появляется сводка .form-summary со ссылками на поля. */
+  const MSG = {
+    required: 'Заполните поле',
+    requiredSelect: 'Выберите вариант',
+    requiredCheck: 'Отметьте, чтобы продолжить',
+    emailAt: 'В адресе не хватает «@»',
+    email: 'Проверьте адрес — например, name@company.ru',
+    tel: 'Нужно 10 цифр после +7 — например, 900 000-00-00',
+    minlength: 'Минимум {min} {minW} — сейчас {n}',
+    maxlength: 'Не больше {max} {maxW} — сейчас {n}',
+    range: 'Введите число от {min} до {max}',
+    min: 'Не меньше {min}',
+    max: 'Не больше {max}',
+    number: 'Введите число',
+    pattern: 'Проверьте формат',
+    match: 'Не совпадает с полем «{label}»',
+    summary: 'Исправьте {n} {nW}, чтобы отправить форму',
+    server: 'Не удалось отправить. Проверьте соединение и попробуйте ещё раз — введённое сохранено.'
+  };
+  const plural = (n, one, few, many) => { n = Math.abs(n) % 100; const d = n % 10; return n > 10 && n < 20 ? many : d === 1 ? one : d >= 2 && d <= 4 ? few : many; };
+  const chars = n => plural(n, 'символ', 'символа', 'символов');
+  const fmt = (t, d) => t.replace(/\{(\w+)\}/g, (_, k) => d[k] ?? '');
+  const fieldLabel = f => (($('.field__label', f) || $('.check, .radio, .switch', f) || {}).textContent || '').replace('*', '').trim();
+  const num = x => Number(x).toLocaleString('ru-RU');
+
+  const validateField = (field) => {
+    const ctl = $('.select__btn', field) ? $('input[type="hidden"]', field) : $('input:not([type="hidden"]), textarea', field);
+    if (!ctl || ctl.disabled) return '';
+    const d = field.dataset, v = (ctl.value || '').trim(), n = v.length;
+    const isCheck = ctl.type === 'checkbox', isSelect = !!$('.select__btn', field);
+    const own = k => d['msg' + k[0].toUpperCase() + k.slice(1)];
+    if (d.required !== undefined) {
+      if (isCheck && !ctl.checked) return own('required') || MSG.requiredCheck;
+      if (!isCheck && !v) return own('required') || (isSelect ? MSG.requiredSelect : MSG.required);
+    }
+    if (!v || isCheck) return '';
+    if (ctl.type === 'email') { if (!v.includes('@')) return own('email') || MSG.emailAt; if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return own('email') || MSG.email; }
+    if (ctl.type === 'tel' && v.replace(/\D/g, '').replace(/^[78](?=\d{10}$)/, '').length !== 10) return own('tel') || MSG.tel;
+    const min = ctl.getAttribute('minlength'), max = ctl.getAttribute('maxlength') || ctl.dataset.maxlength;
+    if (min && n < +min) return fmt(own('minlength') || MSG.minlength, { min, minW: chars(+min), n });
+    if (max && n > +max) return fmt(own('maxlength') || MSG.maxlength, { max, maxW: chars(+max), n });
+    if (ctl.type === 'number' || ctl.inputMode === 'numeric') {
+      const x = Number(v.replace(',', '.').replace(/\s/g, ''));
+      const lo = ctl.getAttribute('min'), hi = ctl.getAttribute('max');
+      if (Number.isNaN(x)) return own('number') || MSG.number;
+      if ((lo !== null && x < +lo) || (hi !== null && x > +hi)) return own('range') || (lo !== null && hi !== null ? fmt(MSG.range, { min: num(lo), max: num(hi) }) : lo !== null ? fmt(MSG.min, { min: num(lo) }) : fmt(MSG.max, { max: num(hi) }));
+    }
+    if (ctl.pattern && !new RegExp('^(?:' + ctl.pattern + ')$').test(v)) return own('pattern') || MSG.pattern;
+    if (d.match) { const other = document.querySelector(d.match); if (other && other.value !== ctl.value) return own('match') || fmt(MSG.match, { label: fieldLabel(other.closest('.field')) }); }
+    return '';
+  };
+
+  const ICON_WARN = '<svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg>';
+  let errSeq = 0;
+  const showError = (field, msg) => {
+    const ctl = $('.select__btn', field) || $('input:not([type="hidden"]), textarea', field);
+    let err = $('.field__error', field);
+    if (!err) { err = document.createElement('span'); err.className = 'field__error'; field.append(err); }
+    if (!err.id) err.id = 'nm-err-' + (++errSeq);
+    field.classList.toggle('is-invalid', !!msg);
+    err.innerHTML = msg ? ICON_WARN + '<span></span>' : '';
+    if (msg) err.lastChild.textContent = msg;
+    if (ctl) {
+      if (msg) { ctl.setAttribute('aria-invalid', 'true'); const ids = new Set((ctl.getAttribute('aria-describedby') || '').split(' ').filter(Boolean)); ids.add(err.id); ctl.setAttribute('aria-describedby', [...ids].join(' ')); }
+      else ctl.removeAttribute('aria-invalid');
+    }
+    return !msg;
+  };
+  const checkField = f => showError(f, validateField(f));
+
+  /* Счётчик символов: <span class="field__count" data-count-for="id"> — «12 / 500», красный при превышении */
+  $$('[data-count-for]').forEach(c => {
+    const ctl = document.getElementById(c.dataset.countFor); if (!ctl) return;
+    const max = +(ctl.getAttribute('maxlength') || ctl.dataset.maxlength || 0);
+    const upd = () => { const n = ctl.value.length; c.textContent = max ? `${n} / ${max}` : String(n); c.classList.toggle('is-over', !!max && n > max); };
+    ctl.addEventListener('input', upd); upd();
+  });
+
   $$('form[data-validate]').forEach(form => {
     form.setAttribute('novalidate', '');
-    const check = (field) => {
-      const ctl = $('input:not([type="hidden"]), textarea, input[type="hidden"]', field);
-      if (!ctl) return true;
-      let ok = true;
-      const v = (ctl.value || '').trim();
-      if (field.dataset.required !== undefined && !v) ok = false;
-      if (ok && ctl.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) ok = false;
-      if (ok && ctl.type === 'checkbox' && field.dataset.required !== undefined) ok = ctl.checked;
-      field.classList.toggle('is-invalid', !ok);
-      return ok;
+    const fields = () => $$('.field', form);
+    let summary = $('.form-summary', form);
+    const renderSummary = (bad) => {
+      if (bad.length < 3) { if (summary) summary.hidden = true; return; }
+      if (!summary) { summary = document.createElement('div'); summary.className = 'form-summary'; summary.setAttribute('role', 'alert'); form.prepend(summary); }
+      summary.hidden = false;
+      summary.innerHTML = `<div class="form-summary__title">${ICON_WARN}<span></span></div><ul></ul>`;
+      summary.querySelector('.form-summary__title span').textContent = fmt(MSG.summary, { n: bad.length, nW: plural(bad.length, 'ошибку', 'ошибки', 'ошибок') });
+      const ul = summary.querySelector('ul');
+      bad.forEach(f => {
+        const ctl = $('.select__btn', f) || $('input:not([type="hidden"]), textarea', f);
+        const li = document.createElement('li'), a = document.createElement('a');
+        a.href = '#'; a.textContent = (fieldLabel(f) || 'Поле') + ': ' + $('.field__error span', f).textContent;
+        a.addEventListener('click', e => { e.preventDefault(); ctl && ctl.focus(); });
+        li.append(a); ul.append(li);
+      });
     };
-    $$('.field', form).forEach(f => {
-      const ctl = $('input, textarea', f);
-      ctl && ctl.addEventListener('blur', () => f.dataset.touched && check(f));
-      ctl && ctl.addEventListener('input', () => { f.dataset.touched = '1'; if (f.classList.contains('is-invalid')) check(f); });
+    fields().forEach(f => {
+      const ctl = $('input:not([type="hidden"]), textarea', f);
+      const hidden = $('input[type="hidden"]', f);
+      if (ctl) {
+        ctl.addEventListener('blur', () => { if (ctl.value || f.dataset.touched) { f.dataset.touched = '1'; checkField(f); } });
+        ctl.addEventListener('input', () => { if (f.classList.contains('is-invalid')) checkField(f); });
+        ctl.addEventListener('change', () => { if (ctl.type === 'checkbox') checkField(f); });
+      }
+      if (hidden) hidden.addEventListener('change', () => checkField(f));
+      // если от этого поля зависит другое (data-match), перепроверяем его
+      ctl && ctl.id && ctl.addEventListener('input', () => $$(`.field[data-match="#${ctl.id}"]`, form).forEach(m => m.classList.contains('is-invalid') && checkField(m)));
     });
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const fields = $$('.field', form);
-      const bad = fields.filter(f => !check(f));
-      if (bad.length) { const c = $('input, textarea, .select__btn', bad[0]); c && c.focus(); return; }
+      const bad = fields().filter(f => !checkField(f));
+      renderSummary(bad);
+      if (bad.length) { const c = $('.select__btn', bad[0]) || $('input:not([type="hidden"]), textarea', bad[0]); c && c.focus(); return; }
       const btn = $('[type="submit"]', form);
-      btn.classList.add('is-loading');
+      busy(btn, true);
       setTimeout(() => {
-        btn.classList.remove('is-loading');
+        busy(btn, false);
+        let srv = $('.form-server-error', form);
+        if (form.dataset.failDemo !== undefined) {
+          if (!srv) { srv = document.createElement('div'); srv.className = 'alert alert--danger form-server-error'; srv.setAttribute('role', 'alert'); form.prepend(srv); }
+          srv.innerHTML = ICON_WARN + '<span></span>'; srv.lastChild.textContent = MSG.server; srv.hidden = false; return;
+        }
+        if (srv) srv.hidden = true;
         form.reset();
+        $$('[data-count-for]', form).forEach(c => c.closest('.field') && $('textarea, input', c.closest('.field')).dispatchEvent(new Event('input')));
         $$('.select', form).forEach(s => { const b = $('.select__btn', s); b.dataset.empty = 'true'; $('.select__value', s).textContent = b.dataset.placeholder || 'Выберите'; $$('.select__opt', s).forEach(o => o.setAttribute('aria-selected', 'false')); });
-        fields.forEach(f => delete f.dataset.touched);
+        fields().forEach(f => { delete f.dataset.touched; showError(f, ''); });
         toast(form.dataset.validate || 'Форма отправлена (демо)');
       }, 1200);
     });
@@ -416,5 +529,5 @@
     go(Math.max(0, cur()));
   });
 
-  window.NM = { toast, openModal, closeModal, icon };
+  window.NM = { toast, openModal, closeModal, icon, busy, messages: MSG, validateField: f => checkField(f) };
 })();
