@@ -511,3 +511,7 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .core-price { font-size: var(--fs-sm); color: var(--ink-500); }
 .core-price b { font-size: var(--fs-h4); color: var(--ink-900); margin-right: 6px; font-variant-numeric: tabular-nums; }
 .catalog-item:has(.catalog-item__price) { grid-template-rows: auto auto 1fr auto; } .catalog-item__price { align-self: end; }
+/* Меню второго уровня сразу под первым экраном направления и продукта: первый экран короче на высоту полосы, и она видна без прокрутки */
+@media (min-width: 1024px) and (min-height: 640px) { .hero--dir:has(+ .anchor-bar) { min-height: calc(100svh - var(--header-h) - var(--announce-h) - 53px); } }
+/* Две основные кнопки шапки — «Демо» и «Обсудить задачу» — крупнее прочих */
+.header__actions .btn { --btn-h: 40px; --btn-px: 18px; }

@@ -206,7 +206,7 @@ def crumbs(items):
     return f'<nav class="crumbs" aria-label="Вы здесь">{"".join(parts)}</nav>'
 
 
-TOPICS = ['Мероприятие', 'Обучение сотрудников', 'Видео, сценарий или квест', 'Своя система', 'Для агентства', 'Другое']
+TOPICS = ['Демо продуктов', 'Мероприятие', 'Обучение сотрудников', 'Видео, сценарий или квест', 'Своя система', 'Для агентства', 'Другое']
 
 
 def lead_form(topic=None, note='Ответим в течение рабочего дня'):
@@ -301,8 +301,8 @@ def header(current=''):
       <a class="nav__link" href="development.html"{cur("development")}>Разработка</a>
     </nav>
     <div class="header__actions">
-      <a class="hide-lg" href="contacts.html"{cur("contacts")}>Контакты</a>
-      <a class="btn btn--primary btn--sm" href="contacts.html">Обсудить задачу</a>
+      <a class="btn btn--tonal btn--md" href="contacts.html?topic=demo">Демо</a>
+      <a class="btn btn--primary btn--md" href="contacts.html">Обсудить задачу</a>
     </div>
     <button class="burger" data-drawer-open="drawer" aria-label="Открыть меню">{icon("menu", "icon--lg")}</button>
   </div>
@@ -329,7 +329,7 @@ def drawer():
   <div class="drawer__head"><a class="logo" href="index.html" aria-label="Nematic — на главную">{LOGO}</a>
     <button class="btn-icon btn-icon--sm btn-icon--ghost" data-drawer-close aria-label="Закрыть меню">{icon("close")}</button></div>
   <div class="drawer__body"><div class="accordion" data-accordion="single" style="border-top:0">{"".join(groups)}</div></div>
-  <div class="drawer__foot"><a class="btn btn--primary btn--md drawer__cta" href="contacts.html" data-drawer-close>Обсудить задачу</a></div>
+  <div class="drawer__foot"><a class="btn btn--tonal btn--lg" href="contacts.html?topic=demo" data-drawer-close>Демо</a><a class="btn btn--primary btn--lg drawer__cta" href="contacts.html" data-drawer-close>Обсудить задачу</a></div>
 </aside>'''
 
 

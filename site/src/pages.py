@@ -402,7 +402,12 @@ def contacts():
 
 
 # ======================================================================= НАПРАВЛЕНИЯ
+# Меню второго уровня на страницах направлений (.anchor-bar дизайн-системы, подсветка раздела — data-spy)
+DIR_NAV = {'events': [('tasks', 'Задачи'), ('core', 'Приложение'), ('modules', 'Мини-сервисы'), ('gallery', 'Как выглядит'), ('ai', 'ИИ'), ('start', 'Запуск'), ('faq', 'Вопросы'), ('calc', 'Калькулятор')], 'learning': [('tasks', 'Задачи'), ('platform', 'Платформа'), ('kb', 'База знаний'), ('ai', 'ИИ'), ('modules', 'Мини-сервисы'), ('who', 'Для кого'), ('faq', 'Вопросы')], 'studio': [('tasks', 'Задачи'), ('services', 'Услуги'), ('quest-tech', 'Квест'), ('portfolio', 'Портфолио'), ('faq', 'Вопросы')], 'development': [('tasks', 'Задачи'), ('types', 'Что делаем'), ('why-dev', 'Наработки'), ('cases', 'Кейсы'), ('faq', 'Вопросы')]}
+
+
 def _dir_hero(d, h1, lead, actions, sc, note=''):
+    nav = ''.join(f'<a href="#{a}">{t}</a>' for a, t in DIR_NAV[d['id']])
     tag = f'<span class="tag tag--new">{d["tag"]}</span>' if d.get('tag') else ''
     return f'''<section class="hero hero--dir"><div class="container">
 {crumbs([("Главная", "index.html"), (d["name"], None)])}
@@ -415,7 +420,8 @@ def _dir_hero(d, h1, lead, actions, sc, note=''):
     {f'<p class="cta-note">{note}</p>' if note else ''}
   </div>
   <div class="hero__visual hero__visual--stage">{sc}</div>
-</div></div></section>'''
+</div></div></section>
+<nav class="anchor-bar" data-spy aria-label="Разделы страницы"><div class="container anchor-bar__row">{nav}</div></nav>'''
 
 
 # Задачи направления: (значок продукта, задача, пояснение, три шага, продукт в окне, сообщение в окне)
