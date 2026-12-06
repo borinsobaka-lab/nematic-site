@@ -520,7 +520,7 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .launch .step__media .stage { border-radius: 0 0 var(--r-xl) var(--r-xl); }
 .launch .stage__window .mini-head { margin-bottom: 8px; justify-content: space-between; }
 .launch .stage__window .mini-bars { height: 64px; margin-top: 6px; }
-.launch .stage__window .mini-bars i { background: color-mix(in oklab, var(--berry-500) 55%, var(--white)); }
+.launch .stage__window .mini-bars i { background: color-mix(in oklab, var(--d2) 50%, var(--white)); }
 .launch.steps--line .step:nth-child(3n)::after { display: none; }
 @media (max-width: 1023px) { .launch.steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .launch.steps--line .step:nth-child(3n)::after { display: block; } .launch.steps--line .step:nth-child(2n)::after { display: none; } }
 @media (max-width: 767px) { .launch.steps { grid-template-columns: minmax(0, 1fr); } .launch.steps--line .step:nth-child(n)::after { display: none; } }
