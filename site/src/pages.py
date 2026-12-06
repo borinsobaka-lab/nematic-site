@@ -18,7 +18,7 @@ def link_cards(keys, cls='plinks'):
         it = link_item(k)
         tag = f' <span class="tag tag--new">{it["tag"]}</span>' if it.get('tag') else ''
         name = dname(direction(it['dir'])) if it.get('dir') and it['name'].startswith('Nematic') else it['name']
-        out.append(f'<a class="plink" href="{it["href"]}">{tile(it["icon"], it.get("tone"), it.get("dir"))}'
+        out.append(f'<a class="plink" href="{it["href"]}">{tile(it["icon"], it.get("tone"), it.get("dir"), bold=True)}'
                    f'<span class="plink__text"><span class="plink__name">{name}{tag}</span>'
                    f'<span class="plink__desc">{it["desc"]}</span></span>{icon("arrow-right", "plink__go")}</a>')
     return f'<div class="{cls}">{"".join(out)}</div>'
@@ -50,7 +50,7 @@ COVERS = {'events': 'Приложение мероприятия на телеф
 # ======================================================================= ГЛАВНАЯ
 def index():
     hero_tabs = ''.join(
-        f'<a class="dir-link" href="{d["href"]}">{tile(d["icon"], dir_=d["id"])}'
+        f'<a class="dir-link" href="{d["href"]}">{tile(d["icon"], dir_=d["id"], bold=True)}'
         f'<span class="dir-link__text"><span class="dir-link__name">{d["short"]}{icon("arrow-right", "dir-link__go")}</span>'
         f'<span class="dir-link__desc">{d["hero"]}</span></span></a>' for d in DIRECTIONS)
     hero = f'''<section class="hero" aria-label="Главный экран"><div class="container">
@@ -71,11 +71,11 @@ def index():
     for d in DIRECTIONS:
         tag = f' <span class="tag tag--new">{d["tag"]}</span>' if d.get('tag') else ''
         items = d['menu']
-        plinks = ''.join(f'<li><a href="{p["href"]}"><span class="tone-ico tone--{p["tone"]}">{icon(p["icon"])}</span><span>{p["name"]}</span></a></li>' for p in items)
+        plinks = ''.join(f'<li><a href="{p["href"]}"><span class="tone-ico tone--{p["tone"]}">{icon(p["icon"], bold=True)}</span><span>{p["name"]}</span></a></li>' for p in items)
         kind = 'photo' if d['id'] == 'studio' else 'screen'
         cards.append(f'''<article class="card dir-card card-col reveal">
   {shot("home-" + d["id"], COVERS[d["id"]], kind, "dir-card__cover")}
-  <div class="dir-card__head">{tile(d["icon"], dir_=d["id"])}<h3 class="t-h3"><a href="{d["href"]}">{dname(d)}</a>{tag}</h3></div>
+  <div class="dir-card__head">{tile(d["icon"], dir_=d["id"], bold=True)}<h3 class="t-h3"><a href="{d["href"]}">{dname(d)}</a>{tag}</h3></div>
   <p class="t-body t-secondary">{d["desc"]}</p>
   <ul class="dir-card__list">{plinks}</ul>
   <div class="dir-card__foot push-end"><span class="t-sm t-muted">{d["for_whom"]}</span>{btn("Подробнее", d["href"], "secondary", "md", True)}</div>
@@ -322,7 +322,7 @@ def _dir_hero(d, h1, lead, actions, sc, note=''):
 {crumbs([("Главная", "index.html"), (d["name"], None)])}
 <div class="hero__grid">
   <div class="hero__copy">
-    <div class="dir-badge">{tile(d["icon"], dir_=d["id"])}<span class="t-h4">{dname(d)}</span>{tag}</div>
+    <div class="dir-badge">{tile(d["icon"], dir_=d["id"], bold=True)}<span class="t-h4">{dname(d)}</span>{tag}</div>
     <h1 class="t-h1">{h1}</h1>
     <p class="hero__lead">{lead}</p>
     <div class="hero__actions">{actions}</div>
@@ -471,7 +471,7 @@ def studio():
     services = [('video', 'clapper', '<span class="text-grad-ai">ИИ</span>-видеопродакшен', 'Корпоративные и имиджевые ролики, обучающие видеокурсы и итоговые ролики мероприятий — создаём с помощью генеративного ИИ.', None),
                 ('programs', 'star', 'Сценарии и программы', 'Корпоративные праздники, тимбилдинги, развлекательные и игровые форматы под цели компании.', None),
                 ('quest', 'gamepad', 'Квесты под ключ', 'Командная игра на планшетах по площадке или городу, или на телефонах участников — по ссылке, QR-коду или из приложения мероприятия. Сценарий, задания и проведение.', 'events-quest.html')]
-    cards = ''.join(f'<article class="card card--bordered card-col svc" id="{sid}">{tile(ic, ["violet", "coral", "amber"][k])}'
+    cards = ''.join(f'<article class="card card--bordered card-col svc" id="{sid}">{tile(ic, ["violet", "coral", "amber"][k], bold=True)}'
                     f'<h3 class="t-h3 mt-6">{t}</h3><p class="t-body t-secondary mt-3">{s}</p>'
                     f'<div class="push-end mt-6">{arrow("О квестах", h) if h else arrow("Обсудить проект", "#request")}</div></article>'
                     for k, (sid, ic, t, s, h) in enumerate(services))
@@ -512,7 +512,7 @@ def development():
              ('smartphone', 'Приложения для клиентов', 'Мобильные и веб-приложения: вход без пароля, запись, личный кабинет, уведомления, оценки, несколько языков'),
              ('cube', 'Небольшие сервисы', 'Квиз-лендинги, чат-боты, внутренние инструменты отделов, интеграции между системами'),
              ('server', 'Инфраструктура', 'Размещение на серверах в России, нагрузочное тестирование, непрерывная разработка с автоматическими обновлениями')]
-    tcells = ''.join(f'<div class="cell"><span class="cell__icon tone tone--{TONES[k]}">{icon(i)}</span><div class="cell__title">{t}</div><p class="cell__desc">{s}</p></div>' for k, (i, t, s) in enumerate(types))
+    tcells = ''.join(f'<div class="cell"><span class="cell__icon tone tone--{TONES[k]}">{icon(i, bold=True)}</span><div class="cell__title">{t}</div><p class="cell__desc">{s}</p></div>' for k, (i, t, s) in enumerate(types))
     tsec = section(head('Что мы делаем', 'Перечень — примеры, а не граница: если задачу можно решить цифровым продуктом, мы его построим.')
                    + f'<div class="cells cells--light">{tcells}</div>', 'section--soft', 'types')
     why = section(f'''<div class="grid grid-2 split-copy">
@@ -544,7 +544,7 @@ def product_page(p):
 {crumbs([("Главная", "index.html"), (d["name"], d["href"]), (p["name"], None)])}
 <div class="hero__grid">
   <div class="hero__copy">
-    <div class="dir-badge">{tile(p["icon"], p["tone"])}<span class="t-h5">{p["name"]}</span></div>
+    <div class="dir-badge">{tile(p["icon"], p["tone"], bold=True)}<span class="t-h5">{p["name"]}</span></div>
     <h1 class="t-h1">{p["h1"]}</h1>
     <p class="hero__lead">{p["lead"]}</p>
     {checklist(p["points"])}
