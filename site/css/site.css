@@ -234,15 +234,18 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
   background: linear-gradient(180deg, color-mix(in oklab, var(--d1) 10%, var(--white)) 0%, color-mix(in oklab, var(--d2) 28%, var(--white)) 55%, color-mix(in oklab, var(--d1) 55%, var(--d2)) 100%);
   --c1: color-mix(in oklab, var(--d1) 45%, var(--white)); --c2: color-mix(in oklab, var(--d2) 55%, var(--white)); --c3: var(--white); --rods: rgba(255, 255, 255, .6); }
 .phone-cover .stage__rods { top: 40%; }
-.phone { position: absolute; left: 50%; top: 11%; width: 38%; padding: 7px; border-radius: 19% / 9%;
+/* Плавание макетов: туда-обратно по симметричной кривой, мягкой на обоих концах. Кривая --ease дизайн-системы
+   резкая в начале — при обратном ходе экран влетал в точку разворота с разгона и дёргался назад. */
+.phone-cover { --float-ease: cubic-bezier(.45, 0, .55, 1); }
+.phone { position: absolute; left: 50%; top: 13%; width: 38%; padding: 7px; border-radius: 19% / 9%;
   background: rgba(255, 255, 255, .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 30px 60px -24px rgba(14, 15, 21, .35);
   transform: translateX(-50%) rotateX(24deg) rotateY(-18deg) rotateZ(10deg); transform-style: preserve-3d;
-  animation: phone-float 7s var(--ease) infinite alternate; }
+  animation: phone-float 7s var(--float-ease) infinite alternate; }
 .phone img { display: block; width: 100%; height: auto; aspect-ratio: 790 / 1706; object-fit: cover; border-radius: 16% / 7.5%; box-shadow: 0 1px 2px rgba(14, 15, 21, .08); }
 @keyframes phone-float {
   from { transform: translateX(-50%) translateY(0) rotateX(24deg) rotateY(-18deg) rotateZ(10deg); }
-  to { transform: translateX(-50%) translateY(-4%) rotateX(20deg) rotateY(-12deg) rotateZ(8deg); }
+  to { transform: translateX(-50%) translateY(2%) rotateX(20deg) rotateY(-12deg) rotateZ(8deg); }
 }
 .phone-chip { position: absolute; display: inline-flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-lg);
   background: var(--white); box-shadow: var(--sh-float); font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--ink-900); white-space: nowrap; }
@@ -271,7 +274,7 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
   background: rgba(255, 255, 255, .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 30px 60px -24px rgba(14, 15, 21, .35);
   transform: translate(-50%, -50%) rotateX(20deg) rotateY(-18deg) rotateZ(5deg); transform-style: preserve-3d;
-  animation: laptop-float 7s var(--ease) infinite alternate; }
+  animation: laptop-float 7s var(--float-ease) infinite alternate; }
 .laptop img { display: block; width: 100%; height: auto; border-radius: var(--r-md); box-shadow: 0 1px 2px rgba(14, 15, 21, .08); }
 @keyframes laptop-float {
   from { transform: translate(-50%, -50%) rotateX(20deg) rotateY(-18deg) rotateZ(5deg); }
@@ -308,7 +311,7 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .float-card { position: absolute; right: 6%; bottom: 8%; width: 26%; z-index: 1; padding: 5px; border-radius: var(--r-lg);
   background: rgba(255, 255, 255, .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 24px 48px -16px rgba(14, 15, 21, .35);
-  transform: rotate(4deg); animation: float-card 6s var(--ease) infinite alternate; animation-delay: -1.5s; }
+  transform: rotate(4deg); animation: float-card 6s var(--float-ease) infinite alternate; animation-delay: -1.5s; }
 /* Та же стеклянная рамка, что у телефона и ноутбука; углы самой картинки уже скруглены в файле */
 .float-card img { display: block; width: 100%; height: auto; border-radius: calc(var(--r-lg) - 5px); box-shadow: 0 1px 2px rgba(14, 15, 21, .08); }
 @keyframes float-card { from { transform: rotate(4deg); } to { transform: translateY(-6%) rotate(2deg); } }
@@ -324,3 +327,9 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .phone-cover.cover--studio .laptop { animation-duration: 6s; animation-delay: -1s; --lift: -56%; --rx2: 15deg; --ry2: -9deg; --rz2: 6.5deg; }
 .phone-cover.cover--development .laptop { animation-duration: 8s; animation-delay: -5s; --lift: -53%; --rx2: 17deg; --ry2: -15deg; --rz2: 2.5deg; }
 .phone-cover.cover--development .phone { animation-duration: 5.5s; animation-delay: -4s; }
+
+/* Сетка ячеек на тёмной плите: разделители — та же линия, что рамка, и непрозрачные.
+   В дизайн-системе фон сетки полупрозрачный, и в щелях между ячейками просвечивали точки фона .bg-dots;
+   рамка же лежала поверх того же фона дважды и выходила светлее. */
+.on-dark .cells, .section--inset:not(.section--soft) .cells { --cells-line: color-mix(in srgb, var(--white) 16%, var(--bg-dark));
+  background: var(--cells-line); border-color: var(--cells-line); }
