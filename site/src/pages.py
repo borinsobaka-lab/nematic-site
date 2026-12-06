@@ -75,7 +75,7 @@ def index():
         kind = 'photo' if d['id'] == 'studio' else 'screen'
         if d['id'] == 'events':
             cover = phone_cover('media/app-home.webp', 'events', 'Главный экран приложения мероприятия: разделы, новости и ИИ-ассистент',
-                                [('chat', 'ИИ-ассистент'), ('handshake', 'Встречи')], 'dir-card__cover')
+                                [('chat', 'ИИ-ассистент'), ('handshake', 'Встречи'), ('camera-rec', 'Трансляция'), ('cup', 'Квизы')], 'dir-card__cover')
         else:
             cover = shot("home-" + d["id"], COVERS[d["id"]], kind, "dir-card__cover")
         cards.append(f'''<article class="card dir-card card-col reveal">

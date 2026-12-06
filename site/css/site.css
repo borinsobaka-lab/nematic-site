@@ -249,5 +249,9 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .phone-chip--1 { right: 6%; top: 22%; transform: rotate(-4deg); }
 .phone-chip--2 { left: 6%; bottom: 16%; transform: rotate(5deg); }
 .phone-chip--2 .icon { color: var(--berry-500); }
+.phone-chip--3 { left: 7%; top: 14%; transform: rotate(-6deg); }
+.phone-chip--3 .icon { color: var(--scarlet-400); }
+.phone-chip--4 { right: 7%; bottom: 10%; transform: rotate(4deg); }
+.phone-chip--4 .icon { color: var(--amber-400); }
 @media (prefers-reduced-motion: reduce) { .phone { animation: none; } }
 @media (max-width: 767px) { .phone { width: 46%; } .phone-chip { display: none; } }
