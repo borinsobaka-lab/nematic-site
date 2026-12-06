@@ -11,6 +11,7 @@
 | [`css/tokens.css`](design-system/css/tokens.css) | Дизайн-токены (CSS-переменные) |
 | [`css/components.css`](design-system/css/components.css) | Классы компонентов |
 | [`js/components.js`](design-system/js/components.js) | Поведение компонентов (меню, табы, аккордеон, формы, модалки…) |
+| [`icons/`](design-system/icons/) | Фирменные иконки — набор Solar: спрайт (Outline и Bold Duotone), список и сборщик |
 
 Локальный просмотр демо:
 

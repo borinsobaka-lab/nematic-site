@@ -1,5 +1,5 @@
 /* =====================================================================
-   NEMATIC DESIGN SYSTEM — COMPONENTS  v1.4
+   NEMATIC DESIGN SYSTEM — COMPONENTS  v1.5
    Подключать после tokens.css. Только переменные из tokens.css.
    Порядок: 1 база → 2 типографика → 3 раскладка → 4 кнопки/ссылки →
    5 бейджи → 6 шапка/меню → 7 герой → 8 карточки → 9 секции-паттерны →
@@ -29,7 +29,8 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 :focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--r-sm); }
 ::selection { background: rgba(47, 86, 236, .18); }
-.icon { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+/* v1.5 Иконки — Solar: залитые контуры (fill), цвет — currentColor. Начертание по состоянию — раздел 21. */
+.icon { width: 20px; height: 20px; flex: none; fill: currentColor; stroke: none; }
 .icon--sm { width: 16px; height: 16px; }
 .icon--lg { width: 24px; height: 24px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -244,7 +245,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .logo__mark { width: 26px; height: 22px; }
 .nav { display: flex; align-items: center; gap: 2px; height: 100%; white-space: nowrap; flex: none; }
 .nav__ai { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-sm); font-weight: var(--fw-medium); padding-right: var(--sp-4); margin-right: 8px; border-right: 1px solid var(--ink-100); height: 24px; }
-.nav__ai .icon { color: var(--azure-400); width: 14px; height: 14px; fill: var(--azure-400); stroke: none; }
+.nav__ai .icon { color: var(--azure-400); width: 14px; height: 14px; }
 /* v1.1: пункт меню — тональная «таблетка» на hover/открытии + шеврон у триггеров мега-меню */
 .nav__link {
   position: relative; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px; border-radius: var(--r-md);
@@ -399,7 +400,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .feature-tile { display: grid; justify-items: center; gap: 18px; padding: 32px 12px 28px; border-radius: var(--r-lg); background: rgba(0, 0, 0, .06); text-align: center; font-size: var(--fs-body); transition: background-color var(--dur); }
 .feature-tile:hover { background: rgba(0, 0, 0, .1); }
 .feature-tile__icon { width: 72px; height: 72px; border-radius: var(--r-md); border: 1px solid rgba(255, 255, 255, .45); display: grid; place-items: center; background: rgba(255, 255, 255, .08); }
-.feature-tile__icon .icon { width: 30px; height: 30px; stroke-width: 1.4; }
+.feature-tile__icon .icon { width: 30px; height: 30px; }
 
 /* Иконка в тонированном квадрате (внутренние страницы) */
 .icon-tile { width: 48px; height: 48px; border-radius: var(--r-md); display: grid; place-items: center; background: var(--blue-50); color: var(--blue-600); }
@@ -535,7 +536,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* Список преимуществ с галочками */
 .checklist { display: grid; gap: 14px; }
 .checklist li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; color: var(--ink-600); }
-.checklist .icon { color: var(--blue-600); width: 18px; height: 18px; margin-top: 3px; stroke-width: 2.2; }
+.checklist .icon { color: var(--blue-600); width: 18px; height: 18px; margin-top: 3px; }
 
 /* ---------- 11. ТАБЫ, АККОРДЕОН, ТАБЛИЦА ---------- */
 .tabs { display: flex; gap: 40px; border-bottom: 1px solid var(--ink-75); overflow-x: auto; scrollbar-width: none; }
@@ -601,7 +602,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .toast-host { position: fixed; z-index: var(--z-toast); left: 50%; top: 24px; translate: -50% 0; display: grid; gap: 8px; pointer-events: none; }
 .toast { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: var(--r-md); background: var(--ink-900); color: var(--white); font-size: var(--fs-sm); box-shadow: var(--sh-float); animation: nm-toast-in var(--dur-slow) var(--ease-spring); pointer-events: auto; }
-.toast .icon { width: 16px; height: 16px; color: var(--teal-400); stroke-width: 2.2; }
+.toast .icon { width: 16px; height: 16px; color: var(--teal-400); }
 .toast.is-leaving { animation: nm-toast-out var(--dur) var(--ease) forwards; }
 @keyframes nm-toast-in { from { opacity: 0; transform: translateY(-12px) scale(.96); } }
 @keyframes nm-toast-out { to { opacity: 0; transform: translateY(-8px); } }
@@ -691,7 +692,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .plan__plus { font-size: var(--fs-xs); color: var(--ink-400); font-weight: var(--fw-medium); }
 .plan__list { display: grid; gap: 10px; }
 .plan__list li { display: grid; grid-template-columns: 16px 1fr; gap: 10px; font-size: var(--fs-sm); line-height: 20px; color: var(--ink-600); }
-.plan__list .icon { width: 16px; height: 16px; margin-top: 2px; color: var(--blue-600); stroke-width: 2.2; }
+.plan__list .icon { width: 16px; height: 16px; margin-top: 2px; color: var(--blue-600); }
 .plan__badge { display: inline-flex; align-items: center; height: 22px; padding: 0 10px; border-radius: var(--r-pill); background: var(--blue-50); color: var(--blue-600); font-size: var(--fs-xs); font-weight: var(--fw-semibold); }
 .plan--featured { background: var(--ink-900); border-color: var(--ink-900); color: var(--white); box-shadow: var(--sh-featured); }
 .plan--featured:hover { box-shadow: var(--sh-featured), var(--sh-card-hover); }
@@ -788,7 +789,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .pick-tile[aria-pressed="true"] { border-color: var(--blue-600); background: var(--blue-50); }
 .pick-tile__ico { width: 36px; height: 36px; border-radius: var(--r-md); display: grid; place-items: center; color: var(--white); font-weight: var(--fw-bold); font-size: 14px; }
 .pick-tile__check { position: absolute; top: 8px; right: 8px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: var(--blue-600); color: var(--white); opacity: 0; transform: scale(.6); transition: opacity var(--dur), transform var(--dur) var(--ease-spring); }
-.pick-tile__check .icon { width: 11px; height: 11px; stroke-width: 3; }
+.pick-tile__check .icon { width: 11px; height: 11px; }
 .pick-tile[aria-pressed="true"] .pick-tile__check { opacity: 1; transform: none; }
 .calc { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: start; }
 .calc__sum { position: sticky; top: calc(var(--header-h) + 24px); padding: 28px; border-radius: var(--r-xl); background: var(--ink-900); color: var(--white); display: grid; gap: 14px; }
@@ -892,7 +893,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .compare tbody tr:last-child .is-us { border-radius: 0 0 var(--r-xl) var(--r-xl); }
 .compare td { color: var(--ink-500); }
 .compare td.is-us { color: var(--ink-900); font-weight: var(--fw-medium); }
-.compare td .icon { display: inline-block; width: 16px; height: 16px; color: var(--blue-600); stroke-width: 2.4; vertical-align: -3px; margin-right: 4px; }
+.compare td .icon { display: inline-block; width: 16px; height: 16px; color: var(--blue-600); vertical-align: -3px; margin-right: 4px; }
 .compare td small { display: block; font-size: 12px; color: var(--ink-400); font-weight: var(--fw-regular); margin-top: 2px; }
 .compare__group th { padding: 28px 0 8px; border-bottom: 1px solid var(--ink-100); }
 .compare__group td { border-bottom: 1px solid var(--ink-100); }
@@ -924,7 +925,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .vs__col + .vs__col { background: var(--ink-25); border-left: 1px solid var(--ink-75); }
 .vs__title { font-size: var(--fs-h5); font-weight: var(--fw-semibold); }
 .vs__col li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; font-size: var(--fs-sm); line-height: 22px; color: var(--ink-500); }
-.vs__col li .icon { width: 16px; height: 16px; margin-top: 3px; color: var(--danger); stroke-width: 2.2; }
+.vs__col li .icon { width: 16px; height: 16px; margin-top: 3px; color: var(--danger); }
 .vs__col + .vs__col li { color: var(--ink-900); }
 .vs__col + .vs__col li .icon { color: var(--value); }
 @media (max-width: 767px) { .vs { grid-template-columns: minmax(0, 1fr); } .vs__col + .vs__col { border-left: 0; border-top: 1px solid var(--ink-75); } }
@@ -1055,17 +1056,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .fab { --sq-h: 48px; }
 .chip, .tabs--pill .tab, .pagination button, .nav__link, .pill-badge { --sq-h: 32px; }
 .tabs--outline .tab, .seg-toggle button, .lang-btn { --sq-h: 36px; }
+.side-nav__item { --sq-h: 40px; }
 .seg-toggle { --sq-h: 44px; }
 .announce__cta { --sq-h: 20px; }
 .pill-badge__go { --sq-h: 22px; }
 
 .btn, .btn-icon, .fab, .chip, .tabs--pill .tab, .tabs--outline .tab, .seg-toggle, .seg-toggle button,
-.pagination button, .nav__link, .pill-badge, .pill-badge__go, .lang-btn, .announce__cta {
+.pagination button, .nav__link, .pill-badge, .pill-badge__go, .lang-btn, .announce__cta, .side-nav__item {
   border-radius: calc(var(--sq-h) * var(--btn-round-fb));
 }
 @supports (corner-shape: squircle) {
   .btn, .btn-icon, .fab, .chip, .tabs--pill .tab, .tabs--outline .tab, .seg-toggle, .seg-toggle button,
-  .pagination button, .nav__link, .pill-badge, .pill-badge__go, .lang-btn, .announce__cta {
+  .pagination button, .nav__link, .pill-badge, .pill-badge__go, .lang-btn, .announce__cta, .side-nav__item {
     corner-shape: var(--btn-corner);
     border-radius: calc(var(--sq-h) * var(--btn-round));
   }
@@ -1075,3 +1077,38 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @supports (corner-shape: squircle) {
   .btn:focus-visible, .btn-icon:focus-visible, .chip:focus-visible, .tab:focus-visible, .seg-toggle button:focus-visible, .pagination button:focus-visible, .nav__link:focus-visible { border-radius: calc(var(--sq-h, 32px) * var(--btn-round)); }
 }
+
+/* ---------- 21. v1.5 — ИКОНКИ: НАЧЕРТАНИЕ ПО СОСТОЯНИЮ ----------
+   Набор — Solar (solar-icons.dev). Outline — обычное (неактивное) состояние, Bold Duotone — активное.
+   Разметка иконки с состоянием: <svg class="icon"><use class="icon__off" href="#i-home"/><use class="icon__on" href="#i-home-a"/></svg>
+   Активной иконка становится сама, если её предок выбран: aria-selected="true", aria-current, aria-pressed="true", .is-current.
+   .icon--active — принудительно активная. Служебные знаки (стрелки, шевроны, крестик, галочка, плюс, меню) — всегда Outline. */
+.icon .icon__on { display: none; }
+:is([aria-selected="true"], [aria-current]:not([aria-current="false"]), [aria-pressed="true"], .is-current) .icon .icon__on,
+.icon--active .icon__on { display: inline; }
+:is([aria-selected="true"], [aria-current]:not([aria-current="false"]), [aria-pressed="true"], .is-current) .icon .icon__off,
+.icon--active .icon__off { display: none; }
+
+/* ---------- 22. v1.5 — БОКОВОЕ МЕНЮ .side-nav (админка, база знаний, личный кабинет) ---------- */
+.side-nav { display: grid; gap: 2px; align-content: start; }
+.side-nav__group { padding: 16px 12px 6px; }
+.side-nav__group:first-child { padding-top: 0; }
+.side-nav__item { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 12px; color: var(--ink-500); font-size: 14px; line-height: 20px; font-weight: 500; text-decoration: none; background: none; border: 0; text-align: left; cursor: pointer; transition: background var(--dur) var(--ease), color var(--dur) var(--ease); }
+.side-nav__item .icon { color: var(--ink-400); transition: color var(--dur) var(--ease); }
+.side-nav__item:hover { background: var(--ink-25); color: var(--ink-900); }
+.side-nav__item:hover .icon { color: var(--ink-700); }
+.side-nav__item[aria-current="page"] { background: var(--blue-50); color: var(--blue-600); font-weight: 600; }
+.side-nav__item[aria-current="page"] .icon { color: var(--blue-600); }
+.side-nav__count { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--r-pill); background: var(--ink-50); color: var(--ink-500); font: 500 12px/20px var(--font-mono); text-align: center; }
+.side-nav__item[aria-current="page"] .side-nav__count { background: var(--white); color: var(--blue-600); }
+/* Тёмный вариант (база знаний на тёмной теме, футер-меню) */
+.side-nav--dark .side-nav__group { color: rgba(255, 255, 255, .5); }
+.side-nav--dark .side-nav__item { color: rgba(255, 255, 255, .7); }
+.side-nav--dark .side-nav__item .icon { color: rgba(255, 255, 255, .5); }
+.side-nav--dark .side-nav__item:hover { background: rgba(255, 255, 255, .06); color: var(--white); }
+.side-nav--dark .side-nav__item[aria-current="page"] { background: rgba(255, 255, 255, .1); color: var(--white); }
+.side-nav--dark .side-nav__item[aria-current="page"] .icon { color: var(--white); }
+
+/* Иконка в .segmented-табе */
+.segmented .tab > .icon { width: 24px; height: 24px; color: var(--ink-400); }
+.segmented .tab[aria-selected="true"] > .icon { color: var(--blue-600); }

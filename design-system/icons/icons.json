@@ -1,0 +1,31 @@
+{
+  "source": "Solar Icon Set by 480 Design (https://solar-icons.dev), CC BY 4.0",
+  "styles": { "off": "outline", "on": "bold-duotone" },
+  "note": "Имя Nematic → базовое имя Solar. Спрайт: i-<имя> (Outline, неактивная) и i-<имя>-a (Bold Duotone, активная). Группа glyph — только Outline: у стрелок и служебных знаков нет активного состояния.",
+  "groups": [
+    { "id": "glyph", "title": "Служебные знаки (только Outline)", "glyph": true, "icons": {
+      "arrow-right": "arrow-right", "arrow-left": "arrow-left", "arrow-up-right": "arrow-right-up",
+      "chevron-down": "alt-arrow-down", "chevron-up": "alt-arrow-up", "chevron-right": "alt-arrow-right", "chevron-left": "alt-arrow-left",
+      "close": "close", "check": "check", "plus": "add", "menu": "hamburger-menu", "dots": "menu-dots"
+    }},
+    { "id": "action", "title": "Действия", "icons": {
+      "search": "magnifier", "filter": "filter", "sort": "sort-vertical", "refresh": "refresh", "copy": "copy", "link": "link",
+      "download": "download-minimalistic", "upload": "upload-minimalistic", "edit": "pen-new-square", "trash": "trash-bin-minimalistic",
+      "eye": "eye", "login": "login-2", "logout": "logout-2"
+    }},
+    { "id": "ui", "title": "Интерфейс и админка", "icons": {
+      "home": "home", "dashboard": "widget", "user": "user", "users": "users-group-rounded", "settings": "settings", "tuning": "tuning-2",
+      "bell": "bell", "calendar": "calendar", "clock": "clock-circle", "folder": "folder", "bookmark": "bookmark", "star": "star",
+      "check-circle": "check-circle", "info": "info-circle", "question": "question-circle", "warning": "danger-triangle"
+    }},
+    { "id": "content", "title": "Контент и база знаний", "icons": {
+      "doc": "document-text", "book": "book", "notebook": "notebook", "list-check": "checklist-minimalistic", "image": "gallery",
+      "play": "play-circle", "wave": "soundwave", "chat": "chat-round-dots", "mail": "letter", "phone": "phone", "map-point": "map-point"
+    }},
+    { "id": "product", "title": "Продукты, данные, деньги", "icons": {
+      "sparkle": "stars", "agent": "bot", "rocket": "rocket-2", "shield": "shield-check", "lock": "lock-keyhole-minimalistic", "key": "key",
+      "globe": "global", "cloud": "cloud", "server": "server", "database": "database", "cpu": "cpu", "code": "code", "terminal": "programming",
+      "cube": "box", "layers": "layers-minimalistic", "chart": "chart-2", "pie": "pie-chart-2", "graph-up": "graph-up", "wallet": "wallet", "card": "card"
+    }}
+  ]
+}

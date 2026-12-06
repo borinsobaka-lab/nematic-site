@@ -2,7 +2,7 @@
    NEMATIC DESIGN SYSTEM — BEHAVIOUR  v1.0
    Без зависимостей. Все компоненты подключаются через data-атрибуты,
    поэтому любая новая страница получает поведение, просто подключив файл
-   в конце <body>. API: window.NM.toast(text), NM.openModal(id), NM.closeModal(id)
+   в конце <body>. API: window.NM.toast(text), NM.openModal(id), NM.closeModal(id), NM.icon(name, opts)
    v1.1: [data-billing], [data-expand], .range, [data-pressable] (события nm:billing, nm:pick)
    v1.2: [data-spy] (якорная панель, оглавление), [data-countdown], [data-sticky-bar], [data-pagination] (событие nm:page)
    ===================================================================== */
@@ -11,7 +11,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const ICON_CHECK = '<svg class="icon" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const ICON_CHECK = '<svg class="icon"><use href="#i-check"/></svg>';
 
   /* ---------- Toast ---------- */
   let host = $('.toast-host');
@@ -25,13 +25,31 @@
     setTimeout(() => { t.classList.add('is-leaving'); t.addEventListener('animationend', () => t.remove(), { once: true }); }, ms);
   }
 
+  /* ---------- v1.5 Иконки: NM.icon('home') → Outline; NM.icon('home', { state: true }) → пара Outline/Bold Duotone,
+     которая сама переключается по aria-selected / aria-current / aria-pressed предка; { active: true } — сразу Bold Duotone ---------- */
+  const icon = (name, o = {}) => {
+    const cls = 'icon' + (o.size ? ' icon--' + o.size : '') + (o.active ? ' icon--active' : '');
+    const pair = o.state || o.active;
+    return `<svg class="${cls}" aria-hidden="true">` + (pair
+      ? `<use class="icon__off" href="#i-${name}"/><use class="icon__on" href="#i-${name}-a"/>`
+      : `<use href="#i-${name}"/>`) + '</svg>';
+  };
+
+  /* ---------- v1.5 Боковое меню: <nav class="side-nav" data-side-nav> — клик делает пункт текущим (aria-current="page") ---------- */
+  $$('[data-side-nav]').forEach(nav => nav.addEventListener('click', e => {
+    const item = e.target.closest('.side-nav__item'); if (!item) return;
+    if (item.getAttribute('href') === '#' || item.tagName === 'BUTTON') e.preventDefault();
+    $$('.side-nav__item', nav).forEach(x => x.removeAttribute('aria-current'));
+    item.setAttribute('aria-current', 'page');
+  }));
+
   /* ---------- Копирование ---------- */
   document.addEventListener('click', async (e) => {
     const el = e.target.closest('[data-copy]');
     if (!el) return;
     e.preventDefault();
     const value = el.getAttribute('data-copy');
-    try { await navigator.clipboard.writeText(value); toast('Скопировано: ' + value); }
+    try { await navigator.clipboard.writeText(value); toast('Скопировано: ' + (el.dataset.copyLabel || value)); }
     catch { toast('Не удалось скопировать — выделите текст вручную'); }
   });
 
@@ -398,5 +416,5 @@
     go(Math.max(0, cur()));
   });
 
-  window.NM = { toast, openModal, closeModal };
+  window.NM = { toast, openModal, closeModal, icon };
 })();
