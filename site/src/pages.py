@@ -65,7 +65,7 @@ def index():
   <div class="hero__grid">
     <div class="hero__copy">
       <a class="pill-badge" href="learning.html">{icon("sparkle")}Новое: Nematic Обучение<span class="pill-badge__go">{icon("arrow-right")}</span></a>
-      <h1 class="t-h1">Технологии, которые двигают <span class="text-dim">мероприятия и&nbsp;обучение вперёд</span></h1>
+      <h1 class="t-h1"><span class="text-grad-ai">ИИ</span>-платформа <span class="text-dim">для событий и&nbsp;развития сотрудников</span></h1>
       <p class="hero__lead">Nematic создаёт продукты с искусственным интеллектом для событий, обучения и развития сотрудников — и заказные системы на той же основе.</p>
       <div class="hero__actions">{btn("Обсудить задачу", "contacts.html")}{btn("Выбрать направление", "#directions", "secondary")}</div>
       <p class="cta-note">Четыре самостоятельных направления. Берите только то, что нужно вам.</p>
@@ -173,7 +173,7 @@ def index():
     main = (hero + directions + roles + ai + why + proof + security + faq_section(faqs)
             + lead_section('Расскажите <span class="text-dim">о&nbsp;задаче</span>',
                            ['Подберём направление и продукты под вашу задачу', 'Покажем продукт на живом примере', 'Рассчитаем стоимость и сроки']))
-    return ('index.html', 'Nematic — технологии для мероприятий, обучения и развития сотрудников',
+    return ('index.html', 'Nematic — ИИ-платформа для событий и развития сотрудников',
             'Nematic создаёт продукты с искусственным интеллектом для событий, обучения и развития сотрудников: приложение мероприятия, платформа обучения, студия видео и заказная разработка.',
             main, 'home')
 
