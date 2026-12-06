@@ -214,3 +214,11 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .form-card { border-radius: var(--r-2xl); padding: var(--sp-10); }
 @media (max-width: 600px) { .form-card { padding: var(--sp-6) var(--sp-5); border-radius: var(--r-xl); } }
 @media (max-width: 600px) { .hero .pill-badge { height: auto; min-height: 32px; padding-block: var(--sp-1); line-height: var(--lh-sm); text-align: left; } }
+
+/* ---- Меню «Направления»: плашка направления в боковом списке ----
+   Правило дизайн-системы прячет иконки пункта до выбора (это шеврон) — плашку оно трогать не должно. */
+.mega__side-item { gap: var(--sp-2); }
+.mega__side-name { min-width: 0; }
+.mega__side-name .icon-tile { flex: none; }
+.mega__side-item .icon-tile .icon { opacity: 1; width: 14px; height: 14px; }
+.mega__side-item > .icon { flex: none; }
