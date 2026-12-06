@@ -47,6 +47,7 @@ APP_CHIPS = [('chat', 'ИИ-ассистент', 'violet'), ('handshake', 'Вс�
 LEARN_CARD = ('media/learning-course.webp', 'Карточка курса «Как опубликовать мобильное приложение в сторах»: пройдено 80%, срок прошёл')
 DEV_DESK = ('media/dev-desktop.webp', 'Заказная CRM сети студий: дашборд продаж с выручкой, способами оплаты и топом абонементов')
 DEV_MOB = ('media/dev-mobile.webp', 'Та же CRM в телефоне: расписание занятий на неделю')
+STUDIO_CARD = ('media/studio-transition.webp', 'ИИ-переход между кадрами: первый и последний кадр, приём перехода и запуск рендера')
 STUDIO_SHOT = ('media/studio-home.webp', 'Интерактивная 3D-сцена с пушистым персонажем: материалы, свет и ветер настраиваются на ходу')
 LEARN_SHOT = ('media/learning-home.webp', 'Главная сотрудника в платформе обучения: обязательные курсы, сроки и разминка дня')
 APP_SHOT = ('media/app-home.webp', 'Главный экран приложения мероприятия: разделы, новости и ИИ-ассистент')
@@ -84,7 +85,7 @@ def index():
         if d['id'] == 'learning':
             cover = phone_cover(LEARN_SHOT[0], 'learning', LEARN_SHOT[1], (), 'dir-card__cover', 'laptop', LEARN_CARD)
         elif d['id'] == 'studio':
-            cover = phone_cover(STUDIO_SHOT[0], 'studio', STUDIO_SHOT[1], (), 'dir-card__cover', 'laptop')
+            cover = phone_cover(STUDIO_SHOT[0], 'studio', STUDIO_SHOT[1], (), 'dir-card__cover', 'laptop', STUDIO_CARD)
         elif d['id'] == 'development':
             cover = duo_cover(DEV_DESK, DEV_MOB, 'development', 'dir-card__cover')
         elif d['id'] == 'events':

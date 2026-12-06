@@ -437,7 +437,7 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .feat-cells .cell:hover { background: var(--ink-25); }
 
 @media (max-width: 1023px) { .mod-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ai-mods { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 767px) { .mod-cards, .ai-mods { grid-template-columns: minmax(0, 1fr); } 
+@media (max-width: 767px) { .mod-cards, .ai-mods { grid-template-columns: minmax(0, 1fr); } .ai-mods .cell--wide { grid-column: auto; } }
 /* Задачи направления — .fold из дизайн-системы, цвет сцены — градиент направления */
 .tasks-fold { --c1: color-mix(in oklab, var(--d1) 55%, var(--white)); --c2: var(--d1); --c3: var(--d2); --fold-bg: var(--white); }
 .section:not(.section--soft) .tasks-fold { --fold-bg: var(--ink-25); }
@@ -507,3 +507,6 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .price-calc .calc__sum { top: calc(var(--header-h) + 53px + 24px); }
 /* «Для кого» в Обучении — ячейки .cells со списком-галочками .plan__list дизайн-системы */
 .who-cells .plan__list { margin-top: var(--sp-2); }
+/* Студия: второй скрин широкий (переход между кадрами) — плавающая карточка шире и ниже, окно ноутбука смещено вверх-влево */
+.phone-cover.cover--studio .float-card { width: 54%; right: 4%; bottom: 7%; animation-duration: 5.5s; }
+.phone-cover.cover--studio:has(.float-card) .laptop { left: 44%; top: 44%; }
