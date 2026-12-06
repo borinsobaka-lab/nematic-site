@@ -110,11 +110,11 @@
 .st-matrix .st-na { color: var(--ink-200); }
 .st-matrix .field { justify-items: start; text-align: left; }
 .st-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.st-card { background: var(--white); border-radius: var(--r-xl); padding: 24px; display: grid; gap: 10px; align-content: start; font-size: 14px; line-height: 22px; color: var(--ink-600); }
+.st-card { background: var(--white); border-radius: var(--r-xl); padding: 24px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 22px; color: var(--ink-600); }
 .st-card p { margin: 0; }
 .st-card__name { font-size: 18px; line-height: 26px; font-weight: 700; color: var(--ink-900); }
 .st-card__how { font: 500 12px/18px var(--font-sans); color: var(--blue-600); }
-.st-card__tok { font: 500 11px/16px var(--font-sans); color: var(--ink-400); padding-top: 10px; border-top: 1px solid var(--ink-75); }
+.st-card__tok { margin-top: auto; font: 500 11px/16px var(--font-sans); color: var(--ink-400); padding-top: 10px; border-top: 1px solid var(--ink-75); }
 .st-busy { display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: flex-end; }
 .st-busy__item { display: grid; gap: 10px; justify-items: start; }
 .st-busy__item .ds-label { width: auto; }
@@ -145,12 +145,12 @@
 @media (max-width: 600px) { .ds-label { width: 100%; } .ds-surface { padding: 20px; } }
 /* Цветовые образцы */
 .sw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 16px; }
-.sw { text-align: left; border-radius: var(--r-lg); border: 1px solid var(--ink-75); overflow: hidden; background: var(--white); transition: box-shadow var(--dur), transform var(--dur) var(--ease); }
+.sw { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 0; text-align: left; border-radius: var(--r-lg); border: 1px solid var(--ink-75); overflow: hidden; background: var(--white); transition: box-shadow var(--dur), transform var(--dur) var(--ease); }
 .sw:hover { box-shadow: var(--sh-card-hover); transform: translateY(-2px); }
-.sw__chip { height: 88px; position: relative; }
+.sw__chip { flex: none; height: 88px; position: relative; }
 .sw__chip::after { content: "Копировать"; position: absolute; right: 8px; bottom: 8px; font-size: 11px; padding: 2px 8px; border-radius: 10px; background: rgba(255,255,255,.9); color: var(--ink-900); opacity: 0; transition: opacity var(--dur); }
 .sw:hover .sw__chip::after { opacity: 1; }
-.sw__meta { padding: 10px 12px 12px; display: grid; gap: 2px; }
+.sw__meta { flex: 1; padding: 10px 12px 12px; display: grid; gap: 2px; align-content: start; }
 .sw__name { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .sw__hex { font-size: 12px; color: var(--ink-400); font-variant-numeric: tabular-nums; }
 .sw__role { font-size: 12px; line-height: 16px; color: var(--ink-600); margin-top: 4px; }
@@ -216,8 +216,10 @@
 .sol-input i { corner-shape: round; width: 26px; height: 26px; border-radius: 50%; background: var(--blue-600); display: grid; place-items: center; color: #fff; }
 .sol-tags { display: flex; gap: 14px; font-size: 13px; color: rgba(255,255,255,.85); flex-wrap: wrap; justify-content: center; }
 /* Шаблоны страниц */
-.tpl { display: grid; gap: 12px; align-content: start; }
-.tpl__frame { border: 1px solid var(--ink-75); border-radius: var(--r-lg); padding: 10px; display: grid; gap: 6px; background: var(--white); }
+#tpls { grid-auto-rows: auto; row-gap: 40px; }
+.tpl { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 12px; }
+.tpl > .tpl__frame { align-self: stretch; }
+.tpl__frame { border: 1px solid var(--ink-75); border-radius: var(--r-lg); padding: 10px; display: grid; gap: 6px; align-content: start; background: var(--white); }
 .tpl__frame span { display: block; border-radius: 4px; font-size: 10px; line-height: 1; color: var(--ink-500); padding: 6px 8px; background: var(--ink-25); }
 .tpl__frame .d { background: var(--ink-900); color: #fff; } .tpl__frame .l { background: var(--bg-soft); } .tpl__frame .g { background: var(--grad-cta-band); } .tpl__frame .h { background: var(--grad-hero-bg); padding: 14px 8px; }
 .tpl__name { font-weight: 600; }
@@ -377,7 +379,7 @@
 
 <!-- ============ АНОНС ============ -->
 <div class="announce" role="region" aria-label="Объявление">
-  <span>Nematic Design System v1.14 — витрина компонентов для разработки сайта</span>
+  <span>Nematic Design System v1.15 — витрина компонентов для разработки сайта</span>
   <a class="announce__cta" href="#templates">Шаблоны страниц</a>
   <button class="announce__close" data-announce-close aria-label="Закрыть объявление"><svg class="icon"><use href="#i-close"/></svg></button>
 </div>
@@ -796,7 +798,7 @@
       <div class="ds-row"><span class="ds-label">Иконки</span>
         <button class="btn-icon" aria-label="Назад"><svg class="icon icon--lg"><use href="#i-arrow-left"/></svg></button>
         <button class="btn-icon" aria-label="Вперёд"><svg class="icon icon--lg"><use href="#i-arrow-right"/></svg></button>
-        <button class="btn-icon btn-icon--sm" aria-label="Копировать" data-copy="nematic.events/forum-2026"><svg class="icon"><use href="#i-copy"/></svg></button>
+        <button class="btn-icon btn-icon--sm" aria-label="Копировать" data-copy="nematic.events/forum"><svg class="icon"><use href="#i-copy"/></svg></button>
         <span class="tooltip"><button class="btn-icon btn-icon--sm" aria-label="Подсказка"><svg class="icon"><use href="#i-info"/></svg></button><span class="tooltip__bubble">Подсказка появляется по наведению</span></span>
       </div>
     </div>
@@ -831,13 +833,13 @@
         <div class="ds-row"><span class="ds-label">Теги-категории</span><span class="tag">Конференция</span><span class="tag">Тренинг</span><span class="tag tag--blue">Видео</span></div>
         <div class="ds-row"><span class="ds-label">v1.1</span><span class="tag tag--new">New</span><span class="chip-value">Выгода ₽2&nbsp;400</span><span class="assure"><svg class="icon"><use href="#i-shield"/></svg>Возврат 100% в течение 30 дней</span></div>
         <div class="ds-row"><span class="ds-label">Метки</span><span class="t-kicker">ROI</span><span class="t-label">Мероприятия</span><span class="t-label">12 дек · 18:00</span><span class="ds-note" style="margin:0">— только над значением, у группы списка или в мете карточки; никогда над заголовком</span></div>
-        <div class="ds-row"><span class="ds-label">Аватары</span><span class="avatar avatar--xs">ИП</span><span class="avatar avatar--sm avatar--blue">МК</span><span class="avatar"><img src="brand/photos/photo-01.jpg" alt="Фото"></span><span class="avatar avatar--lg avatar--dark">АС</span><span class="avatar-group"><span class="avatar avatar--sm avatar--teal">ЕВ</span><span class="avatar avatar--sm avatar--blue">ДН</span><span class="avatar avatar--sm">ОР</span><span class="avatar avatar--sm avatar--dark">+5</span></span></div>
-        <div class="ds-row"><span class="ds-label">Статус</span><span class="status">Работает</span><span class="status status--warn">Обслуживание</span><span class="status status--off">Отключено</span></div>
       </div>
       <div class="ds-surface" style="position:relative;overflow:hidden">
         <span class="badge-new">NEW</span>
         <div class="ds-row"><span class="ds-label">Фильтр (один)</span><div class="row gap-2" data-chips><button class="chip" aria-pressed="true" data-value="all">Все</button><button class="chip" aria-pressed="false" data-value="ai">Мероприятия</button><button class="chip" aria-pressed="false" data-value="cloud">Обучение</button></div></div>
         <div class="ds-row"><span class="ds-label">Фильтр (несколько)</span><div class="row gap-2" data-chips="multi"><button class="chip chip--outline" aria-pressed="false" data-value="ru">Россия</button><button class="chip chip--outline" aria-pressed="true" data-value="eu">Европа</button><button class="chip chip--outline" aria-pressed="false" data-value="asia">Азия</button></div></div>
+        <div class="ds-row"><span class="ds-label">Аватары</span><span class="avatar avatar--xs">ИП</span><span class="avatar avatar--sm avatar--blue">МК</span><span class="avatar"><img src="brand/photos/photo-01.jpg" alt="Фото"></span><span class="avatar avatar--lg avatar--dark">АС</span><span class="avatar-group"><span class="avatar avatar--sm avatar--teal">ЕВ</span><span class="avatar avatar--sm avatar--blue">ДН</span><span class="avatar avatar--sm">ОР</span><span class="avatar avatar--sm avatar--dark">+5</span></span></div>
+        <div class="ds-row"><span class="ds-label">Статус</span><span class="status">Работает</span><span class="status status--warn">Обслуживание</span><span class="status status--off">Отключено</span></div>
       </div>
     </div>
   </div>
@@ -899,7 +901,7 @@
 
     <div class="ds-block">
       <div class="ds-block__title">Правила</div>
-      <div class="st-cards"><div class="st-card"><div class="st-card__name">Обычное</div><code class="st-card__how">—</code><p>Базовый вид из разделов 4–22. Ничего не подсвечено.</p></div><div class="st-card"><div class="st-card__name">Наведение</div><code class="st-card__how">:hover</code><p>Фон или рамка на один шаг шкалы темнее, стрелки сдвигаются на 3–4 px. Начертание иконки не меняется. На тач-экранах hover нет — важное не прячем за ним.</p></div><div class="st-card"><div class="st-card__name">Фокус</div><code class="st-card__how">:focus-visible</code><p>Кольцо 3 px вокруг элемента той же формы. Поле — синяя рамка и мягкое кольцо. На тёмном и цветном фоне кольцо белое. Убирать фокус без замены нельзя.</p><div class="st-card__tok">--focus-ring, --field-ring, --focus-ring-on-dark</div></div><div class="st-card"><div class="st-card__name">Нажатие</div><code class="st-card__how">:active</code><p>Уменьшение до 98 % и фон на тон темнее; brand — --blue-700. Длится, пока палец или кнопка мыши прижаты.</p><div class="st-card__tok">--state-press-scale</div></div><div class="st-card"><div class="st-card__name">Выбрано</div><code class="st-card__how">aria-selected · aria-pressed · aria-current · :checked</code><p>Мягкое — светло-синий фон и синий текст (меню, контурные табы, опции, плитки). Сильное — синяя заливка и белый текст (чипы-фильтры, табы-пилюли). Иконка становится Bold Duotone.</p><div class="st-card__tok">--state-selected-bg, --state-selected-fg, --state-selected-strong</div></div><div class="st-card"><div class="st-card__name">Неактивно</div><code class="st-card__how">disabled · aria-disabled="true"</code><p>Серый фон, серый текст, курсор «запрещено», без hover. Прозрачность не используем. Рядом объясняем, почему недоступно.</p><div class="st-card__tok">--state-disabled-bg, --state-disabled-fg, --state-disabled-border</div></div><div class="st-card"><div class="st-card__name">Загрузка</div><code class="st-card__how">aria-busy="true" · NM.busy()</code><p>Кнопка — спиннер вместо текста, ширина не меняется, второй клик невозможен. Поле — спиннер справа. Блок — .spinner и «Загружаем…».</p><div class="st-card__tok">.spinner</div></div><div class="st-card"><div class="st-card__name">Ошибка</div><code class="st-card__how">aria-invalid="true" · .field.is-invalid</code><p>Красная рамка, мягкое красное кольцо, под полем иконка и текст: что сделать. Появляется после ухода с поля, исчезает сразу после исправления.</p><div class="st-card__tok">--state-error, --field-ring-danger, --focus-ring-danger</div></div></div>
+      <div class="st-cards"><div class="st-card"><div class="st-card__name">Обычное</div><code class="st-card__how">—</code><p>Базовый вид компонента — как в его разделе. Ничего не подсвечено.</p><code class="st-card__tok">токены компонента</code></div><div class="st-card"><div class="st-card__name">Наведение</div><code class="st-card__how">:hover</code><p>Фон или рамка на один шаг шкалы темнее, стрелки сдвигаются на 3–4 px. Начертание иконки не меняется. На тач-экранах hover нет — важное не прячем за ним.</p><code class="st-card__tok">--ink-200, --ink-25, --dur</code></div><div class="st-card"><div class="st-card__name">Фокус</div><code class="st-card__how">:focus-visible</code><p>Кольцо 3 px вокруг элемента той же формы. Поле — синяя рамка и мягкое кольцо. На тёмном и цветном фоне кольцо белое. Убирать фокус без замены нельзя.</p><div class="st-card__tok">--focus-ring, --field-ring, --focus-ring-on-dark</div></div><div class="st-card"><div class="st-card__name">Нажатие</div><code class="st-card__how">:active</code><p>Уменьшение до 98 % и фон на тон темнее; brand — --blue-700. Длится, пока палец или кнопка мыши прижаты.</p><div class="st-card__tok">--state-press-scale</div></div><div class="st-card"><div class="st-card__name">Выбрано</div><code class="st-card__how">aria-selected · aria-pressed · aria-current · :checked</code><p>Мягкое — светло-синий фон и синий текст (меню, контурные табы, опции, плитки). Сильное — синяя заливка и белый текст (чипы-фильтры, табы-пилюли). Иконка становится Bold Duotone.</p><div class="st-card__tok">--state-selected-bg, --state-selected-fg, --state-selected-strong</div></div><div class="st-card"><div class="st-card__name">Неактивно</div><code class="st-card__how">disabled · aria-disabled="true"</code><p>Серый фон, серый текст, курсор «запрещено», без hover. Прозрачность не используем. Рядом объясняем, почему недоступно.</p><div class="st-card__tok">--state-disabled-bg, --state-disabled-fg, --state-disabled-border</div></div><div class="st-card"><div class="st-card__name">Загрузка</div><code class="st-card__how">aria-busy="true" · NM.busy()</code><p>Кнопка — спиннер вместо текста, ширина не меняется, второй клик невозможен. Поле — спиннер справа. Блок — .spinner и «Загружаем…».</p><div class="st-card__tok">.spinner</div></div><div class="st-card"><div class="st-card__name">Ошибка</div><code class="st-card__how">aria-invalid="true" · .field.is-invalid</code><p>Красная рамка, мягкое красное кольцо, под полем иконка и текст: что сделать. Появляется после ухода с поля, исчезает сразу после исправления.</p><div class="st-card__tok">--state-error, --field-ring-danger, --focus-ring-danger</div></div></div>
     </div>
 
     <div class="ds-block">
@@ -1158,7 +1160,7 @@
       <div class="split-panel__dark">
         <h3 class="t-h3">Приложение мероприятия за две недели</h3>
         <div class="stack gap-3 mt-8"><span class="t-sm">Ссылка для участников</span>
-          <div class="cli-box"><div class="cli-box__cmd"><code>nematic.events/forum-2026</code><button class="cli-box__copy" data-copy="nematic.events/forum-2026" aria-label="Скопировать ссылку"><svg class="icon"><use href="#i-copy"/></svg></button></div><a class="cli-box__side" href="#forms">Открыть QR-код</a></div>
+          <div class="cli-box"><div class="cli-box__cmd"><code>nematic.events/forum</code><button class="cli-box__copy" data-copy="nematic.events/forum" aria-label="Скопировать ссылку"><svg class="icon"><use href="#i-copy"/></svg></button></div><a class="cli-box__side" href="#forms">QR-код</a></div>
         </div>
         <div style="margin-top:auto" class="stack gap-6"><a class="btn btn--light" href="#docs" style="align-self:flex-start">Кабинет</a>
           <div class="quick-links"><a href="#docs"><svg class="icon icon--sm"><use href="#i-sparkle"/></svg>Программа</a><a href="#docs"><svg class="icon icon--sm"><use href="#i-code"/></svg>Интерактивы</a><a href="#docs"><svg class="icon icon--sm"><use href="#i-agent"/></svg>Нетворкинг</a></div></div>
