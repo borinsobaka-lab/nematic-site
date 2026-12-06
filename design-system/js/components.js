@@ -4,6 +4,7 @@
    поэтому любая новая страница получает поведение, просто подключив файл
    в конце <body>. API: window.NM.toast(text), NM.openModal(id), NM.closeModal(id)
    v1.1: [data-billing], [data-expand], .range, [data-pressable] (события nm:billing, nm:pick)
+   v1.2: [data-spy] (якорная панель, оглавление), [data-countdown], [data-sticky-bar], [data-pagination] (событие nm:page)
    ===================================================================== */
 (() => {
   'use strict';
@@ -116,7 +117,8 @@
     tabs.forEach((t, i) => {
       t.addEventListener('click', () => activate(t));
       t.addEventListener('keydown', (e) => {
-        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        const v = list.getAttribute('aria-orientation') === 'vertical';
+        const d = e.key === (v ? 'ArrowDown' : 'ArrowRight') ? 1 : e.key === (v ? 'ArrowUp' : 'ArrowLeft') ? -1 : 0;
         if (d) { e.preventDefault(); activate(tabs[(i + d + tabs.length) % tabs.length], true); }
       });
     });
@@ -342,6 +344,58 @@
     const on = t.getAttribute('aria-pressed') !== 'true';
     t.setAttribute('aria-pressed', String(on));
     t.dispatchEvent(new CustomEvent('nm:pick', { bubbles: true, detail: { on } }));
+  });
+
+  /* ---------- v1.2 Подсветка текущего раздела: <nav class="anchor-bar|toc" data-spy> со ссылками href="#id" ----------
+     Текущий — последний раздел, чей верх выше линии 35 % высоты окна. Считается по scroll (надёжно при прыжках по якорям). */
+  const spies = $$('[data-spy]').map(nav => {
+    const links = $$('a[href^="#"]', nav);
+    return { links, secs: links.map(a => document.getElementById(a.getAttribute('href').slice(1))) };
+  });
+  const runSpy = () => spies.forEach(({ links, secs }) => {
+    const line = innerHeight * .35; let cur = -1;
+    secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= line) cur = i; });
+    const last = secs[secs.length - 1];
+    if (last && last.getBoundingClientRect().bottom < 0) cur = -1;
+    links.forEach((a, i) => a.classList.toggle('is-current', i === cur));
+  });
+
+  /* ---------- v1.2 Обратный отсчёт: <div data-countdown="2026-12-12T18:00:00+03:00"> с [data-cd="d|h|m|s"] ---------- */
+  $$('[data-countdown]').forEach(box => {
+    const end = new Date(box.dataset.countdown).getTime(); if (isNaN(end)) return;
+    const cells = { d: $('[data-cd="d"]', box), h: $('[data-cd="h"]', box), m: $('[data-cd="m"]', box), s: $('[data-cd="s"]', box) };
+    const pad = n => String(n).padStart(2, '0');
+    const tick = () => {
+      let t = Math.max(0, Math.floor((end - Date.now()) / 1000));
+      const v = { d: Math.floor(t / 86400), h: Math.floor(t / 3600) % 24, m: Math.floor(t / 60) % 60, s: t % 60 };
+      for (const k in cells) if (cells[k]) cells[k].textContent = pad(v[k]);
+      if (t === 0) clearInterval(iv);
+    };
+    const iv = setInterval(tick, 1000); tick();
+  });
+
+  /* ---------- v1.2 Липкая нижняя полоса: появляется, когда #id (data-sticky-bar) ушёл вверх за край окна ---------- */
+  const bars = $$('[data-sticky-bar]').map(bar => ({ bar, anchor: document.getElementById(bar.dataset.stickyBar) })).filter(x => x.anchor);
+  const runBars = () => bars.forEach(({ bar, anchor }) => bar.classList.toggle('is-visible', anchor.getBoundingClientRect().bottom < 0));
+  if (spies.length || bars.length) {
+    let raf = 0;
+    const onScroll = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; runSpy(); runBars(); }); };
+    addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+  }
+
+  /* ---------- v1.2 Пагинация: <nav class="pagination" data-pagination> с кнопками-номерами и [data-step="-1|1"] ---------- */
+  $$('[data-pagination]').forEach(pg => {
+    const nums = $$('button:not([data-step])', pg);
+    const go = (i) => {
+      i = Math.max(0, Math.min(nums.length - 1, i));
+      nums.forEach((b, j) => { if (j === i) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+      $$('[data-step]', pg).forEach(b => { b.disabled = (b.dataset.step === '-1' && i === 0) || (b.dataset.step === '1' && i === nums.length - 1); });
+      pg.dispatchEvent(new CustomEvent('nm:page', { bubbles: true, detail: { page: i + 1 } }));
+    };
+    const cur = () => nums.findIndex(b => b.getAttribute('aria-current') === 'page');
+    nums.forEach((b, i) => b.addEventListener('click', () => go(i)));
+    $$('[data-step]', pg).forEach(b => b.addEventListener('click', () => go(cur() + +b.dataset.step)));
+    go(Math.max(0, cur()));
   });
 
   window.NM = { toast, openModal, closeModal };
