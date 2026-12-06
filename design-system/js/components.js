@@ -8,6 +8,7 @@
    v1.2: [data-spy] (якорная панель, оглавление), [data-countdown], [data-sticky-bar], [data-pagination] (событие nm:page)
    v1.5: NM.icon, [data-side-nav]
    v1.9: [data-demo] (сценарий в окне сцены), [data-tour] (продуктовый тур), [data-fscroll] (лента функций)
+   v1.20: [data-fold] (связанные раскладные карточки)
    v1.6: единые состояния — aria-busy (NM.busy), aria-disabled (клик гасится), проверка форм с текстами ошибок, [data-count-for]
    ===================================================================== */
 (() => {
@@ -589,6 +590,20 @@
       items.forEach(it => io.observe(it));
     }
     set(0);
+  });
+
+  /* ---------- v1.20 Связанные раскладные карточки: [data-fold] — наведение, фокус или нажатие открывает карточку, по умолчанию первая ---------- */
+  $$('[data-fold]').forEach(root => {
+    const cards = $$('.fold__card', root);
+    const set = n => cards.forEach((c, k) => c.setAttribute('aria-expanded', k === n ? 'true' : 'false'));
+    cards.forEach((c, k) => {
+      if (!c.hasAttribute('tabindex')) c.setAttribute('tabindex', '0');
+      c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') set(k); });
+      c.addEventListener('focusin', () => set(k));
+      c.addEventListener('click', () => set(k));
+    });
+    const open = cards.findIndex(c => c.getAttribute('aria-expanded') === 'true');
+    set(open < 0 ? 0 : open);
   });
 
   window.NM = { toast, openModal, closeModal, icon, busy, messages: MSG, validateField: f => checkField(f) };

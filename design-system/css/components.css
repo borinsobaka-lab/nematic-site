@@ -1576,3 +1576,70 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .num-grad { background: linear-gradient(90deg, #2c3ec8 0%, #9b3fd0 55%, #e63c6e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 @media (prefers-reduced-motion: reduce) { .ai-shimmer, .ai-orb::before { animation: none; } }
+
+/* ---------- 32. v1.20 — СВЯЗАННЫЕ РАСКЛАДНЫЕ КАРТОЧКИ `.fold` ----------
+   Ряд карточек, сцепленных вогнутыми перемычками (как .chain). Открыта одна: она шире, в ней шаги
+   и сцена с окном мини-интерфейса; остальные — заголовок и строка текста, внизу бледная сцена.
+   Наведение или фокус открывает карточку, по умолчанию открыта первая ([data-fold] в components.js).
+   Цвет сцены — --c1/--c2/--c3, как у .stage. Уже 900 px карточки встают столбиком и открыты все. */
+.fold { --fold-bg: var(--white); --fold-gap: 14px; --fold-r: 28px; --fold-grow: 1.9; --fold-h: 600px; --fold-media-h: 230px;
+  --c1: #8fd3e6; --c2: #2c3ec8; --c3: #9b3fd0; --rods: rgba(255, 255, 255, .55);
+  display: flex; gap: var(--fold-gap); height: var(--fold-h); }
+.fold__card { position: relative; flex: 1 1 0; min-width: 0; display: flex; outline: none;
+  transition: flex-grow .55s var(--float-ease, cubic-bezier(.45, 0, .55, 1)); }
+.fold__card[aria-expanded="true"] { flex-grow: var(--fold-grow); }
+/* Перемычка в зазоре: две вогнутые четверти, как у .chain__item */
+.fold__card + .fold__card::before {
+  content: ""; position: absolute; right: 100%; top: 56px; width: var(--fold-gap); height: 96px;
+  background: radial-gradient(circle at 50% 0, transparent calc(var(--fold-gap) / 2 - .5px), var(--fold-bg) calc(var(--fold-gap) / 2)) top / 100% 50% no-repeat,
+              radial-gradient(circle at 50% 100%, transparent calc(var(--fold-gap) / 2 - .5px), var(--fold-bg) calc(var(--fold-gap) / 2)) bottom / 100% 50% no-repeat;
+}
+.fold__inner { position: relative; isolation: isolate; flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--fold-bg); border-radius: var(--fold-r); box-shadow: 0 1px 2px rgba(14, 15, 21, .04); transition: box-shadow var(--dur) var(--ease); }
+@supports (corner-shape: squircle) { .fold__inner { --fold-r: 44px; corner-shape: squircle; } }
+.fold__card[aria-expanded="true"] .fold__inner { box-shadow: 0 30px 60px -36px rgba(14, 15, 21, .28); }
+.fold__card:focus-visible .fold__inner { box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--brand); }
+.fold__head { padding: 36px 32px 0; }
+.fold__title { margin: 0; font-size: var(--fs-h4); line-height: var(--lh-h4); font-weight: var(--fw-semibold); letter-spacing: -.3px; color: var(--ink-900); text-wrap: balance; }
+.fold__lead { margin: 12px 0 0; color: var(--ink-500); font-size: var(--fs-body); line-height: var(--lh-body); max-width: 46ch; }
+/* Шаги — видны только в открытой карточке; ширина фиксирована, чтобы текст не перетекал во время раскрытия */
+.fold__steps { list-style: none; margin: 24px 32px 0; padding: 0; width: 360px; max-width: calc(100% - 64px); display: grid; gap: 14px;
+  opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .25s, transform .25s, visibility 0s .25s; }
+.fold__card[aria-expanded="true"] .fold__steps { opacity: 1; visibility: visible; transform: none; transition: opacity .35s .25s, transform .35s .25s var(--ease), visibility 0s; }
+.fold__steps li { position: relative; display: flex; align-items: center; gap: 12px; color: var(--ink-600); font-size: var(--fs-body); line-height: 22px; }
+.fold__steps li + li::before { content: ""; position: absolute; left: 15px; bottom: 100%; width: 2px; height: 14px; background: var(--ink-100); }
+.fold__step-ico { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; background: var(--ink-75); color: var(--ink-900); }
+.fold__step-ico .icon { width: 18px; height: 18px; }
+/* Сцена внизу: бледная в свёрнутой карточке, яркая с окном — в открытой */
+.fold__media { position: absolute; left: 0; right: 0; bottom: 0; isolation: isolate; overflow: hidden; height: var(--fold-media-h); z-index: 1; display: grid; place-items: end start; padding: 0 28px 28px; }
+.fold__media .stage__bg { z-index: -2; opacity: .3; filter: saturate(.9); transition: opacity .55s var(--ease), filter .55s; }
+.fold__media .stage__rods { top: 30%; opacity: .0; transition: opacity .55s; }
+.fold__media::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, var(--fold-bg) 0%, transparent 55%); }
+.fold__card[aria-expanded="true"] .fold__media .stage__bg { opacity: 1; filter: none; }
+.fold__card[aria-expanded="true"] .fold__media .stage__rods { opacity: 1; }
+.fold__media .stage__window { width: 340px; max-width: none; opacity: 0; transform: translateY(24px) scale(.97); transform-origin: bottom left;
+  transition: opacity .25s, transform .25s; }
+.fold__card[aria-expanded="true"] .stage__window { opacity: 1; transform: none; transition: opacity .45s .3s, transform .55s .3s var(--ease); }
+.fold__who { display: flex; align-items: center; gap: 12px; }
+.fold__avatar { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; color: var(--white);
+  background: linear-gradient(135deg, var(--c2), var(--c3)); }
+.fold__avatar .icon { width: 22px; height: 22px; }
+.fold__who b { display: block; font-size: var(--fs-body); line-height: 22px; font-weight: var(--fw-semibold); }
+.fold__who small { display: block; color: var(--ink-400); font-size: var(--fs-xs); line-height: 16px; }
+.fold__msg { margin: 14px 0 0; color: var(--ink-900); font-size: var(--fs-sm); line-height: 20px; }
+/* Столбиком: открыты все, перемычка — вертикальная */
+@media (max-width: 900px) {
+  .fold { flex-direction: column; height: auto; }
+  .fold__card, .fold__card[aria-expanded] { flex: none; }
+  .fold__card + .fold__card::before { right: auto; left: 48px; top: auto; bottom: 100%; width: 96px; height: var(--fold-gap);
+    background: radial-gradient(circle at 0 50%, transparent calc(var(--fold-gap) / 2 - .5px), var(--fold-bg) calc(var(--fold-gap) / 2)) left / 50% 100% no-repeat,
+                radial-gradient(circle at 100% 50%, transparent calc(var(--fold-gap) / 2 - .5px), var(--fold-bg) calc(var(--fold-gap) / 2)) right / 50% 100% no-repeat; }
+  .fold__head { padding: 28px 24px 0; }
+  .fold__steps { margin: 20px 24px 0; width: auto; max-width: none; }
+  .fold__steps, .fold__media .stage__window { opacity: 1; visibility: visible; transform: none; transition: none; }
+  .fold__media { position: relative; height: auto; margin-top: 24px; padding: 48px 20px 20px; }
+  .fold__media .stage__bg { opacity: 1; filter: none; }
+  .fold__media .stage__rods { opacity: 1; }
+  .fold__media .stage__window { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .fold__card, .fold__steps, .fold__media .stage__window, .fold__media .stage__bg { transition: none; } }

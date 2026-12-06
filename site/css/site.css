@@ -101,16 +101,7 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .on-dark-list li { color: rgba(255, 255, 255, .75); }
 .on-dark-list .icon { color: var(--on-dark-accent); }
 
-/* ---- Направления: задачи, ядро, раскладки ---- */
-/* Задачи направления: карточки 01–04, номер — в градиенте направления (--d1/--d2 от .cover--{dir}) */
-.tasks .task { display: grid; gap: var(--sp-6); align-content: start; padding: var(--sp-6); border-radius: var(--r-xl); transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease); }
-.tasks .task:hover { box-shadow: var(--sh-card-hover); transform: translateY(-2px); }
-.task__top { display: flex; align-items: center; justify-content: space-between; }
-.task__num { font-size: var(--fs-stat); line-height: var(--lh-stat); font-weight: var(--fw-bold); letter-spacing: -1px;
-  color: var(--ink-150); transition: color var(--dur) var(--ease); }
-.tasks .task:hover .task__num { color: var(--ink-900); }
-.task__top .icon-tile { background: var(--ink-75); color: var(--ink-900); }
-.task__text { margin: 0; font-size: var(--fs-h5); line-height: var(--lh-h5); font-weight: var(--fw-semibold); color: var(--ink-900); }
+/* ---- Направления: ядро, раскладки ---- */
 .core, .split-copy, .role-block { gap: var(--sp-16); align-items: center; }
 .split-copy { align-items: start; }
 .features { row-gap: var(--sp-10); column-gap: var(--sp-8); }
@@ -453,3 +444,7 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 
 @media (max-width: 1023px) { .mod-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ai-mods { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .mod-cards, .ai-mods { grid-template-columns: minmax(0, 1fr); } .who-card { padding: var(--sp-6); } .ai-mods .cell--wide { grid-column: auto; } }
+
+/* Задачи направления — .fold из дизайн-системы, цвет сцены — градиент направления */
+.tasks-fold { --c1: color-mix(in oklab, var(--d1) 55%, var(--white)); --c2: var(--d1); --c3: var(--d2); --fold-bg: var(--white); }
+.section:not(.section--soft) .tasks-fold { --fold-bg: var(--ink-25); }
