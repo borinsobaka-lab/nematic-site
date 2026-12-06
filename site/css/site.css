@@ -271,7 +271,7 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .phone-cover--hero .phone-chip--1 { right: 4%; top: 30%; }
 .phone-cover--hero .phone-chip--2 { left: 4%; bottom: 22%; }
 .phone-cover--hero .phone-chip--3 { left: 5%; top: 12%; }
-.phone-cover--hero .phone-chip--4 { right: 5%; bottom: 10%; }
+.phone-cover--hero .phone-chip--4 { right: 14%; bottom: 17%; }
 /* Окно ноутбука: тот же стеклянный край, наклон меньше, сцена шире */
 .laptop { position: absolute; left: 50%; top: 50%; width: 80%; padding: 5px; border-radius: var(--r-lg);
   background: rgba(255, 255, 255, .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
