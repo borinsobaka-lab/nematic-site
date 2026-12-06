@@ -45,7 +45,8 @@
 .brand-grid { display: grid; gap: 16px; }
 .brand-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .brand-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.brand-grid--fav { grid-template-columns: 2fr 1fr 1fr 1fr; }
+.brand-grid--fav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.brand-grid--fav .tab-mock { max-width: 100%; }
 .brand-grid--og { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px; align-items: start; }
 .brand-grid--mail { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
 .brand-fig { margin: 0; background: var(--white); border: 1px solid var(--ink-75); border-radius: var(--r-xl); overflow: hidden; display: grid; grid-template-rows: 1fr auto; }
@@ -61,17 +62,13 @@
 .brand-chip { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; background: var(--ink-900); }
 .brand-media, .brand-og { display: block; width: 100%; height: auto; }
 .brand-ios { border-radius: 22%; box-shadow: var(--sh-sm); }
+.brand-ios--light { box-shadow: 0 0 0 1px var(--ink-75), var(--sh-sm); }
 .brand-clear { position: relative; padding: 44px; outline: 1px dashed var(--coral-400); background: repeating-linear-gradient(45deg, rgba(255, 141, 88, .08) 0 6px, transparent 6px 12px); }
 .brand-clear img { display: block; background: var(--white); outline: 1px solid rgba(255, 141, 88, .45); }
 .brand-clear__x { position: absolute; font: 600 12px/1 var(--font-sans); color: var(--coral-400); }
 .brand-clear__x--t { top: 16px; left: 50%; }
 .brand-clear__x--l { left: 16px; top: 50%; margin-top: -6px; }
 .brand-min { display: grid; gap: 8px; justify-items: center; font: 500 12px/16px var(--font-sans); color: var(--ink-400); }
-.brand-dont { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.brand-dont__item { background: var(--white); border: 1px solid var(--ink-75); border-radius: var(--r-xl); overflow: hidden; }
-.brand-dont__stage { display: grid; place-items: center; height: 150px; padding: 24px; background: var(--bg-soft); }
-.brand-dont__cap { display: flex; align-items: center; gap: 8px; padding: 12px 16px; font-size: 14px; font-weight: 500; }
-.brand-dont__cap .icon { color: var(--danger); width: 16px; height: 16px; }
 .tab-mock { width: 100%; max-width: 380px; }
 .tab-mock__tab { display: flex; align-items: center; gap: 8px; width: 260px; height: 36px; padding: 0 12px; background: var(--white); border-radius: 10px 10px 0 0; font-size: 12px; color: var(--ink-800); box-shadow: 0 -1px 0 var(--ink-75); }
 .tab-mock__tab span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -95,8 +92,8 @@
 .email-mock__h { font-size: 22px; line-height: 28px; font-weight: 700; color: var(--ink-900); }
 .email-mock__btn { display: inline-block; padding: 13px 24px; border-radius: 10px; background: var(--ink-900); color: var(--white); font-size: 15px; font-weight: 600; }
 .email-mock__foot { padding: 18px 32px; border-top: 1px solid var(--ink-75); font-size: 12px; line-height: 18px; color: var(--ink-400); }
-@media (max-width: 1000px) { .brand-grid--fav { grid-template-columns: 1fr 1fr; } .brand-grid--og, .brand-grid--mail { grid-template-columns: 1fr; } .brand-dont { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 600px) { .brand-grid--2, .brand-grid--3, .brand-grid--fav, .brand-dont { grid-template-columns: 1fr; } }
+@media (max-width: 1000px) { .brand-grid--fav { grid-template-columns: 1fr 1fr; } .brand-grid--og, .brand-grid--mail { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .brand-grid--2, .brand-grid--3, .brand-grid--fav { grid-template-columns: 1fr; } }
 .st-matrix-wrap { min-width: 0; max-width: 100%; overflow-x: auto; background: var(--white); border-radius: var(--r-xl); }
 .st-matrix { border-collapse: collapse; min-width: 1100px; width: 100%; }
 .st-matrix th, .st-matrix td { padding: 14px 6px; border-bottom: 1px solid var(--ink-75); text-align: center; vertical-align: middle; }
@@ -384,7 +381,7 @@
 
 <!-- ============ АНОНС ============ -->
 <div class="announce" role="region" aria-label="Объявление">
-  <span>Nematic Design System v1.18 — витрина компонентов для разработки сайта</span>
+  <span>Nematic Design System v1.19 — витрина компонентов для разработки сайта</span>
   <a class="announce__cta" href="#templates">Шаблоны страниц</a>
   <button class="announce__close" data-announce-close aria-label="Закрыть объявление"><svg class="icon"><use href="#i-close"/></svg></button>
 </div>
@@ -392,7 +389,7 @@
 <!-- ============ ШАПКА ============ -->
 <header class="header">
   <div class="container header__inner">
-    <a class="logo" href="#top" aria-label="Nematic — на главную"><svg class="logo__full" viewBox="0 -14 685.77 128" role="img" aria-label="Nematic"><use href="#logo-full"/></svg></a>
+    <a class="logo" href="#top" aria-label="Nematic — на главную"><svg class="logo__full" viewBox="0 0 685.77 128" role="img" aria-label="Nematic"><use href="#logo-full"/></svg></a>
     <nav class="nav" aria-label="Основная навигация">
       <a class="nav__ai" href="#solutions"><svg class="icon"><use href="#i-sparkle"/></svg><span class="ai-shimmer">ИИ-решения</span></a>
       <button class="nav__link" data-mega="mega-products">Продукты<svg class="icon"><use href="#i-chevron-down"/></svg></button>
@@ -498,7 +495,7 @@
 <!-- Мобильное меню -->
 <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Меню">
   <div class="drawer__head">
-    <a class="logo" href="#top" aria-label="Nematic — на главную"><svg class="logo__full" viewBox="0 -14 685.77 128" role="img" aria-label="Nematic"><use href="#logo-full"/></svg></a>
+    <a class="logo" href="#top" aria-label="Nematic — на главную"><svg class="logo__full" viewBox="0 0 685.77 128" role="img" aria-label="Nematic"><use href="#logo-full"/></svg></a>
     <button class="btn-icon btn-icon--sm btn-icon--ghost" data-drawer-close aria-label="Закрыть меню"><svg class="icon"><use href="#i-close"/></svg></button>
   </div>
   <div class="drawer__body">
@@ -616,16 +613,11 @@
     </div>
 
     <div class="ds-block">
-      <div class="ds-block__title">Как нельзя</div>
-      <div class="brand-dont"><div class="brand-dont__item"><div class="brand-dont__stage" style=""><img src="brand/logo/logo-horizontal.svg" alt="" style="height:36px;transform:scaleX(1.55)"></div><div class="brand-dont__cap"><svg class="icon"><use href="#i-close"/></svg>Растягивать и сжимать</div></div><div class="brand-dont__item"><div class="brand-dont__stage" style=""><img src="brand/logo/logo-horizontal.svg" alt="" style="height:36px;transform:rotate(-14deg)"></div><div class="brand-dont__cap"><svg class="icon"><use href="#i-close"/></svg>Поворачивать и наклонять</div></div><div class="brand-dont__item"><div class="brand-dont__stage" style=""><img src="brand/logo/logo-horizontal.svg" alt="" style="height:36px;filter:invert(42%) sepia(90%) saturate(2400%) hue-rotate(330deg)"></div><div class="brand-dont__cap"><svg class="icon"><use href="#i-close"/></svg>Перекрашивать</div></div><div class="brand-dont__item"><div class="brand-dont__stage" style=""><img src="brand/logo/logo-horizontal.svg" alt="" style="height:36px;filter:drop-shadow(4px 4px 0 var(--coral-400))"></div><div class="brand-dont__cap"><svg class="icon"><use href="#i-close"/></svg>Добавлять тени, обводки, эффекты</div></div><div class="brand-dont__item"><div class="brand-dont__stage" style="background:var(--grad-ai)"><img src="brand/logo/logo-horizontal.svg" alt="" style="height:36px"></div><div class="brand-dont__cap"><svg class="icon"><use href="#i-close"/></svg>Ставить на пёстрый фон</div></div><div class="brand-dont__item"><div class="brand-dont__stage" style="justify-items:start;overflow:hidden;padding-left:0"><img src="brand/logo/logo-horizontal.svg" alt="" style="height:52px;margin-left:-60px"></div><div class="brand-dont__cap"><svg class="icon"><use href="#i-close"/></svg>Обрезать и нарушать охранное поле</div></div></div>
-    </div>
-
-    <div class="ds-block">
       <div class="ds-block__title">Фавикон и иконки приложения</div>
       <div class="brand-grid brand-grid--fav">
-        <figure class="brand-fig" data-asset="favicon-svg"><div class="brand-fig__stage brand-fig__stage--soft"><div class="tab-mock"><div class="tab-mock__tab"><img src="brand/favicon/favicon.svg" alt="" width="16" height="16"><span>Nematic — мероприятия, обучение, студия, разработка</span><svg class="icon"><use href="#i-close"/></svg></div><div class="tab-mock__bar"></div></div></div><figcaption class="brand-fig__cap"><span><b>Фавикон во вкладке</b><code></code></span><span class="brand-fig__status"></span></figcaption></figure><figure class="brand-fig" data-asset="apple-touch-icon"><div class="brand-fig__stage "><img src="brand/favicon/apple-touch-icon.png" alt="" class="brand-ios" width="90" height="90"></div><figcaption class="brand-fig__cap"><span><b>iOS, 180 px</b><code></code></span><span class="brand-fig__status"></span></figcaption></figure><figure class="brand-fig" data-asset="icon-192"><div class="brand-fig__stage "><img src="brand/favicon/icon-192.png" alt="" width="96" height="96" style="border-radius:20px"></div><figcaption class="brand-fig__cap"><span><b>Android, 192 px</b><code></code></span><span class="brand-fig__status"></span></figcaption></figure><figure class="brand-fig" data-asset="icon-maskable"><div class="brand-fig__stage "><img src="brand/favicon/icon-maskable-512.png" alt="" width="96" height="96" style="border-radius:50%;corner-shape:round"></div><figcaption class="brand-fig__cap"><span><b>Маска (круг)</b><code></code></span><span class="brand-fig__status"></span></figcaption></figure>
+        <figure class="brand-fig" data-asset="favicon-svg"><div class="brand-fig__stage brand-fig__stage--soft"><div class="tab-mock"><div class="tab-mock__tab"><img src="brand/favicon/favicon.svg" alt="" width="16" height="16"><span>Nematic — мероприятия, обучение, студия, разработка</span><svg class="icon"><use href="#i-close"/></svg></div><div class="tab-mock__bar"></div></div></div><figcaption class="brand-fig__cap"><span><b>Фавикон во вкладке</b><code></code></span><span class="brand-fig__status"></span></figcaption></figure><figure class="brand-fig" data-asset="apple-touch-icon"><div class="brand-fig__stage "><img src="brand/favicon/apple-touch-icon.png" alt="" class="brand-ios" width="90" height="90"></div><figcaption class="brand-fig__cap"><span><b>iOS, 180 px · тёмная</b><code></code></span><span class="brand-fig__status"></span></figcaption></figure><figure class="brand-fig" data-asset="icon-192"><div class="brand-fig__stage "><img src="brand/favicon/icon-192.png" alt="" width="96" height="96" style="border-radius:20px"></div><figcaption class="brand-fig__cap"><span><b>Android, 192 px</b><code></code></span><span class="brand-fig__status"></span></figcaption></figure><figure class="brand-fig" data-asset="icon-maskable"><div class="brand-fig__stage "><img src="brand/favicon/icon-maskable-512.png" alt="" width="96" height="96" style="border-radius:50%;corner-shape:round"></div><figcaption class="brand-fig__cap"><span><b>Маска (круг)</b><code></code></span><span class="brand-fig__status"></span></figcaption></figure><figure class="brand-fig" data-asset="icon-light"><div class="brand-fig__stage brand-fig__stage--soft"><img src="brand/favicon/icon-light-512.png" alt="" class="brand-ios brand-ios--light" width="90" height="90"></div><figcaption class="brand-fig__cap"><span><b>Светлая, на белом фоне</b><code></code></span><span class="brand-fig__status"></span></figcaption></figure><figure class="brand-fig" data-asset="icon-gradient"><div class="brand-fig__stage "><img src="brand/favicon/icon-gradient-512.png" alt="" class="brand-ios" width="90" height="90"></div><figcaption class="brand-fig__cap"><span><b>Градиентная, белый знак</b><code></code></span><span class="brand-fig__status"></span></figcaption></figure>
       </div>
-      <p class="ds-note">Остальные файлы — <code>favicon.ico</code>, <code>icon-512.png</code>, <code>site.webmanifest</code> — в той же папке; как подключить, написано в <code>brand/README.md</code>.</p>
+      <p class="ds-note">Тёмная плитка — по умолчанию. Светлая — когда иконка стоит на тёмном фоне или рядом с тёмными иконками; градиентная с белым знаком — для промо, магазинов приложений и соцсетей. Остальные файлы — <code>favicon.ico</code>, <code>icon-512.png</code>, <code>site.webmanifest</code> — в той же папке; как подключить, написано в <code>brand/README.md</code>.</p>
     </div>
 
     <div class="ds-block">
@@ -1708,7 +1700,7 @@
 <footer class="footer">
   <div class="container">
     <div class="footer__top">
-      <div class="footer__brand"><a class="logo" href="#top" style="color:#fff" aria-label="Nematic"><svg class="logo__full" style="height:32px" viewBox="0 -14 685.77 128" role="img" aria-label="Nematic"><use href="#logo-full"/></svg></a>
+      <div class="footer__brand"><a class="logo" href="#top" style="color:#fff" aria-label="Nematic"><svg class="logo__full" style="height:32px" viewBox="0 0 685.77 128" role="img" aria-label="Nematic"><use href="#logo-full"/></svg></a>
         <div class="footer__social"><a href="#top" aria-label="LinkedIn"><svg class="icon"><use href="#i-in"/></svg></a><a href="#top" aria-label="Telegram"><svg class="icon"><use href="#i-tg"/></svg></a><a href="#top" aria-label="YouTube"><svg class="icon"><use href="#i-yt"/></svg></a><a href="#top" aria-label="X"><svg class="icon"><use href="#i-x"/></svg></a></div></div>
       <div class="footer__col"><div><div class="footer__title">Направления</div><div class="footer__links"><a href="#cards">Nematic Мероприятия</a><a href="#cards">Nematic Обучение</a><a href="#cards">Nematic Студия</a><a href="#cards">Nematic Разработка</a><a href="#pricing">Цены</a></div></div><div><div class="footer__title">Разработчикам</div><div class="footer__links"><a href="#docs">Документация</a><a href="#docs">API</a><a href="#docs">SDK</a></div></div></div>
       <div class="footer__col"><div><div class="footer__title">Изучать</div><div class="footer__links"><a href="#cards">Первое событие бесплатно</a><a href="#cards">Истории клиентов</a><a href="#cards">Академия</a><a href="#cards">Блог</a></div></div></div>
