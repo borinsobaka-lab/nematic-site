@@ -664,8 +664,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- 15. v1.1 — ЦЕНЫ, МЕТРИКИ, БЕНТО, ОТЗЫВЫ (решения, перенятые у clickup.com) ---------- */
 /* Вставная секция-плита: тёмный блок с полями 12px и радиусом 24 вместо «бесконечной» полосы */
-.section--inset { margin: 0 12px; border-radius: var(--r-2xl); background: var(--bg-dark); color: var(--white); overflow: hidden; position: relative; }
-.section--inset + .section--inset { margin-top: 12px; }
+.section--inset { margin: 12px; border-radius: var(--r-2xl); background: var(--bg-dark); color: var(--white); overflow: hidden; position: relative; }
+.section--inset + .section--inset { margin-top: 0; } /* между двумя плитами — один отступ 12 */
 .section--inset.section--soft { background: var(--bg-soft); color: inherit; }
 /* Точечная сетка-фон */
 .bg-dots { background-image: radial-gradient(rgba(14, 15, 21, .12) 1px, transparent 1px); background-size: 20px 20px; }
@@ -1482,3 +1482,34 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .loader i:nth-child(2) { animation-delay: .2s; } .loader i:nth-child(3) { animation-delay: .4s; }
 }
 @keyframes nm-breathe { 50% { opacity: .35; } }
+
+/* ---------- 28. v1.12 — ИСТОРИЯ КОМПАНИИ .history ----------
+   Горизонтальная лента этапов на светлом фоне. Над карточками — линия прогресса, которая меняет цвет
+   по фирменному переливу от этапа к этапу; маркеры — «молекулы» (наклонные палочки). Текущий этап
+   (.history__item--now) — маркер «дышит», будущее — пунктир. На мобильных лента листается вбок.
+   Каждый этап: год → сцена .stage (с подписью-цепочкой) → заголовок → текст → ключевая цифра. 3–5 этапов. */
+.history { --h-gap: 24px; --h-line: 40px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--h-gap); padding-top: var(--h-line); }
+.history__item { --h-c: var(--blue-600); position: relative; display: grid; gap: 14px; align-content: start; }
+.history__item:nth-child(4n+2) { --h-c: var(--violet-500); }
+.history__item:nth-child(4n+3) { --h-c: var(--berry-500); }
+.history__item:nth-child(4n+4) { --h-c: var(--scarlet-400); }
+/* отрезок линии до следующего этапа */
+.history__item::after { content: ""; position: absolute; left: 0; right: calc(var(--h-gap) * -1); top: calc(var(--h-line) * -1 + 9px); height: 3px; border-radius: 2px; background: var(--h-c); }
+.history__item:last-child::after { right: 0; background: repeating-linear-gradient(90deg, var(--ink-150) 0 6px, transparent 6px 12px); }
+/* маркер-«молекула» */
+.history__item::before { content: ""; position: absolute; left: 4px; top: calc(var(--h-line) * -1); width: 7px; height: 21px; border-radius: 4px; corner-shape: round; background: var(--h-c); transform: rotate(24deg); box-shadow: 0 0 0 4px var(--white); z-index: 1; }
+.history__item--now::before { animation: nm-flip 2.4s cubic-bezier(.65, 0, .35, 1) infinite; }
+.section--soft .history__item::before { box-shadow: 0 0 0 4px var(--bg-soft); }
+.history__year { display: flex; align-items: baseline; gap: 10px; font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: var(--fw-bold); letter-spacing: -.5px; color: var(--ink-900); font-variant-numeric: tabular-nums; }
+.history__year .tag { position: relative; top: -6px; }
+.history__item .stage { border-radius: var(--stage-r); }
+.history__title { font-size: var(--fs-h5); line-height: var(--lh-h5); font-weight: var(--fw-semibold); color: var(--ink-900); }
+.history__text { color: var(--ink-500); font-size: var(--fs-sm); line-height: var(--lh-sm); }
+.history__stat { display: flex; align-items: baseline; gap: 8px; padding-top: 14px; border-top: 1px solid var(--ink-75); color: var(--ink-400); font-size: 13px; }
+.history__stat b { color: var(--ink-900); font-size: 24px; line-height: 30px; font-weight: var(--fw-bold); letter-spacing: -.3px; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .history { grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+  .history::-webkit-scrollbar { display: none; }
+  .history__item { scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) { .history__item--now::before { animation: nm-breathe 1.6s ease-in-out infinite; } }
