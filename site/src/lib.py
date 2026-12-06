@@ -299,7 +299,6 @@ def header(current=''):
       <a class="nav__link" href="learning.html"{cur("learning")}>Обучение</a>
       <a class="nav__link" href="studio.html"{cur("studio")}>Студия</a>
       <a class="nav__link" href="development.html"{cur("development")}>Разработка</a>
-      <a class="nav__link" href="pricing.html"{cur("pricing")}>Цены</a>
     </nav>
     <div class="header__actions">
       <a class="hide-lg" href="contacts.html"{cur("contacts")}>Контакты</a>
@@ -325,7 +324,6 @@ def drawer():
     groups.append(f'<div class="acc-item"><button class="acc-trigger" aria-expanded="false">Решения по ролям {icon("chevron-down")}</button>'
                   f'<div class="acc-panel"><div><div class="drawer__links">{roles}</div></div></div></div>')
     groups.append(f'<div class="acc-item"><a class="acc-trigger" href="ai.html" data-drawer-close>ИИ в продуктах</a></div>')
-    groups.append(f'<div class="acc-item"><a class="acc-trigger" href="pricing.html" data-drawer-close>Цены</a></div>')
     groups.append(f'<div class="acc-item"><a class="acc-trigger" href="contacts.html" data-drawer-close>Контакты</a></div>')
     return f'''<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Меню">
   <div class="drawer__head"><a class="logo" href="index.html" aria-label="Nematic — на главную">{LOGO}</a>
@@ -347,7 +345,7 @@ def footer():
         <div class="footer__social"><a href="#" aria-label="Telegram">{'<svg class="icon"><use href="#i-tg"/></svg>'}</a><a href="#" aria-label="YouTube">{'<svg class="icon"><use href="#i-yt"/></svg>'}</a></div></div>
       <div class="footer__col"><div><div class="footer__title">Направления</div><div class="footer__links">{dirs}</div></div>
         <div><div class="footer__title">Компания</div><div class="footer__links"><a href="ai.html">ИИ в продуктах</a><a href="index.html#security">Безопасность и данные</a><a href="contacts.html">Контакты</a></div></div></div>
-      <div class="footer__col"><div><div class="footer__title">Nematic Мероприятия</div><div class="footer__links">{ev}<a href="pricing.html"><b>Цены и калькулятор</b></a></div></div></div>
+      <div class="footer__col"><div><div class="footer__title">Nematic Мероприятия</div><div class="footer__links">{ev}<a href="events.html#calc"><b>Калькулятор стоимости</b></a></div></div></div>
       <div class="footer__col"><div><div class="footer__title">Решения</div><div class="footer__links">{roles}</div></div></div>
       <div class="footer__col"><div><div class="footer__title">Связаться</div><div class="footer__links"><a href="contacts.html">Обсудить задачу</a><a href="contacts.html?topic=agency">Для агентств</a><a href="learning.html#request">Демо Обучения</a></div></div></div>
     </div>

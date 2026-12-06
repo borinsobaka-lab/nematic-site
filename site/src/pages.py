@@ -519,6 +519,7 @@ def _hub():
 
 
 def events():
+    from pricing import catalog_price, calc_section
     d = direction('events')
     hero = _dir_hero(d, 'Цифровые инструменты <span class="text-dim">для ваших событий</span>',
                      'Приложение мероприятия и мини-сервисы к нему для конференций, форумов, корпоративных и выездных событий. Начните с одного мини-сервиса — остальные подключите, не меняя поставщика.',
@@ -531,16 +532,17 @@ def events():
     core = section(f'''<div class="grid grid-2 core">
   <div class="stack gap-6"><h2 class="t-display">В центре — <span class="text-dim">приложение мероприятия</span></h2>
     <p class="t-lead">{app["lead"]}</p>{checklist(app["points"])}
-    <div class="row gap-3">{btn("О приложении", app["href"], "primary", "", True)}</div></div>
+    <p class="core-price"><b>от&nbsp;119&nbsp;000&nbsp;₽</b> за мероприятие до 500 участников · «Полное» — 199&nbsp;000&nbsp;₽</p>
+    <div class="row gap-3">{btn("О приложении", app["href"], "primary", "", True)}{btn("Рассчитать", "#calc", "secondary")}</div></div>
   {_hub()}
 </div>
 </div>''', 'section--soft', 'core')
     items = ''.join(
         f'<a class="catalog-item" href="{p["href"]}">{tile(p["icon"], p["tone"], cls="catalog-item__ico", bold=True)}<span class="catalog-item__title"><span class="catalog-item__name">{p["name"]}</span>'
-        f'{icon("arrow-right", "catalog-item__arrow")}</span><span class="catalog-item__desc">{p["desc"]}</span></a>' for p in PRODUCTS[1:])
-    modules = section(head('Модули — <span class="text-dim">отдельно или разделом приложения</span>',
+        f'{icon("arrow-right", "catalog-item__arrow")}</span><span class="catalog-item__desc">{p["desc"]}</span>{catalog_price(p["id"])}</a>' for p in PRODUCTS[1:])
+    modules = section(head('Мини-сервисы — <span class="text-dim">отдельно или разделом приложения</span>',
                            'Каждый мини-сервис продаётся сам по себе и подключается в приложение мероприятия как раздел.')
-                      + f'<div class="catalog"><div class="card card--bordered"><div class="catalog__head"><h3 class="t-h3">Модули Nematic <span class="dname dname--events">Мероприятий</span></h3>'
+                      + f'<div class="catalog"><div class="card card--bordered"><div class="catalog__head"><h3 class="t-h3">Мини-сервисы Nematic <span class="dname dname--events">Мероприятий</span></h3>'
                         f'<p class="t-body mt-3">Регистрация, вовлечение, эфиры, навигация и связь с участниками</p></div>'
                         f'<div class="catalog__grid">{items}</div></div></div>', '', 'modules')
     gallery = section(head('Как это выглядит <span class="text-dim">на&nbsp;мероприятиях</span>', 'Фотографии с площадок и экраны продуктов, которыми пользуются участники и организаторы.')
@@ -566,7 +568,7 @@ def events():
             ('Подходит ли для агентств?', 'Да. Каждый заказчик получает продукт под своим брендом, а проект прошлого события копируется целиком.'),
             ('Можно ли выпустить приложение под нашим брендом?', 'Да. Логотип, цвета, иконка и свой домен — ваши, подпись Nematic снимается.'),
             ('Где хранятся данные участников?', 'База, файлы и резервные копии размещены в России, хранение — по требованиям 152-ФЗ. Проекты разных клиентов изолированы друг от друга.')]
-    main = (hero + tasks + core + modules + gallery + ai + steps + faq_section(faqs)
+    main = (hero + tasks + core + modules + gallery + ai + steps + faq_section(faqs) + calc_section()
             + lead_section('Обсудим <span class="text-dim">ваше мероприятие</span>',
                            ['Подберём мини-сервисы под формат события', 'Покажем приложение на живом примере', 'Рассчитаем стоимость'], 'Мероприятие', ''))
     return ('events.html', 'Nematic Мероприятия', 'Приложение мероприятия и мини-сервисы: регистрация и билеты, регистрация на площадке, интерактивы, трансляции, карта площадки, чатбот, квесты.', main, 'events')
@@ -618,7 +620,7 @@ def learning():
                    'Заложен в основу платформы: экономит время автору курсов и отвечает сотрудникам.')
     mods = [('presentation', 'Интерактивы на тренингах', 'Квизы и опросы в реальном времени'), ('gamepad', 'Игровая адаптация', 'Квест для новых сотрудников по офису или магазину'),
             ('chat', 'Обучающий чатбот', 'Короткие уроки и напоминания в мессенджере'), ('tv', 'Внутренние эфиры', 'Трансляции общих собраний и обучающих сессий')]
-    modules = section(head('Модули <span class="text-dim">для обучения</span>', 'На тех же технологиях, что работают на мероприятиях.')
+    modules = section(head('Мини-сервисы <span class="text-dim">для обучения</span>', 'На тех же технологиях, что работают на мероприятиях.')
                       + '<div class="grid grid-4 mod-cards">' + ''.join(
                           f'<div class="mod-card card card--bordered reveal"><div class="mod-card__chain cover--learning">'
                           f'<span class="chain chain--tiles chain--muted" aria-hidden="true"><span class="chain__item">{icon("academic", solid=True)}</span>'
@@ -772,7 +774,6 @@ def product_page(p):
 
 
 def all_pages():
-    from pricing import pricing
-    pages = [index(), ai_page(), solutions(), contacts(), events(), learning(), studio(), development(), pricing()]
+    pages = [index(), ai_page(), solutions(), contacts(), events(), learning(), studio(), development()]
     pages += [product_page(p) for p in PRODUCTS]
     return pages

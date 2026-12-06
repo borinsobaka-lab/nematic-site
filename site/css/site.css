@@ -455,7 +455,7 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .section:not(.section--soft) .tasks-fold { --fold-bg: var(--ink-25); }
 
 
-/* ---- Цены: полоса на странице продукта, карточки мини-сервисов, калькулятор ---- */
+/* ---- Цены: полоса на странице мини-сервиса и калькулятор на странице «Мероприятия» ---- */
 .price-strip { padding: var(--sp-6) 0; border-bottom: 1px solid var(--ink-75); background: var(--white); }
 .price-strip__row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-4) var(--sp-8); align-items: center; }
 .price-strip__amount { display: grid; gap: 2px; }
@@ -464,18 +464,6 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .price-strip__note { font-size: var(--fs-sm); line-height: 20px; color: var(--ink-500); max-width: 520px; }
 @media (max-width: 767px) { .price-strip__row { grid-template-columns: minmax(0, 1fr); } }
 
-.svc-prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.svc-price { display: grid; gap: 8px; align-content: start; padding: 22px; color: inherit; transition: box-shadow var(--dur), transform var(--dur); }
-.svc-price:hover { box-shadow: var(--sh-card-hover); transform: translateY(-2px); }
-.svc-price__top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
-.svc-price__go { color: var(--ink-300); transition: color var(--dur); }
-.svc-price:hover .svc-price__go { color: var(--ink-900); }
-.svc-price__row { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--ink-75); }
-.svc-price__row span { display: grid; font-size: var(--fs-xs); color: var(--ink-400); }
-.svc-price__row b { font-size: var(--fs-body); color: var(--ink-900); font-variant-numeric: tabular-nums; }
-.svc-price--wide { grid-column: 1 / -1; }
-@media (max-width: 1023px) { .svc-prices { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .svc-prices { grid-template-columns: minmax(0, 1fr); } }
 
 .price-calc .calc__steps { padding: 8px 28px; display: grid; }
 .calc-step { padding: 22px 0; display: grid; gap: 4px; }
@@ -511,20 +499,15 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
   .calc-seg button { flex: 1 1 auto; justify-content: center; padding: 0 12px; }
 }
 
-.extras-grid { align-items: start; }
-.extras-grid .table td { vertical-align: top; }
-.extras-grid .price { white-space: nowrap; }
-.extras-grid .price span { color: var(--ink-400); font-size: var(--fs-xs); }
-.inc-name { display: inline-flex; align-items: center; gap: 12px; }
-.inc-name .icon-tile { width: 32px; height: 32px; border-radius: 10px; }
-.inc-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px 28px; }
-.inc-list { display: grid; gap: 6px; margin-top: 8px; }
-.inc-list li { position: relative; padding-left: 16px; font-size: var(--fs-sm); line-height: 20px; color: var(--ink-600); }
-.inc-list li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-200); }
 .calc-bar { display: none; }
 @media (max-width: 1023px) {
   .calc-bar { position: sticky; bottom: 12px; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 12px;
     padding: 14px 20px; border-radius: var(--r-pill); background: var(--ink-900); color: var(--white); box-shadow: var(--sh-featured); font-size: var(--fs-sm); }
   .calc-bar b { font-size: var(--fs-h5); font-variant-numeric: tabular-nums; }
 }
-.extras-grid .table-wrap.card { padding: 0; overflow: hidden; }
+/* Цена в каталоге мини-сервисов и в блоке приложения на странице «Мероприятия» */
+.catalog-item__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--ink-75); font-size: var(--fs-xs); color: var(--ink-400); }
+.catalog-item__price b { font-size: var(--fs-body); color: var(--ink-900); font-variant-numeric: tabular-nums; }
+.core-price { font-size: var(--fs-sm); color: var(--ink-500); }
+.core-price b { font-size: var(--fs-h4); color: var(--ink-900); margin-right: 6px; font-variant-numeric: tabular-nums; }
+.catalog-item:has(.catalog-item__price) { grid-template-rows: auto auto 1fr auto; } .catalog-item__price { align-self: end; }
