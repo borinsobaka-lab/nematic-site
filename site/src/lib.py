@@ -284,10 +284,11 @@ def _mega_roles():
 def rebrand_modal():
     """Окно «Что изменилось» из полосы объявления: EVENTBASE → Nematic Мероприятия.
     Логотипы — в связанных плашках .chain дизайн-системы на сцене направления; при открытии плашки
-    появляются по очереди, а EVENTBASE отходит в тень — переход виден, а не только написан."""
-    pts = [('Новое имя', 'EVENTBASE теперь называется Nematic Мероприятия, PEOPLEBASE — Nematic Обучение.'),
-           ('Всё прежнее', 'Продукты, договоры и доступы остаются как были. По текущим проектам — к своему менеджеру.'),
-           ('Больше направлений', 'Рядом — Nematic Студия и Nematic Разработка: ролики, программы и заказная разработка.')]
+    появляются по очереди — переход виден, а не только написан.
+    О других направлениях окно не говорит: EVENTBASE просто становится направлением Мероприятия."""
+    pts = [('Новое имя', 'EVENTBASE теперь называется Nematic Мероприятия.'),
+           ('Те же продукты', 'Приложение мероприятия, регистрация, интерактивы и другие мини-сервисы работают как раньше.'),
+           ('Те же контакты', 'По текущим проектам обращайтесь к своему менеджеру, как раньше.')]
     rows = ''.join(f'<li><span class="rebrand__ico">{icon("check")}</span><span><b>{a}.</b> {b}</span></li>' for a, b in pts)
     return f'''<div class="modal" id="rebrand" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="rebrand-title">
   <div class="modal__dialog rebrand">
@@ -296,11 +297,11 @@ def rebrand_modal():
       <div class="chain rebrand__chain">
         <span class="chain__item rebrand__old"><svg class="rebrand__eb" viewBox="0 0 924 132"><use href="#logo-eventbase"/></svg></span>
         <span class="chain__item chain__item--icon rebrand__arrow">{icon("arrow-right")}</span>
-        <span class="chain__item rebrand__new"><svg class="rebrand__nm" viewBox="0 -14 685.77 128"><use href="#logo-full"/></svg><span class="dname dname--events">Мероприятия</span></span>
+        <span class="chain__item rebrand__new"><span class="rebrand__name"><svg class="rebrand__nm" viewBox="0 -14 685.77 128"><use href="#logo-full"/></svg><span class="dname dname--events">Мероприятия</span></span></span>
       </div>
     </div>
     <h3 class="modal__title" id="rebrand-title">EVENTBASE теперь часть Nematic</h3>
-    <p class="t-body t-muted mt-3">Мы собрали продукты для мероприятий, обучения и видеопродакшена под одним брендом. EVENTBASE продолжает работу как направление Nematic Мероприятия.</p>
+    <p class="t-body t-muted mt-3">EVENTBASE продолжает работу как направление Nematic Мероприятия — с теми же продуктами, договорами и доступами.</p>
     <ul class="rebrand__list">{rows}</ul>
     <div class="modal__foot"><button class="btn btn--secondary btn--md" type="button" data-modal-close>Понятно</button>{btn("Перейти в Мероприятия", "events.html", "primary", "md", True)}</div>
   </div>
