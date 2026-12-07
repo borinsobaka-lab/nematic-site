@@ -5,7 +5,7 @@
 страница только двигает картинки. Так сделано намеренно: размытие и свечение, которые браузер считает на лету,
 давали 22 кадра в секунду без видеокарты, а штрихи из кода владелец счёл дешёвыми (07.12.2026).
 
-Поменяли размер, размытие или цвет молекулы — пересоберите картинки (нужны Node с Playwright и Pillow):
+Поменяли размер, размытие или цвет молекулы либо скриншот в карточке дуги — пересоберите картинки (нужны Node с Playwright и Pillow):
 
     python3 site/src/hero_art.py
 
@@ -32,6 +32,11 @@ def mol_pad(w, b):
     return round(w * .5 + b * 3)
 
 
+def raw_file(src):
+    """Серая «непроявленная» копия скриншота карточки — лежит рядом с ним."""
+    return src.replace('.webp', '-raw.webp')
+
+
 def mol_file(w, b, h):
     return f'media/hero/mol-{w}-{b}-{h}.webp'.replace('.5-', '_5-')
 
@@ -49,3 +54,12 @@ if __name__ == '__main__':
         for (w, b, h), job in zip(specs, jobs):
             Image.open(job['out']).save(site / mol_file(w, b, h), 'WEBP', quality=82, method=6)
     print(f'молекул: {len(specs)} → {site / "media/hero"}')
+    # Скриншоты карточек дуги: рядом с каждым кладётся «непроявленная» копия — серая, тёмная, слегка размытая.
+    # Она готовая картинка по той же причине, что и молекулы: фильтр на лету пересчитывался бы каждый кадр.
+    from PIL import ImageEnhance, ImageFilter
+    import pages
+    shots = sorted({c[-1] for c in pages.HERO_CARDS if c[-1]})
+    for src in shots:
+        im = Image.open(site / src).convert('L').filter(ImageFilter.GaussianBlur(4))
+        ImageEnhance.Brightness(im).enhance(.42).convert('RGB').save(site / raw_file(src), 'WEBP', quality=70, method=6)
+    print(f'скриншотов: {len(shots)}')

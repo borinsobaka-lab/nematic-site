@@ -2,7 +2,7 @@
 from data import DIRECTIONS, PRODUCTS, ROLES, SCENES, SHOTS, PHOTOS, APP_SCREENS, SCREEN_TABS, direction, product, link_item
 from lib import (_c, screens, screen_tabs, point_cells, icon, icon_pair, arrow, btn, checklist, section, head, stage, stage_deco, feature, faq_section,
                  cta_band, crumbs, lead_section, lead_form, tile, dname, tag_new, shots, phone_cover, duo_cover)
-from hero_art import HERO_MOLS_FAR, mol_file, mol_pad
+from hero_art import HERO_MOLS_FAR, mol_file, mol_pad, raw_file
 
 TONES = ['violet', 'azure', 'berry', 'teal', 'amber', 'scarlet', 'mint', 'coral']
 
@@ -86,21 +86,23 @@ DIR_CTA = {'events': 'Перейти', 'learning': 'Перейти', 'studio': '
 HERO_PHRASES = ['для мероприятий', 'для развития сотрудников', 'для видео и контента', 'для роста бизнеса']
 
 # Карточки дуги: (направление, иконка, название, что поставить вместо заглушки, всплывающая подпись, картинка или None).
-# Пока скриншота нет, карточка — заглушка с подписью «что здесь будет». Готовый скриншот — вертикальный, 3:4
-# (не меньше 660×880), кладётся в site/media/ и вписывается последним полем: заглушка заменится сама.
+# Без картинки (None) карточка — заглушка с подписью «что здесь будет». Готовый скриншот — вертикальный, 3:4,
+# 720×960, кладётся в site/media/hero/ и вписывается последним полем; после этого — python3 site/src/hero_art.py
+# (сделает серую «непроявленную» копию). СЕЙЧАС ВО ВСЕХ КАРТОЧКАХ ДВА ЭКРАНА ПРИЛОЖЕНИЯ МЕРОПРИЯТИЯ — для примера,
+# чтобы оценить вид (просьба владельца 07.12.2026); подписи при этом остались от своих продуктов.
 HERO_CARDS = [
-    ('events', 'smartphone', 'Приложение мероприятия', 'Главный экран приложения участника', 'ИИ-помощник подобрал 3 встречи', None),
-    ('learning', 'academic', 'Платформа обучения', 'Главная сотрудника: курсы и сроки', 'Курс пройден на 80%', None),
-    ('studio', 'play', 'ИИ-видео', 'Кадр из ролика Nematic Контента', 'Ролик готов к показу', None),
-    ('development', 'dashboard', 'CRM и учёт', 'Дашборд заказной системы', 'Отчёт по выручке — в Telegram', None),
-    ('events', 'qr', 'Регистрация на площадке', 'Сканер бейджа у сотрудника на входе', 'Вход А: 412 гостей', None),
-    ('learning', 'book', 'База знаний', 'Ответ ИИ по регламенту компании', 'Ответ найден в регламенте', None),
-    ('studio', 'gamepad', 'Квест', 'Экран задания квеста на телефоне', 'Команда прошла 5 точек из 8', None),
-    ('development', 'code', 'Корпоративный портал', 'Главная портала с задачами и новостями', 'Данные из 1С и CRM', None),
-    ('events', 'chart', 'Интерактивы', 'Голосование на экране зала', 'Идёт голосование: 1 284 ответа', None),
-    ('learning', 'doc', 'Курс из документа', 'Урок с тестом, собранный из документа', 'Урок с тестом собран', None),
-    ('studio', 'cup', 'Бизнес-игра', 'Экран бизнес-игры или симуляции', 'Раунд 2: решения приняты', None),
-    ('development', 'database', 'Аналитика', 'Отчёт со сводкой из нескольких систем', 'Сводка обновлена', None),
+    ('events', 'smartphone', 'Приложение мероприятия', 'Главный экран приложения участника', 'ИИ-помощник подобрал 3 встречи', 'media/hero/app-home.webp'),
+    ('learning', 'academic', 'Платформа обучения', 'Главная сотрудника: курсы и сроки', 'Курс пройден на 80%', 'media/hero/app-profile.webp'),
+    ('studio', 'play', 'ИИ-видео', 'Кадр из ролика Nematic Контента', 'Ролик готов к показу', 'media/hero/app-home.webp'),
+    ('development', 'dashboard', 'CRM и учёт', 'Дашборд заказной системы', 'Отчёт по выручке — в Telegram', 'media/hero/app-profile.webp'),
+    ('events', 'qr', 'Регистрация на площадке', 'Сканер бейджа у сотрудника на входе', 'Вход А: 412 гостей', 'media/hero/app-home.webp'),
+    ('learning', 'book', 'База знаний', 'Ответ ИИ по регламенту компании', 'Ответ найден в регламенте', 'media/hero/app-profile.webp'),
+    ('studio', 'gamepad', 'Квест', 'Экран задания квеста на телефоне', 'Команда прошла 5 точек из 8', 'media/hero/app-home.webp'),
+    ('development', 'code', 'Корпоративный портал', 'Главная портала с задачами и новостями', 'Данные из 1С и CRM', 'media/hero/app-profile.webp'),
+    ('events', 'chart', 'Интерактивы', 'Голосование на экране зала', 'Идёт голосование: 1 284 ответа', 'media/hero/app-home.webp'),
+    ('learning', 'doc', 'Курс из документа', 'Урок с тестом, собранный из документа', 'Урок с тестом собран', 'media/hero/app-profile.webp'),
+    ('studio', 'cup', 'Бизнес-игра', 'Экран бизнес-игры или симуляции', 'Раунд 2: решения приняты', 'media/hero/app-home.webp'),
+    ('development', 'database', 'Аналитика', 'Отчёт со сводкой из нескольких систем', 'Сводка обновлена', 'media/hero/app-profile.webp'),
 ]
 
 
@@ -112,7 +114,8 @@ HERO_SPARKS = [(31, 3, 9, 1, 14), (37, 5, 12, 6, -18), (42, 2, 8, 3, 8), (46, 4,
 def _hero_card(n, dir_, ic, name, what, chip, src):
     skeleton = '<span class="nm-card__bars"><i></i><i></i><i></i><i></i></span>'
     if src:
-        raw = live = f'<img src="{src}" alt="" loading="eager" decoding="async">'
+        live = f'<img src="{src}" alt="" width="720" height="960" decoding="async">'
+        raw = live.replace(src, raw_file(src))
     else:
         raw = f'<span class="nm-card__ico">{icon(ic)}</span>{skeleton}'
         live = (f'<span class="nm-card__ico">{icon(ic, bold=True)}</span><span class="nm-card__name">{name}</span>{skeleton}'
