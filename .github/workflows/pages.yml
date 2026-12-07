@@ -1,0 +1,40 @@
+# Публикация сайта Nematic на GitHub Pages.
+# Собирает самодостаточную папку (страницы + design-system/) генератором site/build.py
+# и выкладывает её. Запускается на пуш в рабочую ветку сайта и вручную (Actions → Run workflow).
+name: Сайт на GitHub Pages
+
+on:
+  push:
+    branches: [claude/trusting-noether-b7j1hc]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'   # генератор использует f-строки 3.12
+      - name: Сборка
+        run: |
+          python3 site/build.py --dist _site
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
