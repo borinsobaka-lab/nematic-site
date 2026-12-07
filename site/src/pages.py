@@ -45,8 +45,11 @@ WHY = [
 
 APP_CHIPS = [('chat', 'ИИ-помощник', 'violet'), ('handshake', 'Встречи', 'berry'), ('camera-rec', 'Трансляция', 'scarlet'), ('cup', 'Квизы', 'amber')]
 # Плашки карточек направлений на главной — только иконки, без подписей
-LEARN_CHIPS = [('academic', '', 'teal'), ('book', '', 'azure'), ('diploma', '', 'amber'), ('play', '', 'berry')]
-DEV_CHIPS = [('code', 'azure'), ('smartphone', 'violet'), ('database', 'teal'), ('rocket', 'berry')]
+# и первых экранов направлений. Три штуки: справа сверху, слева снизу, слева сверху — правый нижний угол занят
+# карточкой курса, кадром или телефоном.
+LEARN_CHIPS = [('academic', '', 'teal'), ('book', '', 'azure'), ('diploma', '', 'amber')]
+STUDIO_CHIPS = [('clapper', '', 'scarlet'), ('camera', '', 'amber'), ('gamepad', '', 'berry')]
+DEV_CHIPS = [('code', 'azure'), ('smartphone', 'violet'), ('database', 'teal')]
 LEARN_CARD = ('media/learning-course.webp', 'Карточка курса «Как опубликовать мобильное приложение в сторах»: пройдено 80%, срок прошёл')
 DEV_DESK = ('media/dev-desktop.webp', 'Заказная CRM сети студий: дашборд продаж с выручкой, способами оплаты и топом абонементов')
 DEV_MOB = ('media/dev-mobile.webp', 'Та же CRM в телефоне: расписание занятий на неделю')
@@ -92,7 +95,7 @@ def index():
         if d['id'] == 'learning':
             cover = phone_cover(LEARN_SHOT[0], 'learning', LEARN_SHOT[1], LEARN_CHIPS, 'dir-card__cover', 'laptop', LEARN_CARD)
         elif d['id'] == 'studio':
-            cover = phone_cover(STUDIO_SHOT[0], 'studio', STUDIO_SHOT[1], (), 'dir-card__cover', 'laptop', STUDIO_CARD)
+            cover = phone_cover(STUDIO_SHOT[0], 'studio', STUDIO_SHOT[1], STUDIO_CHIPS, 'dir-card__cover', 'laptop', STUDIO_CARD)
         elif d['id'] == 'development':
             cover = duo_cover(DEV_DESK, DEV_MOB, 'development', 'dir-card__cover', DEV_CHIPS)
         elif d['id'] == 'events':
@@ -634,7 +637,7 @@ def learning():
     hero = _dir_hero(d, 'Платформа, на которой <span class="text-dim">компания учит и растит людей</span>',
                      'Обучение, ввод в должность и развитие сотрудников в одном месте.',
                      btn('Запросить демо', '#request') + btn('Что внутри', '#platform', 'secondary'),
-                     phone_cover(LEARN_SHOT[0], 'learning', LEARN_SHOT[1], (), 'phone-cover--hero', 'laptop', LEARN_CARD),
+                     phone_cover(LEARN_SHOT[0], 'learning', LEARN_SHOT[1], LEARN_CHIPS, 'phone-cover--hero', 'laptop', LEARN_CARD),
                      'Раньше — PEOPLEBASE. Только для работы в России, данные в России.')
     tasks = section(head('Какие задачи <span class="text-dim">решаем</span>')
                     + _tasks('learning'), '', 'tasks')
@@ -698,7 +701,7 @@ def studio():
     hero = _dir_hero(d, 'ИИ-видео, сценарии и игры, <span class="text-dim">которые вовлекают</span>',
                      'Создаём ролики с помощью генеративного ИИ, придумываем корпоративные программы и проводим квесты под ключ. Работаем как самостоятельное направление и наполняем продукты других направлений.',
                      btn('Рассчитать проект', '#request') + btn('Услуги', '#services', 'secondary'),
-                     phone_cover(STUDIO_SHOT[0], 'studio', STUDIO_SHOT[1], (), 'phone-cover--hero', 'laptop', STUDIO_CARD))
+                     phone_cover(STUDIO_SHOT[0], 'studio', STUDIO_SHOT[1], STUDIO_CHIPS, 'phone-cover--hero', 'laptop', STUDIO_CARD))
     tasks = section(head('Какие задачи <span class="text-dim">решаем</span>')
                     + _tasks('studio'), '', 'tasks')
     services = [('video', 'clapper', '<span class="text-grad-ai">ИИ</span>-видеопродакшен', 'Корпоративные и имиджевые ролики, обучающие видеокурсы и итоговые ролики мероприятий — создаём с помощью генеративного ИИ.', None),
@@ -775,7 +778,7 @@ def development():
     d = direction('development')
     hero = _dir_hero(d, 'Приложения, сайты и системы <span class="text-dim">под ваши задачи</span>',
                      'Разрабатываем мобильные приложения, сайты и сервисы для компании, а для крупных задач — корпоративные порталы, CRM и аналитику. Используем компоненты из собственных продуктов, подключаем нужные интеграции и обсуждаем требования к данным на старте.',
-                     btn('Обсудить задачу', '#request') + btn('Что мы делаем', '#types', 'secondary'), duo_cover(DEV_DESK, DEV_MOB, 'development', 'phone-cover--hero'))
+                     btn('Обсудить задачу', '#request') + btn('Что мы делаем', '#types', 'secondary'), duo_cover(DEV_DESK, DEV_MOB, 'development', 'phone-cover--hero', DEV_CHIPS))
     tasks = section(head('Какие задачи <span class="text-dim">решаем</span>')
                     + _tasks('development'), '', 'tasks')
     types = [('smartphone', 'Мобильные приложения', 'Для клиентов и сотрудников: вход без пароля, запись, личный кабинет, уведомления, оплата'),
