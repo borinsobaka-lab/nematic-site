@@ -39,7 +39,7 @@
   });
 
   // Тема заявки из адреса: contacts.html?topic=agency
-  const map = { demo: 'Демо продуктов', events: 'Мероприятие', learning: 'Обучение сотрудников', studio: 'Видео, сценарий или квест', dev: 'Своя система', agency: 'Для агентства' };
+  const map = { demo: 'Демо продуктов', events: 'Мероприятие', learning: 'Обучение сотрудников', studio: 'Видео, игра или обучающий контент', dev: 'Своя система', agency: 'Для агентства' };
   const t = map[new URLSearchParams(location.search).get('topic')];
   if (!t) return;
   document.querySelectorAll('.select[data-select]').forEach(sel => {

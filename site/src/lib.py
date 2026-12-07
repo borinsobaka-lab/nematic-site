@@ -226,7 +226,7 @@ def crumbs(items):
 
 
 HINT = 'Формат, сроки, число участников или сотрудников'
-TOPICS = ['Демо продуктов', 'Мероприятие', 'Обучение сотрудников', 'Видео, сценарий или квест', 'Своя система', 'Для агентства', 'Другое']
+TOPICS = ['Демо продуктов', 'Мероприятие', 'Обучение сотрудников', 'Видео, игра или обучающий контент', 'Своя система', 'Для агентства', 'Другое']
 
 
 def lead_form(topic=None, note='Ответим в течение рабочего дня', hint=HINT):
@@ -351,7 +351,7 @@ def header(current=''):
       <button class="nav__link" data-mega="mega-roles">Решения{icon("chevron-down")}</button>
       <a class="nav__link" href="events.html"{cur("events")}>Мероприятия</a>
       <a class="nav__link" href="learning.html"{cur("learning")}>Обучение</a>
-      <a class="nav__link" href="studio.html"{cur("studio")}>Студия</a>
+      <a class="nav__link" href="studio.html"{cur("studio")}>Контент</a>
       <a class="nav__link" href="development.html"{cur("development")}>Разработка</a>
     </nav>
     <div class="header__actions">
