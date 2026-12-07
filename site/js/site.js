@@ -229,3 +229,75 @@
   }));
   mq.addEventListener('change', apply); apply();
 })();
+
+// Чат (lib.chat_widget): облачко над кнопкой печатает и стирает вопросы по очереди; нажатие открывает мини-чат.
+// Макет: сообщения никуда не уходят, и ответ говорит об этом прямо.
+(() => {
+  const root = document.querySelector('[data-chat]');
+  if (!root) return;
+  const btn = root.querySelector('[data-chat-open]');
+  const panel = root.querySelector('.chat__panel');
+  const hint = root.querySelector('[data-chat-hint]');
+  const typed = root.querySelector('[data-chat-typed]');
+  const log = root.querySelector('[data-chat-log]');
+  const form = root.querySelector('[data-chat-form]');
+  const input = form.querySelector('input');
+  const qs = [...root.querySelectorAll('[data-chat-q]')].map(b => b.textContent);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Печать вопросов: набрать → подержать → стереть → следующий
+  let timer = null, qi = 0;
+  const wait = ms => new Promise(r => { timer = setTimeout(r, ms); });
+  async function loop() {
+    for (;;) {
+      const q = qs[qi++ % qs.length];
+      if (still) { typed.textContent = q; await wait(3500); continue; }
+      for (let i = 1; i <= q.length; i++) { typed.textContent = q.slice(0, i); await wait(38 + Math.random() * 40); }
+      await wait(2200);
+      for (let i = q.length; i >= 0; i--) { typed.textContent = q.slice(0, i); await wait(16); }
+      await wait(350);
+    }
+  }
+  setTimeout(() => { if (root.classList.contains('is-open') || hint.classList.contains('is-gone')) return; hint.classList.add('is-shown'); loop(); }, 2500);
+  const hideHint = () => { hint.classList.add('is-gone'); clearTimeout(timer); };
+  root.querySelector('[data-chat-hint-close]').addEventListener('click', e => { e.stopPropagation(); hideHint(); });
+
+  const open = (on) => {
+    root.classList.toggle('is-open', on);
+    panel.hidden = !on;
+    btn.setAttribute('aria-expanded', String(on));
+    btn.setAttribute('aria-label', on ? 'Закрыть чат' : 'Открыть чат: задайте вопрос');
+    if (on) { hideHint(); setTimeout(() => input.focus({ preventScroll: true }), 50); }
+  };
+  btn.addEventListener('click', () => open(!root.classList.contains('is-open')));
+  hint.addEventListener('click', () => open(true));
+  root.querySelector('[data-chat-close]').addEventListener('click', () => { open(false); btn.focus(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('is-open')) { open(false); btn.focus(); } });
+
+  const add = (text, me) => {
+    const p = document.createElement('p');
+    p.className = 'chat__msg' + (me ? ' chat__msg--me' : '');
+    p.textContent = text;
+    log.appendChild(p);
+    log.scrollTop = log.scrollHeight;
+    return p;
+  };
+  let answered = false;
+  const ask = (text) => {
+    text = text.trim();
+    if (!text) return;
+    root.querySelector('[data-chat-chips]')?.remove();
+    add(text, true);
+    const t = add('', false);
+    t.innerHTML = '<span class="chat__typing"><i></i><i></i><i></i></span>';
+    setTimeout(() => {
+      t.textContent = answered ? 'Записали и этот вопрос.'
+        : 'Спасибо за вопрос! Чат пока работает как макет — сообщения никуда не уходят. Чтобы мы ответили, оставьте заявку на странице «Контакты».';
+      if (!answered) { const a = document.createElement('a'); a.className = 'chat__chip'; a.href = 'contacts.html'; a.textContent = 'Перейти к заявке →'; a.style.alignSelf = 'flex-start'; log.appendChild(a); }
+      answered = true;
+      log.scrollTop = log.scrollHeight;
+    }, 900);
+  };
+  root.querySelectorAll('[data-chat-q]').forEach(b => b.addEventListener('click', () => ask(b.textContent)));
+  form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); input.value = ''; });
+})();

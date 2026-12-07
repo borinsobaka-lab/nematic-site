@@ -296,6 +296,33 @@
     </div>
   </div>
 </footer>
+<div class="chat" data-chat>
+  <div class="chat__hint" data-chat-hint aria-hidden="true">
+    <span class="chat__hint-label">Спросите нас, например:</span>
+    <span class="chat__hint-text"><span data-chat-typed></span><span class="chat__caret"></span></span>
+    <button class="chat__hint-close" type="button" data-chat-hint-close tabindex="-1" aria-label="Скрыть подсказку"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <section class="chat__panel" id="chat-panel" role="dialog" aria-label="Чат с Nematic" hidden>
+    <header class="chat__head">
+      <span class="chat__avatar"><svg class="chat__mark" viewBox="0 0 110.15 100" aria-hidden="true"><use href="#logo"/></svg><span class="chat__online"></span></span>
+      <span class="chat__who"><b>Nematic</b><span>Отвечаем в рабочее время</span></span>
+      <button class="chat__close" type="button" data-chat-close aria-label="Закрыть чат"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="chat__log" data-chat-log aria-live="polite">
+      <p class="chat__msg">Здравствуйте! Задайте вопрос о мероприятии, обучении, контенте или разработке — подскажем, с чего начать.</p>
+      <div class="chat__chips" data-chat-chips><button class="chat__chip" type="button" data-chat-q>Сколько стоит приложение для форума?</button><button class="chat__chip" type="button" data-chat-q>Успеем запустить за месяц?</button><button class="chat__chip" type="button" data-chat-q>Можно в цветах нашего бренда?</button><button class="chat__chip" type="button" data-chat-q>Чем вы отличаетесь от конструкторов?</button></div>
+    </div>
+    <form class="chat__form" data-chat-form>
+      <input class="chat__input" name="q" placeholder="Ваш вопрос" autocomplete="off" aria-label="Ваш вопрос">
+      <button class="chat__send" type="submit" aria-label="Отправить"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+    </form>
+  </section>
+  <button class="chat__btn" type="button" data-chat-open aria-expanded="false" aria-controls="chat-panel" aria-label="Открыть чат: задайте вопрос">
+    <span class="chat__btn-ico chat__btn-ico--open"><svg class="icon" aria-hidden="true"><use href="#i-chat-a"/></svg></span>
+    <span class="chat__btn-ico chat__btn-ico--close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></span>
+    <span class="chat__online"></span>
+  </button>
+</div>
 <script src="../design-system/js/components.js" defer></script>
 <script src="js/site.js" defer></script>
 </body>
