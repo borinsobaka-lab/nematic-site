@@ -591,6 +591,14 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 .shot { position: relative; margin: 0; aspect-ratio: 16 / 10; border-radius: var(--r-xl); overflow: hidden; background: var(--bg-soft); }
 .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .shot:not(.shot--empty) .shot__cap { position: absolute; left: var(--sp-3); bottom: var(--sp-3); padding: var(--sp-1) var(--sp-3); border-radius: var(--r-md); background: var(--white); font-size: var(--fs-xs); color: var(--ink-700); box-shadow: var(--sh-xs); }
+/* Скриншот в рамке: сцена направления, экран в белой стеклянной рамке со скруглениями, по центру и целиком */
+.shot--device { display: grid; place-content: center; justify-items: center; gap: var(--sp-3); container-type: size; }
+.shot--device .shot__frame { position: relative; z-index: 1; display: block; width: min(86cqw, calc((84cqh - 56px) * 1.43)); padding: 8px; border-radius: 24px;
+  background: rgba(255, 255, 255, .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 30px 60px -24px rgba(14, 15, 21, .35); }
+.shot--device .shot__frame img { position: static; display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 1px 2px rgba(14, 15, 21, .08); }
+.shot--device:not(.shot--empty) .shot__cap { position: relative; left: auto; bottom: auto; z-index: 2; }
+@media (max-width: 767px) { .shots > .shot.shot--device { aspect-ratio: 1 / 1; } .shot--device .shot__frame { padding: 5px; border-radius: 16px; } .shot--device .shot__frame img { border-radius: 11px; } }
 .shot--empty { display: grid; place-content: center; justify-items: center; gap: var(--sp-2); padding: var(--sp-6); text-align: center; border: 1px dashed var(--ink-150); }
 .section--soft .shot--empty { background: var(--white); }
 .shot__ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-md); background: var(--ink-50); color: var(--ink-500); }

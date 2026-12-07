@@ -75,6 +75,10 @@ def shot(name, caption, kind='screen', cls=''):
     for ext in ('webp', 'jpg', 'jpeg', 'png'):
         f = MEDIA_DIR / f'{name}.{ext}'
         if f.exists():
+            if kind == 'screen':  # скриншот — в белой стеклянной рамке со скруглениями на сцене, как экраны на обложках
+                return (f'<figure class="shot shot--device phone-cover cover--events{_c(cls)}">{stage_deco()}'
+                        f'<span class="shot__frame"><img src="media/{f.name}" alt="{caption}"{_img_size("media/" + f.name)} loading="lazy"></span>'
+                        f'<figcaption class="shot__cap">{caption}</figcaption></figure>')
             return (f'<figure class="shot{_c(cls)}"><img src="media/{f.name}" alt="{caption}" loading="lazy">'
                     f'<figcaption class="shot__cap">{caption}</figcaption></figure>')
     label, ic = ('Фото', 'camera') if kind == 'photo' else ('Скриншот', 'monitor')
