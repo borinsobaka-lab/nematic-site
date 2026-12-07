@@ -606,3 +606,13 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 .calc__sum, .filters, .toc { top: calc(var(--ann) + var(--header-h) + 24px); }
 .fscroll__media { top: calc(var(--ann) + var(--header-h) + 64px); }
 .price-calc .calc__sum { top: calc(var(--ann) + var(--header-h) + 53px + 24px); }
+/* Карточка премии: справа — диплом и стеклянный кубок «МедиаКульта» на голубой сцене, в тон награде */
+.award { grid-template-columns: 48px minmax(0, 1fr) minmax(240px, 42%); overflow: hidden; position: relative; }
+.award__media { position: relative; align-self: stretch; margin: calc(-1 * var(--sp-8)) calc(-1 * var(--sp-8)) calc(-1 * var(--sp-8)) 0; min-height: 260px;
+  background: radial-gradient(120% 90% at 70% 20%, #eef2fb 0%, #d9e2f5 55%, #b9c8ea 100%); }
+.award__diploma { position: absolute; left: 12%; top: 50%; width: 58%; max-width: 220px; height: auto; aspect-ratio: 1; border-radius: 6px;
+  transform: translateY(-50%) rotate(-6deg); box-shadow: 0 24px 40px -18px rgba(14, 30, 80, .45); }
+.award__trophy { position: absolute; right: 12%; bottom: -6%; height: 104%; width: auto; transform: rotate(4deg);
+  filter: drop-shadow(0 22px 24px rgba(14, 30, 80, .35)); }
+@media (max-width: 1023px) { .award { grid-template-columns: 48px minmax(0, 1fr); } .award__media { grid-column: 1 / -1; margin: var(--sp-2) calc(-1 * var(--sp-8)) calc(-1 * var(--sp-8)); min-height: 240px; } .award__diploma { left: calc(50% - 160px); width: auto; height: 76%; max-width: none; } .award__trophy { right: auto; left: calc(50% + 30px); } }
+@media (max-width: 767px) { .award__media { margin-inline: calc(-1 * var(--sp-8)); } }
