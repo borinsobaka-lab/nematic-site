@@ -470,12 +470,39 @@ def footer():
 
 
 # ---------------------------------------------------------------- страница
+def cookie_notice():
+    """Плашка о куки внизу справа: компактная строка, по «Подробнее» — полная карточка (site.js, .cookie-note).
+    Оформление — баннера куки дизайн-системы (тёмная карточка --ink-750, белые кнопки одного веса), но своё имя
+    класса: у .cookie из components.css другое место (слева) и своё открытие. Согласие пока не запоминается —
+    плашка появляется при каждом заходе и обновлении (решение владельца)."""
+    return f'''<section class="cookie-note" aria-label="Файлы cookie" data-cookie hidden>
+  <div class="cookie-note__short">
+    <span class="cookie-note__icon">{icon('cookie')}</span>
+    <p>Сайт использует cookie</p>
+    <button class="cookie-note__more" type="button" data-cookie-more aria-expanded="false" aria-controls="cookie-full">Подробнее</button>
+    <button class="btn btn--light btn--sm" type="button" data-cookie-ok>Принять</button>
+  </div>
+  <div class="cookie-note__full" id="cookie-full" hidden>
+    <div class="cookie-note__head"><span class="cookie-note__icon">{icon('cookie')}</span><h2>Файлы cookie</h2>
+      <button class="cookie-note__close" type="button" data-cookie-ok aria-label="Закрыть">{icon('close')}</button></div>
+    <p>Cookie — небольшие файлы, которые сайт сохраняет в браузере. Мы используем их, чтобы:</p>
+    <ul>
+      <li><b>Сайт работал правильно</b> — это обязательные cookie, без них страницы не откроются как надо.</li>
+      <li><b>Понимать, что полезно</b> — считать посещения и смотреть, какие страницы читают, в обезличенном виде.</li>
+    </ul>
+    <p>Отказаться от аналитики можно кнопкой ниже, отключить cookie совсем — в настройках браузера. Подробнее — в <a href="#">политике конфиденциальности</a>.</p>
+    <div class="cookie-note__actions"><button class="btn btn--light btn--md" type="button" data-cookie-ok>Только обязательные</button><button class="btn btn--light btn--md" type="button" data-cookie-ok>Принять все</button></div>
+  </div>
+</section>'''
+
+
 def page(filename, title, description, main, current='', ds='../design-system/'):
     body = f'''{header(current)}
 <main id="main">
 {main}
 </main>
-{footer()}'''
+{footer()}
+{cookie_notice()}'''
     sprite, missing = sprite_for(body)
     if missing:
         raise SystemExit(f'{filename}: нет иконок в спрайте: {missing}')
