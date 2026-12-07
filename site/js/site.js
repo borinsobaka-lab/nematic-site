@@ -155,24 +155,24 @@
       const head = b.pos, tail = b.pos - b.dir * b.len;
       const [x1, y1, x2, y2] = b.horiz ? [tail, b.line, head, b.line] : [b.line, tail, b.line, head];
       const g = ctx.createLinearGradient(x1, y1, x2, y2);
-      g.addColorStop(0, `rgba(${b.c},0)`); g.addColorStop(1, `rgba(${b.c},.9)`);
-      ctx.strokeStyle = g; ctx.lineWidth = 1.5; ctx.lineCap = 'round';
+      g.addColorStop(0, `rgba(${b.c},0)`); g.addColorStop(1, `rgba(${b.c},.45)`);
+      ctx.strokeStyle = g; ctx.lineWidth = 1.2; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
       // подсвеченные точки по пути
       const lo = Math.min(head, tail), hi = Math.max(head, tail);
       for (let p = OFF + STEP * Math.ceil((lo - OFF) / STEP); p <= hi; p += STEP) {
         const a = 1 - Math.abs(head - p) / b.len;
-        ctx.fillStyle = `rgba(${b.c},${(a * .95).toFixed(3)})`;
+        ctx.fillStyle = `rgba(${b.c},${(a * .5).toFixed(3)})`;
         ctx.beginPath(); b.horiz ? ctx.arc(p, b.line, 1.6, 0, 7) : ctx.arc(b.line, p, 1.6, 0, 7); ctx.fill();
       }
-      ctx.fillStyle = `rgba(${b.c},1)`; ctx.shadowColor = `rgba(${b.c},.9)`; ctx.shadowBlur = 10;
+      ctx.fillStyle = `rgba(${b.c},.6)`; ctx.shadowColor = `rgba(${b.c},.5)`; ctx.shadowBlur = 6;
       ctx.beginPath(); b.horiz ? ctx.arc(head, b.line, 2, 0, 7) : ctx.arc(b.line, head, 2, 0, 7); ctx.fill();
       ctx.shadowBlur = 0;
     };
     const tick = t => {
       const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
       ctx.clearRect(0, 0, w, h);
-      const want = Math.max(4, Math.round(w * h / 90000));
+      const want = Math.max(2, Math.round(w * h / 260000));
       while (beams.length < want) { const b = spawn(); b.pos += b.dir * Math.random() * b.span * .6; beams.push(b); }
       beams = beams.filter(b => { b.pos += b.dir * b.speed * dt; draw(b); return b.dir > 0 ? b.pos - b.len < b.span : b.pos + b.len > 0; });
       raf = on ? requestAnimationFrame(tick) : 0;
