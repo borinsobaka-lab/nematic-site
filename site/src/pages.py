@@ -1,7 +1,7 @@
 """Страницы сайта Nematic. Каждая функция возвращает (имя файла, заголовок, описание, разметка main, текущий пункт)."""
 from data import DIRECTIONS, PRODUCTS, ROLES, SCENES, SHOTS, PHOTOS, direction, product, link_item
-from lib import (point_cells, icon, icon_pair, arrow, btn, checklist, section, head, stage, feature, faq, faq_section,
-                 cta_band, crumbs, lead_section, lead_form, tile, dname, shot, shots, phone_cover, duo_cover)
+from lib import (_c, point_cells, icon, icon_pair, arrow, btn, checklist, section, head, stage, stage_deco, feature, faq_section,
+                 cta_band, crumbs, lead_section, lead_form, tile, dname, tag_new, shots, phone_cover, duo_cover)
 
 TONES = ['violet', 'azure', 'berry', 'teal', 'amber', 'scarlet', 'mint', 'coral']
 
@@ -16,7 +16,7 @@ def link_cards(keys, cls='plinks'):
     out = []
     for k in keys:
         it = link_item(k)
-        tag = f' <span class="tag tag--new">{it["tag"]}</span>' if it.get('tag') else ''
+        tag = ' ' + tag_new(it['tag']) if it.get('tag') else ''
         name = dname(direction(it['dir'])) if it.get('dir') and it['name'].startswith('Nematic') else it['name']
         out.append(f'<a class="plink" href="{it["href"]}">{tile(it["icon"], it.get("tone"), it.get("dir"), bold=True)}'
                    f'<span class="plink__text"><span class="plink__name">{name}{tag}</span>'
@@ -42,6 +42,9 @@ WHY = [
     ('rocket', 'Быстрый запуск', 'Всё настраивается в админке, прошлый проект копируется целиком.', False),
 ]
 
+# Отсвет ячеек «Почему Nematic»: первая — цвета по умолчанию
+WHY_GLOW = ['', 'glow-corner--berry', 'glow-corner--amber', 'glow-corner--ocean', 'glow-corner--ultra', 'glow-corner--berry']
+
 
 APP_CHIPS = [('chat', 'ИИ-помощник', 'violet'), ('handshake', 'Встречи', 'berry'), ('camera-rec', 'Трансляция', 'scarlet'), ('cup', 'Квизы', 'amber')]
 # Плашки карточек направлений на главной — только иконки, без подписей
@@ -49,7 +52,7 @@ APP_CHIPS = [('chat', 'ИИ-помощник', 'violet'), ('handshake', 'Вст�
 # карточкой курса, кадром или телефоном.
 LEARN_CHIPS = [('academic', '', 'teal'), ('book', '', 'azure'), ('diploma', '', 'amber')]
 STUDIO_CHIPS = [('clapper', '', 'scarlet'), ('camera', '', 'amber'), ('gamepad', '', 'berry')]
-DEV_CHIPS = [('code', 'azure'), ('smartphone', 'violet'), ('database', 'teal')]
+DEV_CHIPS = [('code', '', 'azure'), ('smartphone', '', 'violet'), ('database', '', 'teal')]
 LEARN_CARD = ('media/learning-course.webp', 'Карточка курса «Как опубликовать мобильное приложение в сторах»: пройдено 80%, срок прошёл')
 DEV_DESK = ('media/dev-desktop.webp', 'Заказная CRM сети студий: дашборд продаж с выручкой, способами оплаты и топом абонементов')
 DEV_MOB = ('media/dev-mobile.webp', 'Та же CRM в телефоне: расписание занятий на неделю')
@@ -58,8 +61,16 @@ STUDIO_SHOT = ('media/studio-home.webp', 'Интерактивная 3D-сцен
 LEARN_SHOT = ('media/learning-home.webp', 'Главная сотрудника в платформе обучения: обязательные курсы, сроки и разминка дня')
 APP_SHOT = ('media/app-home.webp', 'Главный экран приложения мероприятия: разделы, новости и ИИ-помощник')
 
-COVERS = {'events': 'Приложение мероприятия на телефоне участника', 'learning': 'Платформа обучения: главная сотрудника',
-          'studio': 'Кадр из ИИ-ролика или фото с квеста', 'development': 'Корпоративная система, сделанная на заказ'}
+
+def dir_cover(did, cls):
+    """Обложка направления — одна и та же на карточке главной (dir-card__cover) и на первом экране (phone-cover--hero)."""
+    if did == 'events':
+        return phone_cover(APP_SHOT[0], 'events', APP_SHOT[1], chips=APP_CHIPS, cls=cls)
+    if did == 'learning':
+        return phone_cover(LEARN_SHOT[0], 'learning', LEARN_SHOT[1], chips=LEARN_CHIPS, cls=cls, device='laptop', card=LEARN_CARD)
+    if did == 'studio':
+        return phone_cover(STUDIO_SHOT[0], 'studio', STUDIO_SHOT[1], chips=STUDIO_CHIPS, cls=cls, device='laptop', card=STUDIO_CARD)
+    return duo_cover(DEV_DESK, DEV_MOB, 'development', cls, DEV_CHIPS)
 
 
 # ======================================================================= ГЛАВНАЯ
@@ -88,23 +99,11 @@ def index():
 
     cards = []
     for d in DIRECTIONS:
-        tag = f' <span class="tag tag--new">{d["tag"]}</span>' if d.get('tag') else ''
+        tag = ' ' + tag_new(d['tag']) if d.get('tag') else ''
         items = d['menu']
         plinks = ''.join(f'<li><a href="{p["href"]}"><span class="tone-ico tone--{p["tone"]}">{icon(p["icon"], bold=True)}</span><span>{p["name"]}</span></a></li>' for p in items)
-        kind = 'photo' if d['id'] == 'studio' else 'screen'
-        if d['id'] == 'learning':
-            cover = phone_cover(LEARN_SHOT[0], 'learning', LEARN_SHOT[1], LEARN_CHIPS, 'dir-card__cover', 'laptop', LEARN_CARD)
-        elif d['id'] == 'studio':
-            cover = phone_cover(STUDIO_SHOT[0], 'studio', STUDIO_SHOT[1], STUDIO_CHIPS, 'dir-card__cover', 'laptop', STUDIO_CARD)
-        elif d['id'] == 'development':
-            cover = duo_cover(DEV_DESK, DEV_MOB, 'development', 'dir-card__cover', DEV_CHIPS)
-        elif d['id'] == 'events':
-            cover = phone_cover('media/app-home.webp', 'events', 'Главный экран приложения мероприятия: разделы, новости и ИИ-помощник',
-                                APP_CHIPS, 'dir-card__cover')
-        else:
-            cover = shot("home-" + d["id"], COVERS[d["id"]], kind, "dir-card__cover")
         cards.append(f'''<article class="card dir-card card-col reveal">
-  {cover}
+  {dir_cover(d["id"], "dir-card__cover")}
   <div class="dir-card__head">{tile(d["icon"], dir_=d["id"], bold=True)}<h3 class="t-h3"><a href="{d["href"]}">{dname(d)}</a>{tag}</h3></div>
   <p class="t-body t-secondary">{d["desc"]}</p>
   <ul class="dir-card__list">{plinks}</ul>
@@ -146,7 +145,7 @@ def index():
                  + providers_strip(), 'section--soft', 'ai')
 
     why_cells = ''.join(
-        f'<div class="cell{" cell--wide" if wide else ""} glow-corner{"" if i == 0 else " glow-corner--" + ["berry","amber","ocean","ultra","berry"][i-1]}">'
+        f'<div class="cell{" cell--wide" if wide else ""} glow-corner{_c(WHY_GLOW[i])}">'
         f'<span class="cell__icon">{icon(ic)}</span><div class="cell__title">{t}</div><p class="cell__desc">{d}</p></div>'
         for i, (ic, t, d, wide) in enumerate(WHY[:5]))
     why = f'''<section class="section section--inset bg-dots on-dark" id="why" data-beams><div class="container">
@@ -214,24 +213,24 @@ SEC_FACTS = [
 ]
 SEC_GROUPS = [
     ('Защита данных и доступа', [
-        ('key', 'Разграничение прав', 'Доступ команды к данным зависит от роли: просмотр, редактирование и управление разделены. Служебным доступом пользуемся только для обслуживания и поддержки.', 'violet'),
-        ('layers', 'Изоляция проектов', 'Данные разных проектов разделены на уровне базы данных. Права проверяются при каждом обращении к данным, изоляцию проверяют автоматические тесты.', 'azure'),
-        ('eye', 'Приватность участников', 'Участник сам решает, показывать ли другим свой телефон и почту. Личные переписки и заметки недоступны организатору в инструментах управления.', 'berry'),
-        ('lock', 'Защищённые соединения', 'Все сервисы работают по HTTPS — и на наших доменах, и на подключённых доменах заказчиков.', 'teal'),
-        ('user-check', 'Защита учётных данных', 'Пароли хранятся в виде хешей. При установке пароля сотрудника проверяем, не встречался ли он в известных утечках.', 'mint'),
-        ('shield', 'Защита от злоупотреблений', 'Ограничиваем число и частоту попыток входа, чтобы снизить риск подбора пароля или кода. Повторный запрос не засчитает голос и не начислит баллы дважды.', 'coral'),
-        ('terminal', 'Доступ к инфраструктуре', 'Административный доступ к серверам — только с доверенных адресов и по ключам. Пароли и ключи хранятся отдельно от исходного кода.', 'amber'),
-        ('search', 'Проверки безопасности', 'Регулярно пробуем обойти ограничения доступа, подменить запросы и подобрать коды входа. Найденное закрываем и добавляем автотесты, чтобы не вернулось.', 'scarlet'),
-        ('card', 'Безопасность платежей', 'Данные карты участник вводит на защищённой странице платёжного сервиса — мы их не получаем и не храним. Каждая оплата подтверждается через платёжный сервис.', 'violet'),
+        ('key', 'Разграничение прав', 'Доступ команды к данным зависит от роли: просмотр, редактирование и управление разделены. Служебным доступом пользуемся только для обслуживания и поддержки.'),
+        ('layers', 'Изоляция проектов', 'Данные разных проектов разделены на уровне базы данных. Права проверяются при каждом обращении к данным, изоляцию проверяют автоматические тесты.'),
+        ('eye', 'Приватность участников', 'Участник сам решает, показывать ли другим свой телефон и почту. Личные переписки и заметки недоступны организатору в инструментах управления.'),
+        ('lock', 'Защищённые соединения', 'Все сервисы работают по HTTPS — и на наших доменах, и на подключённых доменах заказчиков.'),
+        ('user-check', 'Защита учётных данных', 'Пароли хранятся в виде хешей. При установке пароля сотрудника проверяем, не встречался ли он в известных утечках.'),
+        ('shield', 'Защита от злоупотреблений', 'Ограничиваем число и частоту попыток входа, чтобы снизить риск подбора пароля или кода. Повторный запрос не засчитает голос и не начислит баллы дважды.'),
+        ('terminal', 'Доступ к инфраструктуре', 'Административный доступ к серверам — только с доверенных адресов и по ключам. Пароли и ключи хранятся отдельно от исходного кода.'),
+        ('search', 'Проверки безопасности', 'Регулярно пробуем обойти ограничения доступа, подменить запросы и подобрать коды входа. Найденное закрываем и добавляем автотесты, чтобы не вернулось.'),
+        ('card', 'Безопасность платежей', 'Данные карты участник вводит на защищённой странице платёжного сервиса — мы их не получаем и не храним. Каждая оплата подтверждается через платёжный сервис.'),
     ]),
     ('Надёжность инфраструктуры', [
-        ('monitor', 'Независимый мониторинг', 'Мониторинг стоит на отдельном сервере, поэтому мы узнаём о недоступности платформы, даже если упал её основной сервер.', 'azure'),
-        ('database', 'Резервное копирование', 'Ежедневные копии базы данных хранятся 30 дней на отдельной площадке в Санкт-Петербурге. Восстановление из копии проверено на практике.', 'teal'),
-        ('warning', 'Контроль ошибок', 'Ошибки приложений записываются автоматически. Перед сохранением отчётов из них удаляются имена, почта и телефоны участников.', 'amber'),
-        ('chart', 'Контроль состояния систем', 'Следим за нагрузкой на серверы и базу данных, памятью и свободным местом на дисках. Журналы событий хранятся 30 дней.', 'mint'),
-        ('server', 'Технические данные в России', 'Сбор ошибок, показателей и журналов работает на наших серверах в России — без зарубежных облачных сервисов.', 'berry'),
-        ('sparkle', 'Российские ИИ-сервисы', 'ИИ-функции работают на YandexGPT и GigaChat с обработкой запросов в России. Аудиозаписи голосовых обращений не сохраняются.', 'violet'),
-        ('graph-up', 'Готовность к высоким нагрузкам', 'Серверные ресурсы наращиваются под масштаб мероприятия, а сценарии нагрузочного тестирования готовы заранее.', 'coral'),
+        ('monitor', 'Независимый мониторинг', 'Мониторинг стоит на отдельном сервере, поэтому мы узнаём о недоступности платформы, даже если упал её основной сервер.'),
+        ('database', 'Резервное копирование', 'Ежедневные копии базы данных хранятся 30 дней на отдельной площадке в Санкт-Петербурге. Восстановление из копии проверено на практике.'),
+        ('warning', 'Контроль ошибок', 'Ошибки приложений записываются автоматически. Перед сохранением отчётов из них удаляются имена, почта и телефоны участников.'),
+        ('chart', 'Контроль состояния систем', 'Следим за нагрузкой на серверы и базу данных, памятью и свободным местом на дисках. Журналы событий хранятся 30 дней.'),
+        ('server', 'Технические данные в России', 'Сбор ошибок, показателей и журналов работает на наших серверах в России — без зарубежных облачных сервисов.'),
+        ('sparkle', 'Российские ИИ-сервисы', 'ИИ-функции работают на YandexGPT и GigaChat с обработкой запросов в России. Аудиозаписи голосовых обращений не сохраняются.'),
+        ('graph-up', 'Готовность к высоким нагрузкам', 'Серверные ресурсы наращиваются под масштаб мероприятия, а сценарии нагрузочного тестирования готовы заранее.'),
     ]),
 ]
 SEC_TECH = ['TypeScript', 'Swift', 'Next.js', 'React', 'SwiftUI', 'PostgreSQL', 'Supabase', 'Node.js', 'Timeweb Cloud',
@@ -276,7 +275,7 @@ def _sec_facts():
 def _sec_more():
     groups = ''.join(
         f'<div class="sec-group"><h3 class="t-h4">{g}</h3><div class="grid grid-3 sec-group__grid">'
-        + ''.join(feature(ic, t, d) for ic, t, d, _tn in items) + '</div></div>' for g, items in SEC_GROUPS)
+        + ''.join(feature(ic, t, d) for ic, t, d in items) + '</div></div>' for g, items in SEC_GROUPS)
     tech = ''.join(f'<span class="tag">{t}</span>' for t in SEC_TECH)
     return (f'<details class="sec-more"><summary class="btn btn--secondary sec-more__toggle">'
             f'<span class="sec-more__open">Подробнее о мерах защиты</span><span class="sec-more__close">Свернуть</span>{icon("chevron-down")}</summary>'
@@ -415,12 +414,25 @@ def contacts():
 
 # ======================================================================= НАПРАВЛЕНИЯ
 # Меню второго уровня на страницах направлений (.anchor-bar дизайн-системы, подсветка раздела — data-spy)
-DIR_NAV = {'events': [('tasks', 'Задачи'), ('core', 'Приложение'), ('modules', 'Мини-сервисы'), ('gallery', 'Как выглядит'), ('ai', 'ИИ'), ('start', 'Запуск'), ('faq', 'Вопросы'), ('calc', 'Калькулятор')], 'learning': [('tasks', 'Задачи'), ('platform', 'Платформа'), ('kb', 'База знаний'), ('ai', 'ИИ'), ('modules', 'Мини-сервисы'), ('who', 'Для кого'), ('faq', 'Вопросы')], 'studio': [('tasks', 'Задачи'), ('services', 'Услуги'), ('quest-tech', 'Квест'), ('portfolio', 'Форматы'), ('faq', 'Вопросы')], 'development': [('tasks', 'Задачи'), ('types', 'Что делаем'), ('why-dev', 'Наработки'), ('process', 'Как работаем'), ('cases', 'Примеры'), ('faq', 'Вопросы')]}
+DIR_NAV = {
+    'events': [('tasks', 'Задачи'), ('core', 'Приложение'), ('modules', 'Мини-сервисы'), ('gallery', 'Как выглядит'), ('ai', 'ИИ'),
+               ('start', 'Запуск'), ('faq', 'Вопросы'), ('calc', 'Калькулятор')],
+    'learning': [('tasks', 'Задачи'), ('platform', 'Платформа'), ('kb', 'База знаний'), ('ai', 'ИИ'), ('modules', 'Мини-сервисы'),
+                 ('who', 'Для кого'), ('faq', 'Вопросы')],
+    'studio': [('tasks', 'Задачи'), ('services', 'Услуги'), ('quest-tech', 'Квест'), ('portfolio', 'Форматы'), ('faq', 'Вопросы')],
+    'development': [('tasks', 'Задачи'), ('types', 'Что делаем'), ('why-dev', 'Наработки'), ('process', 'Как работаем'), ('cases', 'Примеры'),
+                    ('faq', 'Вопросы')],
+}
+
+
+def anchor_bar(items):
+    """Меню второго уровня страницы: (якорь, подпись)."""
+    links = ''.join(f'<a href="#{a}">{t}</a>' for a, t in items)
+    return f'<nav class="anchor-bar" data-spy aria-label="Разделы страницы"><div class="container anchor-bar__row">{links}</div></nav>'
 
 
 def _dir_hero(d, h1, lead, actions, sc, note=''):
-    nav = ''.join(f'<a href="#{a}">{t}</a>' for a, t in DIR_NAV[d['id']])
-    tag = f'<span class="tag tag--new">{d["tag"]}</span>' if d.get('tag') else ''
+    tag = tag_new(d['tag']) if d.get('tag') else ''
     return f'''<section class="hero hero--dir"><div class="container">
 {crumbs([("Главная", "index.html"), (d["name"], None)])}
 <div class="hero__grid">
@@ -433,7 +445,7 @@ def _dir_hero(d, h1, lead, actions, sc, note=''):
   </div>
   <div class="hero__visual hero__visual--stage">{sc}</div>
 </div></div></section>
-<nav class="anchor-bar" data-spy aria-label="Разделы страницы"><div class="container anchor-bar__row">{nav}</div></nav>'''
+{anchor_bar(DIR_NAV[d['id']])}'''
 
 
 # Задачи направления: (значок продукта, задача, пояснение, три шага, продукт в окне, сообщение в окне)
@@ -498,8 +510,8 @@ TASKS = {
 
 
 def _tasks(dir_):
-    """Задачи направления — связанные раскладные карточки дизайн-системы (.fold, v1.20)."""
-    dname_ = {'events': 'Nematic Мероприятия', 'learning': 'Nematic Обучение', 'studio': 'Nematic Студия', 'development': 'Nematic Разработка'}[dir_]
+    """Секция «Какие задачи решаем»: связанные раскладные карточки дизайн-системы (.fold, v1.20)."""
+    dir_name = direction(dir_)['name']
     cards = []
     for k, (ic, t, lead, steps, prod, msg) in enumerate(TASKS[dir_]):
         st = ''.join(f'<li><span class="fold__step-ico">{icon(si)}</span>{stx}</li>' for si, stx in steps)
@@ -508,11 +520,11 @@ def _tasks(dir_):
             f'<div class="fold__head fold__head--peek" aria-hidden="true"><p class="fold__title">{t}</p><p class="fold__lead">{lead}</p></div>'
             f'<div class="fold__head"><h3 class="fold__title">{t}</h3><p class="fold__lead">{lead}</p></div>'
             f'<ul class="fold__steps">{st}</ul>'
-            f'<div class="fold__media" aria-hidden="true"><div class="stage__bg"><i></i><i></i><i></i></div><div class="stage__rods"></div>'
-            f'<div class="stage__window"><div class="fold__who"><span class="fold__avatar">{icon(ic, bold=True)}</span>'
-            f'<span><b>{prod}</b><small>{dname_}</small></span></div><p class="fold__msg">{msg}</p></div></div>'
+            f'<div class="fold__media" aria-hidden="true">{stage_deco("div", hidden=False)}<div class="stage__window"><div class="fold__who"><span class="fold__avatar">{icon(ic, bold=True)}</span>'
+            f'<span><b>{prod}</b><small>{dir_name}</small></span></div><p class="fold__msg">{msg}</p></div></div>'
             f'</div></article>')
-    return f'<div class="fold tasks-fold cover--{dir_} reveal" data-fold>{"".join(cards)}</div>'
+    return section(head('Какие задачи <span class="text-dim">решаем</span>')
+                   + f'<div class="fold tasks-fold cover--{dir_} reveal" data-fold>{"".join(cards)}</div>', '', 'tasks')
 
 
 def _hub():
@@ -571,23 +583,21 @@ LAUNCH = [
 
 
 def events():
-    from pricing import catalog_price, calc_section
+    from pricing import catalog_price, calc_section, rub, APP, PEOPLE_BASE
     d = direction('events')
     hero = _dir_hero(d, 'Платформа для <span class="text-dim">конференций, форумов и корпоративных событий</span>',
                      'Соберите регистрацию, программу и общение с участниками в приложении под вашим брендом. Билеты, QR-регистрация, голосования, трансляции и другие мини-сервисы можно подключить по отдельности.',
                      btn('Обсудить мероприятие', '#request') + btn('Все мини-сервисы', '#modules', 'secondary'),
-                     phone_cover(APP_SHOT[0], 'events', APP_SHOT[1], APP_CHIPS, 'phone-cover--hero'),
+                     dir_cover('events', 'phone-cover--hero'),
                      'От 2 до 100&nbsp;000 участников. Под вашим брендом.')
-    tasks = section(head('Какие задачи <span class="text-dim">решаем</span>')
-                    + _tasks('events'), '', 'tasks')
+    tasks = _tasks('events')
     app = product('app')
     core = section(f'''<div class="grid grid-2 core">
   <div class="stack gap-6"><h2 class="t-display">Приложение <span class="text-dim">для участников</span></h2>
     <p class="t-lead">{app["lead"]}</p>{checklist(app["points"])}
-    <p class="core-price"><b>от&nbsp;119&nbsp;000&nbsp;₽</b> за мероприятие до 500 участников · «Полное» — 199&nbsp;000&nbsp;₽</p>
+    <p class="core-price"><b>от&nbsp;{rub(APP["basic"])}</b> за мероприятие до {PEOPLE_BASE} участников · «Полное» — {rub(APP["full"])}</p>
     <div class="row gap-3">{btn("О приложении", app["href"], "primary", "", True)}{btn("Рассчитать", "#calc", "secondary")}</div></div>
   {_hub()}
-</div>
 </div>''', 'section--soft', 'core')
     items = ''.join(
         f'<a class="catalog-item" href="{p["href"]}">{tile(p["icon"], p["tone"], cls="catalog-item__ico", bold=True)}<span class="catalog-item__title"><span class="catalog-item__name">{p["name"]}</span>'
@@ -601,13 +611,13 @@ def events():
                       + shots('events', [('photo', 'Форум: участники с приложением в зале'), ('photo', 'Регистрация на входе без очереди'),
                                          ('photo', 'Голосование на большом экране'), ('screen', 'Приложение мероприятия'), ('photo', 'Квест на площадке')], 'mosaic'),
                       'section--soft', 'gallery')
-    ai = _ai_block(title='<span class="text-grad-ai">ИИ</span> для участников и&nbsp;организаторов', items=[('Помощник по мероприятию', 'Отвечает о программе, спикерах, стендах и материалах', 'now'),
-                    ('Рекомендации с объяснением', 'Доклады, стенды, спикеры и знакомства для каждого участника', 'now'),
-                    ('Голосовой ввод', 'Речь становится текстом с пунктуацией', 'now'),
-                    ('Помощник по площадке', 'Подсказывает, где что находится', 'now'),
-                    ('Ответы чат-бота', 'По базе знаний мероприятия в Telegram, MAX и приложении', 'now'),
-                    ('Перевод одной кнопкой', 'Содержимое мероприятия на нужные языки', 'now'),
-                    ('Квиз по теме доклада', 'Интерактивы', 'now'), ('Пересказ эфира', 'Трансляции', 'now')])
+    ai = _ai_block(title='<span class="text-grad-ai">ИИ</span> для участников и&nbsp;организаторов', items=[('Помощник по мероприятию', 'Отвечает о программе, спикерах, стендах и материалах'),
+                    ('Рекомендации с объяснением', 'Доклады, стенды, спикеры и знакомства для каждого участника'),
+                    ('Голосовой ввод', 'Речь становится текстом с пунктуацией'),
+                    ('Помощник по площадке', 'Подсказывает, где что находится'),
+                    ('Ответы чат-бота', 'По базе знаний мероприятия в Telegram, MAX и приложении'),
+                    ('Перевод одной кнопкой', 'Содержимое мероприятия на нужные языки'),
+                    ('Квиз по теме доклада', 'Интерактивы'), ('Пересказ эфира', 'Трансляции')])
     steps = _launch('Как запускаем <span class="text-dim">мероприятие</span>',
                     'Шесть шагов, на которых команда Nematic ведёт проект: от брифа до отчёта партнёрам. Опыт проведённых событий — в каждом из них.',
                     LAUNCH, 'events', 'section--soft', 'start')
@@ -626,9 +636,9 @@ def events():
 def _ai_block(items, title='<span class="text-grad-ai">ИИ</span> направления', cls='', lead=None):
     if lead is None:
         lead = 'Набор ИИ-функций зависит от мини-сервиса.'
-    cells = ''.join(f'<div class="ai-item"><span class="ai-orb">{icon("sparkle")}</span><div><div class="t-h5">{t}'
-                    f'</div><p class="t-sm t-secondary">{d}</p></div></div>'
-                    for t, d, s in items)
+    cells = ''.join(f'<div class="ai-item"><span class="ai-orb">{icon("sparkle")}</span><div><div class="t-h5">{t}</div>'
+                    + (f'<p class="t-sm t-secondary">{d}</p>' if d else '') + '</div></div>'
+                    for t, d in items)
     return section(head(title, lead, arrow('Всё об ИИ', 'ai.html'))
                    + f'<div class="ai-grid">{cells}</div>', cls, 'ai')
 
@@ -638,10 +648,9 @@ def learning():
     hero = _dir_hero(d, 'Платформа, на которой <span class="text-dim">компания учит и растит людей</span>',
                      'Обучение, ввод в должность и развитие сотрудников в одном месте.',
                      btn('Запросить демо', '#request') + btn('Что внутри', '#platform', 'secondary'),
-                     phone_cover(LEARN_SHOT[0], 'learning', LEARN_SHOT[1], LEARN_CHIPS, 'phone-cover--hero', 'laptop', LEARN_CARD),
+                     dir_cover('learning', 'phone-cover--hero'),
                      'Раньше — PEOPLEBASE. Только для работы в России, данные в России.')
-    tasks = section(head('Какие задачи <span class="text-dim">решаем</span>')
-                    + _tasks('learning'), '', 'tasks')
+    tasks = _tasks('learning')
     feats = [('buildings', 'Структура компании', 'Подразделения, филиалы, франшизы — каждый видит своё. Приглашение по QR и импорт сотрудников из таблицы.'),
              ('key', 'Роли и доступы', 'Сотрудник, руководитель, наставник, администратор.'),
              ('book', 'База знаний', 'Регламенты, инструкции и стандарты с версиями, поиском и отметкой «Ознакомлен».'),
@@ -661,10 +670,10 @@ def learning():
                      ("diploma", "Сертификаты со сроком", "Когда срок подходит к концу — переаттестация."),
                      ("bell", "Объявления с подтверждением", "Важные объявления с отметкой о прочтении.")], 'ocean'),
                  '', 'kb')
-    ai = _ai_block([('Курс из документа', 'Загружаете регламент — получаете урок с тестом', 'now'),
-                    ('Ответы по базе знаний', 'Сотрудник спрашивает, ИИ отвечает со ссылками на статьи и с учётом его доступа', 'now'),
-                    ('ИИ-тьютор', 'Помогает сотруднику пройти курс', 'now'),
-                    ('Обновление курсов', 'Вслед за изменениями в документах', 'now')],
+    ai = _ai_block([('Курс из документа', 'Загружаете регламент — получаете урок с тестом'),
+                    ('Ответы по базе знаний', 'Сотрудник спрашивает, ИИ отвечает со ссылками на статьи и с учётом его доступа'),
+                    ('ИИ-тьютор', 'Помогает сотруднику пройти курс'),
+                    ('Обновление курсов', 'Вслед за изменениями в документах')],
                    '<span class="text-grad-ai">ИИ</span> в обучении', 'section--soft',
                    'Заложен в основу платформы: экономит время автору курсов и отвечает сотрудникам.')
     mods = [('presentation', 'Интерактивы на тренингах', 'Квизы и опросы в реальном времени'), ('gamepad', 'Игровая адаптация', 'Квест для новых сотрудников по офису или магазину'),
@@ -702,17 +711,16 @@ def studio():
     hero = _dir_hero(d, 'ИИ-видео, сценарии и игры, <span class="text-dim">которые вовлекают</span>',
                      'Создаём ролики с помощью генеративного ИИ, придумываем корпоративные программы и проводим квесты под ключ. Работаем как самостоятельное направление и наполняем продукты других направлений.',
                      btn('Рассчитать проект', '#request') + btn('Услуги', '#services', 'secondary'),
-                     phone_cover(STUDIO_SHOT[0], 'studio', STUDIO_SHOT[1], STUDIO_CHIPS, 'phone-cover--hero', 'laptop', STUDIO_CARD))
-    tasks = section(head('Какие задачи <span class="text-dim">решаем</span>')
-                    + _tasks('studio'), '', 'tasks')
+                     dir_cover('studio', 'phone-cover--hero'))
+    tasks = _tasks('studio')
     services = [('video', 'clapper', '<span class="text-grad-ai">ИИ</span>-видеопродакшен', 'Корпоративные и имиджевые ролики, обучающие видеокурсы и итоговые ролики мероприятий — создаём с помощью генеративного ИИ.', None),
                 ('programs', 'star', 'Сценарии и программы', 'Корпоративные праздники, тимбилдинги, развлекательные и игровые форматы под цели компании.', None),
                 ('quest', 'gamepad', 'Квесты под ключ', 'Командная игра по площадке или городу. Участники играют на планшетах или открывают квест на своих телефонах. Мы готовим сценарий, задания и проведение.', 'events-quest.html')]
     cards = ''.join(f'<article class="card card--bordered card-col svc" id="{sid}"><div class="svc__cover cover--studio" aria-hidden="true">'
-                    f'<span class="stage__bg"><i></i><i></i><i></i></span><span class="stage__rods"></span><span class="svc__icon">{icon(ic, bold=True)}</span></div>'
+                    f'{stage_deco(hidden=False)}<span class="svc__icon">{icon(ic, bold=True)}</span></div>'
                     f'<h3 class="t-h3 mt-6">{t}</h3><p class="t-body t-secondary mt-3">{s}</p>'
                     f'<div class="push-end mt-6">{arrow("О квестах", h) if h else arrow("Обсудить проект", "#request")}</div></article>'
-                    for k, (sid, ic, t, s, h) in enumerate(services))
+                    for sid, ic, t, s, h in services)
     svc = section(head('Услуги <span class="dname dname--studio">Студии</span>') + f'<div class="grid grid-3">{cards}</div>', 'section--soft', 'services')
     quest = section(f'''<div class="grid grid-2 core">
   <div class="stack gap-6"><h2 class="t-display">Как проходит <span class="text-dim">командный квест</span></h2>
@@ -779,9 +787,8 @@ def development():
     d = direction('development')
     hero = _dir_hero(d, 'Приложения, сайты и системы <span class="text-dim">под ваши задачи</span>',
                      'Разрабатываем мобильные приложения, сайты и сервисы для компании, а для крупных задач — корпоративные порталы, CRM и аналитику. Используем компоненты из собственных продуктов, подключаем нужные интеграции и обсуждаем требования к данным на старте.',
-                     btn('Обсудить задачу', '#request') + btn('Что мы делаем', '#types', 'secondary'), duo_cover(DEV_DESK, DEV_MOB, 'development', 'phone-cover--hero', DEV_CHIPS))
-    tasks = section(head('Какие задачи <span class="text-dim">решаем</span>')
-                    + _tasks('development'), '', 'tasks')
+                     btn('Обсудить задачу', '#request') + btn('Что мы делаем', '#types', 'secondary'), dir_cover('development', 'phone-cover--hero'))
+    tasks = _tasks('development')
     types = [('smartphone', 'Мобильные приложения', 'Для клиентов и сотрудников: вход без пароля, запись, личный кабинет, уведомления, оплата'),
              ('globe', 'Сайты и платформы', 'Сайты и веб-платформы, личные кабинеты, формы и заявки с оплатой и интеграциями'),
              ('cube', 'Сервисы для компании', 'Чат-боты, квиз-лендинги, внутренние инструменты отделов, интеграции между системами'),
@@ -849,7 +856,7 @@ def product_page(p):
   </div>
   <div class="hero__visual hero__visual--stage">{scene(p["scene"])}</div>
 </div></div></section>
-<nav class="anchor-bar" data-spy aria-label="Разделы страницы"><div class="container anchor-bar__row">{"".join(f'<a href="#{a}">{t}</a>' for a, t in anchors)}</div></nav>'''
+{anchor_bar(anchors)}'''
     look_inner = head('Как это <span class="text-dim">выглядит</span>') + shots(p['id'], SHOTS[p['id']])
     if p['id'] in PHOTOS:
         look_inner += '<div class="mt-6">' + shots(p['id'] + '-photo', PHOTOS[p['id']], 'row') + '</div>'
@@ -864,8 +871,7 @@ def product_page(p):
             f'<div class="step"><div class="step__title">{a}</div><p class="step__desc">{b}</p></div>' for a, b in p['how']) + '</div>', '', 'how')
     ai = ''
     if has_ai:
-        ai = _ai_block([(t, '', s) for t, s in p['ai']], '<span class="text-grad-ai">ИИ</span> в продукте', 'section--soft' if p['how'] else '')
-        ai = ai.replace('<p class="t-sm t-secondary"></p>', '')
+        ai = _ai_block([(t, '') for t, _ in p['ai']], '<span class="text-grad-ai">ИИ</span> в продукте', 'section--soft' if p['how'] else '')
     rel_cls = '' if (bool(p['how']) == has_ai) else 'section--soft'
     related = section(head('Что ещё подключить <span class="text-dim">к мероприятию</span>', 'Мини-сервисы работают отдельно или открываются как разделы приложения мероприятия.')
                       + link_cards(p['related'], 'plinks plinks--grid'), rel_cls, 'related')

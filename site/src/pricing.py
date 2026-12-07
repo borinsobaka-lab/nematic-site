@@ -2,6 +2,8 @@
 Источник — таблица ценообразования (лист «Калькулятор» и «Состав продуктов»). Цены — за одно мероприятие, включая налоги.
 Логика калькулятора повторяет лист «Расчёт»: скидка за пакет — на продукты и доплату за участников, кроме квеста на iPad;
 на услуги, поддержку и разработку скидка не действует."""
+import json
+
 from data import product
 from lib import icon, tile, btn, section, head
 
@@ -32,26 +34,36 @@ EXTRAS = [
 ]
 AI_PER_PERSON = 100
 
+# Цены для калькулятора в браузере (site.js) — из тех же констант, чтобы страница и расчёт не разошлись
+CALC_JSON = json.dumps(dict(app=APP, solo=SOLO, inApp=IN_APP, ipad=IPAD, ai=AI_PER_PERSON,
+                            base=PEOPLE_BASE, step=PEOPLE_STEP, fee=PEOPLE_FEE, disc=DISCOUNTS), separators=(',', ':'))
+
+
+def rub(n):
+    """Сумма с неразрывными пробелами: 119 000 ₽."""
+    return f'{n:,}'.replace(',', ' ') + ' ₽'
+
+
+# Подключение мини-сервиса: (цена, как подключается). Главная — меньшая, разделом приложения (решение владельца)
+IN_APP_ROW, SOLO_ROW = (rub(IN_APP), 'в мобильном приложении мероприятия'), (rub(SOLO), 'отдельным сервисом')
+
 # Полоса цены на странице продукта: id продукта → (варианты цены, примечание).
 # Первый вариант — основной (крупно), остальные — второстепенные. У мини-сервисов основная — меньшая цена,
 # в мобильном приложении мероприятия; отдельный сервис идёт вторым.
-_DUO_STRIP = [('9 900 ₽', 'в мобильном приложении мероприятия'), ('49 000 ₽', 'отдельным сервисом')]
+_DUO_STRIP = [IN_APP_ROW, SOLO_ROW]
 PRODUCT_PRICE = {
-    'app': ([('от 119 000 ₽', '«Базовое», до 500 участников'), ('199 000 ₽', '«Полное»')], 'Каждые следующие 500 участников — +10 000 ₽.'),
+    'app': ([('от\u00a0' + rub(APP['basic']), f'«Базовое», до {PEOPLE_BASE} участников'), (rub(APP['full']), '«Полное»')],
+            f'Каждые следующие {PEOPLE_STEP} участников — +{rub(PEOPLE_FEE)}.'),
     'registration': (_DUO_STRIP, ''),
     'checkin': (_DUO_STRIP, 'Принтеры и техника — отдельной сметой.'),
     'interactive': (_DUO_STRIP, ''),
     'map': (_DUO_STRIP, ''),
     'chatbot': (_DUO_STRIP, ''),
-    'quest': ([('9 900 ₽', 'в мобильном приложении мероприятия'), ('49 000 ₽', 'на смартфонах отдельным сервисом'), ('от 220 000 ₽', 'на iPad')],
+    'quest': ([IN_APP_ROW, (rub(SOLO), 'на смартфонах отдельным сервисом'), ('от\u00a0' + rub(IPAD), 'на iPad')],
               'На iPad аренда планшетов и выезд — отдельно.'),
-    'streams': ([('199 000 ₽', 'в приложении мероприятия «Полное»')], 'Трансляции входят в приложение мероприятия «Полное».'),
+    'streams': ([(rub(APP['full']), 'в приложении мероприятия «Полное»')], 'Трансляции входят в приложение мероприятия «Полное».'),
     'multi': ([('По запросу', 'зависит от серии')], 'Стоимость витрины зависит от числа мероприятий в серии — рассчитаем после короткого разговора.'),
 }
-
-
-def rub(n):
-    return f'{n:,}'.replace(',', ' ') + ' ₽'
 
 
 def price_strip(pid):
@@ -91,7 +103,7 @@ def calculator():
   <label class="switch"><input type="checkbox" data-calc-check="ai"><span class="switch__track"></span></label></div>'''
     extras = ''.join(_qty(*e) for e in EXTRAS)
     disc = ', '.join(f'от {n} — {p} %' for n, p in reversed(DISCOUNTS))
-    return f'''<form class="calc price-calc" data-price-calc onsubmit="return false" aria-label="Калькулятор стоимости">
+    return f'''<form class="calc price-calc" data-price-calc='{CALC_JSON}' onsubmit="return false" aria-label="Калькулятор стоимости">
   <div class="card card--bordered calc__steps">
     <div class="calc-step"><div class="t-label">Шаг 1 · Мероприятие</div>
       <div class="calc-line calc-line--range"><div class="calc-line__text"><span class="calc-line__name"><span>Участников: до <output class="calc-out" data-range-out="calc-people">500</output></span></span>
@@ -101,7 +113,7 @@ def calculator():
         <div class="qty" data-calc-events data-step="1" data-max="30" data-min="1"><button type="button" class="btn-icon btn-icon--sm" data-d="-1" aria-label="Меньше">−</button><output>1</output><button type="button" class="btn-icon btn-icon--sm" data-d="1" aria-label="Больше">+</button></div></div>
     </div>
     <div class="calc-step"><div class="t-label">Шаг 2 · Приложение мероприятия</div>
-      {_seg("app", [("none", "Без приложения"), ("basic", "«Базовое» · 119 000 ₽"), ("full", "«Полное» · 199 000 ₽")], "basic")}
+      {_seg("app", [("none", "Без приложения"), ("basic", "«Базовое» · " + rub(APP["basic"])), ("full", "«Полное» · " + rub(APP["full"]))], "basic")}
     </div>
     <div class="calc-step"><div class="t-label">Шаг 3 · Мини-сервисы</div>
       <p class="calc-hint">Отдельно — {rub(SOLO)}, разделом приложения — {rub(IN_APP)}</p>
@@ -109,10 +121,10 @@ def calculator():
     </div>
     <div class="calc-step"><div class="t-label">Шаг 4 · Услуги и поддержка</div>{ai}{extras}</div>
   </div>
-  <a class="calc-bar" href="#calc-sum"><span data-calc-title2>Итого</span><b data-calc-total2>119&nbsp;000&nbsp;₽</b></a>
+  <a class="calc-bar" href="#calc-sum"><span data-calc-title2>Итого</span><b data-calc-total2>{rub(APP["basic"])}</b></a>
   <aside class="calc__sum" id="calc-sum" aria-live="polite">
     <div class="t-label" style="color:rgba(255,255,255,.6)" data-calc-title>Итого за 1 мероприятие</div>
-    <div class="calc__total" data-calc-total>119&nbsp;000&nbsp;₽</div>
+    <div class="calc__total" data-calc-total>{rub(APP["basic"])}</div>
     <div class="calc__rows" data-calc-rows></div>
     <p class="calc__note">Включая налоги. Расчёт предварительный — точную сумму закрепим в договоре.</p>
     <a class="btn btn--light btn--md btn--block" href="#request">Получить предложение</a>
@@ -120,15 +132,13 @@ def calculator():
 </form>'''
 
 
-# Цена в каталоге мини-сервисов на странице «Мероприятия»: id → (цена, пояснение)
-# Цена в каталоге мини-сервисов: строки «сумма — как подключается». Сначала цена разделом
-# мобильного приложения мероприятия, затем — отдельным сервисом (решение владельца)
-_DUO = [('9 900 ₽', 'в мобильном приложении'), ('49 000 ₽', 'отдельным сервисом')]
+# Цена в каталоге мини-сервисов на странице «Мероприятия»: id → строки (сумма, как подключается)
+_DUO = [(rub(IN_APP), 'в мобильном приложении'), SOLO_ROW]
 CATALOG_PRICE = {
     'registration': _DUO, 'checkin': _DUO, 'interactive': _DUO, 'map': _DUO, 'chatbot': _DUO,
-    'streams': [('199 000 ₽', 'в приложении «Полное»')],
+    'streams': [(rub(APP['full']), 'в приложении «Полное»')],
     'multi': [('По запросу', 'витрина для серии мероприятий')],
-    'quest': _DUO + [('от 220 000 ₽', 'на iPad')],
+    'quest': _DUO + [('от\u00a0' + rub(IPAD), 'на iPad')],
 }
 
 
@@ -144,5 +154,6 @@ def calc_section(cls='section--soft'):
     note = (f'<div class="plans-foot"><span class="assure">{icon("shield")}Цены за мероприятие, включая налоги. Месяц хостинга после мероприятия '
             'и поддержка в будни 10–19 мск — в цене. Внесение контента и сценарии — по запросу</span></div>')
     return section(head('Калькулятор <span class="text-dim">стоимости</span>',
-                        'Приложение «Базовое» — 119&nbsp;000&nbsp;₽, «Полное» — 199&nbsp;000&nbsp;₽, мини-сервис — 49&nbsp;000&nbsp;₽ или 9&nbsp;900&nbsp;₽ разделом приложения. '
+                        f'Приложение «Базовое» — {rub(APP["basic"])}, «Полное» — {rub(APP["full"])}, '
+                        f'мини-сервис — {rub(SOLO)} или {rub(IN_APP)} разделом приложения. '
                         'Укажите число участников и выберите нужные мини-сервисы. Калькулятор покажет предварительную стоимость.') + calculator() + note, cls, 'calc')

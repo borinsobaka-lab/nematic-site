@@ -1,161 +1,70 @@
 /* Сайт Nematic — стили страниц поверх дизайн-системы.
-   Правило: только переменные из design-system/css/tokens.css, без hex и своих теней. */
+   Правило: только переменные из design-system/css/tokens.css, без hex и своих теней.
 
-html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
+   Порядок разделов:
+    1. Каркас: полоса объявления, шапка, меню, липкие элементы
+    2. Цвета продуктов и направлений
+    3. Первые экраны и хлебные крошки
+    4. Главная: направления, роли, ИИ, «Почему», премия и партнёры
+    5. Обложки направлений (телефон, ноутбук, карточка)
+    6. Блоки страниц: пункты плиткой, задачи, услуги, модули, запуск, возможности
+    7. Безопасность
+    8. Цены и калькулятор
+    9. Места под скриншоты, форма заявки, окно «Что изменилось»
+   10. Адаптив общих блоков */
 
+/* ======================================================= 1. Каркас */
 .skip-link { position: absolute; left: var(--sp-4); top: -100px; z-index: var(--z-modal); padding: var(--sp-2) var(--sp-4); background: var(--ink-900); color: var(--white); border-radius: var(--r-md); }
 .skip-link:focus { top: var(--sp-2); }
 
-/* ---- Шапка и меню ---- */
+/* Полоса объявления закреплена над шапкой при прокрутке. --ann — её фактическая высота (на телефоне она
+   бывает в две строки), считает site.js; спрятанная полоса — 0. Шапка и всё «липкое» ниже неё сдвигаются на --ann. */
+:root { --ann: var(--announce-h); }
+:root:has(.announce.is-hidden) { --announce-h: 0px; --ann: 0px; }
+.announce { position: sticky; top: 0; z-index: calc(var(--z-header) + 1); }
+button.announce__cta { color: inherit; font: inherit; font-size: 12px; background: transparent; cursor: pointer; }
+.announce__short { display: none; }
+@media (max-width: 640px) { .announce__full { display: none; } .announce__short { display: inline; } .announce { gap: 10px; } }
+@media (max-width: 480px) { .announce__cta { display: inline-flex; } }
+
+.header { top: var(--ann); }
+html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
+.anchor-bar { top: calc(var(--ann) + var(--header-h)); }
+.calc__sum { top: calc(var(--ann) + var(--header-h) + 24px); }
+/* Итог калькулятора липнет ниже меню второго уровня (.anchor-bar, 53 px), а не прячется под ним */
+.price-calc .calc__sum { top: calc(var(--ann) + var(--header-h) + 53px + 24px); }
+/* На узком экране панель ИИ-блока не липнет (дизайн-система ставит ей top: 0) — сдвиг нужен только широкой */
+@media (min-width: 901px) { .fscroll__media { top: calc(var(--ann) + var(--header-h) + 64px); } }
+
 .nav__link[aria-current="page"], .nav__ai[aria-current="page"] { background: var(--ink-75); }
+/* «ИИ в продуктах» — та же форма суперэллипса, что у пунктов меню */
+.nav__ai { --sq-h: 32px; position: relative; height: 32px; padding: 0 10px; margin-right: var(--sp-4); border-right: 0; border-radius: calc(var(--sq-h) * var(--btn-round-fb)); transition: background-color var(--dur); }
+.nav__ai::after { content: ""; position: absolute; right: calc(var(--sp-2) * -1); top: 6px; bottom: 6px; width: 1px; background: var(--ink-100); }
+.nav__ai:hover { background: var(--ink-50); }
+@supports (corner-shape: squircle) {
+  .nav__ai { corner-shape: var(--btn-corner); border-radius: calc(var(--sq-h) * var(--btn-round)); }
+  .nav__ai::after { corner-shape: round; }
+}
+/* Две основные кнопки шапки — «Демо» и «Обсудить задачу» — крупнее прочих */
+.header__actions .btn { --btn-h: 40px; --btn-px: 18px; }
+
 .mega__more { margin-top: var(--sp-8); padding-top: var(--sp-5); border-top: 1px solid var(--ink-75); }
 .mega__pad { padding-block: 44px 52px; }
+/* Меню «Направления»: колонка не уже своего содержимого — на 1280–1440 пунктам оставалось ~145px */
+.mega__split { grid-template-columns: minmax(max-content, 418px) 1fr; }
+/* Плашка направления в боковом списке. Правило дизайн-системы прячет иконки пункта до выбора (это шеврон) —
+   плашку оно трогать не должно. Шеврона в разметке нет: выбранный пункт и так выделен фоном. Имя не переносится. */
+.mega__side-item { gap: var(--sp-2); }
+.mega__side-item > .icon { flex: none; }
+.mega__side-item .icon-tile .icon { opacity: 1; width: 14px; height: 14px; }
+.mega__side-name { display: inline-flex; align-items: center; gap: var(--sp-3); min-width: 0; white-space: nowrap; }
+.mega__side-name .icon-tile { flex: none; }
+
 .drawer__cta { flex: 1; }
 .footer__about { margin-top: var(--sp-5); font-size: var(--fs-sm); line-height: var(--lh-sm); color: rgba(255, 255, 255, .6); max-width: 232px; }
 .footer__social { margin-top: var(--sp-5); }
 
-/* ---- Хлебные крошки ---- */
-.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-8); font-size: var(--fs-sm); color: var(--ink-400); }
-.crumbs a { color: var(--ink-500); transition: color var(--dur); }
-.crumbs a:hover { color: var(--ink-900); text-decoration: underline; }
-.crumbs [aria-current] { color: var(--ink-900); }
-.crumbs .icon { color: var(--ink-300); }
-
-/* ---- Герои ---- */
-.hero__visual--stage { aspect-ratio: auto; }
-.hero__visual--stage .stage { width: 100%; max-width: 560px; margin-inline: auto; }
-.hero--dir { padding-top: var(--sp-12); padding-bottom: var(--sp-20); }
-/* Первый экран направления занимает высоту окна: заголовок следующего блока не выглядывает снизу */
-@media (min-width: 1024px) and (min-height: 640px) {
-  .hero--dir { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - var(--header-h) - var(--announce-h)); }
-  .hero--dir > .container { width: 100%; }
-}
-.hero--page { padding-top: var(--sp-12); }
-.hero--page .hero__grid { min-height: 0; }
-.hero-page__copy { display: grid; gap: var(--sp-5); max-width: 760px; }
-.hero__copy .checklist { margin-top: var(--sp-1); }
-.dir-badge { display: inline-flex; align-items: center; gap: var(--sp-3); }
-.dir-badge .icon-tile { width: 40px; height: 40px; }
-
-/* ---- Направления на первом экране: карточки-ссылки ---- */
-.dir-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4); margin-top: var(--sp-12); }
-.dir-link { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: var(--sp-4); align-items: center; padding: var(--sp-5); border: 1px solid var(--ink-75); border-radius: var(--r-xl); background: var(--white); box-shadow: var(--sh-card); transition: border-color var(--dur), box-shadow var(--dur), transform var(--dur); }
-.dir-link:hover { border-color: var(--ink-150); box-shadow: var(--sh-card-hover); transform: translateY(-3px); }
-.dir-link__text { display: grid; gap: 2px; }
-.dir-link__name { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-body); font-weight: var(--fw-semibold); color: var(--ink-900); }
-.dir-link__go { width: 18px; height: 18px; color: var(--ink-400); transition: transform var(--dur), color var(--dur); }
-.dir-link:hover .dir-link__go { color: var(--ink-900); transform: translateX(4px); }
-.dir-link__desc { font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--ink-500); }
-
-/* ---- Карточки направлений ---- */
-.dir-grid { align-items: stretch; }
-.dir-card { gap: var(--sp-5); padding: var(--sp-10); }
-.dir-card__head { display: flex; align-items: center; gap: var(--sp-4); }
-.dir-card__head h3 a { transition: color var(--dur); }
-.dir-card__head h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.dir-card__head .tag { margin-left: var(--sp-2); vertical-align: middle; }
-.dir-card__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-1) var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--ink-75); }
-.dir-card__list a { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) 0; font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--ink-800); transition: color var(--dur); }
-.dir-card__list .tone-ico { flex: none; }
-.dir-card__list a:hover { color: var(--ink-900); text-decoration: underline; text-underline-offset: 3px; }
-.dir-card__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; padding-top: var(--sp-4); }
-
-/* ---- Ссылки на продукты ---- */
-.plinks { display: grid; gap: var(--sp-3); align-content: start; }
-.plinks--grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.plink { display: grid; grid-template-columns: 48px minmax(0, 1fr) 20px; align-items: center; gap: var(--sp-4); padding: var(--sp-4); border: 1px solid var(--ink-75); border-radius: var(--r-xl); background: var(--white); transition: border-color var(--dur), box-shadow var(--dur), transform var(--dur); }
-.plink:hover { border-color: var(--ink-150); box-shadow: var(--sh-card-hover); transform: translateY(-2px); }
-.plink__text { display: grid; gap: 2px; }
-.plink__name { font-weight: var(--fw-semibold); color: var(--ink-900); }
-.plink__name .tag { margin-left: var(--sp-2); vertical-align: middle; }
-.plink__desc { font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--ink-500); }
-.plink__go { color: var(--ink-300); transition: transform var(--dur), color var(--dur); }
-.plink:hover .plink__go { color: var(--ink-900); transform: translateX(4px); }
-
-/* ---- Выбор по роли ---- */
-.role-tabs { margin-bottom: var(--sp-10); }
-.role-panel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-12); align-items: start; }
-.role-panel__copy { display: grid; gap: var(--sp-5); justify-items: start; }
-.role-panel .plinks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-/* ---- ИИ ---- */
-.prov-strip { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-10); align-items: center; margin-top: var(--sp-20); padding: var(--sp-8) var(--sp-10); border-radius: var(--r-xl); background: var(--white); }
-.prov-strip__text { display: grid; gap: var(--sp-2); }
-.prov-strip__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
-.prov-strip__list--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.prov { display: grid; gap: 2px; padding: var(--sp-4); border-radius: var(--r-lg); background: var(--bg-soft); }
-.prov b { font-weight: var(--fw-semibold); }
-.prov span { font-size: var(--fs-sm); color: var(--ink-600); }
-.prov small { font-size: var(--fs-xs); color: var(--ink-400); }
-.ai-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-10); }
-.ai-item { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--sp-4); align-items: start; padding-bottom: var(--sp-6); border-bottom: 1px solid var(--ink-75); }
-.ai-item .t-h5 .tag { margin-left: var(--sp-2); vertical-align: middle; }
-.ai-item p { margin-top: var(--sp-1); }
-.prov-card { padding: var(--sp-10); }
-.reason--static { grid-template-columns: minmax(0, 1fr); }
-
-/* ---- Доказательства и заглушки ---- */
-.proof-grid { align-items: stretch; }
-.award { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: var(--sp-5); align-items: start; padding: var(--sp-8); border-radius: var(--r-xl); }
-.placeholder { display: grid; align-content: center; gap: var(--sp-2); padding: var(--sp-8); border: 1px dashed var(--ink-150); border-radius: var(--r-xl); color: var(--ink-500); font-size: var(--fs-sm); line-height: var(--lh-sm); }
-.placeholder b { color: var(--ink-800); font-size: var(--fs-body); }
-.placeholder--wide { min-height: 220px; justify-items: center; text-align: center; }
-.section--soft .placeholder { background: var(--white); }
-
-/* ---- Безопасность ---- */
-.on-dark-list li { color: rgba(255, 255, 255, .75); }
-.on-dark-list .icon { color: var(--on-dark-accent); }
-
-/* ---- Направления: ядро, раскладки ---- */
-.core, .split-copy, .role-block { gap: var(--sp-16); align-items: center; }
-.split-copy { align-items: start; }
-.features { row-gap: var(--sp-10); column-gap: var(--sp-8); }
-.svc { padding: var(--sp-10); }
-.cells--light { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.lead-grid { gap: var(--sp-16); align-items: start; }
-.faq-wrap { max-width: 800px; margin-inline: auto; }
-.chips-nav { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
-.contacts-hero { background: var(--grad-hero-bg); padding-top: var(--sp-12); }
-.contact-list { display: grid; gap: var(--sp-4); padding-top: var(--sp-6); border-top: 1px solid var(--ink-75); }
-.contact-list > div { display: grid; gap: var(--sp-1); }
-
-/* ---- Адаптив ---- */
-@media (max-width: 1199px) {
-  .dir-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .plinks--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 1023px) {
-  .role-panel, .prov-strip { grid-template-columns: minmax(0, 1fr); }
-  .core, .split-copy, .role-block, .lead-grid { gap: var(--sp-10); }
-  .ai-grid { grid-template-columns: minmax(0, 1fr); }
-  .cells--light { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero--dir .hero__grid, .hero--page .hero__grid { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 767px) {
-  .dir-card { padding: var(--sp-8) var(--sp-5); }
-  .dir-card__list, .role-panel .plinks, .plinks--grid, .prov-strip__list, .cells--light { grid-template-columns: minmax(0, 1fr); }
-  .prov-strip { padding: var(--sp-6) var(--sp-5); margin-top: var(--sp-12); }
-  .role-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
-  .role-tabs .tab { flex: none; }
-  .award { grid-template-columns: minmax(0, 1fr); }
-  .hero--dir { padding-bottom: var(--sp-12); }
-  .dir-links { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-8); gap: var(--sp-3); }
-  .dir-link { padding: var(--sp-4); }
-  .shots--lead, .shots--row { grid-template-columns: minmax(0, 1fr); }
-  .shots--lead > :first-child { grid-column: auto; grid-row: auto; aspect-ratio: 16 / 10; }
-  .shots--mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .shots--mosaic > :first-child { grid-column: span 2; grid-row: auto; aspect-ratio: 16 / 10; }
-  .shot__file { display: none; }
-}
-
-/* ---- Дополнения ---- */
-.logo-row--few .logo-row__items { justify-content: flex-start; gap: var(--sp-6) var(--sp-16); }
-.mini-row > span:first-child { display: inline-flex; align-items: center; gap: var(--sp-2); }
-.mini-ico { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: var(--r-md); background: var(--ink-25); color: var(--ink-600); flex: none; }
-.mini-ico .icon { width: 16px; height: 16px; }
-.card--dark.stack > .btn:last-child, .card--teal.stack > .btn:last-child { align-self: end; }
-
-/* ---- Цвета: продукты (tone) и направления (tile--*, dname--*) ----
+/* ======================================================= 2. Цвета: продукты (tone) и направления (tile--*, dname--*, cover--*)
    Плашка продукта — светлый оттенок его цвета и иконка в цвете; плашка направления — градиент и белая иконка.
    Имя направления в заголовках — тем же градиентом, «Nematic» остаётся тёмным. */
 .tone--violet { --tone: var(--violet-500); }
@@ -167,7 +76,7 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .tone--mint { --tone: var(--teal-400); }
 .tone--azure { --tone: var(--azure-400); }
 .tone, .tone-ico { background: color-mix(in oklab, var(--tone) 18%, var(--white)); color: color-mix(in oklab, var(--tone) 72%, var(--ink-900)); }
-.icon-tile.tone .icon, .mega__item-icon.tone .icon, .fi__icon.tone .icon, .cell__icon.tone .icon { color: inherit; }
+.icon-tile.tone .icon, .mega__item-icon.tone .icon, .cell__icon.tone .icon { color: inherit; }
 .tone-ico { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-md); }
 .tone-ico .icon { width: 16px; height: 16px; }
 
@@ -179,78 +88,184 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .icon-tile--xs { width: 24px; height: 24px; border-radius: var(--r-sm); }
 .icon-tile--xs .icon { width: 14px; height: 14px; }
 .dname { background: linear-gradient(90deg, var(--d1), var(--d2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.mega__side-name { display: inline-flex; align-items: center; gap: var(--sp-3); }
 
-/* ---- Места под скриншоты и фото ----
-   Файл из site/media подставляется сборкой вместо заглушки (lib.shot). */
-.shots { display: grid; gap: var(--sp-4); }
-.shots--lead { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.shots--lead > :first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
-.shots--row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.shots--row > * { aspect-ratio: 4 / 3; }
-.shots--mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.shots--mosaic > * { aspect-ratio: 4 / 3; }
-.shots--mosaic > :first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
-.shot { position: relative; margin: 0; aspect-ratio: 16 / 10; border-radius: var(--r-xl); overflow: hidden; background: var(--bg-soft); }
-.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.shot:not(.shot--empty) .shot__cap { position: absolute; left: var(--sp-3); bottom: var(--sp-3); padding: var(--sp-1) var(--sp-3); border-radius: var(--r-md); background: var(--white); font-size: var(--fs-xs); color: var(--ink-700); box-shadow: var(--sh-xs); }
-.shot--empty { display: grid; place-content: center; justify-items: center; gap: var(--sp-2); padding: var(--sp-6); text-align: center; border: 1px dashed var(--ink-150); }
-.section--soft .shot--empty { background: var(--white); }
-.shot__ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-md); background: var(--ink-50); color: var(--ink-500); }
-.shot--photo .shot__ico { background: color-mix(in oklab, var(--coral-400) 14%, var(--white)); color: color-mix(in oklab, var(--coral-400) 82%, var(--ink-900)); }
-.shot--screen .shot__ico { background: color-mix(in oklab, var(--violet-500) 12%, var(--white)); color: color-mix(in oklab, var(--violet-500) 82%, var(--ink-900)); }
-.shot__label { font-size: var(--fs-xs); color: var(--ink-400); }
-.shot__cap { font-size: var(--fs-sm); line-height: var(--lh-sm); font-weight: var(--fw-medium); color: var(--ink-800); max-width: 320px; }
-.shot__file { font-size: var(--fs-xs); color: var(--ink-300); }
-.dir-card__cover { aspect-ratio: 16 / 10; margin-bottom: var(--sp-2); }
+/* ======================================================= 3. Первые экраны и хлебные крошки */
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-8); font-size: var(--fs-sm); color: var(--ink-400); }
+.crumbs a { color: var(--ink-500); transition: color var(--dur); }
+.crumbs a:hover { color: var(--ink-900); text-decoration: underline; }
+.crumbs [aria-current] { color: var(--ink-900); }
+.crumbs .icon { color: var(--ink-300); }
 
-/* ---- Шапка: «ИИ в продуктах» — та же форма суперэллипса, что у пунктов меню ---- */
-.nav__ai { --sq-h: 32px; position: relative; height: 32px; padding: 0 10px; margin-right: var(--sp-4); border-right: 0; border-radius: calc(var(--sq-h) * var(--btn-round-fb)); transition: background-color var(--dur); }
-.nav__ai::after { content: ""; position: absolute; right: calc(var(--sp-2) * -1); top: 6px; bottom: 6px; width: 1px; background: var(--ink-100); }
-.nav__ai:hover { background: var(--ink-50); }
-@supports (corner-shape: squircle) {
-  .nav__ai { corner-shape: var(--btn-corner); border-radius: calc(var(--sq-h) * var(--btn-round)); }
-  .nav__ai::after { corner-shape: round; }
+.hero__visual--stage { aspect-ratio: auto; }
+.hero__visual--stage .stage { width: 100%; max-width: 560px; margin-inline: auto; }
+.hero__copy .checklist { margin-top: var(--sp-1); }
+.hero--dir { padding-top: var(--sp-12); padding-bottom: var(--sp-20); }
+/* Первый экран направления занимает высоту окна: заголовок следующего блока не выглядывает снизу.
+   Если под ним меню второго уровня — короче на его высоту, чтобы меню было видно без прокрутки */
+@media (min-width: 1024px) and (min-height: 640px) {
+  .hero--dir { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - var(--header-h) - var(--announce-h)); }
+  .hero--dir:has(+ .anchor-bar) { min-height: calc(100svh - var(--header-h) - var(--announce-h) - 53px); }
+  .hero--dir > .container { width: 100%; }
 }
-
-/* ---- Форма заявки: углы скруглены сильнее ---- */
-.form-card { border-radius: var(--r-2xl); padding: var(--sp-10); }
-@media (max-width: 600px) { .form-card { padding: var(--sp-6) var(--sp-5); border-radius: var(--r-xl); } }
+.hero--page { padding-top: var(--sp-12); }
+.hero--page .hero__grid { min-height: 0; }
+.hero-page__copy { display: grid; gap: var(--sp-5); max-width: 760px; }
+.dir-badge { display: inline-flex; align-items: center; gap: var(--sp-3); }
+.dir-badge .icon-tile { width: 40px; height: 40px; }
 @media (max-width: 600px) { .hero .pill-badge { height: auto; min-height: 32px; padding-block: var(--sp-1); line-height: var(--lh-sm); text-align: left; } }
 
-/* ---- Меню «Направления»: плашка направления в боковом списке ----
-   Правило дизайн-системы прячет иконки пункта до выбора (это шеврон) — плашку оно трогать не должно. */
-.mega__side-item { gap: var(--sp-2); }
-.mega__side-name { min-width: 0; }
-.mega__side-name .icon-tile { flex: none; }
-.mega__side-item .icon-tile .icon { opacity: 1; width: 14px; height: 14px; }
-.mega__side-item > .icon { flex: none; }
-/* Выбранный пункт и так выделен фоном — шеврона в разметке нет: в узкой колонке (масштаб браузера, ноутбук)
-   он наезжал на «Мероприятия». Имя не переносится. */
-.mega__side-name { white-space: nowrap; }
-/* Колонка направлений не уже своего содержимого: левый отступ колонки равен полю контейнера, и на 1280–1440 пунктам оставалось ~145px */
-.mega__split { grid-template-columns: minmax(max-content, 418px) 1fr; }
+/* ======================================================= 4. Главная */
+/* Направления на первом экране: карточки-ссылки */
+.dir-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4); margin-top: var(--sp-12); }
+.dir-link { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: var(--sp-4); align-items: center; padding: var(--sp-5); border: 1px solid var(--ink-75); border-radius: var(--r-xl); background: var(--white); box-shadow: var(--sh-card); transition: border-color var(--dur), box-shadow var(--dur), transform var(--dur); }
+.dir-link:hover { border-color: var(--ink-150); box-shadow: var(--sh-card-hover); transform: translateY(-3px); }
+.dir-link__text { display: grid; gap: 2px; }
+.dir-link__name { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-body); font-weight: var(--fw-semibold); color: var(--ink-900); }
+.dir-link__go { width: 18px; height: 18px; color: var(--ink-400); transition: transform var(--dur), color var(--dur); }
+.dir-link:hover .dir-link__go { color: var(--ink-900); transform: translateX(4px); }
+.dir-link__desc { font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--ink-500); }
 
-/* ---- Обложка-телефон: скриншот приложения в стеклянной рамке под углом, на нежной сцене направления ----
-   Фон и «молекулы» — те же, что у .stage дизайн-системы (пятна .stage__bg, полоса .stage__rods). */
+/* Карточки направлений */
+.dir-grid { align-items: stretch; }
+.dir-card { gap: var(--sp-5); padding: var(--sp-10); }
+.dir-card__cover { aspect-ratio: 16 / 10; margin-bottom: var(--sp-2); }
+.dir-card__head { display: flex; align-items: center; gap: var(--sp-4); }
+.dir-card__head h3 a { transition: color var(--dur); }
+.dir-card__head h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.dir-card__head .tag { margin-left: var(--sp-2); vertical-align: middle; }
+.dir-card__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-1) var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--ink-75); }
+.dir-card__list a { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) 0; font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--ink-800); transition: color var(--dur); }
+.dir-card__list .tone-ico { flex: none; }
+.dir-card__list a:hover { color: var(--ink-900); text-decoration: underline; text-underline-offset: 3px; }
+/* Низ карточки: «кому» и кнопка в одну строку; длинное «кому» переносится, кнопка не сжимается */
+.dir-card__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); flex-wrap: nowrap; padding-top: var(--sp-4); }
+.dir-card__foot > span { min-width: 0; }
+.dir-card__foot > .btn { flex: none; }
+@media (max-width: 480px) { .dir-card__foot { flex-wrap: wrap; } }
+
+/* Ссылки на продукты (роли, «Что ещё подключить») */
+.plinks { display: grid; gap: var(--sp-3); align-content: start; }
+.plinks--grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.plink { display: grid; grid-template-columns: 48px minmax(0, 1fr) 20px; align-items: center; gap: var(--sp-4); padding: var(--sp-4); border: 1px solid var(--ink-75); border-radius: var(--r-xl); background: var(--white); transition: border-color var(--dur), box-shadow var(--dur), transform var(--dur); }
+.plink:hover { border-color: var(--ink-150); box-shadow: var(--sh-card-hover); transform: translateY(-2px); }
+.plink__text { display: grid; gap: 2px; }
+.plink__name { font-weight: var(--fw-semibold); color: var(--ink-900); }
+.plink__name .tag { margin-left: var(--sp-2); vertical-align: middle; }
+.plink__desc { font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--ink-500); }
+.plink__go { color: var(--ink-300); transition: transform var(--dur), color var(--dur); }
+.plink:hover .plink__go { color: var(--ink-900); transform: translateX(4px); }
+
+/* Выбор по роли */
+.role-tabs { margin-bottom: var(--sp-10); }
+.role-panel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-12); align-items: start; }
+.role-panel__copy { display: grid; gap: var(--sp-5); justify-items: start; }
+.role-panel .plinks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* ИИ: поставщики и список возможностей */
+.prov-strip { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-10); align-items: center; margin-top: var(--sp-20); padding: var(--sp-8) var(--sp-10); border-radius: var(--r-xl); background: var(--white); }
+.prov-strip__text { display: grid; gap: var(--sp-2); }
+.prov-strip__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
+.prov-strip__list--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.prov { display: grid; gap: 2px; padding: var(--sp-4); border-radius: var(--r-lg); background: var(--bg-soft); }
+.prov b { font-weight: var(--fw-semibold); }
+.prov span { font-size: var(--fs-sm); color: var(--ink-600); }
+.prov small { font-size: var(--fs-xs); color: var(--ink-400); }
+.prov-card { padding: var(--sp-10); }
+.ai-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-10); }
+.ai-item { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--sp-4); align-items: start; padding-bottom: var(--sp-6); border-bottom: 1px solid var(--ink-75); }
+.ai-item .t-h5 .tag { margin-left: var(--sp-2); vertical-align: middle; }
+.ai-item p { margin-top: var(--sp-1); }
+/* ИИ в других модулях: ячейки-ссылки с плиткой продукта и бегущим бликом «ИИ» (.ai-shimmer) */
+.ai-mods { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ai-mod { color: inherit; }
+.ai-mod:hover { background-color: var(--ink-25); }
+.ai-mod__top { display: flex; align-items: center; justify-content: space-between; }
+.ai-mod__badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: var(--r-pill); background: var(--white); border: 1px solid var(--ink-75); font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+.ai-mod__badge .icon { width: 14px; height: 14px; color: var(--violet-500); }
+.mini-row > span:first-child { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.mini-ico { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: var(--r-md); background: var(--ink-25); color: var(--ink-600); flex: none; }
+.mini-ico .icon { width: 16px; height: 16px; }
+
+/* «Почему Nematic» на тёмной плите: разделители сетки — та же линия, что рамка, и непрозрачные.
+   В дизайн-системе фон сетки полупрозрачный, и в щелях просвечивали точки фона .bg-dots. */
+.on-dark .cells, .section--inset:not(.section--soft) .cells { --cells-line: color-mix(in srgb, var(--white) 16%, var(--bg-dark));
+  background: var(--cells-line); border-color: var(--cells-line); }
+/* Бегущие по сетке точек световые полоски: холст под содержимым (site.js) */
+[data-beams] { position: relative; isolation: isolate; }
+[data-beams] > .beams { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+[data-beams] > .container { position: relative; z-index: 1; }
+
+/* «Опыт и возможности»: премия и карточка-призыв */
+.proof-grid { align-items: stretch; }
+.proof-cta { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: var(--sp-8); border: 1px solid var(--ink-150); border-radius: var(--r-xl); background: var(--white); box-shadow: none; }
+/* Карточка премии: справа — диплом и стеклянный кубок «МедиаКульта» на голубой сцене, в тон награде */
+.award { position: relative; overflow: hidden; display: grid; grid-template-columns: 48px minmax(0, 1fr) minmax(240px, 42%); gap: var(--sp-5); align-items: start; padding: var(--sp-8); border-radius: var(--r-xl); }
+.award__media { position: relative; align-self: stretch; margin: calc(-1 * var(--sp-8)) calc(-1 * var(--sp-8)) calc(-1 * var(--sp-8)) 0; min-height: 260px;
+  background: radial-gradient(120% 90% at 70% 20%, color-mix(in oklab, var(--azure-400) 6%, var(--white)) 0%, color-mix(in oklab, var(--azure-400) 14%, var(--white)) 55%, color-mix(in oklab, var(--azure-400) 28%, var(--white)) 100%); }
+.award__diploma { position: absolute; left: 12%; top: 50%; width: 58%; max-width: 220px; height: auto; aspect-ratio: 1; border-radius: 6px;
+  transform: translateY(-50%) rotate(-6deg); box-shadow: 0 24px 40px -18px rgba(14, 30, 80, .45); }
+.award__trophy { position: absolute; right: 12%; bottom: -6%; height: 104%; width: auto; transform: rotate(4deg);
+  filter: drop-shadow(0 22px 24px rgba(14, 30, 80, .35)); }
+@media (max-width: 1023px) {
+  .award { grid-template-columns: 48px minmax(0, 1fr); }
+  .award__media { grid-column: 1 / -1; margin: var(--sp-2) calc(-1 * var(--sp-8)) calc(-1 * var(--sp-8)); min-height: 240px; }
+  .award__diploma { left: calc(50% - 160px); width: auto; height: 76%; max-width: none; }
+  .award__trophy { right: auto; left: calc(50% + 30px); }
+}
+/* «В партнёрстве с»: логотипы сразу за подписью, без широкой колонки — партнёров два, ряд не растягивается.
+   Логотипы обесцвечены в тон .logo-row, при наведении — ярче */
+.logo-row--few { grid-template-columns: auto 1fr; gap: var(--sp-10); }
+.logo-row--few .logo-row__items { justify-content: flex-start; gap: var(--sp-6) var(--sp-10); }
+@media (max-width: 767px) { .logo-row--few { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } }
+.partner-logo { display: inline-flex; align-items: center; opacity: .85; transition: opacity var(--dur); }
+.partner-logo:hover { opacity: 1; }
+.partner-logo img { display: block; width: auto; }
+
+/* ======================================================= 5. Обложки направлений
+   Скриншот в стеклянной рамке под углом на нежной сцене направления. Фон и «молекулы» — те же, что у .stage
+   дизайн-системы (пятна .stage__bg, полоса .stage__rods). Рамки: .phone — телефон, .laptop — окно ноутбука,
+   .float-card — карточка из интерфейса поверх окна. Плавают туда-обратно по симметричной кривой: --ease
+   дизайн-системы резкая в начале, и при обратном ходе экран дёргался в точке разворота. */
 .phone-cover { position: relative; margin: 0; overflow: hidden; border-radius: var(--r-xl); perspective: 1200px; isolation: isolate;
   background: linear-gradient(180deg, color-mix(in oklab, var(--d1) 10%, var(--white)) 0%, color-mix(in oklab, var(--d2) 28%, var(--white)) 55%, color-mix(in oklab, var(--d1) 55%, var(--d2)) 100%);
-  --c1: color-mix(in oklab, var(--d1) 45%, var(--white)); --c2: color-mix(in oklab, var(--d2) 55%, var(--white)); --c3: var(--white); --rods: rgba(255, 255, 255, .6); }
+  --c1: color-mix(in oklab, var(--d1) 45%, var(--white)); --c2: color-mix(in oklab, var(--d2) 55%, var(--white)); --c3: var(--white); --rods: rgba(255, 255, 255, .6);
+  --float-ease: cubic-bezier(.45, 0, .55, 1); }
 .phone-cover .stage__rods { top: 40%; }
-/* Плавание макетов: туда-обратно по симметричной кривой, мягкой на обоих концах. Кривая --ease дизайн-системы
-   резкая в начале — при обратном ходе экран влетал в точку разворота с разгона и дёргался назад. */
-.phone-cover { --float-ease: cubic-bezier(.45, 0, .55, 1); }
+.phone, .laptop, .float-card { background: rgba(255, 255, 255, .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.phone img, .laptop img, .float-card img { display: block; width: 100%; height: auto; box-shadow: 0 1px 2px rgba(14, 15, 21, .08); }
+
 .phone { position: absolute; left: 50%; top: 13%; width: 38%; padding: 7px; border-radius: 19% / 9%;
-  background: rgba(255, 255, 255, .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 30px 60px -24px rgba(14, 15, 21, .35);
   transform: translateX(-50%) rotateX(24deg) rotateY(-18deg) rotateZ(10deg); transform-style: preserve-3d;
   animation: phone-float 7s var(--float-ease) infinite alternate; }
-.phone img { display: block; width: 100%; height: auto; aspect-ratio: 790 / 1706; object-fit: cover; border-radius: 16% / 7.5%; box-shadow: 0 1px 2px rgba(14, 15, 21, .08); }
+.phone img { aspect-ratio: 790 / 1706; object-fit: cover; border-radius: 16% / 7.5%; }
 @keyframes phone-float {
   from { transform: translateX(-50%) translateY(0) rotateX(24deg) rotateY(-18deg) rotateZ(10deg); }
   to { transform: translateX(-50%) translateY(2%) rotateX(20deg) rotateY(-12deg) rotateZ(8deg); }
 }
-.phone-chip { position: absolute; display: inline-flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-lg);
+
+.laptop { position: absolute; left: 50%; top: 50%; width: 80%; padding: 5px; border-radius: var(--r-lg);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 30px 60px -24px rgba(14, 15, 21, .35);
+  transform: translate(-50%, -50%) rotateX(20deg) rotateY(-18deg) rotateZ(5deg); transform-style: preserve-3d;
+  animation: laptop-float 7s var(--float-ease) infinite alternate; }
+.laptop img { border-radius: var(--r-md); }
+/* Конечная точка качания — из переменных: у каждого направления свой размах */
+@keyframes laptop-float {
+  from { transform: translate(-50%, -50%) rotateX(20deg) rotateY(-18deg) rotateZ(5deg); }
+  to { transform: translate(-50%, var(--lift, -54%)) rotateX(var(--rx2, 16deg)) rotateY(var(--ry2, -12deg)) rotateZ(var(--rz2, 4deg)); }
+}
+
+/* Карточка из интерфейса продукта (у обучения — курс с прогрессом): окно левее, карточка справа внизу.
+   Углы самой картинки уже скруглены в файле */
+.phone-cover:has(.float-card) .laptop { left: 44%; }
+.float-card { position: absolute; right: 6%; bottom: 8%; width: 26%; z-index: 1; padding: 5px; border-radius: var(--r-lg);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 24px 48px -16px rgba(14, 15, 21, .35);
+  transform: rotate(4deg); animation: float-card 6s var(--float-ease) infinite alternate; animation-delay: -1.5s; }
+.float-card img { border-radius: calc(var(--r-lg) - 5px); }
+@keyframes float-card { from { transform: rotate(4deg); } to { transform: translateY(-6%) rotate(2deg); } }
+
+/* Плашки поверх обложки: с подписью (Мероприятия) или только иконкой */
+.phone-chip { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-lg);
   background: var(--white); box-shadow: var(--sh-float); font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--ink-900); white-space: nowrap; }
 .phone-chip .icon { width: 18px; height: 18px; color: var(--tone, var(--violet-500)); }
 .phone-chip--1 { right: 6%; top: 22%; transform: rotate(-4deg); }
@@ -258,7 +273,12 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .phone-chip--3 { left: 7%; top: 14%; transform: rotate(-6deg); }
 .phone-chip--4 { right: 7%; bottom: 10%; transform: rotate(4deg); }
 
-/* Первый экран направления: та же сцена крупно, квадратом */
+/* Карточка направления на главной */
+.dir-card__cover .laptop { width: 74%; }
+.dir-card__cover.phone-cover--duo .laptop { width: 70%; }
+.dir-card__cover.phone-cover--duo .phone { width: 17%; bottom: 11%; right: 7%; }
+
+/* Первый экран направления: та же сцена крупно, квадратом (с ноутбуком — 5:4) */
 .phone-cover--hero { width: 100%; max-width: 560px; margin-inline: auto; aspect-ratio: 1 / 1; border-radius: var(--r-2xl); }
 .phone-cover--hero .phone { width: 41%; top: 50%; padding: 8px; animation-name: phone-float-hero;
   transform: translate(-50%, -53%) rotateX(24deg) rotateY(-18deg) rotateZ(10deg); }
@@ -272,28 +292,17 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .phone-cover--hero .phone-chip--2 { left: 4%; bottom: 22%; }
 .phone-cover--hero .phone-chip--3 { left: 5%; top: 12%; }
 .phone-cover--hero .phone-chip--4 { right: 14%; bottom: 17%; }
-/* Окно ноутбука: тот же стеклянный край, наклон меньше, сцена шире */
-.laptop { position: absolute; left: 50%; top: 50%; width: 80%; padding: 5px; border-radius: var(--r-lg);
-  background: rgba(255, 255, 255, .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 30px 60px -24px rgba(14, 15, 21, .35);
-  transform: translate(-50%, -50%) rotateX(20deg) rotateY(-18deg) rotateZ(5deg); transform-style: preserve-3d;
-  animation: laptop-float 7s var(--float-ease) infinite alternate; }
-.laptop img { display: block; width: 100%; height: auto; border-radius: var(--r-md); box-shadow: 0 1px 2px rgba(14, 15, 21, .08); }
-@keyframes laptop-float {
-  from { transform: translate(-50%, -50%) rotateX(20deg) rotateY(-18deg) rotateZ(5deg); }
-  to { transform: translate(-50%, var(--lift, -54%)) rotateX(var(--rx2, 16deg)) rotateY(var(--ry2, -12deg)) rotateZ(var(--rz2, 4deg)); }
-}
 .phone-cover--wide.phone-cover--hero { aspect-ratio: 5 / 4; }
 .phone-cover--wide.phone-cover--hero .laptop { width: 86%; padding: 7px; }
+.phone-cover--hero .float-card { width: 30%; right: 5%; bottom: 9%; padding: 7px; border-radius: var(--r-xl); }
+.phone-cover--hero .float-card img { border-radius: calc(var(--r-xl) - 7px); }
+/* Подписи плашек на широкой сцене — ближе к краям */
 .phone-cover--wide .phone-chip--1 { top: 12%; }
 .phone-cover--wide .phone-chip--3 { top: 8%; }
 .phone-cover--wide .phone-chip--2 { bottom: 12%; }
 .phone-cover--wide .phone-chip--4 { bottom: 7%; }
-@media (prefers-reduced-motion: reduce) { .phone, .laptop { animation: none; } }
-@media (max-width: 767px) { .phone-cover:not(.phone-cover--hero) .phone { width: 46%; } .phone-cover:not(.phone-cover--hero) .phone-chip { display: none; } .phone-cover--hero .phone-chip { padding: var(--sp-1) var(--sp-2); font-size: var(--fs-xs); } .phone-cover--hero .phone-chip .icon { width: 16px; height: 16px; } }
-.dir-card__cover .laptop { width: 74%; }
 
-/* Пара «ноутбук + телефон»: окно левее, телефон стоит перед ним справа */
+/* Пара «ноутбук + телефон» (Разработка): окно левее, телефон стоит перед ним справа */
 .phone-cover--duo .laptop { left: 44%; width: 74%; }
 .phone-cover--duo .phone { left: auto; right: 6%; top: auto; bottom: 8%; width: 21%; padding: 4px; z-index: 1;
   transform: rotateX(20deg) rotateY(-18deg) rotateZ(5deg); animation-name: duo-phone-float; animation-delay: -2s;
@@ -303,52 +312,129 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
   from { transform: rotateX(20deg) rotateY(-18deg) rotateZ(5deg); }
   to { transform: translateY(-5%) rotateX(16deg) rotateY(-12deg) rotateZ(4deg); }
 }
-.dir-card__cover.phone-cover--duo .laptop { width: 70%; }
-.dir-card__cover.phone-cover--duo .phone { width: 17%; bottom: 11%; right: 7%; }
+
 .phone-cover--duo.phone-cover--hero .laptop { left: 43%; width: 78%; }
 .phone-cover--duo.phone-cover--hero .phone { width: 23%; padding: 6px; right: 5%; bottom: 9%; }
-@media (max-width: 767px) { .phone-cover--duo:not(.phone-cover--hero) .phone { width: 17%; } }
+@media (max-width: 767px) {
+  .phone-cover:not(.phone-cover--hero) .phone { width: 46%; }
+  .phone-cover:not(.phone-cover--hero) .phone-chip { display: none; }
+  .phone-cover--duo:not(.phone-cover--hero) .phone { width: 17%; }
+  .phone-cover--hero .phone-chip { padding: var(--sp-1) var(--sp-2); font-size: var(--fs-xs); }
+  .phone-cover--hero .phone-chip .icon { width: 16px; height: 16px; }
+}
+/* Плашка-иконка без подписи (Обучение, Студия, Разработка) */
+.phone-chip--ico { padding: 10px; border-radius: var(--r-lg); }
+.phone-chip--ico .icon { width: 26px; height: 26px; }
+.phone-cover--hero .phone-chip--ico { padding: 12px; }
+.phone-cover--hero .phone-chip--ico .icon { width: 30px; height: 30px; }
+@media (max-width: 767px) { .phone-cover--hero .phone-chip--ico { padding: 8px; } .phone-cover--hero .phone-chip--ico .icon { width: 22px; height: 22px; } }
 
-/* Карточка из интерфейса продукта поверх окна (у обучения — курс с прогрессом): окно левее, карточка справа внизу */
-.phone-cover:has(.float-card) .laptop { left: 44%; }
-.float-card { position: absolute; right: 6%; bottom: 8%; width: 26%; z-index: 1; padding: 5px; border-radius: var(--r-lg);
-  background: rgba(255, 255, 255, .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 24px 48px -16px rgba(14, 15, 21, .35);
-  transform: rotate(4deg); animation: float-card 6s var(--float-ease) infinite alternate; animation-delay: -1.5s; }
-/* Та же стеклянная рамка, что у телефона и ноутбука; углы самой картинки уже скруглены в файле */
-.float-card img { display: block; width: 100%; height: auto; border-radius: calc(var(--r-lg) - 5px); box-shadow: 0 1px 2px rgba(14, 15, 21, .08); }
-@keyframes float-card { from { transform: rotate(4deg); } to { transform: translateY(-6%) rotate(2deg); } }
-.phone-cover--hero .float-card { width: 30%; right: 5%; bottom: 9%; padding: 7px; border-radius: var(--r-xl); }
-.phone-cover--hero .float-card img { border-radius: calc(var(--r-xl) - 7px); }
-@media (prefers-reduced-motion: reduce) { .float-card { animation: none; } }
-
-/* Обложки направлений плавают каждая по-своему: свой темп, своя фаза и свой размах качания.
-   Ключевые кадры ноутбука берут конечную точку из переменных, у телефона и карточки — свой темп. */
+/* Обложки направлений плавают каждая по-своему: свой темп, своя фаза и свой размах качания */
 .phone-cover.cover--events .phone { animation-duration: 7s; }
 .phone-cover.cover--learning .laptop { animation-duration: 9s; animation-delay: -3s; --lift: -52.5%; --rx2: 18deg; --ry2: -14deg; --rz2: 3deg; }
 .phone-cover.cover--learning .float-card { animation-duration: 5s; animation-delay: -2.5s; }
 .phone-cover.cover--studio .laptop { animation-duration: 6s; animation-delay: -1s; --lift: -56%; --rx2: 15deg; --ry2: -9deg; --rz2: 6.5deg; }
 .phone-cover.cover--development .laptop { animation-duration: 8s; animation-delay: -5s; --lift: -53%; --rx2: 17deg; --ry2: -15deg; --rz2: 2.5deg; }
 .phone-cover.cover--development .phone { animation-duration: 5.5s; animation-delay: -4s; }
+/* Студия: второй скрин широкий (переход между кадрами) — карточка шире и ниже, окно ноутбука смещено вверх-влево */
+.phone-cover.cover--studio .float-card { width: 54%; right: 4%; bottom: 7%; animation-duration: 5.5s; }
+.phone-cover.cover--studio:has(.float-card) .laptop { left: 44%; top: 44%; }
+.phone-cover--hero.cover--studio:has(.float-card) .laptop { width: 78%; left: 46%; top: 43%; }
+@media (prefers-reduced-motion: reduce) { .phone, .laptop, .float-card { animation: none; } }
 
-/* Сетка ячеек на тёмной плите: разделители — та же линия, что рамка, и непрозрачные.
-   В дизайн-системе фон сетки полупрозрачный, и в щелях между ячейками просвечивали точки фона .bg-dots;
-   рамка же лежала поверх того же фона дважды и выходила светлее. */
-.on-dark .cells, .section--inset:not(.section--soft) .cells { --cells-line: color-mix(in srgb, var(--white) 16%, var(--bg-dark));
-  background: var(--cells-line); border-color: var(--cells-line); }
+/* ======================================================= 6. Блоки страниц */
+.core, .role-block { gap: var(--sp-16); align-items: center; }
+.features { row-gap: var(--sp-10); column-gap: var(--sp-8); }
+.lead-grid { gap: var(--sp-16); align-items: start; }
+.faq-wrap { max-width: 800px; margin-inline: auto; }
+.chips-nav { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+.contacts-hero { background: var(--grad-hero-bg); padding-top: var(--sp-12); }
+.contact-list { display: grid; gap: var(--sp-4); padding-top: var(--sp-6); border-top: 1px solid var(--ink-75); }
+.contact-list > div { display: grid; gap: var(--sp-1); }
+.card--dark.stack > .btn:last-child, .card--teal.stack > .btn:last-child { align-self: end; }
+.placeholder { display: grid; align-content: center; gap: var(--sp-2); padding: var(--sp-8); border: 1px dashed var(--ink-150); border-radius: var(--r-xl); color: var(--ink-500); font-size: var(--fs-sm); line-height: var(--lh-sm); }
+.placeholder b { color: var(--ink-800); font-size: var(--fs-body); }
+.section--soft .placeholder { background: var(--white); }
 
-/* Каталог модулей: у каждого пункта — цветная плитка продукта над названием, как в меню, чтобы пункты считывались с первого взгляда */
+/* Пункты плиткой (.point-cells): светлая бенто-сетка; значки нейтральные — это не продукты и не направления */
+.point-cells .cell { min-height: 180px; }
+.point-cells .cell__title { margin-top: var(--sp-4); } /* заголовки соседних ячеек на одной высоте, а не прижаты к низу */
+.point-cells .cell__icon { width: 44px; height: 44px; background: var(--ink-75); color: var(--ink-900); }
+.point-cells .cell__icon .icon { width: 22px; height: 22px; }
+.point-cells .cell--wide .cell__title { font-size: var(--fs-h4); line-height: var(--lh-h4); }
+.point-cells .cell--wide .cell__desc { font-size: var(--fs-body); line-height: var(--lh-body); max-width: 48ch; }
+.point-cells .glow-corner .cell__icon { background: var(--white); box-shadow: var(--sh-card); }
+
+/* Возможности продукта: бенто-сетка с волосяными линиями (.cells) вместо россыпи значков */
+.cells--light { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.feat-cells .cell { min-height: 0; gap: var(--sp-3); }
+.feat-cells .cell__title { margin-top: var(--sp-3); }
+.feat-cells .cell:hover { background: var(--ink-25); }
+/* «Для кого» в Обучении — ячейки .cells со списком-галочками .plan__list дизайн-системы */
+.who-cells .plan__list { margin-top: var(--sp-2); }
+
+/* Задачи направления — .fold из дизайн-системы, цвет сцены — градиент направления */
+.tasks-fold { --c1: color-mix(in oklab, var(--d1) 55%, var(--white)); --c2: var(--d1); --c3: var(--d2); --fold-bg: var(--white); }
+.section:not(.section--soft) .tasks-fold { --fold-bg: var(--ink-25); }
+
+/* Каталог мини-сервисов: цветная плитка продукта над названием, как в меню */
 .catalog-item__ico { width: 44px; height: 44px; margin-bottom: var(--sp-2); }
 .catalog-item__ico .icon { width: 24px; height: 24px; }
 
-/* Блок «Данные в России»: четыре факта, которые можно предъявить, и меры защиты под кнопкой (по блоку «Безопасность» сайта EVENTBASE) */
+/* Модули обучения: модуль «пристёгнут» к платформе цепочкой плиток (.chain--tiles) */
+.mod-cards { gap: var(--sp-4); }
+.mod-card { display: grid; gap: var(--sp-2); align-content: start; padding: var(--sp-6); border-radius: var(--r-xl); }
+.mod-card__chain { margin-bottom: var(--sp-4); }
+.mod-card .chain--tiles { --chain-gap: 10px; }
+.mod-card .chain--tiles .chain__item { width: 64px; height: 64px; border-radius: 20px; }
+.mod-card .chain--tiles .chain__item + .chain__item::before { height: 26px; }
+.mod-card .chain--tiles .chain__item .icon { width: 28px; height: 28px; }
+.mod-card .chain__item:first-child { background: linear-gradient(135deg, var(--d1), var(--d2)); }
+.mod-card .chain__item:first-child .icon { color: var(--white); }
+.mod-card .chain__item.tone { background: color-mix(in oklab, var(--tone) 18%, var(--white)); }
+.mod-card .chain__item.tone .icon { color: color-mix(in oklab, var(--tone) 72%, var(--ink-900)); }
+.mod-card .chain__item + .chain__item.tone::before { --chain-bg: color-mix(in oklab, var(--tone) 18%, var(--white)); }
+
+/* Услуги Студии: обложка с градиентом направления, «молекулами» и крупным белым значком */
+.svc { padding: var(--sp-4) var(--sp-4) var(--sp-8); }
+.svc > :not(.svc__cover) { margin-inline: var(--sp-4); }
+.svc__cover { position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: var(--r-lg);
+  background: linear-gradient(135deg, var(--d1), var(--d2));
+  --c1: color-mix(in oklab, var(--d1) 70%, var(--white)); --c2: var(--d2); --c3: color-mix(in oklab, var(--d1) 80%, var(--d2)); --rods: rgba(255, 255, 255, .45); }
+.svc__cover .stage__rods { top: 34%; }
+.svc__icon { width: 88px; height: 88px; display: grid; place-items: center; border-radius: 28px; background: rgba(255, 255, 255, .22);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 20px 40px -20px rgba(14, 15, 21, .35); color: var(--white); }
+.svc__icon .icon { width: 44px; height: 44px; }
+
+/* «Как запускаем мероприятие»: шесть шагов .steps (3×2) — этап, результат шага и сцена с мини-окном внизу карточки */
+.launch .step { gap: var(--sp-2); }
+.launch .step::before { margin-bottom: var(--sp-2); }
+.launch__when { color: var(--ink-400); }
+.launch__result { display: flex; align-items: flex-start; gap: 8px; font-size: var(--fs-sm); line-height: 20px; font-weight: var(--fw-medium); color: var(--ink-900); }
+.launch__result .icon { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--teal-500); }
+.launch .step__media { height: auto; margin-top: auto; padding-top: var(--sp-4); }
+.launch .step__media .stage { border-radius: 0 0 var(--r-xl) var(--r-xl); }
+.launch .stage { --c1: color-mix(in oklab, var(--d1) 45%, var(--white)); --c2: var(--d1); --c3: var(--d2);
+  --stage-base: linear-gradient(180deg, color-mix(in oklab, var(--d1) 10%, var(--white)) 0%, color-mix(in oklab, var(--d2) 45%, var(--white)) 100%); }
+.launch .stage__window .mini-head { margin-bottom: 8px; justify-content: space-between; }
+.launch .stage__window .mini-bars { height: 64px; margin-top: 6px; }
+.launch .stage__window .mini-bars i { background: color-mix(in oklab, var(--d2) 50%, var(--white)); }
+.launch.steps--line .step:nth-child(3n)::after { display: none; }
+@media (max-width: 1023px) { .launch.steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .launch.steps--line .step:nth-child(3n)::after { display: block; } .launch.steps--line .step:nth-child(2n)::after { display: none; } }
+@media (max-width: 767px) { .launch.steps { grid-template-columns: minmax(0, 1fr); } .launch.steps--line .step:nth-child(n)::after { display: none; } }
+
+@media (max-width: 1023px) { .mod-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ai-mods { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .mod-cards, .ai-mods { grid-template-columns: minmax(0, 1fr); } .ai-mods .cell--wide { grid-column: auto; } }
+
+/* ======================================================= 7. Безопасность: «Данные в России»
+   Четыре факта, которые можно предъявить, и меры защиты под кнопкой */
 .sec-facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); }
 .sec-fact { display: flex; flex-direction: column; gap: var(--sp-8); padding: var(--sp-8); overflow: hidden; isolation: isolate; }
 .sec-fact__body { display: grid; gap: var(--sp-2); margin-top: auto; }
-/* Цифра — того же размера, что метрики «Нам доверяют» (--fs-stat), а не крупнее всего на сайте */
+/* Цифра — того же размера, что метрики (--fs-stat), а не крупнее всего на сайте */
 .sec-fact__value { font-size: var(--fs-stat); line-height: var(--lh-stat); font-weight: var(--fw-bold); letter-spacing: -1px; margin-bottom: var(--sp-2); }
 .sec-fact--dark .sec-fact__value { background: linear-gradient(180deg, var(--white) 30%, var(--ink-300) 120%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.sec-fact__title { font-size: var(--fs-body); line-height: var(--lh-body, 24px); font-weight: var(--fw-semibold); }
+.sec-fact__title { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--fw-semibold); }
 .sec-fact__text { margin: 0; max-width: 52ch; font-size: var(--fs-sm); line-height: var(--lh-sm); color: rgba(255, 255, 255, .8); }
 /* Бирюзовые: полоса «молекул» дизайн-системы по верхней трети; чёрные — бирюзовый отсвет из угла */
 .sec-fact--teal { --rods: rgba(255, 255, 255, .14); }
@@ -366,12 +452,13 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .sec-bars i:nth-child(3n) { height: 88%; align-self: flex-end; }
 .sec-bars i:nth-child(5n + 1) { height: 76%; align-self: flex-end; }
 .sec-bars i:last-child { animation: nm-pulse 1.6s infinite; }
+@media (prefers-reduced-motion: reduce) { .sec-bars i:last-child { animation: none; } }
 /* SLA: обещания капсулами */
 .sec-pills { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 .sec-pills span { padding: 6px 14px; border-radius: var(--r-pill); border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .06); font-size: var(--fs-sm); color: rgba(255, 255, 255, .9); }
-@media (prefers-reduced-motion: reduce) { .sec-bars i:last-child { animation: none; } }
+/* Меры защиты: кнопка по центру, раскрытое — по левому краю */
 .sec-more { margin-top: var(--sp-8); }
-.sec-more__toggle { list-style: none; cursor: pointer; display: flex; width: fit-content; margin-inline: auto; gap: var(--sp-2); } /* кнопка по центру, раскрытое — по левому краю */
+.sec-more__toggle { list-style: none; cursor: pointer; display: flex; width: fit-content; margin-inline: auto; gap: var(--sp-2); }
 .sec-more__toggle::-webkit-details-marker { display: none; }
 .sec-more__toggle .icon { transition: transform var(--dur) var(--ease); }
 .sec-more[open] .sec-more__toggle .icon { transform: rotate(180deg); }
@@ -386,64 +473,7 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .sec-tech .tag { background: var(--white); border: 1px solid var(--ink-75); color: var(--ink-700); }
 @media (max-width: 767px) { .sec-facts { grid-template-columns: minmax(0, 1fr); } .sec-fact { padding: var(--sp-6); gap: var(--sp-6); } .sec-chain .chain__item .icon { display: none; } .sec-chain .chain__item--icon .icon { display: block; } }
 
-/* Пункты плиткой (.point-cells): светлая бенто-сетка; значки нейтральные — это не продукты и не направления */
-.point-cells .cell { min-height: 180px; }
-.point-cells .cell__title { margin-top: var(--sp-4); } /* заголовки соседних ячеек на одной высоте, а не прижаты к низу */
-.point-cells .cell__icon { width: 44px; height: 44px; background: var(--ink-75); color: var(--ink-900); }
-.point-cells .cell__icon .icon { width: 22px; height: 22px; }
-.point-cells .cell--wide .cell__title { font-size: var(--fs-h4); line-height: var(--lh-h4); }
-.point-cells .cell--wide .cell__desc { font-size: var(--fs-body); line-height: var(--lh-body); max-width: 48ch; }
-.point-cells .glow-corner .cell__icon { background: var(--white); box-shadow: var(--sh-card); }
-
-
-/* ---- Оживление блоков (06.12): только приёмы дизайн-системы ---- */
-/* Модули обучения: модуль «пристёгнут» к платформе цепочкой плиток (.chain--tiles) */
-.mod-cards { gap: var(--sp-4); }
-.mod-card { display: grid; gap: var(--sp-2); align-content: start; padding: var(--sp-6); border-radius: var(--r-xl); }
-.mod-card__chain { margin-bottom: var(--sp-4); }
-.mod-card .chain--tiles { --chain-gap: 10px; }
-.mod-card .chain--tiles .chain__item { width: 64px; height: 64px; border-radius: 20px; }
-.mod-card .chain--tiles .chain__item + .chain__item::before { height: 26px; }
-.mod-card .chain--tiles .chain__item .icon { width: 28px; height: 28px; }
-.mod-card .chain__item:first-child { background: linear-gradient(135deg, var(--d1), var(--d2)); }
-.mod-card .chain__item:first-child .icon { color: var(--white); }
-.mod-card .chain__item.tone { background: color-mix(in oklab, var(--tone) 18%, var(--white)); }
-.mod-card .chain__item.tone .icon { color: color-mix(in oklab, var(--tone) 72%, var(--ink-900)); }
-.mod-card .chain__item + .chain__item.tone::before { --chain-bg: color-mix(in oklab, var(--tone) 18%, var(--white)); }
-
-
-/* ИИ в других модулях: ячейки-ссылки с плиткой продукта и бегущим бликом «ИИ» (.ai-shimmer) */
-.ai-mods { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.ai-mod { color: inherit; }
-.ai-mod:hover { background-color: var(--ink-25); }
-.ai-mod__top { display: flex; align-items: center; justify-content: space-between; }
-.ai-mod__badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: var(--r-pill); background: var(--white); border: 1px solid var(--ink-75); font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
-.ai-mod__badge .icon { width: 14px; height: 14px; color: var(--violet-500); }
-
-/* Услуги Студии: обложка с градиентом направления, «молекулами» и крупным белым значком */
-.svc { padding: var(--sp-4) var(--sp-4) var(--sp-8); }
-.svc > :not(.svc__cover) { margin-inline: var(--sp-4); }
-.svc__cover { position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: var(--r-lg);
-  background: linear-gradient(135deg, var(--d1), var(--d2));
-  --c1: color-mix(in oklab, var(--d1) 70%, var(--white)); --c2: var(--d2); --c3: color-mix(in oklab, var(--d1) 80%, var(--d2)); --rods: rgba(255, 255, 255, .45); }
-.svc__cover .stage__rods { top: 34%; }
-.svc__icon { width: 88px; height: 88px; display: grid; place-items: center; border-radius: 28px; background: rgba(255, 255, 255, .22);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 20px 40px -20px rgba(14, 15, 21, .35); color: var(--white); }
-.svc__icon .icon { width: 44px; height: 44px; }
-
-/* Возможности продукта: бенто-сетка с волосяными линиями (.cells) вместо россыпи значков */
-.feat-cells .cell { min-height: 0; gap: var(--sp-3); }
-.feat-cells .cell__title { margin-top: var(--sp-3); }
-.feat-cells .cell:hover { background: var(--ink-25); }
-
-@media (max-width: 1023px) { .mod-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ai-mods { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 767px) { .mod-cards, .ai-mods { grid-template-columns: minmax(0, 1fr); } .ai-mods .cell--wide { grid-column: auto; } }
-/* Задачи направления — .fold из дизайн-системы, цвет сцены — градиент направления */
-.tasks-fold { --c1: color-mix(in oklab, var(--d1) 55%, var(--white)); --c2: var(--d1); --c3: var(--d2); --fold-bg: var(--white); }
-.section:not(.section--soft) .tasks-fold { --fold-bg: var(--ink-25); }
-
-
-/* ---- Цены: полоса на странице мини-сервиса и калькулятор на странице «Мероприятия» ---- */
+/* ======================================================= 8. Цены: полоса на странице мини-сервиса, каталог и калькулятор */
 .price-strip { padding: var(--sp-6) 0; border-bottom: 1px solid var(--ink-75); background: var(--white); }
 .price-strip__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4) var(--sp-8); align-items: center; }
 .price-strip__body { display: grid; gap: var(--sp-2); justify-items: start; }
@@ -451,14 +481,26 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .price-strip__opts { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sp-3) 0; }
 .price-strip__opt { display: grid; gap: 2px; padding-inline: var(--sp-6); border-left: 1px solid var(--ink-75); }
 .price-strip__opt:first-child { padding-left: 0; border-left: 0; }
-.price-strip__opt b { font-size: var(--fs-h5, 20px); line-height: 1.3; font-weight: var(--fw-semibold); color: var(--ink-500); font-variant-numeric: tabular-nums; }
+.price-strip__opt b { font-size: var(--fs-h5); line-height: 1.3; font-weight: var(--fw-semibold); color: var(--ink-500); font-variant-numeric: tabular-nums; }
 .price-strip__opt span { font-size: var(--fs-xs); color: var(--ink-400); }
 .price-strip__opt--main b { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: var(--fw-bold); letter-spacing: -.5px; color: var(--ink-900); }
 .price-strip__opt--main span { color: var(--ink-500); }
 .price-strip__note { font-size: var(--fs-xs); line-height: 18px; color: var(--ink-400); }
-@media (max-width: 767px) { .price-strip__opts { flex-direction: column; align-items: flex-start; } .price-strip__opt { padding: 0; border-left: 0; } }
-@media (max-width: 767px) { .price-strip__row { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 767px) {
+  .price-strip__row { grid-template-columns: minmax(0, 1fr); }
+  .price-strip__opts { flex-direction: column; align-items: flex-start; }
+  .price-strip__opt { padding: 0; border-left: 0; }
+}
 
+/* Цена в каталоге мини-сервисов: строки «сумма — как подключается»; главная — первая, остальные мельче и серее */
+.catalog-item:has(.catalog-item__price) { grid-template-rows: auto auto 1fr auto; }
+.catalog-item__price { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; align-self: end; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--ink-75); font-size: var(--fs-xs); color: var(--ink-400); }
+.catalog-item__price b { font-size: var(--fs-body); color: var(--ink-900); font-variant-numeric: tabular-nums; }
+.catalog-item__price-row { display: flex; align-items: baseline; gap: 8px; }
+.catalog-item__price-row + .catalog-item__price-row b { font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--ink-500); }
+/* Цена в блоке приложения на странице «Мероприятия» */
+.core-price { font-size: var(--fs-sm); color: var(--ink-500); }
+.core-price b { font-size: var(--fs-h4); color: var(--ink-900); margin-right: 6px; font-variant-numeric: tabular-nums; }
 
 .price-calc .calc__steps { padding: 8px 28px; display: grid; }
 .calc-step { padding: 22px 0; display: grid; gap: 4px; }
@@ -483,7 +525,7 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .qty output { min-width: 40px; text-align: center; font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; }
 .qty .btn-icon { background: var(--white); box-shadow: var(--sh-xs); font-size: 18px; line-height: 1; }
 .calc__rows { display: grid; gap: 8px; padding: 14px 0; border-block: 1px solid rgba(255, 255, 255, .12); }
-.calc__row--off b { color: #7fe0b4; }
+.calc__row--off b { color: color-mix(in oklab, var(--teal-400) 70%, var(--white)); }
 .calc__note { font-size: var(--fs-xs); line-height: 18px; color: rgba(255, 255, 255, .55); }
 @media (max-width: 767px) {
   .price-calc .calc__steps { padding: 4px 18px; }
@@ -493,72 +535,38 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
   .calc-seg { display: flex; }
   .calc-seg button { flex: 1 1 auto; justify-content: center; padding: 0 12px; }
 }
-
 .calc-bar { display: none; }
 @media (max-width: 1023px) {
   .calc-bar { position: sticky; bottom: 12px; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 12px;
     padding: 14px 20px; border-radius: var(--r-pill); background: var(--ink-900); color: var(--white); box-shadow: var(--sh-featured); font-size: var(--fs-sm); }
   .calc-bar b { font-size: var(--fs-h5); font-variant-numeric: tabular-nums; }
 }
-/* Цена в каталоге мини-сервисов и в блоке приложения на странице «Мероприятия» */
-.catalog-item__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--ink-75); font-size: var(--fs-xs); color: var(--ink-400); }
-.catalog-item__price b { font-size: var(--fs-body); color: var(--ink-900); font-variant-numeric: tabular-nums; }
-.core-price { font-size: var(--fs-sm); color: var(--ink-500); }
-.core-price b { font-size: var(--fs-h4); color: var(--ink-900); margin-right: 6px; font-variant-numeric: tabular-nums; }
-.catalog-item:has(.catalog-item__price) { grid-template-rows: auto auto 1fr auto; } .catalog-item__price { align-self: end; }
-/* Меню второго уровня сразу под первым экраном направления и продукта: первый экран короче на высоту полосы, и она видна без прокрутки */
-@media (min-width: 1024px) and (min-height: 640px) { .hero--dir:has(+ .anchor-bar) { min-height: calc(100svh - var(--header-h) - var(--announce-h) - 53px); } }
-/* Две основные кнопки шапки — «Демо» и «Обсудить задачу» — крупнее прочих */
-.header__actions .btn { --btn-h: 40px; --btn-px: 18px; }
-/* Итог калькулятора липнет ниже меню второго уровня (.anchor-bar, 53 px), а не прячется под ним */
-.price-calc .calc__sum { top: calc(var(--header-h) + 53px + 24px); }
-/* «Для кого» в Обучении — ячейки .cells со списком-галочками .plan__list дизайн-системы */
-.who-cells .plan__list { margin-top: var(--sp-2); }
-/* Студия: второй скрин широкий (переход между кадрами) — плавающая карточка шире и ниже, окно ноутбука смещено вверх-влево */
-.phone-cover.cover--studio .float-card { width: 54%; right: 4%; bottom: 7%; animation-duration: 5.5s; }
-.phone-cover.cover--studio:has(.float-card) .laptop { left: 44%; top: 44%; }
-/* «Как запускаем мероприятие»: шесть шагов .steps (3×2) — этап, результат шага и сцена с мини-окном внизу карточки */
-.launch .step { gap: var(--sp-2); }
-.launch .step::before { margin-bottom: var(--sp-2); }
-.launch__when { color: var(--ink-400); }
-.launch__result { display: flex; align-items: flex-start; gap: 8px; font-size: var(--fs-sm); line-height: 20px; font-weight: var(--fw-medium); color: var(--ink-900); }
-.launch__result .icon { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--teal-500); }
-.launch .step__media { height: auto; margin-top: auto; padding-top: var(--sp-4); }
-.launch .step__media .stage { border-radius: 0 0 var(--r-xl) var(--r-xl); }
-.launch .stage__window .mini-head { margin-bottom: 8px; justify-content: space-between; }
-.launch .stage__window .mini-bars { height: 64px; margin-top: 6px; }
-.launch .stage__window .mini-bars i { background: color-mix(in oklab, var(--d2) 50%, var(--white)); }
-.launch.steps--line .step:nth-child(3n)::after { display: none; }
-@media (max-width: 1023px) { .launch.steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .launch.steps--line .step:nth-child(3n)::after { display: block; } .launch.steps--line .step:nth-child(2n)::after { display: none; } }
-@media (max-width: 767px) { .launch.steps { grid-template-columns: minmax(0, 1fr); } .launch.steps--line .step:nth-child(n)::after { display: none; } }
-.launch .stage { --c1: color-mix(in oklab, var(--d1) 45%, var(--white)); --c2: var(--d1); --c3: var(--d2);
-  --stage-base: linear-gradient(180deg, color-mix(in oklab, var(--d1) 10%, var(--white)) 0%, color-mix(in oklab, var(--d2) 45%, var(--white)) 100%); }
-.phone-cover--hero.cover--studio:has(.float-card) .laptop { width: 78%; left: 46%; top: 43%; }
-/* Главная, блок «Опыт и возможности»: карточка-призыв рядом с премией (была пунктирная заглушка кейсов) */
-.proof-cta { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: var(--sp-8); border: 1px solid var(--ink-150); border-radius: var(--r-xl); background: var(--white); box-shadow: none; }
-/* Главная, «В партнёрстве с»: логотипы партнёров (взяты с сайта EVENTBASE) обесцвечены в тон .logo-row, при наведении — ярче */
-.partner-logo { display: inline-flex; align-items: center; opacity: .85; transition: opacity var(--dur); }
-.partner-logo:hover { opacity: 1; }
-.partner-logo img { display: block; width: auto; }
-/* «В партнёрстве с»: логотипы сразу за подписью, без широкой колонки 220 px — партнёров два, ряд не растягивается */
-.logo-row--few { grid-template-columns: auto 1fr; gap: var(--sp-10); }
-.logo-row--few .logo-row__items { gap: var(--sp-6) var(--sp-10); }
-@media (max-width: 767px) { .logo-row--few { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } }
-/* Каталог мини-сервисов: цена строками «сумма — как подключается» (в приложении / отдельно) */
-.catalog-item__price { flex-direction: column; align-items: flex-start; gap: 4px; }
-.catalog-item__price-row { display: flex; align-items: baseline; gap: 8px; }
-/* Каталог: главная цена — первая строка; вторая и дальше — второстепенные, мельче и серее */
-.catalog-item__price-row + .catalog-item__price-row b { font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--ink-500); }
-/* Плашка-иконка без подписи (карточки Обучения и Разработки на главной) */
-.phone-chip { z-index: 3; }
-.phone-chip--ico { padding: 10px; border-radius: var(--r-lg); }
-.phone-chip--ico .icon { width: 26px; height: 26px; }
-.phone-cover--hero .phone-chip--ico { padding: 12px; }
-.phone-cover--hero .phone-chip--ico .icon { width: 30px; height: 30px; }
-@media (max-width: 767px) { .phone-cover--hero .phone-chip--ico { padding: 8px; } .phone-cover--hero .phone-chip--ico .icon { width: 22px; height: 22px; } }
-/* Полоса объявления: кнопка «Что изменилось» открывает окно; спрятанная полоса не занимает высоту первого экрана */
-button.announce__cta { color: inherit; font: inherit; font-size: 12px; background: transparent; cursor: pointer; }
-:root:has(.announce.is-hidden) { --announce-h: 0px; }
+
+/* ======================================================= 9. Скриншоты, форма заявки, окно «Что изменилось» */
+/* Места под скриншоты и фото: файл из site/media подставляется сборкой вместо заглушки (lib.shot) */
+.shots { display: grid; gap: var(--sp-4); }
+.shots--lead { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.shots--lead > :first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+.shots--row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.shots--row > * { aspect-ratio: 4 / 3; }
+.shots--mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.shots--mosaic > * { aspect-ratio: 4 / 3; }
+.shots--mosaic > :first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+.shot { position: relative; margin: 0; aspect-ratio: 16 / 10; border-radius: var(--r-xl); overflow: hidden; background: var(--bg-soft); }
+.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shot:not(.shot--empty) .shot__cap { position: absolute; left: var(--sp-3); bottom: var(--sp-3); padding: var(--sp-1) var(--sp-3); border-radius: var(--r-md); background: var(--white); font-size: var(--fs-xs); color: var(--ink-700); box-shadow: var(--sh-xs); }
+.shot--empty { display: grid; place-content: center; justify-items: center; gap: var(--sp-2); padding: var(--sp-6); text-align: center; border: 1px dashed var(--ink-150); }
+.section--soft .shot--empty { background: var(--white); }
+.shot__ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-md); background: var(--ink-50); color: var(--ink-500); }
+.shot--photo .shot__ico { background: color-mix(in oklab, var(--coral-400) 14%, var(--white)); color: color-mix(in oklab, var(--coral-400) 82%, var(--ink-900)); }
+.shot--screen .shot__ico { background: color-mix(in oklab, var(--violet-500) 12%, var(--white)); color: color-mix(in oklab, var(--violet-500) 82%, var(--ink-900)); }
+.shot__label { font-size: var(--fs-xs); color: var(--ink-400); }
+.shot__cap { font-size: var(--fs-sm); line-height: var(--lh-sm); font-weight: var(--fw-medium); color: var(--ink-800); max-width: 320px; }
+.shot__file { font-size: var(--fs-xs); color: var(--ink-300); }
+
+/* Форма заявки: углы скруглены сильнее */
+.form-card { border-radius: var(--r-2xl); padding: var(--sp-10); }
+@media (max-width: 600px) { .form-card { padding: var(--sp-6) var(--sp-5); border-radius: var(--r-xl); } }
 
 /* Окно «Что изменилось»: сцена с логотипами в связанных плашках во всю ширину окна */
 .rebrand { width: min(620px, 100%); padding-top: 0; }
@@ -585,39 +593,34 @@ button.announce__cta { color: inherit; font: inherit; font-size: 12px; backgroun
 .rebrand__list { list-style: none; margin: var(--sp-5) 0 0; padding: 0; display: grid; gap: var(--sp-3); font-size: var(--fs-sm); line-height: 20px; color: var(--ink-600); }
 .rebrand__list li { display: flex; gap: var(--sp-3); align-items: flex-start; }
 .rebrand__list b { color: var(--ink-900); font-weight: var(--fw-semibold); }
-.rebrand__ico { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--berry-50, #fff1f4); color: var(--berry-500); }
+.rebrand__ico { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: color-mix(in oklab, var(--berry-500) 8%, var(--white)); color: var(--berry-500); }
 .rebrand__ico .icon { width: 14px; height: 14px; }
 @media (max-width: 600px) { .rebrand { padding: 0 20px 24px; } .rebrand__stage { margin: 0 -20px 20px; --stage-ratio: 56%; } .rebrand .modal__foot { margin-top: 24px; } .rebrand .modal__foot .btn { flex: 1 1 auto; justify-content: center; } }
-.announce__short { display: none; }
-@media (max-width: 640px) { .announce__full { display: none; } .announce__short { display: inline; } .announce { gap: 10px; } }
-@media (max-width: 480px) { .announce__cta { display: inline-flex; } }
-/* Бегущие по сетке точек световые полоски (тёмный блок «Четыре направления»): холст под содержимым */
-[data-beams] { position: relative; isolation: isolate; }
-[data-beams] > .beams { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-[data-beams] > .container { position: relative; z-index: 1; }
-/* Полоса объявления закреплена над шапкой при прокрутке. --ann — её фактическая высота (на телефоне она
-   в две строки), считает site.js; спрятанная полоса — 0. Шапка и всё «липкое» ниже неё сдвигаются на --ann. */
-:root { --ann: var(--announce-h); }
-:root:has(.announce.is-hidden) { --ann: 0px; }
-.announce { position: sticky; top: 0; z-index: calc(var(--z-header) + 1); }
-.header { top: var(--ann); }
-html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
-.anchor-bar { top: calc(var(--ann) + var(--header-h)); }
-.calc__sum, .filters, .toc { top: calc(var(--ann) + var(--header-h) + 24px); }
-.fscroll__media { top: calc(var(--ann) + var(--header-h) + 64px); }
-.price-calc .calc__sum { top: calc(var(--ann) + var(--header-h) + 53px + 24px); }
-/* Карточка премии: справа — диплом и стеклянный кубок «МедиаКульта» на голубой сцене, в тон награде */
-.award { grid-template-columns: 48px minmax(0, 1fr) minmax(240px, 42%); overflow: hidden; position: relative; }
-.award__media { position: relative; align-self: stretch; margin: calc(-1 * var(--sp-8)) calc(-1 * var(--sp-8)) calc(-1 * var(--sp-8)) 0; min-height: 260px;
-  background: radial-gradient(120% 90% at 70% 20%, #eef2fb 0%, #d9e2f5 55%, #b9c8ea 100%); }
-.award__diploma { position: absolute; left: 12%; top: 50%; width: 58%; max-width: 220px; height: auto; aspect-ratio: 1; border-radius: 6px;
-  transform: translateY(-50%) rotate(-6deg); box-shadow: 0 24px 40px -18px rgba(14, 30, 80, .45); }
-.award__trophy { position: absolute; right: 12%; bottom: -6%; height: 104%; width: auto; transform: rotate(4deg);
-  filter: drop-shadow(0 22px 24px rgba(14, 30, 80, .35)); }
-@media (max-width: 1023px) { .award { grid-template-columns: 48px minmax(0, 1fr); } .award__media { grid-column: 1 / -1; margin: var(--sp-2) calc(-1 * var(--sp-8)) calc(-1 * var(--sp-8)); min-height: 240px; } .award__diploma { left: calc(50% - 160px); width: auto; height: 76%; max-width: none; } .award__trophy { right: auto; left: calc(50% + 30px); } }
-@media (max-width: 767px) { .award__media { margin-inline: calc(-1 * var(--sp-8)); } }
-/* Низ карточки направления: «кому» и кнопка в одну строку; длинное «кому» переносится, кнопка не сжимается */
-.dir-card__foot { flex-wrap: nowrap; }
-.dir-card__foot > span { min-width: 0; }
-.dir-card__foot > .btn { flex: none; }
-@media (max-width: 480px) { .dir-card__foot { flex-wrap: wrap; } }
+
+/* ======================================================= 10. Адаптив общих блоков */
+@media (max-width: 1199px) {
+  .dir-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plinks--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1023px) {
+  .role-panel, .prov-strip { grid-template-columns: minmax(0, 1fr); }
+  .core, .role-block, .lead-grid { gap: var(--sp-10); }
+  .ai-grid { grid-template-columns: minmax(0, 1fr); }
+  .cells--light { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero--dir .hero__grid, .hero--page .hero__grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 767px) {
+  .dir-card { padding: var(--sp-8) var(--sp-5); }
+  .dir-card__list, .role-panel .plinks, .plinks--grid, .prov-strip__list, .cells--light { grid-template-columns: minmax(0, 1fr); }
+  .prov-strip { padding: var(--sp-6) var(--sp-5); margin-top: var(--sp-12); }
+  .role-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .role-tabs .tab { flex: none; }
+  .hero--dir { padding-bottom: var(--sp-12); }
+  .dir-links { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-8); gap: var(--sp-3); }
+  .dir-link { padding: var(--sp-4); }
+  .shots--lead, .shots--row { grid-template-columns: minmax(0, 1fr); }
+  .shots--lead > :first-child { grid-column: auto; grid-row: auto; aspect-ratio: 16 / 10; }
+  .shots--mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shots--mosaic > :first-child { grid-column: span 2; grid-row: auto; aspect-ratio: 16 / 10; }
+  .shot__file { display: none; }
+}

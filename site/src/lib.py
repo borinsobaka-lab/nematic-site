@@ -40,21 +40,26 @@ def sprite_for(html):
 
 
 # ---------------------------------------------------------------- помощники
+def _c(cls):
+    """Дополнительный класс через пробел: _c('x') → ' x', _c('') → ''."""
+    return f' {cls}' if cls else ''
+
+
 def icon(name, cls='', bold=False, solid=False):
     """Иконка Solar: Outline по умолчанию, bold=True — Bold Duotone (продукты), solid=True — Bold (направления)."""
     suf = '-b' if solid else ('-a' if bold else '')
-    return f'<svg class="icon{(" " + cls) if cls else ""}" aria-hidden="true"><use href="#i-{name}{suf}"/></svg>'
+    return f'<svg class="icon{_c(cls)}" aria-hidden="true"><use href="#i-{name}{suf}"/></svg>'
 
 
 def icon_pair(name, cls=''):
-    return (f'<svg class="icon{(" " + cls) if cls else ""}" aria-hidden="true"><use class="icon__off" href="#i-{name}"/>'
+    return (f'<svg class="icon{_c(cls)}" aria-hidden="true"><use class="icon__off" href="#i-{name}"/>'
             f'<use class="icon__on" href="#i-{name}-a"/></svg>')
 
 
 def tile(name, tone=None, dir_=None, cls='', bold=False):
     """Иконка на плашке: цвет продукта (tone) или градиент направления (dir_)."""
     mod = f' tile--{dir_}' if dir_ else (f' tone tone--{tone}' if tone else '')
-    return f'<span class="icon-tile{mod}{(" " + cls) if cls else ""}">{icon(name, bold=bold and not dir_, solid=bool(dir_))}</span>'
+    return f'<span class="icon-tile{mod}{_c(cls)}">{icon(name, bold=bold and not dir_, solid=bool(dir_))}</span>'
 
 
 def dname(d, short=None):
@@ -70,36 +75,45 @@ def shot(name, caption, kind='screen', cls=''):
     for ext in ('webp', 'jpg', 'jpeg', 'png'):
         f = MEDIA_DIR / f'{name}.{ext}'
         if f.exists():
-            return (f'<figure class="shot{(" " + cls) if cls else ""}"><img src="media/{f.name}" alt="{caption}" loading="lazy">'
+            return (f'<figure class="shot{_c(cls)}"><img src="media/{f.name}" alt="{caption}" loading="lazy">'
                     f'<figcaption class="shot__cap">{caption}</figcaption></figure>')
     label, ic = ('Фото', 'camera') if kind == 'photo' else ('Скриншот', 'monitor')
-    return (f'<figure class="shot shot--empty shot--{kind}{(" " + cls) if cls else ""}">'
+    return (f'<figure class="shot shot--empty shot--{kind}{_c(cls)}">'
             f'<span class="shot__ico">{icon(ic)}</span><span class="shot__label">{label}</span>'
             f'<figcaption class="shot__cap">{caption}</figcaption><span class="shot__file">media/{name}.jpg</span></figure>')
 
 
+def stage_deco(tag='span', hidden=True):
+    """Фон сцены направления: три пятна света (.stage__bg) и штрихи (.stage__rods)."""
+    ah = ' aria-hidden="true"' if hidden else ''
+    return f'<{tag} class="stage__bg"{ah}><i></i><i></i><i></i></{tag}><{tag} class="stage__rods"{ah}></{tag}>'
+
+
+def img(src, alt):
+    """Картинка из site/ с размерами и ленивой загрузкой."""
+    return f'<img src="{src}" alt="{alt}"{_img_size(src)} loading="lazy">'
+
+
+def _chips(chips):
+    """Плашки поверх обложки: (иконка, подпись, цвет); без подписи — круглая плашка-иконка."""
+    return ''.join(f'<span class="phone-chip phone-chip--{i + 1}{"" if t else " phone-chip--ico"} tone--{tn}">{icon(ic, bold=True)}{t}</span>'
+                   for i, (ic, t, tn) in enumerate(chips))
+
+
 def phone_cover(src, dir_, alt, chips=(), cls='', device='phone', card=None):
     """Скриншот продукта в стеклянной рамке под углом на нежной сцене направления.
-    device: phone — телефон, laptop — окно ноутбука. chips: (иконка, подпись, цвет).
+    device: phone — телефон, laptop — окно ноутбука. chips — см. _chips.
     card: (путь, alt) — карточка из интерфейса продукта, плавающая поверх окна."""
-    ch = ''.join(f'<span class="phone-chip phone-chip--{i + 1}{"" if t else " phone-chip--ico"} tone--{tn}">{icon(ic, bold=True)}{t}</span>'
-                 for i, (ic, t, tn) in enumerate(chips))
     wide = ' phone-cover--wide' if device == 'laptop' else ''
-    return (f'<figure class="phone-cover cover--{dir_}{wide}{(" " + cls) if cls else ""}">'
-            f'<span class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></span><span class="stage__rods" aria-hidden="true"></span>'
-            f'<span class="{device}"><img src="{src}" alt="{alt}"{_img_size(src)} loading="lazy"></span>{ch}'
-            + (f'<span class="float-card"><img src="{card[0]}" alt="{card[1]}"{_img_size(card[0])} loading="lazy"></span>' if card else '')
-            + '</figure>')
+    fc = f'<span class="float-card">{img(*card)}</span>' if card else ''
+    return (f'<figure class="phone-cover cover--{dir_}{wide}{_c(cls)}">{stage_deco()}'
+            f'<span class="{device}">{img(src, alt)}</span>{_chips(chips)}{fc}</figure>')
 
 
 def duo_cover(desk, mob, dir_, cls='', chips=()):
     """Окно ноутбука и телефон рядом: одна система на десктопе и в телефоне. desk/mob — (путь, alt)."""
-    return (f'<figure class="phone-cover phone-cover--wide phone-cover--duo cover--{dir_}{(" " + cls) if cls else ""}">'
-            f'<span class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></span><span class="stage__rods" aria-hidden="true"></span>'
-            f'<span class="laptop"><img src="{desk[0]}" alt="{desk[1]}"{_img_size(desk[0])} loading="lazy"></span>'
-            f'<span class="phone"><img src="{mob[0]}" alt="{mob[1]}"{_img_size(mob[0])} loading="lazy"></span>'
-            + ''.join(f'<span class="phone-chip phone-chip--{i + 1} phone-chip--ico tone--{tn}">{icon(ic, bold=True)}</span>'
-                      for i, (ic, tn) in enumerate(chips)) + '</figure>')
+    return (f'<figure class="phone-cover phone-cover--wide phone-cover--duo cover--{dir_}{_c(cls)}">{stage_deco()}'
+            f'<span class="laptop">{img(*desk)}</span><span class="phone">{img(*mob)}</span>{_chips(chips)}</figure>')
 
 
 def _img_size(src):
@@ -118,8 +132,12 @@ def shots(prefix, items, layout='lead'):
     return f'<div class="shots shots--{layout}">{figs}</div>'
 
 
+def tag_new(text):
+    return f'<span class="tag tag--new">{text}</span>'
+
+
 def arrow(text, href, cls=''):
-    return f'<a class="link-arrow{(" " + cls) if cls else ""}" href="{href}">{text} {icon("arrow-right", "icon--arrow")}</a>'
+    return f'<a class="link-arrow{_c(cls)}" href="{href}">{text} {icon("arrow-right", "icon--arrow")}</a>'
 
 
 def btn(text, href, kind='primary', size='', arrow_icon=False, extra=''):
@@ -143,12 +161,12 @@ def point_cells(items, glow='violet'):
 
 def checklist(items, cls=''):
     lis = ''.join(f'<li>{icon("check")}<span>{t}</span></li>' for t in items)
-    return f'<ul class="checklist{(" " + cls) if cls else ""}">{lis}</ul>'
+    return f'<ul class="checklist{_c(cls)}">{lis}</ul>'
 
 
 def section(inner, cls='', id_=''):
     idattr = f' id="{id_}"' if id_ else ''
-    return f'<section class="section{(" " + cls) if cls else ""}"{idattr}>\n<div class="container">\n{inner}\n</div>\n</section>'
+    return f'<section class="section{_c(cls)}"{idattr}>\n<div class="container">\n{inner}\n</div>\n</section>'
 
 
 def head(title_html, lead='', right='', center=False):
@@ -165,8 +183,7 @@ def stage(window, label, variant='', wide=False, demo=None, interval=1400, small
         d += f' data-demo-static="{static}"'
     w = 'stage__window stage__window--sm' if small else 'stage__window'
     return (f'<div class="{cls}"{d} role="img" aria-label="{label}">'
-            f'<div class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></div><div class="stage__rods" aria-hidden="true"></div>'
-            f'<div class="{w}" aria-hidden="true">{window}</div></div>')
+            f'{stage_deco("div")}<div class="{w}" aria-hidden="true">{window}</div></div>')
 
 
 def feature(ic, title, text, tone=None):
@@ -208,10 +225,11 @@ def crumbs(items):
     return f'<nav class="crumbs" aria-label="Вы здесь">{"".join(parts)}</nav>'
 
 
+HINT = 'Формат, сроки, число участников или сотрудников'
 TOPICS = ['Демо продуктов', 'Мероприятие', 'Обучение сотрудников', 'Видео, сценарий или квест', 'Своя система', 'Для агентства', 'Другое']
 
 
-def lead_form(topic=None, note='Ответим в течение рабочего дня', hint='Формат, сроки, число участников или сотрудников'):
+def lead_form(topic=None, note='Ответим в течение рабочего дня', hint=HINT):
     opts = ''.join(f'<div class="select__opt" role="option" data-value="{t}"'
                    f'{" aria-selected=\"true\"" if t == topic else ""}>{t}</div>' for t in TOPICS)
     val = topic or ''
@@ -235,7 +253,7 @@ def lead_form(topic=None, note='Ответим в течение рабочег�
 </form>'''
 
 
-def lead_section(title_html, points, topic=None, cls='section--soft', id_='request', hint='Формат, сроки, число участников или сотрудников'):
+def lead_section(title_html, points, topic=None, cls='section--soft', id_='request', hint=HINT):
     inner = f'''<div class="grid grid-2 lead-grid">
   <div class="stack gap-6">
     <h2 class="t-h1">{title_html}</h2>
@@ -248,7 +266,12 @@ def lead_section(title_html, points, topic=None, cls='section--soft', id_='reque
 
 
 # ---------------------------------------------------------------- шапка и меню
-LOGO = '<svg class="logo__full" viewBox="0 0 685.77 128" role="img" aria-label="Nematic"><use href="#logo-full"/></svg>'
+def _logo(style=''):
+    st = f' style="{style}"' if style else ''
+    return f'<svg class="logo__full"{st} viewBox="0 0 685.77 128" role="img" aria-label="Nematic"><use href="#logo-full"/></svg>'
+
+
+LOGO = _logo()
 
 
 def _mega_directions():
@@ -259,7 +282,7 @@ def _mega_directions():
                     f'<span class="mega__side-name">{tile(d["icon"], dir_=d["id"], cls="icon-tile--xs", bold=True)}{d["short"]}</span></button>')
         items = []
         for p in d['menu']:
-            tag = f' <span class="tag tag--new">{p["tag"]}</span>' if p.get('tag') else ''
+            tag = ' ' + tag_new(p['tag']) if p.get('tag') else ''
             items.append(f'<a class="mega__item" href="{p["href"]}"><span class="mega__item-icon tone tone--{p["tone"]}">{icon(p["icon"], bold=True)}</span>'
                          f'<span><span class="mega__item-title">{p["name"]}{tag}</span>'
                          f'<span class="mega__item-desc">{p["menu_desc"]}</span></span></a>')
@@ -293,7 +316,7 @@ def rebrand_modal():
     return f'''<div class="modal" id="rebrand" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="rebrand-title">
   <div class="modal__dialog rebrand">
     <button class="btn-icon btn-icon--sm btn-icon--ghost modal__close" data-modal-close aria-label="Закрыть">{icon("close")}</button>
-    <div class="stage stage--berry rebrand__stage" aria-hidden="true"><span class="stage__bg"><i></i><i></i><i></i></span><span class="stage__rods"></span>
+    <div class="stage stage--berry rebrand__stage" aria-hidden="true">{stage_deco(hidden=False)}
       <div class="chain rebrand__chain">
         <span class="chain__item rebrand__old"><svg class="rebrand__eb" viewBox="0 0 924 132"><use href="#logo-eventbase"/></svg></span>
         <span class="chain__item chain__item--icon rebrand__arrow">{icon("arrow-right")}</span>
@@ -306,6 +329,7 @@ def rebrand_modal():
     <div class="modal__foot"><button class="btn btn--secondary btn--md" type="button" data-modal-close>Понятно</button>{btn("Перейти в Мероприятия", "events.html", "primary", "md", True)}</div>
   </div>
 </div>'''
+
 
 def header(current=''):
     def cur(key):
@@ -343,18 +367,19 @@ def header(current=''):
 {drawer()}'''
 
 
+def _acc(title, links):
+    return (f'<div class="acc-item"><button class="acc-trigger" aria-expanded="false">{title} {icon("chevron-down")}</button>'
+            f'<div class="acc-panel"><div><div class="drawer__links">{links}</div></div></div></div>')
+
+
 def drawer():
-    groups = []
-    for d in DIRECTIONS:
-        links = f'<a class="t-body" href="{d["href"]}" data-drawer-close><b>Обзор направления</b></a>' + ''.join(
-            f'<a class="t-body" href="{p["href"]}" data-drawer-close>{p["name"]}</a>' for p in d['menu'])
-        groups.append(f'<div class="acc-item"><button class="acc-trigger" aria-expanded="false">{d["name"]} {icon("chevron-down")}</button>'
-                      f'<div class="acc-panel"><div><div class="drawer__links">{links}</div></div></div></div>')
-    roles = ''.join(f'<a class="t-body" href="solutions.html#{r["id"]}" data-drawer-close>{r["title"]}</a>' for r in ROLES)
-    groups.append(f'<div class="acc-item"><button class="acc-trigger" aria-expanded="false">Решения по ролям {icon("chevron-down")}</button>'
-                  f'<div class="acc-panel"><div><div class="drawer__links">{roles}</div></div></div></div>')
-    groups.append(f'<div class="acc-item"><a class="acc-trigger" href="ai.html" data-drawer-close>ИИ в продуктах</a></div>')
-    groups.append(f'<div class="acc-item"><a class="acc-trigger" href="contacts.html" data-drawer-close>Контакты</a></div>')
+    def a(href, text):
+        return f'<a class="t-body" href="{href}" data-drawer-close>{text}</a>'
+    groups = [_acc(d['name'], a(d['href'], '<b>Обзор направления</b>') + ''.join(a(p['href'], p['name']) for p in d['menu']))
+              for d in DIRECTIONS]
+    groups.append(_acc('Решения по ролям', ''.join(a(f'solutions.html#{r["id"]}', r['title']) for r in ROLES)))
+    groups += [f'<div class="acc-item"><a class="acc-trigger" href="{h}" data-drawer-close>{t}</a></div>'
+               for h, t in (('ai.html', 'ИИ в продуктах'), ('contacts.html', 'Контакты'))]
     return f'''<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Меню">
   <div class="drawer__head"><a class="logo" href="index.html" aria-label="Nematic — на главную">{LOGO}</a>
     <button class="btn-icon btn-icon--sm btn-icon--ghost" data-drawer-close aria-label="Закрыть меню">{icon("close")}</button></div>
@@ -370,9 +395,9 @@ def footer():
     return f'''<footer class="footer">
   <div class="container">
     <div class="footer__top">
-      <div class="footer__brand"><a class="logo" href="index.html" style="color:var(--white)" aria-label="Nematic — на главную"><svg class="logo__full" style="height:32px" viewBox="0 0 685.77 128" role="img" aria-label="Nematic"><use href="#logo-full"/></svg></a>
+      <div class="footer__brand"><a class="logo" href="index.html" style="color:var(--white)" aria-label="Nematic — на главную">{_logo("height:32px")}</a>
         <p class="footer__about">Технологии для мероприятий, обучения и развития сотрудников — с искусственным интеллектом внутри.</p>
-        <div class="footer__social"><a href="#" aria-label="Telegram">{'<svg class="icon"><use href="#i-tg"/></svg>'}</a><a href="#" aria-label="YouTube">{'<svg class="icon"><use href="#i-yt"/></svg>'}</a></div></div>
+        <div class="footer__social"><a href="#" aria-label="Telegram">{icon("tg")}</a><a href="#" aria-label="YouTube">{icon("yt")}</a></div></div>
       <div class="footer__col"><div><div class="footer__title">Направления</div><div class="footer__links">{dirs}</div></div>
         <div><div class="footer__title">Компания</div><div class="footer__links"><a href="ai.html">ИИ в продуктах</a><a href="index.html#security">Безопасность и данные</a><a href="contacts.html">Контакты</a></div></div></div>
       <div class="footer__col"><div><div class="footer__title">Nematic Мероприятия</div><div class="footer__links">{ev}<a href="events.html#calc"><b>Калькулятор стоимости</b></a></div></div></div>

@@ -17,9 +17,10 @@ import lib, pages  # noqa: E402
 
 def build(out, ds):
     out.mkdir(parents=True, exist_ok=True)
-    for fn, title, desc, main, cur in pages.all_pages():
+    all_pages = pages.all_pages()
+    for fn, title, desc, main, cur in all_pages:
         (out / fn).write_text(lib.page(fn, title, desc, main, cur, ds))
-    return len(pages.all_pages())
+    return len(all_pages)
 
 
 if __name__ == '__main__':
