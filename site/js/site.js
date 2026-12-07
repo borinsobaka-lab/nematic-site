@@ -229,24 +229,3 @@
   }));
   mq.addEventListener('change', apply); apply();
 })();
-
-// Плашка о куки (lib.cookie_notice, .cookie-note): появляется через секунду после загрузки, «Подробнее» раскрывает полную карточку.
-// Согласие пока НЕ запоминается — плашка показывается при каждом заходе и обновлении (решение владельца).
-(() => {
-  const box = document.querySelector('[data-cookie]');
-  if (!box) return;
-  const more = box.querySelector('[data-cookie-more]');
-  const full = box.querySelector('.cookie-note__full');
-  setTimeout(() => { box.hidden = false; }, 1000);
-  more.addEventListener('click', () => {
-    full.hidden = false;
-    box.classList.add('is-open');
-    more.setAttribute('aria-expanded', 'true');
-    box.querySelector('.cookie-note__close').focus({ preventScroll: true });
-  });
-  box.querySelectorAll('[data-cookie-ok]').forEach(b => b.addEventListener('click', () => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { box.hidden = true; return; }
-    box.classList.add('is-leaving');
-    box.addEventListener('animationend', () => { box.hidden = true; }, { once: true });
-  }));
-})();
