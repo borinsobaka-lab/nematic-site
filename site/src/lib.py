@@ -311,7 +311,7 @@ def header(current=''):
         return ' aria-current="page"' if key == current else ''
     return f'''<a class="skip-link" href="#main">Перейти к содержимому</a>
 <div class="announce" role="region" aria-label="Объявление">
-  <span>EVENTBASE теперь входит в состав Nematic — как направление Nematic Мероприятия</span>
+  <span class="announce__full">EVENTBASE теперь входит в состав Nematic — как направление Nematic Мероприятия</span><span class="announce__short">EVENTBASE теперь в Nematic</span>
   <button class="announce__cta" type="button" data-modal-open="rebrand">Что изменилось</button>
   <button class="announce__close" data-announce-close aria-label="Закрыть объявление">{icon("close")}</button>
 </div>

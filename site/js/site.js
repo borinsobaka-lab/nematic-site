@@ -122,6 +122,12 @@
 })();
 
 (() => {
+  // Фактическая высота закреплённой полосы → --ann (шапка и липкие блоки стоят под ней).
+  const ann = document.querySelector('.announce');
+  if (ann && 'ResizeObserver' in window) new ResizeObserver(() => {
+    if (!ann.classList.contains('is-hidden')) document.documentElement.style.setProperty('--ann', ann.offsetHeight + 'px');
+    else document.documentElement.style.removeProperty('--ann');
+  }).observe(ann);
   // Полоса объявления: крестик прячет её до конца визита (вкладки), при следующем заходе она снова видна.
   document.querySelectorAll('[data-announce-close]').forEach(b => b.addEventListener('click', () => {
     try { sessionStorage.setItem('nm-announce-off', '1'); } catch (e) { /* приватный режим — прячем только на этой странице */ }
