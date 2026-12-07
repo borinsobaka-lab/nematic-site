@@ -616,3 +616,8 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
   filter: drop-shadow(0 22px 24px rgba(14, 30, 80, .35)); }
 @media (max-width: 1023px) { .award { grid-template-columns: 48px minmax(0, 1fr); } .award__media { grid-column: 1 / -1; margin: var(--sp-2) calc(-1 * var(--sp-8)) calc(-1 * var(--sp-8)); min-height: 240px; } .award__diploma { left: calc(50% - 160px); width: auto; height: 76%; max-width: none; } .award__trophy { right: auto; left: calc(50% + 30px); } }
 @media (max-width: 767px) { .award__media { margin-inline: calc(-1 * var(--sp-8)); } }
+/* Низ карточки направления: «кому» и кнопка в одну строку; длинное «кому» переносится, кнопка не сжимается */
+.dir-card__foot { flex-wrap: nowrap; }
+.dir-card__foot > span { min-width: 0; }
+.dir-card__foot > .btn { flex: none; }
+@media (max-width: 480px) { .dir-card__foot { flex-wrap: wrap; } }
