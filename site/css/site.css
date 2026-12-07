@@ -657,3 +657,33 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 .mini-wire i:last-child { width: 60%; }
 .mini-wire span:nth-child(2) i:first-child { background: color-mix(in oklab, var(--d2) 26%, var(--white)); }
 .launch .mini-person { padding-top: 0; margin-bottom: 4px; }
+
+/* ======================================================= Ленты экранов телефона (lib.screens, lib.screen_tabs)
+   Реальные скриншоты продуктов в той же белой стеклянной рамке, что у .phone обложек, на сцене направления.
+   Скругления в процентах: рамка и экран остаются похожими на телефон при любой ширине. Помещается всё — лента
+   стоит по центру и стрелок нет (.is-fit, site.js); не помещается — листается пальцем, стрелками и клавишами. */
+.screen-tabs { margin-bottom: var(--sp-8); }
+.screens { border-radius: var(--r-2xl); }
+.screens__track { position: relative; display: flex; justify-content: safe center; gap: var(--sp-6); overflow-x: auto; scrollbar-width: none;
+  scroll-snap-type: x mandatory; padding: var(--sp-12) var(--sp-16) var(--sp-10); scroll-padding-inline: var(--sp-16); outline-offset: -4px; }
+.screens__track::-webkit-scrollbar { display: none; }
+.screen { flex: none; width: clamp(200px, 21vw, 250px); margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: var(--sp-4); }
+.screen__frame { display: block; width: 100%; padding: 7px; border-radius: 15% / 6.9%; background: rgba(255, 255, 255, .45);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 30px 60px -24px rgba(14, 15, 21, .35); }
+.screen__frame img, .screen__ph { display: block; width: 100%; height: auto; aspect-ratio: 903 / 2000; object-fit: cover; border-radius: 12.6% / 5.7%;
+  box-shadow: 0 1px 2px rgba(14, 15, 21, .08); }
+.screen__ph { display: grid; place-content: center; justify-items: center; gap: var(--sp-3); background: rgba(255, 255, 255, .6); color: var(--ink-300); }
+.screen__ph .icon { width: 40px; height: 40px; }
+.screen__cap { padding: 6px 14px; border-radius: var(--r-pill); background: rgba(255, 255, 255, .75); font-size: var(--fs-sm); font-weight: var(--fw-medium);
+  color: var(--ink-900); text-align: center; }
+.screens__btn { position: absolute; top: 50%; z-index: 2; translate: 0 -50%; background: var(--white); box-shadow: var(--sh-sm); }
+.screens__btn[data-prev] { left: var(--sp-4); }
+.screens__btn[data-next] { right: var(--sp-4); }
+.screens__btn:disabled { opacity: 0; pointer-events: none; }
+.screens.is-fit .screens__btn { display: none; }
+@media (max-width: 767px) {
+  .screens { border-radius: var(--r-xl); }
+  .screens__track { padding: var(--sp-8) var(--sp-6); scroll-padding-inline: var(--sp-6); gap: var(--sp-4); }
+  .screen { width: min(62vw, 240px); }
+  .screens__btn { display: none; }
+}

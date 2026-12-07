@@ -1,6 +1,6 @@
 """Страницы сайта Nematic. Каждая функция возвращает (имя файла, заголовок, описание, разметка main, текущий пункт)."""
-from data import DIRECTIONS, PRODUCTS, ROLES, SCENES, SHOTS, PHOTOS, direction, product, link_item
-from lib import (_c, point_cells, icon, icon_pair, arrow, btn, checklist, section, head, stage, stage_deco, feature, faq_section,
+from data import DIRECTIONS, PRODUCTS, ROLES, SCENES, SHOTS, PHOTOS, APP_SCREENS, SCREEN_TABS, direction, product, link_item
+from lib import (_c, screens, screen_tabs, point_cells, icon, icon_pair, arrow, btn, checklist, section, head, stage, stage_deco, feature, faq_section,
                  cta_band, crumbs, lead_section, lead_form, tile, dname, tag_new, shots, phone_cover, duo_cover)
 
 TONES = ['violet', 'azure', 'berry', 'teal', 'amber', 'scarlet', 'mint', 'coral']
@@ -650,10 +650,8 @@ def events():
                       + f'<div class="catalog"><div class="card card--bordered"><div class="catalog__head"><h3 class="t-h3">Мини-сервисы Nematic <span class="dname dname--events">Мероприятий</span></h3>'
                         f'<p class="t-body mt-3">Регистрация, вовлечение, эфиры, навигация и связь с участниками</p></div>'
                         f'<div class="catalog__grid">{items}</div></div></div>', '', 'modules')
-    gallery = section(head('Продукты <span class="text-dim">вживую</span>', 'Фотографии с площадок и экраны продуктов, которыми пользуются участники и организаторы.')
-                      + shots('events', [('photo', 'Форум: участники с приложением в зале'), ('photo', 'Регистрация на входе без очереди'),
-                                         ('photo', 'Голосование на большом экране'), ('screen', 'Приложение мероприятия'), ('photo', 'Квест на площадке')], 'mosaic'),
-                      'section--soft', 'gallery')
+    gallery = section(head('Продукты <span class="text-dim">вживую</span>', 'Экраны, которые видят участники и сотрудники на площадке.', center=True)
+                      + screen_tabs(SCREEN_TABS, 'events', 'gal'), 'section--soft', 'gallery')
     ai = _ai_block(title='<span class="text-grad-ai">ИИ</span> для участников и&nbsp;организаторов', items=[('Помощник по мероприятию', 'Отвечает о программе, спикерах, стендах и материалах'),
                     ('Рекомендации с объяснением', 'Доклады, стенды, спикеры и знакомства для каждого участника'),
                     ('Голосовой ввод', 'Речь становится текстом с пунктуацией'),
@@ -966,7 +964,7 @@ def product_page(p):
   <div class="hero__visual hero__visual--stage">{scene(p["scene"])}</div>
 </div></div></section>
 {anchor_bar(anchors)}'''
-    look_inner = head('Экраны <span class="text-dim">продукта</span>') + shots(p['id'], SHOTS[p['id']])
+    look_inner = head('Экраны <span class="text-dim">продукта</span>') + (screens(APP_SCREENS) if p['id'] == 'app' else shots(p['id'], SHOTS[p['id']]))
     if p['id'] in PHOTOS:
         look_inner += '<div class="mt-6">' + shots(p['id'] + '-photo', PHOTOS[p['id']], 'row') + '</div>'
     look = section(look_inner, '', 'look')

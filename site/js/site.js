@@ -193,3 +193,26 @@
     }).observe(sec);
   });
 })();
+
+/* Ленты экранов телефона (.screens): стрелки листают на экран вперёд-назад, у краёв гаснут;
+   всё помещается — .is-fit прячет стрелки. Скрытая панель таба получает размеры при показе — ResizeObserver. */
+(() => {
+  document.querySelectorAll('.screens').forEach(root => {
+    const track = root.querySelector('.screens__track');
+    const prev = root.querySelector('[data-prev]'), next = root.querySelector('[data-next]');
+    const step = () => (track.querySelector('.screen')?.getBoundingClientRect().width || 240) + 24;
+    const update = () => {
+      root.classList.toggle('is-fit', track.scrollWidth <= track.clientWidth + 4);
+      prev.disabled = track.scrollLeft < 4;
+      next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+    };
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    track.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); track.scrollBy({ left: d * step(), behavior: 'smooth' }); }
+    });
+    track.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(track);
+  });
+})();

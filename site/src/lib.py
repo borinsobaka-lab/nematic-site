@@ -132,6 +132,40 @@ def shots(prefix, items, layout='lead'):
     return f'<div class="shots shots--{layout}">{figs}</div>'
 
 
+def _screen(name, caption):
+    """Экран телефона в белой полупрозрачной рамке; файла в site/media нет — заглушка того же размера."""
+    for ext in ('webp', 'jpg', 'jpeg', 'png'):
+        f = MEDIA_DIR / f'{name}.{ext}'
+        if f.exists():
+            return (f'<figure class="screen"><span class="screen__frame"><img src="media/{f.name}" alt="{caption}"'
+                    f'{_img_size("media/" + f.name)} loading="lazy"></span><figcaption class="screen__cap">{caption}</figcaption></figure>')
+    return (f'<figure class="screen screen--empty"><span class="screen__frame"><span class="screen__ph">{icon("smartphone")}'
+            f'<span class="shot__file">media/{name}.webp</span></span></span><figcaption class="screen__cap">{caption}</figcaption></figure>')
+
+
+def screens(items, cover='events'):
+    """Лента экранов телефона на сцене направления: (имя файла в media без расширения, подпись).
+    Листается пальцем и стрелками; стрелки прячутся, когда всё помещается (site.js, .screens)."""
+    figs = ''.join(_screen(n, c) for n, c in items)
+    nav = ''.join(f'<button class="btn-icon screens__btn" type="button" data-{d} aria-label="{t}">{icon(ic)}</button>'
+                  for d, t, ic in (('prev', 'Назад', 'arrow-left'), ('next', 'Вперёд', 'arrow-right')))
+    return (f'<div class="screens phone-cover cover--{cover}">{stage_deco()}'
+            f'<div class="screens__track" tabindex="0">{figs}</div><div class="screens__nav">{nav}</div></div>')
+
+
+def screen_tabs(tabs, cover='events', uid='scr'):
+    """Табы продуктов над лентами экранов: (подпись, [(файл, подпись экрана), …])."""
+    btns, panels = [], []
+    for i, (label, items) in enumerate(tabs):
+        sel = 'true' if i == 0 else 'false'
+        btns.append(f'<button class="tab" type="button" role="tab" id="{uid}-t{i}" aria-controls="{uid}-p{i}" aria-selected="{sel}"'
+                    f'{"" if i == 0 else " tabindex=\"-1\""}>{label}</button>')
+        panels.append(f'<div class="tab-panel" id="{uid}-p{i}" role="tabpanel" aria-labelledby="{uid}-t{i}"{"" if i == 0 else " hidden"}>'
+                      f'{screens(items, cover)}</div>')
+    return (f'<div class="tabs tabs--outline tabs--center screen-tabs" role="tablist" aria-label="Продукты" data-tabs>{"".join(btns)}</div>'
+            + ''.join(panels))
+
+
 def tag_new(text):
     return f'<span class="tag tag--new">{text}</span>'
 
