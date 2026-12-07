@@ -738,9 +738,9 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 }
 
 /* ---------------------------------------------------------------- Плашка о куки (lib.cookie_notice, site.js)
-   Внизу справа: компактная строка; «Подробнее» раскрывает её в карточку. Гамма — баннера куки дизайн-системы
-   (--ink-750, белые кнопки одного веса, --sh-modal), имя класса своё: .cookie из components.css стоит слева. */
-.cookie-note { position: fixed; right: 24px; bottom: 24px; z-index: var(--z-toast); max-width: calc(100vw - 48px);
+   Внизу слева: компактная строка; «Подробнее» раскрывает её в карточку. Гамма — баннера куки дизайн-системы
+   (--ink-750, белые кнопки одного веса, --sh-modal), имя класса своё: у .cookie из components.css своя ширина и открытие. */
+.cookie-note { position: fixed; left: 24px; bottom: 24px; z-index: var(--z-toast); max-width: calc(100vw - 48px);
   background: var(--ink-750); color: var(--white); border: 1px solid rgba(223, 224, 234, .15); border-radius: var(--r-xl);
   box-shadow: var(--sh-modal); animation: cookie-in .45s var(--ease) both; }
 .cookie-note[hidden] { display: none; }
