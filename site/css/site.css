@@ -542,3 +542,7 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .catalog-item__price-row { display: flex; align-items: baseline; gap: 8px; }
 /* Каталог: главная цена — первая строка; вторая и дальше — второстепенные, мельче и серее */
 .catalog-item__price-row + .catalog-item__price-row b { font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--ink-500); }
+/* Плашка-иконка без подписи (карточки Обучения и Разработки на главной) */
+.phone-chip { z-index: 3; }
+.phone-chip--ico { padding: 10px; border-radius: var(--r-lg); }
+.phone-chip--ico .icon { width: 26px; height: 26px; }

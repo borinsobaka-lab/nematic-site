@@ -44,6 +44,9 @@ WHY = [
 
 
 APP_CHIPS = [('chat', 'ИИ-помощник', 'violet'), ('handshake', 'Встречи', 'berry'), ('camera-rec', 'Трансляция', 'scarlet'), ('cup', 'Квизы', 'amber')]
+# Плашки карточек направлений на главной — только иконки, без подписей
+LEARN_CHIPS = [('academic', '', 'teal'), ('book', '', 'azure'), ('diploma', '', 'amber'), ('play', '', 'berry')]
+DEV_CHIPS = [('code', 'azure'), ('smartphone', 'violet'), ('database', 'teal'), ('rocket', 'berry')]
 LEARN_CARD = ('media/learning-course.webp', 'Карточка курса «Как опубликовать мобильное приложение в сторах»: пройдено 80%, срок прошёл')
 DEV_DESK = ('media/dev-desktop.webp', 'Заказная CRM сети студий: дашборд продаж с выручкой, способами оплаты и топом абонементов')
 DEV_MOB = ('media/dev-mobile.webp', 'Та же CRM в телефоне: расписание занятий на неделю')
@@ -87,11 +90,11 @@ def index():
         plinks = ''.join(f'<li><a href="{p["href"]}"><span class="tone-ico tone--{p["tone"]}">{icon(p["icon"], bold=True)}</span><span>{p["name"]}</span></a></li>' for p in items)
         kind = 'photo' if d['id'] == 'studio' else 'screen'
         if d['id'] == 'learning':
-            cover = phone_cover(LEARN_SHOT[0], 'learning', LEARN_SHOT[1], (), 'dir-card__cover', 'laptop', LEARN_CARD)
+            cover = phone_cover(LEARN_SHOT[0], 'learning', LEARN_SHOT[1], LEARN_CHIPS, 'dir-card__cover', 'laptop', LEARN_CARD)
         elif d['id'] == 'studio':
             cover = phone_cover(STUDIO_SHOT[0], 'studio', STUDIO_SHOT[1], (), 'dir-card__cover', 'laptop', STUDIO_CARD)
         elif d['id'] == 'development':
-            cover = duo_cover(DEV_DESK, DEV_MOB, 'development', 'dir-card__cover')
+            cover = duo_cover(DEV_DESK, DEV_MOB, 'development', 'dir-card__cover', DEV_CHIPS)
         elif d['id'] == 'events':
             cover = phone_cover('media/app-home.webp', 'events', 'Главный экран приложения мероприятия: разделы, новости и ИИ-помощник',
                                 APP_CHIPS, 'dir-card__cover')

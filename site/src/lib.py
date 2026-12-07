@@ -82,7 +82,7 @@ def phone_cover(src, dir_, alt, chips=(), cls='', device='phone', card=None):
     """Скриншот продукта в стеклянной рамке под углом на нежной сцене направления.
     device: phone — телефон, laptop — окно ноутбука. chips: (иконка, подпись, цвет).
     card: (путь, alt) — карточка из интерфейса продукта, плавающая поверх окна."""
-    ch = ''.join(f'<span class="phone-chip phone-chip--{i + 1} tone--{tn}">{icon(ic, bold=True)}{t}</span>'
+    ch = ''.join(f'<span class="phone-chip phone-chip--{i + 1}{"" if t else " phone-chip--ico"} tone--{tn}">{icon(ic, bold=True)}{t}</span>'
                  for i, (ic, t, tn) in enumerate(chips))
     wide = ' phone-cover--wide' if device == 'laptop' else ''
     return (f'<figure class="phone-cover cover--{dir_}{wide}{(" " + cls) if cls else ""}">'
@@ -92,12 +92,14 @@ def phone_cover(src, dir_, alt, chips=(), cls='', device='phone', card=None):
             + '</figure>')
 
 
-def duo_cover(desk, mob, dir_, cls=''):
+def duo_cover(desk, mob, dir_, cls='', chips=()):
     """Окно ноутбука и телефон рядом: одна система на десктопе и в телефоне. desk/mob — (путь, alt)."""
     return (f'<figure class="phone-cover phone-cover--wide phone-cover--duo cover--{dir_}{(" " + cls) if cls else ""}">'
             f'<span class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></span><span class="stage__rods" aria-hidden="true"></span>'
             f'<span class="laptop"><img src="{desk[0]}" alt="{desk[1]}"{_img_size(desk[0])} loading="lazy"></span>'
-            f'<span class="phone"><img src="{mob[0]}" alt="{mob[1]}"{_img_size(mob[0])} loading="lazy"></span></figure>')
+            f'<span class="phone"><img src="{mob[0]}" alt="{mob[1]}"{_img_size(mob[0])} loading="lazy"></span>'
+            + ''.join(f'<span class="phone-chip phone-chip--{i + 1} phone-chip--ico tone--{tn}">{icon(ic, bold=True)}</span>'
+                      for i, (ic, tn) in enumerate(chips)) + '</figure>')
 
 
 def _img_size(src):
