@@ -624,3 +624,36 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
   .shots--mosaic > :first-child { grid-column: span 2; grid-row: auto; aspect-ratio: 16 / 10; }
   .shot__file { display: none; }
 }
+
+/* ---- Мини-инфографика в окнах карточек шагов (.launch): этапы, шкалы, плитки, рейтинг, набросок экранов ----
+   Цвет акцента — градиент направления (--d1, --d2 от cover--*). */
+.mini-flow { position: relative; display: flex; justify-content: space-between; gap: 4px; }
+.mini-flow::before { content: ""; position: absolute; left: 12%; right: 12%; top: 17px; height: 2px; background: var(--ink-75); }
+.mini-flow > span { position: relative; flex: 1 1 0; min-width: 0; display: grid; justify-items: center; gap: 6px; font-size: 12px; line-height: 16px; color: var(--ink-500); text-align: center; }
+.mini-flow i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: var(--white); box-shadow: inset 0 0 0 1px var(--ink-100); color: var(--ink-400); }
+.mini-flow i .icon { width: 18px; height: 18px; }
+.mini-flow .is-on { color: var(--ink-900); }
+.mini-flow .is-on i { background: linear-gradient(135deg, var(--d1), var(--d2)); box-shadow: none; color: var(--white); }
+.mini-meter { display: grid; gap: 6px; padding: 5px 0; }
+.mini-meter__top { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--ink-600); }
+.mini-meter__top b { font-weight: var(--fw-semibold); color: var(--ink-900); }
+.mini-meter__track { height: 6px; border-radius: var(--r-pill); background: var(--ink-75); overflow: hidden; }
+.mini-meter__track i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--d1), var(--d2)); }
+.mini-meter + .mini-row { border-top: 0; }
+.mini-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mini-tiles span { display: grid; gap: 2px; justify-items: start; padding: 10px; border-radius: var(--r-md); background: var(--ink-25); font-size: 12px; line-height: 16px; color: var(--ink-500); }
+.mini-tiles .icon { width: 18px; height: 18px; margin-bottom: 4px; color: var(--d1); }
+.mini-tiles b { font-size: var(--fs-body); line-height: 22px; font-weight: var(--fw-bold); color: var(--ink-900); font-variant-numeric: tabular-nums; }
+.mini-rank { display: flex; align-items: center; gap: 10px; padding: 5px 0; color: var(--ink-800); }
+.mini-rank .chip-value { margin-left: auto; }
+.mini-rank__n { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink-75); font-size: 12px; font-weight: var(--fw-semibold); }
+.mini-rank:first-of-type .mini-rank__n { background: linear-gradient(135deg, var(--d1), var(--d2)); color: var(--white); }
+.mini-swatches { display: inline-flex; gap: 6px; }
+.mini-swatches i { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(14, 15, 21, .08); }
+.mini-wire { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mini-wire span { display: grid; align-content: start; gap: 6px; height: 88px; padding: 8px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--ink-100); }
+.mini-wire i { height: 6px; border-radius: 3px; background: var(--ink-75); }
+.mini-wire i:first-child { height: 22px; border-radius: 6px; background: color-mix(in oklab, var(--d1) 22%, var(--white)); }
+.mini-wire i:last-child { width: 60%; }
+.mini-wire span:nth-child(2) i:first-child { background: color-mix(in oklab, var(--d2) 26%, var(--white)); }
+.launch .mini-person { padding-top: 0; margin-bottom: 4px; }
