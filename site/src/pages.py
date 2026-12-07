@@ -150,7 +150,7 @@ def index():
 
     proof = section(head('Опыт и возможности <span class="text-dim">Nematic Мероприятий</span>')
                     + f'''<div class="metrics reveal">
-  <div class="metric"><span class="t-label metric__label">Масштаб</span><span class="metric__value">2–2000</span><span class="metric__desc">участников на одном мероприятии</span></div>
+  <div class="metric"><span class="t-label metric__label">Масштаб</span><span class="metric__value">до 100&nbsp;000</span><span class="metric__desc">участников на одном мероприятии</span></div>
   <div class="metric"><span class="t-label metric__label">Языки</span><span class="metric__value">116</span><span class="metric__desc">языков в приложении мероприятия</span></div>
   <div class="metric"><span class="t-label metric__label">ИИ</span><span class="metric__value">2</span><span class="metric__desc">российских поставщика ИИ на выбор</span></div>
   <div class="metric"><span class="t-label metric__label">Направления</span><span class="metric__value">4</span><span class="metric__desc">мероприятия, обучение, студия, разработка</span></div>
@@ -570,7 +570,7 @@ def events():
                      'Соберите регистрацию, программу и общение с участниками в приложении под вашим брендом. Билеты, QR-регистрация, голосования, трансляции и другие мини-сервисы можно подключить по отдельности.',
                      btn('Обсудить мероприятие', '#request') + btn('Все мини-сервисы', '#modules', 'secondary'),
                      phone_cover(APP_SHOT[0], 'events', APP_SHOT[1], APP_CHIPS, 'phone-cover--hero'),
-                     'От 2 до 2000 участников. Под вашим брендом.')
+                     'От 2 до 100&nbsp;000 участников. Под вашим брендом.')
     tasks = section(head('Какие задачи <span class="text-dim">решаем</span>')
                     + _tasks('events'), '', 'tasks')
     app = product('app')
