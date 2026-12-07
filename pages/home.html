@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nematic — технологическая компания</title>
+  <meta name="description" content="Nematic создаёт продукты для мероприятий, обучения и развития сотрудников — с ИИ внутри.">
+  <link rel="icon" href="../design-system/brand/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../design-system/css/tokens.css">
+  <link rel="stylesheet" href="../design-system/css/components.css">
+  <link rel="stylesheet" href="home.css">
+  <script src="home.js" defer></script>
+</head>
+<body>
+
+<!-- ============ ПЕРВЫЙ ЭКРАН ============ -->
+<section class="hx" id="top" data-hx>
+  <header class="hx-bar">
+    <a class="hx-bar__logo" href="#top" aria-label="Nematic — на главную">
+      <img src="../design-system/brand/logo/logo-horizontal-inverse.svg" alt="Nematic" width="150" height="28">
+    </a>
+    <a class="btn btn--ghost-dark btn--md" href="#contact">Связаться</a>
+  </header>
+
+  <!-- Плавающие карточки (заглушки; позже — макеты продуктов) -->
+  <div class="hx-cards" data-hx-cards aria-hidden="true"></div>
+
+  <!-- Текст и кнопка: позиция привязана к кнопке, поэтому в круге всё совпадает -->
+  <div class="hx-copy" data-hx-copy>
+    <div class="hx-copy__head">
+      <p class="hx-kicker">Nematic</p>
+      <h1 class="hx-title"><span class="text-fade text-fade--on-dark">Технологическая<br>компания</span></h1>
+      <p class="hx-lead">Создаём продукты для мероприятий, обучения и развития сотрудников — с&nbsp;ИИ внутри.</p>
+    </div>
+    <a class="btn btn--light btn--xl hx-btn" href="#directions" data-hx-btn>
+      <span class="hx-btn__labels">
+        <span class="hx-btn__label">Для кого?</span>
+        <span class="hx-btn__label hx-btn__label--alt">Подробнее <svg class="icon" aria-hidden="true"><use href="../design-system/icons/solar-sprite.svg#i-arrow-right"/></svg></span>
+      </span>
+    </a>
+    <ul class="hx-dirs" aria-label="Направления">
+      <li>Мероприятия</li><li>Обучение</li><li>Студия</li><li>Разработка</li>
+    </ul>
+  </div>
+
+  <!-- Круг: копия экрана в теме направления, видна через clip-path -->
+  <div class="hx-reveal" data-hx-reveal aria-hidden="true"><div class="hx-reveal__stage">
+    <div class="hx-reveal__bg"><i></i><i></i><i></i></div>
+    <div class="hx-cards hx-cards--reveal" data-hx-rcards></div>
+    <div class="hx-copy">
+      <div class="hx-copy__head">
+        <p class="hx-kicker" data-r="kicker"></p>
+        <p class="hx-title"><span data-r="t1"></span><br><span class="hx-title__accent" data-r="t2"></span></p>
+        <p class="hx-lead" data-r="lead"></p>
+      </div>
+      <span class="btn btn--xl hx-btn hx-btn--reveal">
+        <span class="hx-btn__labels"><span class="hx-btn__label">Подробнее <svg class="icon"><use href="../design-system/icons/solar-sprite.svg#i-arrow-right"/></svg></span></span>
+      </span>
+      <ul class="hx-dirs" data-r="dirs">
+        <li>Мероприятия</li><li>Обучение</li><li>Студия</li><li>Разработка</li>
+      </ul>
+    </div>
+  </div></div>
+  <div class="hx-ring" data-hx-ring aria-hidden="true"></div>
+</section>
+
+<!-- ============ НАПРАВЛЕНИЯ ============ -->
+<section class="section" id="directions">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <h2 class="t-display">Четыре направления <span class="text-dim">— выберите своё</span></h2>
+        <p class="t-lead">Каждое направление работает само по себе: берите только то, что нужно вашей задаче.</p>
+      </div>
+    </div>
+
+    <div class="dirs">
+      <article class="dir" data-theme="events">
+        <div class="dir__cover"><span class="dir__orb"></span></div>
+        <div class="dir__body">
+          <p class="dir__for">Для мероприятий</p>
+          <h3 class="dir__name">Nematic Мероприятия</h3>
+          <p class="dir__text">Приложение мероприятия под вашим брендом: программа, нетворкинг, интерактивы и ИИ-помощник для участников.</p>
+          <ul class="dir__tags"><li class="tag">Приложение мероприятия</li><li class="tag">Регистрация и билеты</li><li class="tag">Интерактивы</li></ul>
+          <a class="link-arrow" href="#">Подробнее <svg class="icon" aria-hidden="true"><use href="../design-system/icons/solar-sprite.svg#i-arrow-right"/></svg></a>
+        </div>
+      </article>
+
+      <article class="dir" data-theme="learning">
+        <div class="dir__cover"><span class="dir__orb"></span></div>
+        <div class="dir__body">
+          <p class="dir__for">Для развития сотрудников <span class="tag dir__early">Ранний доступ</span></p>
+          <h3 class="dir__name">Nematic Обучение</h3>
+          <p class="dir__text">Платформа обучения: база знаний, академия, ввод в должность и отчёты. Курс из документа собирает ИИ.</p>
+          <ul class="dir__tags"><li class="tag">Платформа обучения</li><li class="tag">База знаний</li><li class="tag">Ввод в должность</li></ul>
+          <a class="link-arrow" href="#">Подробнее <svg class="icon" aria-hidden="true"><use href="../design-system/icons/solar-sprite.svg#i-arrow-right"/></svg></a>
+        </div>
+      </article>
+
+      <article class="dir" data-theme="studio">
+        <div class="dir__cover"><span class="dir__orb"></span></div>
+        <div class="dir__body">
+          <p class="dir__for">Для вовлечения людей</p>
+          <h3 class="dir__name">Nematic Студия</h3>
+          <p class="dir__text">Видео, сценарии и игровые программы, которые вовлекают сотрудников и гостей.</p>
+          <ul class="dir__tags"><li class="tag">Видеопродакшен</li><li class="tag">Сценарии и программы</li><li class="tag">Квесты под ключ</li></ul>
+          <a class="link-arrow" href="#">Подробнее <svg class="icon" aria-hidden="true"><use href="../design-system/icons/solar-sprite.svg#i-arrow-right"/></svg></a>
+        </div>
+      </article>
+
+      <article class="dir" data-theme="dev">
+        <div class="dir__cover"><span class="dir__orb"></span></div>
+        <div class="dir__body">
+          <p class="dir__for">Для роста бизнеса</p>
+          <h3 class="dir__name">Nematic Разработка</h3>
+          <p class="dir__text">Заказные цифровые продукты: от небольших сервисов до корпоративных систем с данными в России.</p>
+          <ul class="dir__tags"><li class="tag">Корпоративные порталы</li><li class="tag">CRM и учёт</li><li class="tag">Интеграции</li></ul>
+          <a class="link-arrow" href="#">Подробнее <svg class="icon" aria-hidden="true"><use href="../design-system/icons/solar-sprite.svg#i-arrow-right"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div id="contact"></div>
+</body>
+</html>
