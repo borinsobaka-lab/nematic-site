@@ -415,13 +415,13 @@ def contacts():
 # ======================================================================= НАПРАВЛЕНИЯ
 # Меню второго уровня на страницах направлений (.anchor-bar дизайн-системы, подсветка раздела — data-spy)
 DIR_NAV = {
-    'events': [('tasks', 'Задачи'), ('core', 'Приложение'), ('modules', 'Мини-сервисы'), ('gallery', 'Как выглядит'), ('ai', 'ИИ'),
+    'events': [('tasks', 'Задачи'), ('core', 'Приложение'), ('modules', 'Мини-сервисы'), ('gallery', 'Вживую'), ('ai', 'ИИ'),
                ('start', 'Запуск'), ('faq', 'Вопросы'), ('calc', 'Калькулятор')],
     'learning': [('tasks', 'Задачи'), ('platform', 'Платформа'), ('kb', 'База знаний'), ('ai', 'ИИ'), ('modules', 'Мини-сервисы'),
                  ('who', 'Для кого'), ('faq', 'Вопросы')],
     'studio': [('tasks', 'Задачи'), ('services', 'Услуги'), ('people', 'Развитие персонала'), ('quest-tech', 'Квест'), ('portfolio', 'Форматы'),
                ('faq', 'Вопросы')],
-    'development': [('tasks', 'Задачи'), ('types', 'Что делаем'), ('why-dev', 'Наработки'), ('process', 'Как работаем'), ('cases', 'Примеры'),
+    'development': [('tasks', 'Задачи'), ('types', 'Что делаем'), ('why-dev', 'Наработки'), ('process', 'Процесс'), ('cases', 'Примеры'),
                     ('faq', 'Вопросы')],
 }
 
@@ -539,7 +539,7 @@ def _hub():
                                                              ('map', 'Карта'), ('chatbot', 'Чат-бот'), ('quest', 'Квесты')]])
     base = ''.join(f'<span class="hub__base-item">{icon(ic)}{t}</span>' for ic, t in
                    [('shield', 'Данные в РФ'), ('wifi', 'Без интернета'), ('pen', 'Ваш бренд')])
-    return f'''<div class="hub cover--events reveal" aria-label="Как устроено: приложение, мини-сервисы, основа">
+    return f'''<div class="hub cover--events reveal" aria-label="Устройство: приложение, мини-сервисы, основа">
     <div class="stage__bg" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="hub__core"><div class="hub__core-head"><span class="hub__avatar">{icon("smartphone", bold=True)}</span><span><b>Приложение мероприятия</b><small>Центр: всё для участника в одном месте</small></span></div>
       <div class="hub__feats">{core}</div></div>
@@ -650,7 +650,7 @@ def events():
                       + f'<div class="catalog"><div class="card card--bordered"><div class="catalog__head"><h3 class="t-h3">Мини-сервисы Nematic <span class="dname dname--events">Мероприятий</span></h3>'
                         f'<p class="t-body mt-3">Регистрация, вовлечение, эфиры, навигация и связь с участниками</p></div>'
                         f'<div class="catalog__grid">{items}</div></div></div>', '', 'modules')
-    gallery = section(head('Как это выглядит <span class="text-dim">вживую</span>', 'Фотографии с площадок и экраны продуктов, которыми пользуются участники и организаторы.')
+    gallery = section(head('Продукты <span class="text-dim">вживую</span>', 'Фотографии с площадок и экраны продуктов, которыми пользуются участники и организаторы.')
                       + shots('events', [('photo', 'Форум: участники с приложением в зале'), ('photo', 'Регистрация на входе без очереди'),
                                          ('photo', 'Голосование на большом экране'), ('screen', 'Приложение мероприятия'), ('photo', 'Квест на площадке')], 'mosaic'),
                       'section--soft', 'gallery')
@@ -661,7 +661,7 @@ def events():
                     ('Ответы чат-бота', 'По базе знаний мероприятия в Telegram, MAX и приложении'),
                     ('Перевод одной кнопкой', 'Содержимое мероприятия на нужные языки'),
                     ('Квиз по теме доклада', 'Интерактивы'), ('Пересказ эфира', 'Трансляции')])
-    steps = _launch('Как запускаем <span class="text-dim">мероприятие</span>',
+    steps = _launch('Запуск <span class="text-dim">мероприятия</span>',
                     'Шесть шагов, на которых команда Nematic ведёт проект: от брифа до отчёта партнёрам. Опыт проведённых событий — в каждом из них.',
                     LAUNCH, 'events', 'section--soft', 'start')
     faqs = [('Можно подключить один мини-сервис?', 'Да. Например, подключите голосования и квизы для конференции. Регистрацию, трансляции и приложение можно добавить позже.'),
@@ -825,12 +825,12 @@ def studio():
                           'Проектируем игровые ситуации и сценарии, в которых сотрудники не слушают, а действуют: принимают решения, '
                           'договариваются и получают собственный опыт. Для HR это ещё и способ увидеть людей в деле.')
                      + f'<div class="cells cells--light reveal">{formats}</div>', '', 'people')
-    people_steps = _launch('Как создаём <span class="text-dim">программу</span>',
+    people_steps = _launch('Создание <span class="text-dim">программы</span>',
                            'Шесть шагов от брифа до отчёта для HR. Игра проходит на продуктах Nematic: задания на телефонах участников, '
                            'рейтинг на экране зала, материалы — на платформе обучения.',
                            PEOPLE_STEPS, 'studio', 'section--soft', 'people-steps')
     quest = section(f'''<div class="grid grid-2 core">
-  <div class="stack gap-6"><h2 class="t-display">Как проходит <span class="text-dim">командный квест</span></h2>
+  <div class="stack gap-6"><h2 class="t-display">Командный <span class="text-dim">квест</span></h2>
   <p class="t-lead">Мы разрабатываем сценарий, задания и маршруты команд. На платформе ведущие следят за ходом игры, проверяют фото и видео, отправляют подсказки и подводят итоги.</p>
   <div class="row gap-3">{btn("Подробнее о квестах", "events-quest.html", "primary", "", True)}</div></div>
   {scene("quest", wide=True)}
@@ -915,7 +915,7 @@ def development():
                       ("lock", "Права на уровне базы данных", "Права доступа настраиваются по ролям."),
                       ("code", "Своя команда разработки", "Доработки планируем с вашей командой.")], 'ultra'),
                   '', 'why-dev')
-    process = _launch('Как мы <span class="text-dim">работаем</span>',
+    process = _launch('Процесс <span class="text-dim">работы</span>',
                       'Не только пишем код: подключаем продуктовую команду и проектного менеджера, погружаемся в процессы компании и ведём систему после запуска.',
                       DEV_PROCESS, 'development', 'section--soft', 'process')
     cases = section(head('Примеры <span class="text-dim">решений</span>', 'От небольшого сервиса до корпоративной системы.')
@@ -951,7 +951,7 @@ def product_page(p):
     d = direction('events')
     has_ai = bool(p['ai'])
     from pricing import price_strip, PRODUCT_PRICE
-    anchors = ([('price', 'Цена')] if p['id'] in PRODUCT_PRICE else []) + [('look', 'Как выглядит'), ('overview', 'Возможности')] + ([('how', 'Как работает')] if p['how'] else []) + \
+    anchors = ([('price', 'Цена')] if p['id'] in PRODUCT_PRICE else []) + [('look', 'Экраны'), ('overview', 'Возможности')] + ([('how', 'Принцип работы')] if p['how'] else []) + \
               ([('ai', 'ИИ')] if has_ai else []) + [('related', 'Другие мини-сервисы'), ('faq', 'Вопросы')]
     hero = f'''<section class="hero hero--dir"><div class="container">
 {crumbs([("Главная", "index.html"), (d["name"], d["href"]), (p["name"], None)])}
@@ -966,7 +966,7 @@ def product_page(p):
   <div class="hero__visual hero__visual--stage">{scene(p["scene"])}</div>
 </div></div></section>
 {anchor_bar(anchors)}'''
-    look_inner = head('Как это <span class="text-dim">выглядит</span>') + shots(p['id'], SHOTS[p['id']])
+    look_inner = head('Экраны <span class="text-dim">продукта</span>') + shots(p['id'], SHOTS[p['id']])
     if p['id'] in PHOTOS:
         look_inner += '<div class="mt-6">' + shots(p['id'] + '-photo', PHOTOS[p['id']], 'row') + '</div>'
     look = section(look_inner, '', 'look')
@@ -976,7 +976,7 @@ def product_page(p):
                     'section--soft', 'overview')
     how = ''
     if p['how']:
-        how = section(head('Как это <span class="text-dim">работает</span>', center=True) + '<div class="steps steps--line">' + ''.join(
+        how = section(head('Принцип <span class="text-dim">работы</span>', center=True) + '<div class="steps steps--line">' + ''.join(
             f'<div class="step"><div class="step__title">{a}</div><p class="step__desc">{b}</p></div>' for a, b in p['how']) + '</div>', '', 'how')
     ai = ''
     if has_ai:
