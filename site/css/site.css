@@ -533,3 +533,7 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .partner-logo { display: inline-flex; align-items: center; opacity: .85; transition: opacity var(--dur); }
 .partner-logo:hover { opacity: 1; }
 .partner-logo img { display: block; width: auto; }
+/* «В партнёрстве с»: логотипы сразу за подписью, без широкой колонки 220 px — партнёров два, ряд не растягивается */
+.logo-row--few { grid-template-columns: auto 1fr; gap: var(--sp-10); }
+.logo-row--few .logo-row__items { gap: var(--sp-6) var(--sp-10); }
+@media (max-width: 767px) { .logo-row--few { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } }
