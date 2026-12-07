@@ -2,6 +2,7 @@
 from data import DIRECTIONS, PRODUCTS, ROLES, SCENES, SHOTS, PHOTOS, APP_SCREENS, SCREEN_TABS, direction, product, link_item
 from lib import (_c, screens, screen_tabs, point_cells, icon, icon_pair, arrow, btn, checklist, section, head, stage, stage_deco, feature, faq_section,
                  cta_band, crumbs, lead_section, lead_form, tile, dname, tag_new, shots, phone_cover, duo_cover)
+from hero_art import HERO_MOLS_FAR, HERO_MOLS_NEAR, mol_file, mol_pad
 
 TONES = ['violet', 'azure', 'berry', 'teal', 'amber', 'scarlet', 'mint', 'coral']
 
@@ -103,6 +104,11 @@ HERO_CARDS = [
 ]
 
 
+# Искры над свечением: x%, размер px, время подъёма с, сдвиг фазы с, боковой снос px.
+HERO_SPARKS = [(31, 3, 9, 1, 14), (37, 5, 12, 6, -18), (42, 2, 8, 3, 8), (46, 4, 11, 9, -10), (49, 3, 7, 5, 12), (52, 6, 13, 2, -14),
+               (55, 2, 9, 7, 16), (58, 4, 10, 4, -8), (62, 3, 12, 10, 12), (66, 5, 9, 0, -16), (70, 2, 11, 8, 10), (27, 2, 13, 11, -6)]
+
+
 def _hero_card(n, dir_, ic, name, what, chip, src):
     skeleton = '<span class="nm-card__bars"><i></i><i></i><i></i><i></i></span>'
     if src:
@@ -123,12 +129,18 @@ def index():
         f'<span class="dir-link__text"><span class="dir-link__name">{d["short"]}{icon("arrow-right", "dir-link__go")}</span>'
         f'<span class="dir-link__desc">{d["hero"]}</span></span></a>' for d in DIRECTIONS)
     orbit = ''.join(_hero_card(n, *c) for n, c in enumerate(HERO_CARDS))
+    mols = lambda items: ''.join(
+        f'<i style="--x:{x}%;--y:{y}%;--w:{w}px;--pad:{mol_pad(w, b)}px;--o:{o};--d:{d};--t:{t}s;--dl:-{dl}s;--r0:{r0}deg;'
+        f'background-image:url({mol_file(w, b, h)})"></i>'
+        for x, y, w, b, o, d, h, t, dl, r0 in items)
+    sparks = ''.join(f'<i style="--x:{x}%;--s:{sz}px;--t:{t}s;--dl:-{dl}s;--sw:{sw}px"></i>' for x, sz, t, dl, sw in HERO_SPARKS)
     phrases = '|'.join(HERO_PHRASES)
     said = ', '.join(HERO_PHRASES[:-1]).replace(', для ', ', ') + ' и ' + HERO_PHRASES[-1].replace('для ', '')
     hero = f'''<section class="hero nm-hero on-dark" data-nm-hero aria-label="Главный экран">
-  <canvas class="nm-hero__field" aria-hidden="true"></canvas>
   <div class="nm-hero__glow" aria-hidden="true"></div>
-  <div class="nm-hero__rods" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="nm-mols nm-mols--far" aria-hidden="true">{mols(HERO_MOLS_FAR)}</div>
+  <div class="nm-mols nm-mols--near" aria-hidden="true">{mols(HERO_MOLS_NEAR)}</div>
+  <div class="nm-sparks" aria-hidden="true">{sparks}</div>
   <div class="container nm-hero__copy">
     <a class="pill-badge" href="learning.html">{icon("sparkle")}Новое: Nematic Обучение<span class="pill-badge__go">{icon("arrow-right")}</span></a>
     <h1 class="nm-h1">Технологические решения <span class="sr-only">{said}</span><span class="nm-h1__typed" aria-hidden="true"><span class="nm-type" data-nm-type="{phrases}">{HERO_PHRASES[0]}</span><span class="nm-caret"></span></span></h1>

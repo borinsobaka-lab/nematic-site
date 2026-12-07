@@ -230,9 +230,9 @@
   mq.addEventListener('change', apply); apply();
 })();
 
-/* Тёмный первый экран главной [data-nm-hero]: шапка над ним, набор заголовка, поле молекул и дуга карточек.
-   Всё движение — в одном цикле кадров, который стоит, пока экран не виден или вкладка свёрнута.
-   При «меньше движения» рисуется один неподвижный кадр, а фразы заголовка сменяются без набора. */
+/* Тёмный первый экран главной [data-nm-hero]: шапка над ним, набор заголовка и дуга карточек.
+   Дуга едет в цикле кадров, который стоит, пока экран не виден или вкладка свёрнута; молекулы и свечение двигает CSS.
+   При «меньше движения» всё стоит на месте, а фразы заголовка сменяются без набора. */
 (() => {
   const hero = document.querySelector('[data-nm-hero]');
   if (!hero) return;
@@ -261,61 +261,9 @@
     setTimeout(tick, calm ? 3200 : 2100);
   }
 
-  // ---- Поле молекул нематика: палочки без порядка в положении, но с общим направлением (директором).
-  // Директор плавно течёт волнами, вблизи курсора молекулы закручиваются вокруг него, как под внешним полем.
-  // В начале — «фазовый переход»: случайные направления за полторы секунды выстраиваются в общее.
-  const cv = hero.querySelector('.nm-hero__field'), ctx = cv.getContext('2d');
-  const root = getComputedStyle(document.documentElement);
-  const rgb = name => { const h = root.getPropertyValue(name).trim().replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
-  const stops = ['--azure-400', '--violet-500', '--berry-500', '--scarlet-400', '--amber-400'].map(rgb);
-  const tint = u => {
-    const f = Math.min(.9999, Math.max(0, u)) * (stops.length - 1), i = f | 0, k = f - i, a = stops[i], b = stops[i + 1];
-    return `${a[0] + (b[0] - a[0]) * k | 0},${a[1] + (b[1] - a[1]) * k | 0},${a[2] + (b[2] - a[2]) * k | 0}`;
-  };
-  const BASE = -62 * Math.PI / 180;            // наклон молекул логотипа
-  let W = 0, H = 0, rods = [], orbitTop = 0;
-  const ptr = { x: -9999, y: -9999, tx: -9999, ty: -9999, on: 0 };
-  const layout = () => {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    W = hero.clientWidth; H = hero.clientHeight;
-    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const S = W < 700 ? 36 : 46;
-    rods = [];
-    for (let y = S / 2; y < H; y += S) for (let x = S / 2; x < W + S; x += S) {
-      rods.push({ x: x + (Math.random() - .5) * S * .7, y: y + (Math.random() - .5) * S * .7, l: 6 + Math.random() * 7,
-        w: 1.6 + Math.random() * 1.4, p: Math.random() * 6.283, r: Math.random() * Math.PI });
-    }
-    const orbit = hero.querySelector('.nm-orbit');
-    orbitTop = orbit ? orbit.offsetTop : H;
-    measure();
-  };
-  const field = (t, order) => {
-    ctx.clearRect(0, 0, W, H);
-    ctx.lineCap = 'round';
-    const R2 = 2 * 230 * 230;
-    for (const r of rods) {
-      const x = r.x + Math.sin(t * .31 + r.p) * 5, y = r.y + Math.cos(t * .27 + r.p) * 5;
-      let a = BASE + .5 * (Math.sin(x * .0023 + t * .23) + Math.sin(y * .0036 - t * .19 + x * .0011));
-      // Молекула безголовая (θ и θ+π — одно и то же), поэтому направления смешиваются по удвоенному углу.
-      let cx = Math.cos(2 * a), sx = Math.sin(2 * a), near = 0;
-      if (ptr.on > .01) {
-        const dx = x - ptr.x, dy = y - ptr.y;
-        near = Math.exp(-(dx * dx + dy * dy) / R2) * ptr.on;
-        const q = 2 * (Math.atan2(dy, dx) + Math.PI / 2);
-        cx += (Math.cos(q) - cx) * near; sx += (Math.sin(q) - sx) * near;
-      }
-      if (order < 1) { cx = Math.cos(2 * r.r) * (1 - order) + cx * order; sx = Math.sin(2 * r.r) * (1 - order) + sx * order; }
-      a = Math.atan2(sx, cx) / 2;
-      const wave = .5 + .5 * Math.sin(x * .0042 - t * .62 + y * .0021 + r.p * .2);
-      const side = .22 + .78 * Math.min(1, Math.pow(Math.abs(x - W / 2) / (W * .44), 1.6));   // по центру, под текстом, тише
-      const low = y > orbitTop ? .45 : 1;                                                    // под карточками — тоже
-      const alpha = (.09 + .46 * wave * wave * wave) * side * low + near * .55;
-      const c = Math.cos(a) * r.l, s = Math.sin(a) * r.l;
-      ctx.strokeStyle = `rgba(${tint(x / W + .08 * Math.sin(t * .15))},${Math.min(1, alpha).toFixed(3)})`;
-      ctx.lineWidth = r.w + near * 1.2;
-      ctx.beginPath(); ctx.moveTo(x - c, y - s); ctx.lineTo(x + c, y + s); ctx.stroke();
-    }
-  };
+  // ---- Курсор: молекулы и карточки чуть сдвигаются за ним (сами молекулы — разметка и стили, раздел 3a в site.css).
+  let W = 0;
+  const layout = () => { W = hero.clientWidth; measure(); };
 
   // ---- Дуга карточек: вогнутая, едет слева направо; луч посередине «проявляет» карточку (--k от 0 до 1).
   const cards = [...hero.querySelectorAll('.nm-card')];
@@ -339,19 +287,15 @@
   };
 
   // ---- Цикл кадров
-  let raf = 0, last = 0, t0 = 0, seen = true;
+  let raf = 0, last = 0, seen = true;
   const frame = now => {
     raf = 0;
-    if (!t0) t0 = now;
-    const dt = Math.min(.05, (now - (last || now)) / 1000), t = (now - t0) / 1000; last = now;
-    ptr.x += (ptr.tx - ptr.x) * .12; ptr.y += (ptr.ty - ptr.y) * .12;
-    const e = Math.min(1, t / 1.6);
-    field(t, e * e * (3 - 2 * e));
+    const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
     offset += dt * 44; orbit();
     run();
   };
   const run = () => { if (!raf && seen && !document.hidden && !calm) raf = requestAnimationFrame(frame); };
-  const still = () => { field(0, 1); offset = cw * .7; orbit(); };
+  const still = () => { offset = cw * .7; orbit(); };
 
   layout();
   if (calm) still(); else run();
@@ -363,12 +307,8 @@
     hero.addEventListener('pointermove', e => {
       if (e.pointerType !== 'mouse') return;
       const b = hero.getBoundingClientRect();
-      ptr.tx = e.clientX - b.left; ptr.ty = e.clientY - b.top;
-      if (!ptr.on) { ptr.x = ptr.tx; ptr.y = ptr.ty; }
-      ptr.on = 1;
-      hero.style.setProperty('--px', ((ptr.tx / b.width - .5) * -2).toFixed(3));
-      hero.style.setProperty('--py', ((ptr.ty / b.height - .5) * -2).toFixed(3));
+      hero.style.setProperty('--px', (((e.clientX - b.left) / b.width - .5) * -2).toFixed(3));
+      hero.style.setProperty('--py', (((e.clientY - b.top) / b.height - .5) * -2).toFixed(3));
     });
-    hero.addEventListener('pointerleave', () => { ptr.on = 0; });
   }
 })();

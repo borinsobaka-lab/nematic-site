@@ -5,7 +5,7 @@
     1. Каркас: полоса объявления, шапка, меню, липкие элементы
     2. Цвета продуктов и направлений
     3. Первые экраны и хлебные крошки
-   3a. Тёмный первый экран главной: поле молекул, набор заголовка, дуга карточек
+   3a. Тёмный первый экран главной: молекулы, набор заголовка, дуга карточек
     4. Главная: направления, роли, ИИ, «Почему», премия и партнёры
     5. Обложки направлений (телефон, ноутбук, карточка)
     6. Блоки страниц: пункты плиткой, задачи, услуги, модули, запуск, возможности
@@ -147,8 +147,8 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 @media (max-width: 600px) { .hero .pill-badge { height: auto; min-height: 32px; padding-block: var(--sp-1); line-height: var(--lh-sm); text-align: left; } }
 
 /* ======================================================= 3a. Тёмный первый экран главной (v1.24)
-   Решение владельца 07.12.2026: первый экран тёмный, «с магией». Три слоя: поле молекул нематика на холсте
-   (палочки с общим направлением, которое течёт и отзывается на курсор), свечение в фирменной гамме и дуга
+   Решение владельца 07.12.2026: первый экран тёмный, «с магией». Три слоя: объёмные молекулы нематика
+   (капсулы логотипа с общим наклоном, на трёх планах глубины), свечение в фирменной гамме и дуга
    карточек с экранами продуктов. Движением управляет site.js; без скрипта и при «меньше движения» всё стоит на месте. */
 
 /* Шапка над тёмным экраном: прозрачная, со светлым текстом. Класс is-past-hero ставит site.js, когда экран прокручен. */
@@ -171,7 +171,6 @@ body:has([data-nm-hero]) .header:not(.is-past-hero, .is-open) .btn--primary:hove
   display: flex; flex-direction: column; isolation: isolate; margin-top: calc(-1 * var(--header-h));
   min-height: max(100svh - var(--ann), 760px); padding: calc(var(--header-h) + var(--sp-12)) 0 0;
   background: radial-gradient(110% 70% at 50% -10%, color-mix(in oklab, var(--violet-500) 22%, var(--ink-900)) 0%, var(--ink-900) 62%) var(--ink-900); }
-.nm-hero__field { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; }
 
 /* Свечение под дугой: два пятна фирменной гаммы медленно расходятся и сходятся. Мягкость — самим градиентом,
    без filter: blur: размытие большого слоя пересчитывалось каждый кадр и роняло частоту до 17 кадров в секунду. */
@@ -183,18 +182,26 @@ body:has([data-nm-hero]) .header:not(.is-past-hero, .is-open) .btn--primary:hove
   background: radial-gradient(closest-side, color-mix(in srgb, var(--berry-500) 80%, transparent) 0%, color-mix(in srgb, var(--berry-500) 42%, transparent) 30%, color-mix(in srgb, var(--amber-400) 22%, transparent) 58%, transparent 100%); }
 @keyframes nm-glow { from { transform: scale(.86, .9) rotate(-5deg); } to { transform: scale(1.12, 1.06) rotate(6deg); } }
 
-/* Крупные молекулы на переднем плане: капсулы логотипа, часть вне фокуса; дрейфуют и чуть сдвигаются за курсором */
-.nm-hero__rods { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.nm-hero__rods i { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: calc(var(--w) * .21); border-radius: var(--r-pill); background: var(--grad-ai);
-  opacity: var(--o, .9); filter: blur(var(--b, 0px)); rotate: -62deg;
-  translate: calc(var(--px) * var(--d) * 1px) calc(var(--py) * var(--d) * 1px); animation: nm-rod var(--t, 10s) ease-in-out infinite alternate; }
-.nm-hero__rods i:nth-child(1) { --x: 1%;  --y: 16%; --w: 132px; --d: 26; --b: 1px; --t: 9s; }
-.nm-hero__rods i:nth-child(2) { --x: 9%;  --y: 50%; --w: 60px;  --d: 12; --o: .7; --t: 12s; animation-delay: -4s; }
-.nm-hero__rods i:nth-child(3) { --x: -3%; --y: 60%; --w: 260px; --d: 44; --b: 12px; --o: .6; --t: 14s; animation-delay: -7s; }
-.nm-hero__rods i:nth-child(4) { --x: 92%; --y: 11%; --w: 92px;  --d: 16; --o: .8; --t: 11s; animation-delay: -2s; }
-.nm-hero__rods i:nth-child(5) { --x: 91%; --y: 42%; --w: 190px; --d: 34; --b: 5px; --o: .75; --t: 13s; animation-delay: -6s; }
-.nm-hero__rods i:nth-child(6) { --x: 80%; --y: 56%; --w: 48px;  --d: 8;  --o: .55; --t: 8s; animation-delay: -3s; }
-@keyframes nm-rod { from { transform: translateY(-14px) rotate(-5deg); } to { transform: translateY(16px) rotate(6deg); } }
+/* Молекулы нематика — объёмные капсулы логотипа на трёх планах глубины: дальний (мелкие, слегка не в фокусе, под
+   текстом), средний (чёткие, по краям) и ближний (огромные, сильно размытые). Каждая — готовая картинка: объём, блик,
+   свечение и размытие запечены в неё (site/src/hero_art.py), страница картинки только двигает. Все смотрят в одну
+   сторону — это и есть нематик; при загрузке они выстраиваются из беспорядка (--r0 → общий наклон).
+   Штрихового поля на холсте больше нет: владелец счёл его дешёвым («сделано программным путём»), 07.12.2026. */
+.nm-mols { position: absolute; inset: 0; pointer-events: none; }
+.nm-mols--far { z-index: -1; }
+.nm-mols--near { z-index: 2; }
+.nm-mols i { --k: var(--nm-ms, 1); position: absolute; left: var(--x); top: var(--y); width: calc((var(--w) + 2 * var(--pad)) * var(--k)); height: calc((var(--w) * .25 + 2 * var(--pad)) * var(--k));
+  margin: calc(var(--pad) * var(--k) * -1); background: center / 100% 100% no-repeat; opacity: var(--o); rotate: -62deg;
+  translate: calc(var(--px) * var(--d) * 1px) calc(var(--py) * var(--d) * 1px); transition: translate .9s cubic-bezier(.2, .7, .2, 1);
+  animation: nm-order 2.2s cubic-bezier(.2, .8, .2, 1) backwards, nm-drift var(--t) ease-in-out var(--dl) infinite alternate; will-change: transform; }
+@keyframes nm-order { from { rotate: var(--r0); opacity: 0; scale: .6; } }
+@keyframes nm-drift { from { transform: translate3d(calc(var(--w) * -.07), calc(var(--w) * -.1), 0) rotate(-5deg); } to { transform: translate3d(calc(var(--w) * .07), calc(var(--w) * .12), 0) rotate(6deg); } }
+
+/* Искры поднимаются из свечения под карточками и гаснут */
+.nm-sparks { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.nm-sparks i { position: absolute; left: var(--x); bottom: 6%; width: calc(var(--s) * 5); height: calc(var(--s) * 5); border-radius: 50%; opacity: 0; will-change: transform, opacity;
+  background: radial-gradient(closest-side, var(--white) 0%, var(--pink-200) 16%, color-mix(in srgb, var(--berry-500) 40%, transparent) 38%, transparent 100%); animation: nm-spark var(--t) linear var(--dl) infinite; }
+@keyframes nm-spark { 0% { transform: translate3d(0, 0, 0) scale(.4); opacity: 0; } 12% { opacity: .95; } 70% { opacity: .5; } 100% { transform: translate3d(var(--sw), -42vh, 0) scale(1); opacity: 0; } }
 
 /* Текст: по центру, заголовок крупнее обычного H1 — это единственное место на сайте с таким кеглем */
 .nm-hero__copy { position: relative; z-index: 3; display: grid; justify-items: center; gap: var(--sp-5); text-align: center; }
@@ -259,8 +266,8 @@ body:has([data-nm-hero]) .header:not(.is-past-hero, .is-open) .btn--primary:hove
 
 @media (max-width: 900px) {
   .nm-hero { --nm-cw: clamp(132px, 30vw, 190px); padding-top: calc(var(--header-h) + var(--sp-10)); }
-  .nm-hero__rods i:nth-child(n+5), .nm-hero__rods i:nth-child(2) { display: none; }
-  .nm-hero__rods i { --o: .45; }
+  .nm-hero { --nm-ms: .62; }
+  .nm-mols--near i:nth-child(2), .nm-mols--near i:nth-child(5), .nm-mols--far i:nth-child(n+9) { display: none; }
   .nm-card__face { padding: var(--sp-3); gap: var(--sp-2); }
   .nm-card__ico { width: 34px; height: 34px; } .nm-card__ico .icon { width: 18px; height: 18px; }
   .nm-card__name { font-size: var(--fs-sm); }
@@ -274,7 +281,7 @@ body:has([data-nm-hero]) .header:not(.is-past-hero, .is-open) .btn--primary:hove
   .nm-hero .hero__actions .btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .nm-hero__glow::before, .nm-hero__glow::after, .nm-hero__rods i, .nm-caret, .nm-orbit__beam { animation: none; }
+  .nm-hero__glow::before, .nm-hero__glow::after, .nm-mols i, .nm-sparks i, .nm-caret, .nm-orbit__beam { animation: none; }
   .nm-chip { transition: none; }
 }
 
