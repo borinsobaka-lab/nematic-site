@@ -163,7 +163,7 @@ def index():
   </div>
   <div class="card proof-cta"><div class="t-h4">Подбираете решение для своего события?</div><p class="t-sm t-secondary mt-2">Расскажите о формате и числе гостей. Покажем, как могут работать регистрация, приложение и мини-сервисы.</p><a class="link mt-4" href="events.html">Посмотреть решения для мероприятий</a></div>
 </div>
-<div class="logo-row logo-row--few mt-10"><span class="t-label">В партнёрстве с</span><div class="logo-row__items"><span>1MICE</span><span>Революция в продажах</span></div></div>''', '', 'proof')
+<div class="logo-row logo-row--few mt-10"><span class="t-label">В партнёрстве с</span><div class="logo-row__items"><a class="partner-logo" href="https://1mice.online/" target="_blank" rel="noopener"><img src="media/partners/1mice.svg" alt="1MICE" width="71" height="36" style="height:36px"></a><a class="partner-logo" href="https://forum.pravpro.ru/" target="_blank" rel="noopener"><img src="media/partners/revolution-in-sales.svg" alt="Революция в продажах" width="295" height="100" style="height:52px"></a></div></div>''', '', 'proof')
 
     security = security_section()
 

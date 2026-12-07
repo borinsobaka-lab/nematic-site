@@ -529,3 +529,7 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .phone-cover--hero.cover--studio:has(.float-card) .laptop { width: 78%; left: 46%; top: 43%; }
 /* Главная, блок «Опыт и возможности»: карточка-призыв рядом с премией (была пунктирная заглушка кейсов) */
 .proof-cta { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: var(--sp-8); border: 1px solid var(--ink-150); border-radius: var(--r-xl); background: var(--white); box-shadow: none; }
+/* Главная, «В партнёрстве с»: логотипы партнёров (взяты с сайта EVENTBASE) обесцвечены в тон .logo-row, при наведении — ярче */
+.partner-logo { display: inline-flex; align-items: center; opacity: .85; transition: opacity var(--dur); }
+.partner-logo:hover { opacity: 1; }
+.partner-logo img { display: block; width: auto; }
