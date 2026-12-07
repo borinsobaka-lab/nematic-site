@@ -51,12 +51,13 @@ APP_CHIPS = [('chat', 'ИИ-помощник', 'violet'), ('handshake', 'Вст�
 # и первых экранов направлений. Три штуки: справа сверху, слева снизу, слева сверху — правый нижний угол занят
 # карточкой курса, кадром или телефоном.
 LEARN_CHIPS = [('academic', '', 'teal'), ('book', '', 'azure'), ('diploma', '', 'amber')]
-STUDIO_CHIPS = [('clapper', '', 'scarlet'), ('camera', '', 'amber'), ('gamepad', '', 'berry')]
+STUDIO_CHIPS = [('clapper', '', 'scarlet'), None, ('gamepad', '', 'berry')]  # слева снизу — документ сценария
 DEV_CHIPS = [('code', '', 'azure'), ('smartphone', '', 'violet'), ('database', '', 'teal')]
 LEARN_CARD = ('media/learning-course.webp', 'Карточка курса «Как опубликовать мобильное приложение в сторах»: пройдено 80%, срок прошёл')
 DEV_DESK = ('media/dev-desktop.webp', 'Заказная CRM сети студий: дашборд продаж с выручкой, способами оплаты и топом абонементов')
 DEV_MOB = ('media/dev-mobile.webp', 'Та же CRM в телефоне: расписание занятий на неделю')
 STUDIO_CARD = ('media/studio-transition.webp', 'ИИ-переход между кадрами: первый и последний кадр, приём перехода и запуск рендера')
+STUDIO_DOC = ('media/studio-script.webp', 'Сценарий квеста для отдела продаж в общем редакторе: два автора правят текст одновременно')
 STUDIO_SHOT = ('media/studio-home.webp', 'Интерактивная 3D-сцена с пушистым персонажем: материалы, свет и ветер настраиваются на ходу')
 LEARN_SHOT = ('media/learning-home.webp', 'Главная сотрудника в платформе обучения: обязательные курсы, сроки и разминка дня')
 APP_SHOT = ('media/app-home.webp', 'Главный экран приложения мероприятия: разделы, новости и ИИ-помощник')
@@ -69,7 +70,7 @@ def dir_cover(did, cls):
     if did == 'learning':
         return phone_cover(LEARN_SHOT[0], 'learning', LEARN_SHOT[1], chips=LEARN_CHIPS, cls=cls, device='laptop', card=LEARN_CARD)
     if did == 'studio':
-        return phone_cover(STUDIO_SHOT[0], 'studio', STUDIO_SHOT[1], chips=STUDIO_CHIPS, cls=cls, device='laptop', card=STUDIO_CARD)
+        return phone_cover(STUDIO_SHOT[0], 'studio', STUDIO_SHOT[1], chips=STUDIO_CHIPS, cls=cls, device='laptop', card=STUDIO_CARD, card_left=STUDIO_DOC)
     return duo_cover(DEV_DESK, DEV_MOB, 'development', cls, DEV_CHIPS)
 
 

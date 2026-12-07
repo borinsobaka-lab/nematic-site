@@ -340,6 +340,11 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 .phone-cover.cover--studio .float-card { width: 54%; right: 4%; bottom: 7%; animation-duration: 5.5s; }
 .phone-cover.cover--studio:has(.float-card) .laptop { left: 44%; top: 44%; }
 .phone-cover--hero.cover--studio:has(.float-card) .laptop { width: 78%; left: 46%; top: 43%; }
+/* Контент: слева снизу — документ сценария (текст — основная работа направления), наклонён в другую сторону */
+.phone-cover.cover--studio .float-card--left { right: auto; left: 4%; bottom: 9%; width: 36%; z-index: 2; transform: rotate(-4deg);
+  animation-name: float-card-left; animation-duration: 6.5s; animation-delay: -3s; }
+.phone-cover--hero.cover--studio .float-card--left { width: 36%; left: 3%; bottom: 10%; }
+@keyframes float-card-left { from { transform: rotate(-4deg); } to { transform: translateY(-6%) rotate(-2deg); } }
 @media (prefers-reduced-motion: reduce) { .phone, .laptop, .float-card { animation: none; } }
 
 /* ======================================================= 6. Блоки страниц */

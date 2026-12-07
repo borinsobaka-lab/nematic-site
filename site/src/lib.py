@@ -95,17 +95,19 @@ def img(src, alt):
 
 
 def _chips(chips):
-    """Плашки поверх обложки: (иконка, подпись, цвет); без подписи — круглая плашка-иконка."""
+    """Плашки поверх обложки: (иконка, подпись, цвет); без подписи — круглая плашка-иконка.
+    None — место пустое (его занимает карточка), остальные плашки остаются на своих местах."""
     return ''.join(f'<span class="phone-chip phone-chip--{i + 1}{"" if t else " phone-chip--ico"} tone--{tn}">{icon(ic, bold=True)}{t}</span>'
-                   for i, (ic, t, tn) in enumerate(chips))
+                   for i, c in enumerate(chips) if c for ic, t, tn in [c])
 
 
-def phone_cover(src, dir_, alt, chips=(), cls='', device='phone', card=None):
+def phone_cover(src, dir_, alt, chips=(), cls='', device='phone', card=None, card_left=None):
     """Скриншот продукта в стеклянной рамке под углом на нежной сцене направления.
     device: phone — телефон, laptop — окно ноутбука. chips — см. _chips.
-    card: (путь, alt) — карточка из интерфейса продукта, плавающая поверх окна."""
+    card: (путь, alt) — карточка из интерфейса продукта, плавающая поверх окна; card_left — вторая, в левом нижнем углу."""
     wide = ' phone-cover--wide' if device == 'laptop' else ''
     fc = f'<span class="float-card">{img(*card)}</span>' if card else ''
+    fc += f'<span class="float-card float-card--left">{img(*card_left)}</span>' if card_left else ''
     return (f'<figure class="phone-cover cover--{dir_}{wide}{_c(cls)}">{stage_deco()}'
             f'<span class="{device}">{img(src, alt)}</span>{_chips(chips)}{fc}</figure>')
 
