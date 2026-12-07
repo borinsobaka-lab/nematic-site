@@ -149,7 +149,7 @@ def index():
         f'<div class="cell{" cell--wide" if wide else ""} glow-corner{"" if i == 0 else " glow-corner--" + ["berry","amber","ocean","ultra","berry"][i-1]}">'
         f'<span class="cell__icon">{icon(ic)}</span><div class="cell__title">{t}</div><p class="cell__desc">{d}</p></div>'
         for i, (ic, t, d, wide) in enumerate(WHY[:5]))
-    why = f'''<section class="section section--inset bg-dots on-dark" id="why"><div class="container">
+    why = f'''<section class="section section--inset bg-dots on-dark" id="why" data-beams><div class="container">
 {head('Четыре направления. <span class="text-dim">Один технологический уровень</span>', 'Собственная разработка, искусственный интеллект, хранение данных в России и выпуск под брендом клиента — в каждом продукте.')}
 <div class="cells">{why_cells}</div>
 </div></section>'''

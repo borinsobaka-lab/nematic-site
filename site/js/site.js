@@ -120,3 +120,67 @@
   f.addEventListener('change', calc);
   calc();
 })();
+
+(() => {
+  // Полоса объявления: крестик прячет её до конца визита (вкладки), при следующем заходе она снова видна.
+  document.querySelectorAll('[data-announce-close]').forEach(b => b.addEventListener('click', () => {
+    try { sessionStorage.setItem('nm-announce-off', '1'); } catch (e) { /* приватный режим — прячем только на этой странице */ }
+  }));
+})();
+
+// Бегущие полоски по сетке точек [data-beams]: короткие светящиеся штрихи идут по рядам и столбцам точек .bg-dots
+// (шаг 20 px, точка в центре клетки) и подсвечивают точки, мимо которых проходят. Холст рисуется, только пока блок
+// на экране; при «уменьшить движение» эффекта нет.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const STEP = 20, OFF = 10;
+  const COLORS = ['155,63,208', '230,60,110', '60,140,255', '255,176,32', '24,160,144'];
+  document.querySelectorAll('[data-beams]').forEach(sec => {
+    const cv = document.createElement('canvas'); cv.className = 'beams'; cv.setAttribute('aria-hidden', 'true');
+    sec.prepend(cv);
+    const ctx = cv.getContext('2d');
+    let w = 0, h = 0, dpr = 1, beams = [], raf = 0, last = 0, on = false;
+    const size = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2); w = sec.clientWidth; h = sec.clientHeight;
+      cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    const spawn = () => {
+      const horiz = Math.random() < .6, dir = Math.random() < .5 ? 1 : -1;
+      const len = 80 + Math.random() * 140, speed = 90 + Math.random() * 140;
+      const line = horiz ? OFF + STEP * Math.floor(Math.random() * (h / STEP)) : OFF + STEP * Math.floor(Math.random() * (w / STEP));
+      const span = horiz ? w : h;
+      return { horiz, dir, len, speed, line, pos: dir > 0 ? -len : span + len, span, c: COLORS[Math.floor(Math.random() * COLORS.length)] };
+    };
+    const draw = b => {
+      const head = b.pos, tail = b.pos - b.dir * b.len;
+      const [x1, y1, x2, y2] = b.horiz ? [tail, b.line, head, b.line] : [b.line, tail, b.line, head];
+      const g = ctx.createLinearGradient(x1, y1, x2, y2);
+      g.addColorStop(0, `rgba(${b.c},0)`); g.addColorStop(1, `rgba(${b.c},.9)`);
+      ctx.strokeStyle = g; ctx.lineWidth = 1.5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      // подсвеченные точки по пути
+      const lo = Math.min(head, tail), hi = Math.max(head, tail);
+      for (let p = OFF + STEP * Math.ceil((lo - OFF) / STEP); p <= hi; p += STEP) {
+        const a = 1 - Math.abs(head - p) / b.len;
+        ctx.fillStyle = `rgba(${b.c},${(a * .95).toFixed(3)})`;
+        ctx.beginPath(); b.horiz ? ctx.arc(p, b.line, 1.6, 0, 7) : ctx.arc(b.line, p, 1.6, 0, 7); ctx.fill();
+      }
+      ctx.fillStyle = `rgba(${b.c},1)`; ctx.shadowColor = `rgba(${b.c},.9)`; ctx.shadowBlur = 10;
+      ctx.beginPath(); b.horiz ? ctx.arc(head, b.line, 2, 0, 7) : ctx.arc(b.line, head, 2, 0, 7); ctx.fill();
+      ctx.shadowBlur = 0;
+    };
+    const tick = t => {
+      const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
+      ctx.clearRect(0, 0, w, h);
+      const want = Math.max(4, Math.round(w * h / 90000));
+      while (beams.length < want) { const b = spawn(); b.pos += b.dir * Math.random() * b.span * .6; beams.push(b); }
+      beams = beams.filter(b => { b.pos += b.dir * b.speed * dt; draw(b); return b.dir > 0 ? b.pos - b.len < b.span : b.pos + b.len > 0; });
+      raf = on ? requestAnimationFrame(tick) : 0;
+    };
+    new ResizeObserver(size).observe(sec); size();
+    new IntersectionObserver(([e]) => {
+      on = e.isIntersecting;
+      if (on && !raf) { last = 0; raf = requestAnimationFrame(tick); }
+    }).observe(sec);
+  });
+})();

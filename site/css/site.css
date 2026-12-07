@@ -556,3 +556,39 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .phone-cover--hero .phone-chip--ico { padding: 12px; }
 .phone-cover--hero .phone-chip--ico .icon { width: 30px; height: 30px; }
 @media (max-width: 767px) { .phone-cover--hero .phone-chip--ico { padding: 8px; } .phone-cover--hero .phone-chip--ico .icon { width: 22px; height: 22px; } }
+/* Полоса объявления: кнопка «Что изменилось» открывает окно; спрятанная полоса не занимает высоту первого экрана */
+button.announce__cta { color: inherit; font: inherit; font-size: 12px; background: transparent; cursor: pointer; }
+:root:has(.announce.is-hidden) { --announce-h: 0px; }
+
+/* Окно «Что изменилось»: сцена с логотипами в связанных плашках во всю ширину окна */
+.rebrand { width: min(620px, 100%); padding-top: 0; }
+.rebrand .modal__close { z-index: 2; background: rgba(255, 255, 255, .7); }
+.rebrand__stage { --stage-ratio: 46%; --stage-r: 0; margin: 0 -40px 28px; border-radius: var(--r-xl) var(--r-xl) 0 0; }
+.rebrand__chain { --chain-gap: .5em; font-size: clamp(11px, 3.3cqi, 20px); }
+.rebrand__chain .chain__item { height: 2.4em; padding: 0 .9em; font-size: 1em; box-shadow: 0 18px 36px -18px rgba(14, 15, 21, .35); }
+.rebrand__chain .chain__item + .chain__item::before { height: 1.1em; }
+.rebrand__chain .chain__item--icon { width: 2.4em; padding: 0; }
+.rebrand__chain .chain__item--icon .icon { width: 1.2em; height: 1.2em; color: var(--berry-500); }
+.rebrand__eb { height: .8em; width: auto; color: var(--ink-900); }
+.rebrand__nm { height: 1.15em; width: auto; color: var(--ink-900); }
+.rebrand__new { gap: .45em; }
+.rebrand__new .dname { font-size: 1em; font-weight: var(--fw-bold); }
+/* Переход: EVENTBASE → стрелка → Nematic Мероприятия по очереди, затем старое имя отходит в тень */
+.modal.is-open .rebrand__old { animation: rb-in .5s .15s var(--ease) both, rb-dim .6s 1.3s var(--ease) forwards; }
+.modal.is-open .rebrand__arrow { animation: rb-in .45s .55s var(--ease) both; }
+.modal.is-open .rebrand__new { animation: rb-pop .6s .85s var(--ease) both; }
+@keyframes rb-in { from { opacity: 0; transform: translateX(-12px); } }
+@keyframes rb-pop { from { opacity: 0; transform: translateX(-16px) scale(.92); } }
+@keyframes rb-dim { to { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .modal.is-open :is(.rebrand__old, .rebrand__arrow, .rebrand__new) { animation: none; } }
+.rebrand__list { list-style: none; margin: var(--sp-5) 0 0; padding: 0; display: grid; gap: var(--sp-3); font-size: var(--fs-sm); line-height: 20px; color: var(--ink-600); }
+.rebrand__list li { display: flex; gap: var(--sp-3); align-items: flex-start; }
+.rebrand__list b { color: var(--ink-900); font-weight: var(--fw-semibold); }
+.rebrand__ico { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--berry-50, #fff1f4); color: var(--berry-500); }
+.rebrand__ico .icon { width: 14px; height: 14px; }
+@media (max-width: 600px) { .rebrand { padding: 0 20px 24px; } .rebrand__stage { margin: 0 -20px 20px; --stage-ratio: 56%; } .rebrand .modal__foot { margin-top: 24px; } .rebrand .modal__foot .btn { flex: 1 1 auto; justify-content: center; } }
+@media (max-width: 480px) { .announce__cta { display: inline-flex; } .announce { flex-wrap: wrap; gap: 6px 12px; } }
+/* Бегущие по сетке точек световые полоски (тёмный блок «Четыре направления»): холст под содержимым */
+[data-beams] { position: relative; isolation: isolate; }
+[data-beams] > .beams { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+[data-beams] > .container { position: relative; z-index: 1; }
