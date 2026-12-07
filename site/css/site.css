@@ -537,3 +537,6 @@ html { scroll-padding-top: calc(var(--header-h) + var(--sp-16)); }
 .logo-row--few { grid-template-columns: auto 1fr; gap: var(--sp-10); }
 .logo-row--few .logo-row__items { gap: var(--sp-6) var(--sp-10); }
 @media (max-width: 767px) { .logo-row--few { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } }
+/* Каталог мини-сервисов: цена строками «сумма — как подключается» (в приложении / отдельно) */
+.catalog-item__price { flex-direction: column; align-items: flex-start; gap: 4px; }
+.catalog-item__price-row { display: flex; align-items: baseline; gap: 8px; }
