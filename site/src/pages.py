@@ -79,24 +79,65 @@ def dir_cover(did, cls):
 DIR_CTA = {'events': 'Перейти', 'learning': 'Перейти', 'studio': 'Перейти', 'development': 'Перейти'}
 
 
+# Первый экран главной (v1.24, решение владельца 07.12.2026): тёмный, с полем «молекул нематика» на фоне,
+# заголовком, вторая строка которого набирается и стирается, и дугой карточек с экранами продуктов.
+# Фразы второй строки — «для кого / для чего» по направлениям; первая показана и без скрипта.
+HERO_PHRASES = ['для мероприятий', 'для развития сотрудников', 'для видео и контента', 'для роста бизнеса']
+
+# Карточки дуги: (направление, иконка, название, что поставить вместо заглушки, всплывающая подпись, картинка или None).
+# Пока скриншота нет, карточка — заглушка с подписью «что здесь будет». Готовый скриншот — вертикальный, 3:4
+# (не меньше 660×880), кладётся в site/media/ и вписывается последним полем: заглушка заменится сама.
+HERO_CARDS = [
+    ('events', 'smartphone', 'Приложение мероприятия', 'Главный экран приложения участника', 'ИИ-помощник подобрал 3 встречи', None),
+    ('learning', 'academic', 'Платформа обучения', 'Главная сотрудника: курсы и сроки', 'Курс пройден на 80%', None),
+    ('studio', 'play', 'ИИ-видео', 'Кадр из ролика Nematic Контента', 'Ролик готов к показу', None),
+    ('development', 'dashboard', 'CRM и учёт', 'Дашборд заказной системы', 'Отчёт по выручке — в Telegram', None),
+    ('events', 'qr', 'Регистрация на площадке', 'Сканер бейджа у сотрудника на входе', 'Вход А: 412 гостей', None),
+    ('learning', 'book', 'База знаний', 'Ответ ИИ по регламенту компании', 'Ответ найден в регламенте', None),
+    ('studio', 'gamepad', 'Квест', 'Экран задания квеста на телефоне', 'Команда прошла 5 точек из 8', None),
+    ('development', 'code', 'Корпоративный портал', 'Главная портала с задачами и новостями', 'Данные из 1С и CRM', None),
+    ('events', 'chart', 'Интерактивы', 'Голосование на экране зала', 'Идёт голосование: 1 284 ответа', None),
+    ('learning', 'doc', 'Курс из документа', 'Урок с тестом, собранный из документа', 'Урок с тестом собран', None),
+    ('studio', 'cup', 'Бизнес-игра', 'Экран бизнес-игры или симуляции', 'Раунд 2: решения приняты', None),
+    ('development', 'database', 'Аналитика', 'Отчёт со сводкой из нескольких систем', 'Сводка обновлена', None),
+]
+
+
+def _hero_card(n, dir_, ic, name, what, chip, src):
+    skeleton = '<span class="nm-card__bars"><i></i><i></i><i></i><i></i></span>'
+    if src:
+        raw = live = f'<img src="{src}" alt="" loading="eager" decoding="async">'
+    else:
+        raw = f'<span class="nm-card__ico">{icon(ic)}</span>{skeleton}'
+        live = (f'<span class="nm-card__ico">{icon(ic, bold=True)}</span><span class="nm-card__name">{name}</span>{skeleton}'
+                f'<span class="nm-card__todo"><b>Заглушка.</b> Здесь будет: {what[0].lower() + what[1:]}</span>')
+    return (f'<div class="nm-card cover--{dir_}{" nm-card--img" if src else ""}" style="--i:{n}">'
+            f'<div class="nm-card__face nm-card__raw">{raw}</div>'
+            f'<div class="nm-card__face nm-card__live">{live}</div>'
+            f'<span class="nm-chip"><i></i>{chip}</span></div>')
+
+
 def index():
     hero_tabs = ''.join(
         f'<a class="dir-link" href="{d["href"]}">{tile(d["icon"], dir_=d["id"], bold=True)}'
         f'<span class="dir-link__text"><span class="dir-link__name">{d["short"]}{icon("arrow-right", "dir-link__go")}</span>'
         f'<span class="dir-link__desc">{d["hero"]}</span></span></a>' for d in DIRECTIONS)
-    hero = f'''<section class="hero" aria-label="Главный экран"><div class="container">
-  <div class="hero__grid">
-    <div class="hero__copy">
-      <a class="pill-badge" href="learning.html">{icon("sparkle")}Новое: Nematic Обучение<span class="pill-badge__go">{icon("arrow-right")}</span></a>
-      <h1 class="t-h1"><span class="text-grad-ai">ИИ</span>-платформа <span class="text-dim">для мероприятий и&nbsp;развития сотрудников</span></h1>
-      <p class="hero__lead">Мы создаём продукты с искусственным интеллектом для событий, обучения и развития сотрудников, а также разрабатываем системы под задачи бизнеса.</p>
-      <div class="hero__actions">{btn("Обсудить задачу", "contacts.html")}{btn("Выбрать направление", "#directions", "secondary")}</div>
-      <p class="cta-note">Четыре самостоятельных направления. Берите только то, что нужно вам.</p>
-    </div>
-    <div class="hero__visual hero__visual--stage">{scene("overview")}</div>
+    orbit = ''.join(_hero_card(n, *c) for n, c in enumerate(HERO_CARDS))
+    phrases = '|'.join(HERO_PHRASES)
+    said = ', '.join(HERO_PHRASES[:-1]).replace(', для ', ', ') + ' и ' + HERO_PHRASES[-1].replace('для ', '')
+    hero = f'''<section class="hero nm-hero on-dark" data-nm-hero aria-label="Главный экран">
+  <canvas class="nm-hero__field" aria-hidden="true"></canvas>
+  <div class="nm-hero__glow" aria-hidden="true"></div>
+  <div class="nm-hero__rods" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="container nm-hero__copy">
+    <a class="pill-badge" href="learning.html">{icon("sparkle")}Новое: Nematic Обучение<span class="pill-badge__go">{icon("arrow-right")}</span></a>
+    <h1 class="nm-h1">Технологические решения <span class="sr-only">{said}</span><span class="nm-h1__typed" aria-hidden="true"><span class="nm-type" data-nm-type="{phrases}">{HERO_PHRASES[0]}</span><span class="nm-caret"></span></span></h1>
+    <p class="hero__lead">Создаём продукты с искусственным интеллектом для событий и обучения, снимаем видео и разрабатываем системы под задачи бизнеса.</p>
+    <div class="hero__actions">{btn("Обсудить задачу", "contacts.html")}{btn("Выбрать направление", "#directions", "tonal")}</div>
   </div>
-  <nav class="dir-links" aria-label="Направления">{hero_tabs}</nav>
-</div></section>'''
+  <div class="nm-orbit" aria-hidden="true"><div class="nm-orbit__ring">{orbit}</div><span class="nm-orbit__beam"></span></div>
+</section>
+<section class="dir-strip" aria-label="Направления"><div class="container"><nav class="dir-links" aria-label="Направления">{hero_tabs}</nav></div></section>'''
 
     cards = []
     for d in DIRECTIONS:
