@@ -2,7 +2,6 @@
 from data import DIRECTIONS, PRODUCTS, ROLES, SCENES, SHOTS, PHOTOS, APP_SCREENS, SCREEN_TABS, direction, product, link_item
 from lib import (_c, screens, screen_tabs, point_cells, icon, icon_pair, arrow, btn, checklist, section, head, stage, stage_deco, feature, faq_section,
                  cta_band, crumbs, lead_section, lead_form, tile, dname, tag_new, shots, phone_cover, duo_cover)
-from hero_art import raw_file
 
 TONES = ['violet', 'azure', 'berry', 'teal', 'amber', 'scarlet', 'mint', 'coral']
 
@@ -80,73 +79,24 @@ def dir_cover(did, cls):
 DIR_CTA = {'events': 'Перейти', 'learning': 'Перейти', 'studio': 'Перейти', 'development': 'Перейти'}
 
 
-# Первый экран главной (v1.24, решение владельца 07.12.2026): тёмный, с одним пятном света за дугой карточек,
-# заголовком, вторая строка которого набирается и стирается, и дугой карточек с экранами продуктов.
-# Фразы второй строки — «для кого / для чего» по направлениям; первая показана и без скрипта.
-HERO_PHRASES = ['для мероприятий', 'для развития сотрудников', 'для видео и контента', 'для роста бизнеса']
-
-# Карточки дуги: (направление, иконка, название, что поставить вместо заглушки, всплывающая подпись, картинка или None).
-# Без картинки (None) карточка — заглушка с подписью «что здесь будет». Готовый скриншот — вертикальный, 3:4,
-# 720×960, кладётся в site/media/hero/ и вписывается последним полем; после этого — python3 site/src/hero_art.py
-# (сделает серую «непроявленную» копию). СЕЙЧАС ВО ВСЕХ КАРТОЧКАХ ДВА ЭКРАНА ПРИЛОЖЕНИЯ МЕРОПРИЯТИЯ — для примера,
-# чтобы оценить вид (просьба владельца 07.12.2026); подписи при этом остались от своих продуктов.
-HERO_CARDS = [
-    ('events', 'smartphone', 'Приложение мероприятия', 'Главный экран приложения участника', 'ИИ-помощник подобрал 3 встречи', 'media/hero/app-home.webp'),
-    ('learning', 'academic', 'Платформа обучения', 'Главная сотрудника: курсы и сроки', 'Курс пройден на 80%', 'media/hero/app-profile.webp'),
-    ('studio', 'play', 'ИИ-видео', 'Кадр из ролика Nematic Контента', 'Ролик готов к показу', 'media/hero/app-home.webp'),
-    ('development', 'dashboard', 'CRM и учёт', 'Дашборд заказной системы', 'Отчёт по выручке — в Telegram', 'media/hero/app-profile.webp'),
-    ('events', 'qr', 'Регистрация на площадке', 'Сканер бейджа у сотрудника на входе', 'Вход А: 412 гостей', 'media/hero/app-home.webp'),
-    ('learning', 'book', 'База знаний', 'Ответ ИИ по регламенту компании', 'Ответ найден в регламенте', 'media/hero/app-profile.webp'),
-    ('studio', 'gamepad', 'Квест', 'Экран задания квеста на телефоне', 'Команда прошла 5 точек из 8', 'media/hero/app-home.webp'),
-    ('development', 'code', 'Корпоративный портал', 'Главная портала с задачами и новостями', 'Данные из 1С и CRM', 'media/hero/app-profile.webp'),
-    ('events', 'chart', 'Интерактивы', 'Голосование на экране зала', 'Идёт голосование: 1 284 ответа', 'media/hero/app-home.webp'),
-    ('learning', 'doc', 'Курс из документа', 'Урок с тестом, собранный из документа', 'Урок с тестом собран', 'media/hero/app-profile.webp'),
-    ('studio', 'cup', 'Бизнес-игра', 'Экран бизнес-игры или симуляции', 'Раунд 2: решения приняты', 'media/hero/app-home.webp'),
-    ('development', 'database', 'Аналитика', 'Отчёт со сводкой из нескольких систем', 'Сводка обновлена', 'media/hero/app-profile.webp'),
-]
-
-
-# Огоньки в свечении под карточками: x%, размер px, время подъёма с, сдвиг фазы с, боковой снос px.
-HERO_SPARKS = [(31, 3, 9, 1, 14), (37, 5, 12, 6, -18), (42, 2, 8, 3, 8), (46, 4, 11, 9, -10), (49, 3, 7, 5, 12), (52, 6, 13, 2, -14),
-               (55, 2, 9, 7, 16), (58, 4, 10, 4, -8), (62, 3, 12, 10, 12), (66, 5, 9, 0, -16), (70, 2, 11, 8, 10), (27, 2, 13, 11, -6)]
-
-
-def _hero_card(n, dir_, ic, name, what, chip, src):
-    skeleton = '<span class="nm-card__bars"><i></i><i></i><i></i><i></i></span>'
-    if src:
-        live = f'<img src="{src}" alt="" width="720" height="960" decoding="async">'
-        raw = live.replace(src, raw_file(src))
-    else:
-        raw = f'<span class="nm-card__ico">{icon(ic)}</span>{skeleton}'
-        live = (f'<span class="nm-card__ico">{icon(ic, bold=True)}</span><span class="nm-card__name">{name}</span>{skeleton}'
-                f'<span class="nm-card__todo"><b>Заглушка.</b> Здесь будет: {what[0].lower() + what[1:]}</span>')
-    return (f'<div class="nm-card cover--{dir_}{" nm-card--img" if src else ""}" style="--i:{n}">'
-            f'<div class="nm-card__face nm-card__raw">{raw}</div>'
-            f'<div class="nm-card__face nm-card__live">{live}</div>'
-            f'<span class="nm-chip"><i></i>{chip}</span></div>')
-
-
 def index():
     hero_tabs = ''.join(
         f'<a class="dir-link" href="{d["href"]}">{tile(d["icon"], dir_=d["id"], bold=True)}'
         f'<span class="dir-link__text"><span class="dir-link__name">{d["short"]}{icon("arrow-right", "dir-link__go")}</span>'
         f'<span class="dir-link__desc">{d["hero"]}</span></span></a>' for d in DIRECTIONS)
-    orbit = ''.join(_hero_card(n, *c) for n, c in enumerate(HERO_CARDS))
-    sparks = ''.join(f'<i style="--x:{x}%;--s:{sz}px;--t:{t}s;--dl:-{dl}s;--sw:{sw}px"></i>' for x, sz, t, dl, sw in HERO_SPARKS)
-    phrases = '|'.join(HERO_PHRASES)
-    said = ', '.join(HERO_PHRASES[:-1]).replace(', для ', ', ') + ' и ' + HERO_PHRASES[-1].replace('для ', '')
-    hero = f'''<section class="hero nm-hero on-dark" data-nm-hero aria-label="Главный экран">
-  <div class="nm-hero__glow" aria-hidden="true"></div>
-  <div class="nm-sparks" aria-hidden="true">{sparks}</div>
-  <div class="container nm-hero__copy">
-    <a class="pill-badge" href="learning.html">{icon("sparkle")}Новое: Nematic Обучение<span class="pill-badge__go">{icon("arrow-right")}</span></a>
-    <h1 class="nm-h1">Технологические решения <span class="sr-only">{said}</span><span class="nm-h1__typed" aria-hidden="true"><span class="nm-type" data-nm-type="{phrases}">{HERO_PHRASES[0]}</span><span class="nm-caret"></span></span></h1>
-    <p class="hero__lead">Создаём продукты с искусственным интеллектом для событий и обучения, снимаем видео и разрабатываем системы под задачи бизнеса.</p>
-    <div class="hero__actions">{btn("Обсудить задачу", "contacts.html")}{btn("Выбрать направление", "#directions", "tonal")}</div>
+    hero = f'''<section class="hero" aria-label="Главный экран"><div class="container">
+  <div class="hero__grid">
+    <div class="hero__copy">
+      <a class="pill-badge" href="learning.html">{icon("sparkle")}Новое: Nematic Обучение<span class="pill-badge__go">{icon("arrow-right")}</span></a>
+      <h1 class="t-h1"><span class="text-grad-ai">ИИ</span>-платформа <span class="text-dim">для мероприятий и&nbsp;развития сотрудников</span></h1>
+      <p class="hero__lead">Мы создаём продукты с искусственным интеллектом для событий, обучения и развития сотрудников, а также разрабатываем системы под задачи бизнеса.</p>
+      <div class="hero__actions">{btn("Обсудить задачу", "contacts.html")}{btn("Выбрать направление", "#directions", "secondary")}</div>
+      <p class="cta-note">Четыре самостоятельных направления. Берите только то, что нужно вам.</p>
+    </div>
+    <div class="hero__visual hero__visual--stage">{scene("overview")}</div>
   </div>
-  <div class="nm-orbit" aria-hidden="true"><div class="nm-orbit__ring">{orbit}</div><canvas class="nm-orbit__scan"></canvas></div>
-</section>
-<section class="dir-strip" aria-label="Направления"><div class="container"><nav class="dir-links" aria-label="Направления">{hero_tabs}</nav></div></section>'''
+  <nav class="dir-links" aria-label="Направления">{hero_tabs}</nav>
+</div></section>'''
 
     cards = []
     for d in DIRECTIONS:
