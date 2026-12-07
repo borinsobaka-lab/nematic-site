@@ -234,8 +234,11 @@ SEC_GROUPS = [
         ('graph-up', 'Готовность к высоким нагрузкам', 'Серверные ресурсы наращиваются под масштаб мероприятия, а сценарии нагрузочного тестирования готовы заранее.'),
     ]),
 ]
-SEC_TECH = ['TypeScript', 'Swift', 'Next.js', 'React', 'SwiftUI', 'PostgreSQL', 'Supabase', 'Node.js', 'Timeweb Cloud',
-            'Docker', 'Nginx', 'Grafana', 'Prometheus', 'Loki', 'GlitchTip', 'Uptime Kuma', 'k6']
+# (название, знак i-tech-*): знаки одноцветные, рисуются цветом текста
+SEC_TECH = [('TypeScript', 'typescript'), ('Swift', 'swift'), ('Next.js', 'nextjs'), ('React', 'react'), ('SwiftUI', 'swift'),
+            ('PostgreSQL', 'postgresql'), ('Supabase', 'supabase'), ('Node.js', 'nodejs'), ('Timeweb Cloud', 'timeweb'),
+            ('Docker', 'docker'), ('Nginx', 'nginx'), ('Grafana', 'grafana'), ('Prometheus', 'prometheus'), ('Loki', 'loki'),
+            ('GlitchTip', 'glitchtip'), ('Uptime Kuma', 'uptimekuma'), ('k6', 'k6')]
 
 
 def _sec_visual(k):
@@ -277,7 +280,7 @@ def _sec_more():
     groups = ''.join(
         f'<div class="sec-group"><h3 class="t-h4">{g}</h3><div class="grid grid-3 sec-group__grid">'
         + ''.join(feature(ic, t, d) for ic, t, d in items) + '</div></div>' for g, items in SEC_GROUPS)
-    tech = ''.join(f'<span class="tag">{t}</span>' for t in SEC_TECH)
+    tech = ''.join(f'<span class="tech-pill">{icon("tech-" + k)}{t}</span>' for t, k in SEC_TECH)
     return (f'<details class="sec-more"><summary class="btn btn--secondary sec-more__toggle">'
             f'<span class="sec-more__open">Подробнее о мерах защиты</span><span class="sec-more__close">Свернуть</span>{icon("chevron-down")}</summary>'
             f'<div class="sec-more__body">{groups}<div class="sec-group"><h3 class="t-h4">Технологии</h3><div class="sec-tech">{tech}</div></div></div></details>')

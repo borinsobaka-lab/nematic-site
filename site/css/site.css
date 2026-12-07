@@ -506,7 +506,12 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 /* Меры защиты — не продукты и не направления: все значки одного цвета, тёмные на серой подложке */
 .sec-group .icon-tile { background: var(--ink-75); color: var(--ink-900); }
 .sec-tech { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
-.sec-tech .tag { background: var(--white); border: 1px solid var(--ink-75); color: var(--ink-700); }
+.tech-pill { display: inline-flex; align-items: center; gap: var(--sp-2); height: 36px; padding: 0 var(--sp-4) 0 var(--sp-3); border-radius: var(--r-pill);
+  background: var(--white); box-shadow: inset 0 0 0 1px var(--ink-75); font-size: var(--fs-sm); color: var(--ink-800); white-space: nowrap;
+  transition: box-shadow var(--dur), color var(--dur); }
+.tech-pill .icon { width: 16px; height: 16px; flex: none; color: var(--ink-500); transition: color var(--dur); }
+.tech-pill:hover { box-shadow: inset 0 0 0 1px var(--ink-200); color: var(--ink-900); }
+.tech-pill:hover .icon { color: var(--ink-900); }
 @media (max-width: 767px) { .sec-facts { grid-template-columns: minmax(0, 1fr); } .sec-fact { padding: var(--sp-6); gap: var(--sp-6); } .sec-chain .chain__item .icon { display: none; } .sec-chain .chain__item--icon .icon { display: block; } }
 
 /* ======================================================= 8. Цены: полоса на странице мини-сервиса, каталог и калькулятор */
