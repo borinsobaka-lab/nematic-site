@@ -5,7 +5,9 @@ name: Сайт на GitHub Pages
 
 on:
   push:
-    branches: [claude/trusting-noether-b7j1hc]
+    # Вторая ветка — тёмный первый экран главной (публикацию разрешил владелец 07.12.2026).
+    # Публикуется та ветка, в которую отправили последней: одна перекрывает другую.
+    branches: [claude/trusting-noether-b7j1hc, claude/zealous-galileo-yo65hf]
   workflow_dispatch:
 
 permissions:
