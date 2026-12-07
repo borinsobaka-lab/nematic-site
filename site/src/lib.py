@@ -455,7 +455,7 @@ def footer():
     <div class="footer__top footer__more">
       <div class="footer__spacer" aria-hidden="true"></div>
       {col('Решения', roles)}
-      {col('Компания', '<a href="ai.html">ИИ в продуктах</a><a href="index.html#security">Безопасность и данные</a><a href="contacts.html">Контакты</a>')}
+      {col('Компания', '<a href="ai.html">ИИ в продуктах</a><a href="index.html#security">Безопасность и данные</a><a href="contacts.html">Контакты</a><a class="footer__status" href="#" aria-label="Статус сервисов: работают">Статус<span class="footer__status-dot" aria-hidden="true"></span></a>')}
       {col('Связаться', '<a href="contacts.html">Обсудить задачу</a><a href="contacts.html?topic=agency">Для агентств</a><a href="learning.html#request">Демо Обучения</a>')}
     </div>
     <div class="footer__bottom">
