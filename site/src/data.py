@@ -372,13 +372,13 @@ DIRECTIONS = [
              ('learning.html#academy', 'diploma', 'Академия', 'Курсы, тесты, сертификаты и программы адаптации', None),
              ('learning.html#ai', 'sparkle', 'ИИ в обучении', 'Курс из документа и ответы по базе знаний', None),
          ], ['teal', 'azure', 'mint', 'violet'])),
-    dict(id='studio', href='studio.html', short='Контент', name='Nematic Контент', icon='clapper', hero='ИИ-видео, игры и программы обучения',
+    dict(id='studio', href='studio.html', short='Контент', name='Nematic Контент', icon='pen-new-square', hero='ИИ-видео, игры и программы обучения',
          for_whom='HR, обучению, маркетингу и внутренним коммуникациям',
          task='Развить сотрудников через игру, объяснить сложное через видео и сделать событие запоминающимся',
          desc='ИИ-видео, бизнес-игры, квесты, квизы и программы развития персонала — контент, который вовлекает и учит.',
          menu=_menu([
              ('studio.html#video', 'clapper', 'ИИ-видеопродакшен', 'Ролики с генеративным ИИ: имиджевые, обучающие, итоговые', None),
-             ('studio.html#people', 'team', 'Программы развития персонала', 'Бизнес-игры, симуляции, кадровый резерв и адаптация', None),
+             ('studio.html#people', 'team', 'Программы развития', 'Бизнес-игры, симуляции, кадровый резерв и адаптация', None),
              ('studio.html#courses', 'academic', 'Обучающие курсы', 'Курсы, видеоуроки и тесты под ваши регламенты', None),
              ('studio.html#quiz', 'question', 'Квизы и викторины', 'Вопросы, задания и сценарий ведущего', None),
              ('events-quest.html', 'gamepad', 'Квесты под ключ', 'Командная игра по площадке или городу', None),
@@ -440,7 +440,7 @@ ROLES = [
 # Ссылки ролей на направления (не продукты Мероприятий)
 EXTRA_LINKS = {
     'learning': dict(dir='learning', href='learning.html', icon='academic', name='Платформа обучения', desc='Академия, база знаний и ввод в должность', tag=None),
-    'studio': dict(dir='studio', href='studio.html', icon='clapper', name='Nematic Контент', desc='ИИ-ролики, бизнес-игры, квесты и программы обучения', tag=None),
+    'studio': dict(dir='studio', href='studio.html', icon='pen-new-square', name='Nematic Контент', desc='ИИ-ролики, бизнес-игры, квесты и программы обучения', tag=None),
     'development': dict(dir='development', href='development.html', icon='code', name='Nematic Разработка', desc='Мобильные приложения, сайты, сервисы и корпоративные системы', tag=None),
 }
 
