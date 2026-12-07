@@ -470,53 +470,12 @@ def footer():
 
 
 # ---------------------------------------------------------------- страница
-# Вопросы, которые «печатаются» в облачке над кнопкой чата и стоят готовыми ответами внутри
-CHAT_QUESTIONS = ['Сколько стоит приложение для форума?', 'Успеем запустить за месяц?',
-                  'Можно в цветах нашего бренда?', 'Чем вы отличаетесь от конструкторов?']
-
-
-def chat_widget():
-    """Кнопка чата внизу справа (site.js, .chat). Не просто круг: над ней облачко, где по очереди «печатаются»
-    вопросы, которые нам обычно задают. Нажатие открывает мини-чат: приветствие, готовые вопросы, поле ввода.
-    Это макет — сообщения никуда не уходят, и ответ честно об этом говорит."""
-    mark = '<svg class="chat__mark" viewBox="0 0 110.15 100" aria-hidden="true"><use href="#logo"/></svg>'
-    chips = ''.join(f'<button class="chat__chip" type="button" data-chat-q>{q}</button>' for q in CHAT_QUESTIONS)
-    return f'''<div class="chat" data-chat>
-  <div class="chat__hint" data-chat-hint aria-hidden="true">
-    <span class="chat__hint-label">Спросите нас, например:</span>
-    <span class="chat__hint-text"><span data-chat-typed></span><span class="chat__caret"></span></span>
-    <button class="chat__hint-close" type="button" data-chat-hint-close tabindex="-1" aria-label="Скрыть подсказку">{icon('close')}</button>
-  </div>
-  <section class="chat__panel" id="chat-panel" role="dialog" aria-label="Чат с Nematic" hidden>
-    <header class="chat__head">
-      <span class="chat__avatar">{mark}<span class="chat__online"></span></span>
-      <span class="chat__who"><b>Nematic</b><span>Отвечаем в рабочее время</span></span>
-      <button class="chat__close" type="button" data-chat-close aria-label="Закрыть чат">{icon('close')}</button>
-    </header>
-    <div class="chat__log" data-chat-log aria-live="polite">
-      <p class="chat__msg">Здравствуйте! Задайте вопрос о мероприятии, обучении, контенте или разработке — подскажем, с чего начать.</p>
-      <div class="chat__chips" data-chat-chips>{chips}</div>
-    </div>
-    <form class="chat__form" data-chat-form>
-      <input class="chat__input" name="q" placeholder="Ваш вопрос" autocomplete="off" aria-label="Ваш вопрос">
-      <button class="chat__send" type="submit" aria-label="Отправить">{icon('arrow-right')}</button>
-    </form>
-  </section>
-  <button class="chat__btn" type="button" data-chat-open aria-expanded="false" aria-controls="chat-panel" aria-label="Открыть чат: задайте вопрос">
-    <span class="chat__btn-ico chat__btn-ico--open">{icon('chat', '', True)}</span>
-    <span class="chat__btn-ico chat__btn-ico--close">{icon('close')}</span>
-    <span class="chat__online"></span>
-  </button>
-</div>'''
-
-
 def page(filename, title, description, main, current='', ds='../design-system/'):
     body = f'''{header(current)}
 <main id="main">
 {main}
 </main>
-{footer()}
-{chat_widget()}'''
+{footer()}'''
     sprite, missing = sprite_for(body)
     if missing:
         raise SystemExit(f'{filename}: нет иконок в спрайте: {missing}')
