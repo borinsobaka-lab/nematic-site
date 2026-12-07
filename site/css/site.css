@@ -148,7 +148,7 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 
 /* ======================================================= 3a. Тёмный первый экран главной (v1.24)
    Решение владельца 07.12.2026: первый экран тёмный, «с магией». Три слоя: объёмные молекулы нематика
-   (капсулы логотипа с общим наклоном, на трёх планах глубины), свечение в фирменной гамме и дуга
+   (мелкие капсулы логотипа с общим наклоном, на дальнем плане), свечение в фирменной гамме и дуга
    карточек с экранами продуктов. Движением управляет site.js; без скрипта и при «меньше движения» всё стоит на месте. */
 
 /* Шапка над тёмным экраном: прозрачная, со светлым текстом. Класс is-past-hero ставит site.js, когда экран прокручен. */
@@ -182,14 +182,13 @@ body:has([data-nm-hero]) .header:not(.is-past-hero, .is-open) .btn--primary:hove
   background: radial-gradient(closest-side, color-mix(in srgb, var(--berry-500) 80%, transparent) 0%, color-mix(in srgb, var(--berry-500) 42%, transparent) 30%, color-mix(in srgb, var(--amber-400) 22%, transparent) 58%, transparent 100%); }
 @keyframes nm-glow { from { transform: scale(.86, .9) rotate(-5deg); } to { transform: scale(1.12, 1.06) rotate(6deg); } }
 
-/* Молекулы нематика — объёмные капсулы логотипа на трёх планах глубины: дальний (мелкие, слегка не в фокусе, под
-   текстом), средний (чёткие, по краям) и ближний (огромные, сильно размытые). Каждая — готовая картинка: объём, блик,
-   свечение и размытие запечены в неё (site/src/hero_art.py), страница картинки только двигает. Все смотрят в одну
-   сторону — это и есть нематик; при загрузке они выстраиваются из беспорядка (--r0 → общий наклон).
-   Штрихового поля на холсте больше нет: владелец счёл его дешёвым («сделано программным путём»), 07.12.2026. */
+/* Молекулы нематика — мелкие объёмные капсулы логотипа на дальнем плане, слегка не в фокусе. Каждая — готовая
+   картинка: объём, блик, свечение и размытие запечены в неё (site/src/hero_art.py), страница картинки только двигает.
+   Все смотрят в одну сторону — это и есть нематик; при загрузке они выстраиваются из беспорядка (--r0 → общий наклон).
+   Чего здесь нет намеренно (решения владельца 07.12.2026): штрихового поля на холсте — выглядело дёшево, «сделано
+   программным путём»; крупных капсул по бокам — отвлекали от заголовка и текста. */
 .nm-mols { position: absolute; inset: 0; pointer-events: none; }
 .nm-mols--far { z-index: -1; }
-.nm-mols--near { z-index: 2; }
 .nm-mols i { --k: var(--nm-ms, 1); position: absolute; left: var(--x); top: var(--y); width: calc((var(--w) + 2 * var(--pad)) * var(--k)); height: calc((var(--w) * .25 + 2 * var(--pad)) * var(--k));
   margin: calc(var(--pad) * var(--k) * -1); background: center / 100% 100% no-repeat; opacity: var(--o); rotate: -62deg;
   translate: calc(var(--px) * var(--d) * 1px) calc(var(--py) * var(--d) * 1px); transition: translate .9s cubic-bezier(.2, .7, .2, 1);
@@ -267,7 +266,7 @@ body:has([data-nm-hero]) .header:not(.is-past-hero, .is-open) .btn--primary:hove
 @media (max-width: 900px) {
   .nm-hero { --nm-cw: clamp(132px, 30vw, 190px); padding-top: calc(var(--header-h) + var(--sp-10)); }
   .nm-hero { --nm-ms: .62; }
-  .nm-mols--near i:nth-child(2), .nm-mols--near i:nth-child(5), .nm-mols--far i:nth-child(n+9) { display: none; }
+  .nm-mols--far i:nth-child(n+9) { display: none; }
   .nm-card__face { padding: var(--sp-3); gap: var(--sp-2); }
   .nm-card__ico { width: 34px; height: 34px; } .nm-card__ico .icon { width: 18px; height: 18px; }
   .nm-card__name { font-size: var(--fs-sm); }

@@ -389,9 +389,7 @@ def header(current=''):
       <a class="nav__ai" href="ai.html"{cur("ai")}>{icon("sparkle")}<span class="ai-shimmer">ИИ в продуктах</span></a>
       <button class="nav__link" data-mega="mega-directions">Направления{icon("chevron-down")}</button>
       <button class="nav__link" data-mega="mega-roles">Решения{icon("chevron-down")}</button>
-      <a class="nav__link" href="events.html"{cur("events")}>Мероприятия</a>
-      <a class="nav__link" href="learning.html"{cur("learning")}>Обучение</a>
-      <a class="nav__link" href="studio.html"{cur("studio")}>Контент</a>
+      <!-- Мероприятия, Обучение и Контент — только в меню «Направления» (решение владельца 07.12.2026); Разработка осталась и отдельной ссылкой -->
       <a class="nav__link" href="development.html"{cur("development")}>Разработка</a>
     </nav>
     <div class="header__actions">

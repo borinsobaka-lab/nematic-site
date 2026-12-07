@@ -2,7 +2,7 @@
 from data import DIRECTIONS, PRODUCTS, ROLES, SCENES, SHOTS, PHOTOS, APP_SCREENS, SCREEN_TABS, direction, product, link_item
 from lib import (_c, screens, screen_tabs, point_cells, icon, icon_pair, arrow, btn, checklist, section, head, stage, stage_deco, feature, faq_section,
                  cta_band, crumbs, lead_section, lead_form, tile, dname, tag_new, shots, phone_cover, duo_cover)
-from hero_art import HERO_MOLS_FAR, HERO_MOLS_NEAR, mol_file, mol_pad
+from hero_art import HERO_MOLS_FAR, mol_file, mol_pad
 
 TONES = ['violet', 'azure', 'berry', 'teal', 'amber', 'scarlet', 'mint', 'coral']
 
@@ -139,7 +139,6 @@ def index():
     hero = f'''<section class="hero nm-hero on-dark" data-nm-hero aria-label="Главный экран">
   <div class="nm-hero__glow" aria-hidden="true"></div>
   <div class="nm-mols nm-mols--far" aria-hidden="true">{mols(HERO_MOLS_FAR)}</div>
-  <div class="nm-mols nm-mols--near" aria-hidden="true">{mols(HERO_MOLS_NEAR)}</div>
   <div class="nm-sparks" aria-hidden="true">{sparks}</div>
   <div class="container nm-hero__copy">
     <a class="pill-badge" href="learning.html">{icon("sparkle")}Новое: Nematic Обучение<span class="pill-badge__go">{icon("arrow-right")}</span></a>
