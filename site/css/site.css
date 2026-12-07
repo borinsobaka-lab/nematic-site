@@ -438,9 +438,27 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
   background: linear-gradient(135deg, var(--d1), var(--d2));
   --c1: color-mix(in oklab, var(--d1) 70%, var(--white)); --c2: var(--d2); --c3: color-mix(in oklab, var(--d1) 80%, var(--d2)); --rods: rgba(255, 255, 255, .45); }
 .svc__cover .stage__rods { top: 34%; }
-.svc__icon { width: 88px; height: 88px; display: grid; place-items: center; border-radius: 28px; background: rgba(255, 255, 255, .22);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 20px 40px -20px rgba(14, 15, 21, .35); color: var(--white); }
-.svc__icon .icon { width: 44px; height: 44px; }
+.svc__cover { aspect-ratio: 4 / 3; }
+/* Мини-окно услуги (SVC_WIN): компактнее окна шагов — в карточку три колонки */
+.svc__win { width: 82%; font-size: 13px; line-height: 18px; }
+.svc__win .mini-head { margin-bottom: 10px; }
+.svc__win .mini-row { padding: 7px 0; }
+.svc__win .mini-meter { padding: 3px 0; }
+.svc-frames { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+.svc-frames i { display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: 8px; color: var(--white);
+  background: linear-gradient(135deg, color-mix(in oklab, var(--d1) 35%, var(--white)), color-mix(in oklab, var(--d2) 45%, var(--white))); }
+.svc-frames i:nth-child(2) { background: linear-gradient(135deg, color-mix(in oklab, var(--violet-500) 30%, var(--white)), color-mix(in oklab, var(--berry-500) 30%, var(--white))); }
+.svc-frames i:nth-child(4) { background: linear-gradient(135deg, color-mix(in oklab, var(--azure-400) 35%, var(--white)), color-mix(in oklab, var(--teal-500) 30%, var(--white))); }
+.svc-frames i.is-on { background: linear-gradient(135deg, var(--d1), var(--d2)); box-shadow: 0 0 0 2px var(--white), 0 0 0 3px var(--d1); }
+.svc-frames .icon { width: 16px; height: 16px; }
+.svc-q { margin: -2px 0 10px; color: var(--ink-900); }
+.svc-quiz { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.svc-quiz span { padding: 8px 10px; border-radius: 10px; background: var(--ink-25); box-shadow: inset 0 0 0 1px var(--ink-75); color: var(--ink-700); }
+.svc-quiz .is-on { background: var(--success-bg); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--success) 40%, transparent); color: var(--success); font-weight: var(--fw-semibold); }
+.svc-time { position: relative; display: flex; gap: 12px; padding: 5px 0 5px 16px; color: var(--ink-700); }
+.svc-time::before { content: ""; position: absolute; left: 3px; top: 11px; width: 7px; height: 7px; border-radius: 50%; corner-shape: round; background: linear-gradient(135deg, var(--d1), var(--d2)); }
+.svc-time + .svc-time::after { content: ""; position: absolute; left: 6px; top: -6px; height: 16px; border-left: 1px dashed var(--ink-200); }
+.svc-time b { font-weight: var(--fw-semibold); color: var(--ink-900); font-variant-numeric: tabular-nums; }
 
 /* «Как запускаем мероприятие»: шесть шагов .steps (3×2) — этап, результат шага и сцена с мини-окном внизу карточки */
 .launch .step { gap: var(--sp-2); }

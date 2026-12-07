@@ -809,6 +809,20 @@ PEOPLE_STEPS = [
 ]
 
 
+# Мини-окна на обложках услуг «Контента»: у каждой услуги свой вид — раскадровка, шкалы, уроки, вопрос, маршрут, тайминг
+SVC_WIN = {
+    'video': _head('Ролик «Итоги года»') + '<div class="svc-frames"><i></i><i></i><i class="is-on">' + icon('play') + '</i><i></i></div>'
+             + _meter('Рендер', '72%', 72),
+    'people-card': _head('Оценка в игре') + _meter('Решения', '8,2', 82) + _meter('Работа в команде', '6,4', 64) + _meter('Лидерство', '7,1', 71),
+    'courses': _head('Курс «Стандарт сервиса»') + _chk('Урок 1 — Встреча гостя', 'Урок 2 — Работа с жалобой')
+               + '<div class="mini-row"><span>Итоговый тест</span><span class="chip-value">9 из 10</span></div>',
+    'quiz': _head('Вопрос 3 из 10', '0:12') + '<div class="svc-q">Где прошёл первый форум компании?</div><div class="svc-quiz"><span>Москва</span><span class="is-on">Казань</span><span>Сочи</span><span>Пермь</span></div>',
+    'quest': _head('Команда «Северяне»') + _flow(('map-point+', 'Старт'), ('camera+', 'Фото'), ('question', 'Загадка'), ('cup', 'Финал')),
+    'events': _head('Сценарий вечера') + ''.join(f'<div class="svc-time"><b>{t}</b><span>{x}</span></div>'
+                                                for t, x in (('18:00', 'Сбор гостей'), ('19:30', 'Шоу-программа'), ('21:00', 'Награждение'))),
+}
+
+
 def studio():
     d = direction('studio')
     hero = _dir_hero(d, 'Контент, который <span class="text-dim">вовлекает и&nbsp;развивает</span>',
@@ -832,7 +846,7 @@ def studio():
          'Сценарии корпоративных праздников, тимбилдингов и развлекательных программ под цели компании — и проведение.', None),
     ]
     cards = ''.join(f'<article class="card card--bordered card-col svc" id="{sid}"><div class="svc__cover cover--studio" aria-hidden="true">'
-                    f'{stage_deco(hidden=False)}<span class="svc__icon">{icon(ic, bold=True)}</span></div>'
+                    f'{stage_deco(hidden=False)}<div class="stage__window stage__window--sm svc__win">{SVC_WIN[sid]}</div></div>'
                     f'<h3 class="t-h3 mt-6">{t}</h3><p class="t-body t-secondary mt-3">{s}</p>'
                     f'<div class="push-end mt-6">{arrow(*link) if link else arrow("Обсудить проект", "#request")}</div></article>'
                     for sid, ic, t, s, link in services)
