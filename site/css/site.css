@@ -73,7 +73,7 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 .footer__title-text, .footer__chev, .footer__all { display: none; }
 /* «Статус» в колонке «Компания»: зелёный пульсирующий огонёк, ссылка поведёт на мониторинг */
 .footer__status { display: inline-flex; align-items: center; gap: var(--sp-2); --status-on: color-mix(in oklab, var(--success) 75%, var(--white)); }
-.footer__status-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; corner-shape: round; background: var(--status-on); }
+.footer__status-dot { position: relative; top: 1px; width: 8px; height: 8px; border-radius: 50%; corner-shape: round; background: var(--status-on); }
 .footer__status-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; corner-shape: round; background: var(--status-on); animation: status-ping 1.8s var(--ease) infinite; }
 @keyframes status-ping { from { transform: scale(1); opacity: .7; } to { transform: scale(2.6); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .footer__status-dot::after { animation: none; } }
