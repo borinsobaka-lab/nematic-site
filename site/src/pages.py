@@ -108,7 +108,7 @@ def index():
   <div class="dir-card__head">{tile(d["icon"], dir_=d["id"], bold=True)}<h3 class="t-h3"><a href="{d["href"]}">{dname(d)}</a>{tag}</h3></div>
   <p class="t-body t-secondary">{d["desc"]}</p>
   <ul class="dir-card__list">{plinks}</ul>
-  <div class="dir-card__foot push-end"><span class="t-sm t-muted">{d["for_whom"]}</span>{btn(DIR_CTA[d["id"]], d["href"], "secondary", "md", True)}</div>
+  <div class="dir-card__foot push-end"><span class="t-sm t-muted">{d["for_whom"]}</span>{btn(DIR_CTA[d["id"]], d["href"], "primary", "md", True)}</div>
 </article>''')
     directions = section(head('Четыре направления <span class="text-dim">Nematic</span>',
                               'Начните с задачи вашей команды. Каждое направление можно подключить отдельно.')
