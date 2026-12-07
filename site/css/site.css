@@ -5,7 +5,7 @@
     1. Каркас: полоса объявления, шапка, меню, липкие элементы
     2. Цвета продуктов и направлений
     3. Первые экраны и хлебные крошки
-   3a. Тёмный первый экран главной: молекулы, набор заголовка, дуга карточек
+   3a. Тёмный первый экран главной: свет, набор заголовка, дуга карточек
     4. Главная: направления, роли, ИИ, «Почему», премия и партнёры
     5. Обложки направлений (телефон, ноутбук, карточка)
     6. Блоки страниц: пункты плиткой, задачи, услуги, модули, запуск, возможности
@@ -147,9 +147,12 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 @media (max-width: 600px) { .hero .pill-badge { height: auto; min-height: 32px; padding-block: var(--sp-1); line-height: var(--lh-sm); text-align: left; } }
 
 /* ======================================================= 3a. Тёмный первый экран главной (v1.24)
-   Решение владельца 07.12.2026: первый экран тёмный, «с магией». Три слоя: объёмные молекулы нематика
-   (мелкие капсулы логотипа с общим наклоном, на дальнем плане), свечение в фирменной гамме и дуга
-   карточек с экранами продуктов. Движением управляет site.js; без скрипта и при «меньше движения» всё стоит на месте. */
+   Решение владельца 07.12.2026: первый экран тёмный, «с магией», по образцу mindbox.ru. Главное в нём — чтобы текст
+   и карточки читались, поэтому фон ровный чёрный, свет один — куполом за центром дуги, а карточки СТОЯТ, пока их
+   читают, и сдвигаются на шаг раз в несколько секунд. Что пробовали и убрали (не возвращать): штриховое поле молекул
+   на холсте — выглядело дёшево; крупные и мелкие капсулы-молекулы по бокам — отвлекали от заголовка; три цветных
+   пятна света и постоянно горящий белый луч — рассеивали внимание; непрерывную езду карточек — мешала читать.
+   Движением дуги управляет site.js; без скрипта и при «меньше движения» всё стоит на месте. */
 
 /* Шапка над тёмным экраном: прозрачная, со светлым текстом. Класс is-past-hero ставит site.js, когда экран прокручен. */
 .header { transition: background-color var(--dur-slow), border-color var(--dur), box-shadow var(--dur); }
@@ -167,40 +170,27 @@ body:has([data-nm-hero]) .header:not(.is-past-hero, .is-open) .btn--primary,
 body:has([data-nm-hero]) .header:not(.is-past-hero, .is-open) .btn--primary:hover,
 .nm-hero .btn--primary:hover { background: var(--ink-75); }
 
-.nm-hero { --nm-cw: clamp(150px, min(17vw, 29vh), 300px); --px: 0; --py: 0;
+.nm-hero { --nm-cw: clamp(136px, min(15vw, 25vh), 290px);
   display: flex; flex-direction: column; isolation: isolate; margin-top: calc(-1 * var(--header-h));
-  min-height: max(100svh - var(--ann), 760px); padding: calc(var(--header-h) + var(--sp-12)) 0 0;
-  background: radial-gradient(110% 70% at 50% -10%, color-mix(in oklab, var(--violet-500) 22%, var(--ink-900)) 0%, var(--ink-900) 62%) var(--ink-900); }
+  min-height: max(100svh - var(--ann), 760px); padding: calc(var(--header-h) + var(--sp-10)) 0 0;
+  background: var(--ink-900); }
 
-/* Свечение под дугой: два пятна фирменной гаммы медленно расходятся и сходятся. Мягкость — самим градиентом,
-   без filter: blur: размытие большого слоя пересчитывалось каждый кадр и роняло частоту до 17 кадров в секунду. */
-.nm-hero__glow { position: absolute; z-index: -1; left: 50%; bottom: 0; width: min(1500px, 120vw); height: 86%; translate: -50% 36%; pointer-events: none; }
-.nm-hero__glow::before, .nm-hero__glow::after { content: ""; position: absolute; inset: 0; border-radius: 50%; will-change: transform; animation: nm-glow 11s ease-in-out infinite alternate; }
-.nm-hero__glow::before { translate: -15% 0;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--violet-500) 85%, transparent) 0%, color-mix(in srgb, var(--violet-500) 48%, transparent) 30%, color-mix(in srgb, var(--azure-400) 26%, transparent) 58%, transparent 100%); }
-.nm-hero__glow::after { translate: 16% 4%; animation-delay: -5s; animation-duration: 13s;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--berry-500) 80%, transparent) 0%, color-mix(in srgb, var(--berry-500) 42%, transparent) 30%, color-mix(in srgb, var(--amber-400) 22%, transparent) 58%, transparent 100%); }
-@keyframes nm-glow { from { transform: scale(.86, .9) rotate(-5deg); } to { transform: scale(1.12, 1.06) rotate(6deg); } }
+/* Свет один: купол за центром дуги, мягко «дышит», внутри него медленно плавает более яркое пятно. Мягкость — самим
+   градиентом, без filter: blur (размытие большого слоя пересчитывалось каждый кадр и роняло частоту кадров). */
+.nm-hero__glow { position: absolute; z-index: -1; left: 50%; bottom: 0; width: min(1120px, 100vw); height: calc(var(--nm-cw) * 2.9); translate: -50% 0; pointer-events: none; }
+.nm-hero__glow::before, .nm-hero__glow::after { content: ""; position: absolute; will-change: transform, opacity; }
+.nm-hero__glow::before { inset: 0; transform-origin: 50% 100%; animation: nm-dome 7s ease-in-out infinite alternate;
+  background: radial-gradient(50% 62% at 50% 64%, color-mix(in srgb, var(--berry-500) 88%, transparent) 0%, color-mix(in srgb, var(--violet-500) 74%, transparent) 36%, color-mix(in srgb, var(--violet-500) 30%, transparent) 64%, transparent 100%); }
+.nm-hero__glow::after { left: 28%; bottom: 22%; width: 44%; height: 56%; border-radius: 50%; animation: nm-wander 16s ease-in-out infinite;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--pink-200) 62%, transparent) 0%, color-mix(in srgb, var(--berry-500) 34%, transparent) 46%, transparent 100%); }
+@keyframes nm-dome { from { transform: scale(.94, .9); opacity: .78; } to { transform: scale(1.05, 1.06); opacity: 1; } }
+@keyframes nm-wander { 0%, 100% { transform: translate3d(-34%, 6%, 0) scale(.9); } 30% { transform: translate3d(8%, -14%, 0) scale(1.12); } 62% { transform: translate3d(36%, 4%, 0) scale(.94); } 82% { transform: translate3d(4%, 12%, 0) scale(1.05); } }
 
-/* Молекулы нематика — мелкие объёмные капсулы логотипа на дальнем плане, слегка не в фокусе. Каждая — готовая
-   картинка: объём, блик, свечение и размытие запечены в неё (site/src/hero_art.py), страница картинки только двигает.
-   Все смотрят в одну сторону — это и есть нематик; при загрузке они выстраиваются из беспорядка (--r0 → общий наклон).
-   Чего здесь нет намеренно (решения владельца 07.12.2026): штрихового поля на холсте — выглядело дёшево, «сделано
-   программным путём»; крупных капсул по бокам — отвлекали от заголовка и текста. */
-.nm-mols { position: absolute; inset: 0; pointer-events: none; }
-.nm-mols--far { z-index: -1; }
-.nm-mols i { --k: var(--nm-ms, 1); position: absolute; left: var(--x); top: var(--y); width: calc((var(--w) + 2 * var(--pad)) * var(--k)); height: calc((var(--w) * .25 + 2 * var(--pad)) * var(--k));
-  margin: calc(var(--pad) * var(--k) * -1); background: center / 100% 100% no-repeat; opacity: var(--o); rotate: -62deg;
-  translate: calc(var(--px) * var(--d) * 1px) calc(var(--py) * var(--d) * 1px); transition: translate .9s cubic-bezier(.2, .7, .2, 1);
-  animation: nm-order 2.2s cubic-bezier(.2, .8, .2, 1) backwards, nm-drift var(--t) ease-in-out var(--dl) infinite alternate; will-change: transform; }
-@keyframes nm-order { from { rotate: var(--r0); opacity: 0; scale: .6; } }
-@keyframes nm-drift { from { transform: translate3d(calc(var(--w) * -.07), calc(var(--w) * -.1), 0) rotate(-5deg); } to { transform: translate3d(calc(var(--w) * .07), calc(var(--w) * .12), 0) rotate(6deg); } }
-
-/* Искры поднимаются из свечения под карточками и гаснут */
+/* Огоньки поднимаются из света под карточками и гаснут */
 .nm-sparks { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .nm-sparks i { position: absolute; left: var(--x); bottom: 6%; width: calc(var(--s) * 5); height: calc(var(--s) * 5); border-radius: 50%; opacity: 0; will-change: transform, opacity;
   background: radial-gradient(closest-side, var(--white) 0%, var(--pink-200) 16%, color-mix(in srgb, var(--berry-500) 40%, transparent) 38%, transparent 100%); animation: nm-spark var(--t) linear var(--dl) infinite; }
-@keyframes nm-spark { 0% { transform: translate3d(0, 0, 0) scale(.4); opacity: 0; } 12% { opacity: .95; } 70% { opacity: .5; } 100% { transform: translate3d(var(--sw), -42vh, 0) scale(1); opacity: 0; } }
+@keyframes nm-spark { 0% { transform: translate3d(0, 0, 0) scale(.4); opacity: 0; } 12% { opacity: .95; } 70% { opacity: .5; } 100% { transform: translate3d(var(--sw), calc(var(--nm-cw) * -1.7), 0) scale(1); opacity: 0; } }
 
 /* Текст: по центру, заголовок крупнее обычного H1 — это единственное место на сайте с таким кеглем */
 .nm-hero__copy { position: relative; z-index: 3; display: grid; justify-items: center; gap: var(--sp-5); text-align: center; }
@@ -212,17 +202,17 @@ body:has([data-nm-hero]) .header:not(.is-past-hero, .is-open) .btn--primary:hove
 .nm-caret { display: inline-block; width: .055em; height: .82em; margin-left: .07em; vertical-align: -.06em; border-radius: var(--r-pill); background: var(--amber-400); animation: nm-caret 1s steps(1) infinite; }
 .nm-h1__typed.is-typing .nm-caret { animation: none; }
 @keyframes nm-caret { 50% { opacity: 0; } }
-.nm-hero .hero__lead { max-width: 720px; color: rgba(255, 255, 255, .72); }
+.nm-hero .hero__lead { max-width: 720px; color: rgba(255, 255, 255, .86); }
 .nm-hero .hero__actions { justify-content: center; margin-top: var(--sp-2); }
 
-/* Дуга карточек. Положение, поворот и долю «проявленности» (--k) каждой карточке ставит site.js.
-   Слева от луча карточка — контур (задача), справа — экран продукта (решение): луч «проявляет» её на ходу. */
-.nm-orbit { position: relative; z-index: 1; flex: 1 0 auto; min-height: calc(var(--nm-cw) * 1.12); margin-top: var(--sp-6);
-  -webkit-mask-image: linear-gradient(90deg, transparent, black 14%, black 86%, transparent); mask-image: linear-gradient(90deg, transparent, black 14%, black 86%, transparent); }
-.nm-orbit__ring { position: absolute; inset: 0; perspective: 1400px; perspective-origin: 50% 30%; }
-.nm-card { position: absolute; left: 50%; bottom: min(var(--sp-12), 100% - var(--nm-cw) * 4 / 3 - var(--sp-8)); width: var(--nm-cw); aspect-ratio: 3 / 4; margin-left: calc(var(--nm-cw) / -2); border-radius: var(--r-2xl);
+/* Дуга карточек: вогнутая, центральная выдвинута вперёд. Карточки стоят, раз в несколько секунд дуга сдвигается на
+   шаг вправо, и карточку, которая въезжает в центр, «проявляет» сноп искр у левого края центрального места:
+   слева от него она мозаика, справа — экран продукта. Положение, поворот и долю «проявленности» (--k) ставит site.js. */
+.nm-orbit { position: relative; z-index: 1; flex: 1 0 auto; min-height: calc(var(--nm-cw) * 4 / 3 + var(--sp-16)); margin-top: var(--sp-4);
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 16%, black 84%, transparent); mask-image: linear-gradient(90deg, transparent, black 16%, black 84%, transparent); }
+.nm-orbit__ring { position: absolute; inset: 0; perspective: 1400px; perspective-origin: 50% 40%; }
+.nm-card { position: absolute; left: 50%; bottom: var(--sp-8); width: var(--nm-cw); aspect-ratio: 3 / 4; margin-left: calc(var(--nm-cw) / -2); border-radius: var(--r-2xl);
   transform: translateX(calc((var(--i) - 5.5) * (var(--nm-cw) + var(--sp-6)))); will-change: transform; }
-.nm-card.is-focus { z-index: 2; }
 .nm-card__face { position: absolute; inset: 0; display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-5); border-radius: inherit; overflow: hidden; text-align: left; }
 .nm-card__raw { border: 1px dashed rgba(255, 255, 255, .2); background: color-mix(in srgb, var(--ink-800) 42%, transparent); color: rgba(255, 255, 255, .4); }
 .nm-card__live { border: 1px solid rgba(255, 255, 255, .18); color: var(--white); clip-path: inset(0 0 0 calc((1 - var(--k, 1)) * 100%));
@@ -242,30 +232,23 @@ body:has([data-nm-hero]) .header:not(.is-past-hero, .is-open) .btn--primary:hove
 .nm-card--img img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 
 /* Подпись у карточки, которую только что «проявил» луч */
-.nm-chip { position: absolute; left: 52%; bottom: 36%; z-index: 1; display: inline-flex; align-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); white-space: nowrap;
+.nm-chip { position: absolute; left: 56%; bottom: 30%; z-index: 1; display: inline-flex; align-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); white-space: nowrap;
   border: 1px solid rgba(255, 255, 255, .16); border-radius: var(--r-xl); background: var(--ink-750);
   box-shadow: var(--sh-float); font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--white);
   opacity: 0; transform: translateY(12px) scale(.92); transform-origin: 0 100%; transition: opacity var(--dur-slow), transform .5s var(--ease-spring); }
 .nm-card.is-focus .nm-chip { opacity: 1; transform: none; }
 .nm-chip i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--teal-400); box-shadow: 0 0 0 4px color-mix(in srgb, var(--teal-400) 25%, transparent); }
 
-/* Луч посередине дуги и затемнение низа */
-.nm-orbit__beam { position: absolute; left: 50%; top: max(0px, 100% - var(--nm-cw) * 4 / 3 - var(--sp-12) - var(--sp-10)); bottom: 0; width: 2px; translate: -50%; border-radius: var(--r-pill);
-  background: linear-gradient(180deg, transparent, var(--white) 18%, var(--white) 70%, transparent);
-  box-shadow: 0 0 18px 2px var(--pink-200), 0 0 60px 10px color-mix(in srgb, var(--berry-500) 70%, transparent); animation: nm-beam 3.2s ease-in-out infinite alternate; }
-.nm-orbit__beam::after { content: ""; position: absolute; left: 100%; top: 6%; bottom: 0; width: calc(var(--nm-cw) * .7); background: linear-gradient(90deg, color-mix(in srgb, var(--pink-200) 22%, transparent), transparent);
-  -webkit-mask-image: linear-gradient(180deg, transparent, black 22%, black 70%, transparent); mask-image: linear-gradient(180deg, transparent, black 22%, black 70%, transparent); }
-@keyframes nm-beam { from { opacity: .7; } to { opacity: 1; } }
-.nm-orbit::after { content: ""; position: absolute; inset: auto 0 0; height: 24%; background: linear-gradient(0deg, var(--ink-900), transparent); pointer-events: none; }
+/* Сноп искр, который «проявляет» карточку: холст у левого края центрального места, рисует site.js — только пока
+   дуга едет; в покое он пуст. Постоянной линии-луча нет намеренно. */
+.nm-orbit__scan { position: absolute; left: calc(50% - var(--nm-cw) * .535); bottom: 0; width: 420px; height: calc(var(--nm-cw) * 4 / 3 + var(--sp-16)); translate: -50% 0; pointer-events: none; }
 
 /* Направления — отдельной светлой полосой под экраном */
 .dir-strip { padding: var(--sp-10) 0 0; background: var(--bg-soft); }
 .dir-strip .dir-links { margin-top: 0; }
 
 @media (max-width: 900px) {
-  .nm-hero { --nm-cw: clamp(132px, 30vw, 190px); padding-top: calc(var(--header-h) + var(--sp-10)); }
-  .nm-hero { --nm-ms: .62; }
-  .nm-mols--far i:nth-child(n+9) { display: none; }
+  .nm-hero { --nm-cw: clamp(132px, min(34vw, 24vh), 200px); padding-top: calc(var(--header-h) + var(--sp-10)); }
   .nm-card__face { padding: var(--sp-3); gap: var(--sp-2); }
   .nm-card__ico { width: 34px; height: 34px; } .nm-card__ico .icon { width: 18px; height: 18px; }
   .nm-card__name { font-size: var(--fs-sm); }
@@ -279,7 +262,7 @@ body:has([data-nm-hero]) .header:not(.is-past-hero, .is-open) .btn--primary:hove
   .nm-hero .hero__actions .btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .nm-hero__glow::before, .nm-hero__glow::after, .nm-mols i, .nm-sparks i, .nm-caret, .nm-orbit__beam { animation: none; }
+  .nm-hero__glow::before, .nm-hero__glow::after, .nm-sparks i, .nm-caret { animation: none; }
   .nm-chip { transition: none; }
 }
 

@@ -2,7 +2,7 @@
 from data import DIRECTIONS, PRODUCTS, ROLES, SCENES, SHOTS, PHOTOS, APP_SCREENS, SCREEN_TABS, direction, product, link_item
 from lib import (_c, screens, screen_tabs, point_cells, icon, icon_pair, arrow, btn, checklist, section, head, stage, stage_deco, feature, faq_section,
                  cta_band, crumbs, lead_section, lead_form, tile, dname, tag_new, shots, phone_cover, duo_cover)
-from hero_art import HERO_MOLS_FAR, mol_file, mol_pad, raw_file
+from hero_art import raw_file
 
 TONES = ['violet', 'azure', 'berry', 'teal', 'amber', 'scarlet', 'mint', 'coral']
 
@@ -80,7 +80,7 @@ def dir_cover(did, cls):
 DIR_CTA = {'events': 'Перейти', 'learning': 'Перейти', 'studio': 'Перейти', 'development': 'Перейти'}
 
 
-# Первый экран главной (v1.24, решение владельца 07.12.2026): тёмный, с полем «молекул нематика» на фоне,
+# Первый экран главной (v1.24, решение владельца 07.12.2026): тёмный, с одним пятном света за дугой карточек,
 # заголовком, вторая строка которого набирается и стирается, и дугой карточек с экранами продуктов.
 # Фразы второй строки — «для кого / для чего» по направлениям; первая показана и без скрипта.
 HERO_PHRASES = ['для мероприятий', 'для развития сотрудников', 'для видео и контента', 'для роста бизнеса']
@@ -106,7 +106,7 @@ HERO_CARDS = [
 ]
 
 
-# Искры над свечением: x%, размер px, время подъёма с, сдвиг фазы с, боковой снос px.
+# Огоньки в свечении под карточками: x%, размер px, время подъёма с, сдвиг фазы с, боковой снос px.
 HERO_SPARKS = [(31, 3, 9, 1, 14), (37, 5, 12, 6, -18), (42, 2, 8, 3, 8), (46, 4, 11, 9, -10), (49, 3, 7, 5, 12), (52, 6, 13, 2, -14),
                (55, 2, 9, 7, 16), (58, 4, 10, 4, -8), (62, 3, 12, 10, 12), (66, 5, 9, 0, -16), (70, 2, 11, 8, 10), (27, 2, 13, 11, -6)]
 
@@ -132,16 +132,11 @@ def index():
         f'<span class="dir-link__text"><span class="dir-link__name">{d["short"]}{icon("arrow-right", "dir-link__go")}</span>'
         f'<span class="dir-link__desc">{d["hero"]}</span></span></a>' for d in DIRECTIONS)
     orbit = ''.join(_hero_card(n, *c) for n, c in enumerate(HERO_CARDS))
-    mols = lambda items: ''.join(
-        f'<i style="--x:{x}%;--y:{y}%;--w:{w}px;--pad:{mol_pad(w, b)}px;--o:{o};--d:{d};--t:{t}s;--dl:-{dl}s;--r0:{r0}deg;'
-        f'background-image:url({mol_file(w, b, h)})"></i>'
-        for x, y, w, b, o, d, h, t, dl, r0 in items)
     sparks = ''.join(f'<i style="--x:{x}%;--s:{sz}px;--t:{t}s;--dl:-{dl}s;--sw:{sw}px"></i>' for x, sz, t, dl, sw in HERO_SPARKS)
     phrases = '|'.join(HERO_PHRASES)
     said = ', '.join(HERO_PHRASES[:-1]).replace(', для ', ', ') + ' и ' + HERO_PHRASES[-1].replace('для ', '')
     hero = f'''<section class="hero nm-hero on-dark" data-nm-hero aria-label="Главный экран">
   <div class="nm-hero__glow" aria-hidden="true"></div>
-  <div class="nm-mols nm-mols--far" aria-hidden="true">{mols(HERO_MOLS_FAR)}</div>
   <div class="nm-sparks" aria-hidden="true">{sparks}</div>
   <div class="container nm-hero__copy">
     <a class="pill-badge" href="learning.html">{icon("sparkle")}Новое: Nematic Обучение<span class="pill-badge__go">{icon("arrow-right")}</span></a>
@@ -149,7 +144,7 @@ def index():
     <p class="hero__lead">Создаём продукты с искусственным интеллектом для событий и обучения, снимаем видео и разрабатываем системы под задачи бизнеса.</p>
     <div class="hero__actions">{btn("Обсудить задачу", "contacts.html")}{btn("Выбрать направление", "#directions", "tonal")}</div>
   </div>
-  <div class="nm-orbit" aria-hidden="true"><div class="nm-orbit__ring">{orbit}</div><span class="nm-orbit__beam"></span></div>
+  <div class="nm-orbit" aria-hidden="true"><div class="nm-orbit__ring">{orbit}</div><canvas class="nm-orbit__scan"></canvas></div>
 </section>
 <section class="dir-strip" aria-label="Направления"><div class="container"><nav class="dir-links" aria-label="Направления">{hero_tabs}</nav></div></section>'''
 
