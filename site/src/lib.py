@@ -425,20 +425,30 @@ def drawer():
 
 
 def footer():
-    dirs = ''.join(f'<a href="{d["href"]}">{d["name"]}</a>' for d in DIRECTIONS)
-    ev = ''.join(f'<a href="{p["href"]}">{p["name"]}</a>' for p in direction('events')['menu'])
+    """Подвал: бренд и по колонке на каждое направление (заголовок — ссылка на направление, ниже — его меню);
+    вторым рядом — решения, компания и связь."""
+    def col(title, links):
+        return f'<div class="footer__col"><div><div class="footer__title">{title}</div><div class="footer__links">{links}</div></div></div>'
+    dirs = ''
+    for d in DIRECTIONS:
+        links = ''.join(f'<a href="{m["href"]}">{m["name"]}</a>' for m in d['menu'])
+        if d['id'] == 'events':
+            links += '<a href="events.html#calc"><b>Калькулятор стоимости</b></a>'
+        dirs += col(f'<a href="{d["href"]}">{d["name"]}</a>', links)
     roles = ''.join(f'<a href="solutions.html#{r["id"]}">{r["title"]}</a>' for r in ROLES)
     return f'''<footer class="footer">
   <div class="container">
     <div class="footer__top">
       <div class="footer__brand"><a class="logo" href="index.html" style="color:var(--white)" aria-label="Nematic — на главную">{_logo("height:32px")}</a>
-        <p class="footer__about">Технологии для мероприятий, обучения и развития сотрудников — с искусственным интеллектом внутри.</p>
+        <p class="footer__about">Мероприятия, обучение, контент и разработка — с искусственным интеллектом внутри.</p>
         <div class="footer__social"><a href="#" aria-label="Telegram">{icon("tg")}</a><a href="#" aria-label="YouTube">{icon("yt")}</a></div></div>
-      <div class="footer__col"><div><div class="footer__title">Направления</div><div class="footer__links">{dirs}</div></div>
-        <div><div class="footer__title">Компания</div><div class="footer__links"><a href="ai.html">ИИ в продуктах</a><a href="index.html#security">Безопасность и данные</a><a href="contacts.html">Контакты</a></div></div></div>
-      <div class="footer__col"><div><div class="footer__title">Nematic Мероприятия</div><div class="footer__links">{ev}<a href="events.html#calc"><b>Калькулятор стоимости</b></a></div></div></div>
-      <div class="footer__col"><div><div class="footer__title">Решения</div><div class="footer__links">{roles}</div></div></div>
-      <div class="footer__col"><div><div class="footer__title">Связаться</div><div class="footer__links"><a href="contacts.html">Обсудить задачу</a><a href="contacts.html?topic=agency">Для агентств</a><a href="learning.html#request">Демо Обучения</a></div></div></div>
+      {dirs}
+    </div>
+    <div class="footer__top footer__more">
+      <div class="footer__spacer" aria-hidden="true"></div>
+      {col('Решения', roles)}
+      {col('Компания', '<a href="ai.html">ИИ в продуктах</a><a href="index.html#security">Безопасность и данные</a><a href="contacts.html">Контакты</a>')}
+      {col('Связаться', '<a href="contacts.html">Обсудить задачу</a><a href="contacts.html?topic=agency">Для агентств</a><a href="learning.html#request">Демо Обучения</a>')}
     </div>
     <div class="footer__bottom">
       <div class="footer__legal"><span>© 2026 Nematic</span><a href="#">Политика конфиденциальности</a><span class="dot"></span><span>Иконки — Solar Icon Set, 480 Design (CC BY 4.0)</span></div>

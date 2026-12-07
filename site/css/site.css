@@ -63,6 +63,11 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 .drawer__cta { flex: 1; }
 .footer__about { margin-top: var(--sp-5); font-size: var(--fs-sm); line-height: var(--lh-sm); color: rgba(255, 255, 255, .6); max-width: 232px; }
 .footer__social { margin-top: var(--sp-5); }
+/* Подвал: колонка на каждое направление, заголовок — ссылка; второй ряд — решения, компания, связь */
+.footer__title a { color: inherit; transition: opacity var(--dur); }
+.footer__title a:hover { opacity: .7; }
+.footer__more { margin-top: var(--sp-12); }
+@media (max-width: 1023px) { .footer__spacer { display: none; } .footer__more { margin-top: var(--sp-8); } }
 
 /* ======================================================= 2. Цвета: продукты (tone) и направления (tile--*, dname--*, cover--*)
    Плашка продукта — светлый оттенок его цвета и иконка в цвете; плашка направления — градиент и белая иконка.
