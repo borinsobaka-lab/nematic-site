@@ -64,8 +64,28 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 .footer__about { margin-top: var(--sp-5); font-size: var(--fs-sm); line-height: var(--lh-sm); color: rgba(255, 255, 255, .6); max-width: 232px; }
 .footer__social { margin-top: var(--sp-5); }
 /* Подвал: колонка на каждое направление, заголовок — ссылка; второй ряд — решения, компания, связь */
-.footer__title a { color: inherit; transition: opacity var(--dur); }
-.footer__title a:hover { opacity: .7; }
+/* Колонки — <details>: на компьютере раскрыты всегда (site.js ставит open), кнопкой списка заголовок становится только на телефоне */
+.footer__acc { display: block; }
+.footer__acc > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); cursor: default; }
+.footer__acc > summary::-webkit-details-marker { display: none; }
+.footer__title-link { color: inherit; transition: opacity var(--dur); }
+.footer__title-link:hover { opacity: .7; }
+.footer__title-text, .footer__chev, .footer__all { display: none; }
+.footer .dname--events { --d1: color-mix(in oklab, var(--violet-500) 65%, var(--white)); --d2: color-mix(in oklab, var(--berry-500) 75%, var(--white)); }
+.footer .dname--development { --d1: color-mix(in oklab, var(--azure-400) 85%, var(--white)); --d2: color-mix(in oklab, var(--violet-500) 60%, var(--white)); }
+@media (max-width: 767px) {
+  .footer__top { gap: 0; }
+  .footer__brand { margin-bottom: var(--sp-6); }
+  .footer .footer__more { margin-top: 0; }
+  .footer__acc { border-top: 1px solid rgba(255, 255, 255, .12); }
+  .footer .footer__bottom { margin-top: 0; }
+  .footer__acc > summary { cursor: pointer; margin: 0; padding: var(--sp-4) 0; }
+  .footer__title-link { display: none; }
+  .footer__title-text, .footer__all { display: inline; }
+  .footer__chev { display: block; flex: none; width: 20px; height: 20px; color: rgba(255, 255, 255, .6); transition: transform var(--dur); }
+  .footer__acc[open] .footer__chev { transform: rotate(180deg); }
+  .footer__acc .footer__links { padding-bottom: var(--sp-5); gap: var(--sp-2); }
+}
 .footer__more { margin-top: var(--sp-12); }
 @media (max-width: 1023px) { .footer__spacer { display: none; } .footer__more { margin-top: var(--sp-8); } }
 

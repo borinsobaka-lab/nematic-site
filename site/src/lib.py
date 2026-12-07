@@ -427,14 +427,22 @@ def drawer():
 def footer():
     """Подвал: бренд и по колонке на каждое направление (заголовок — ссылка на направление, ниже — его меню);
     вторым рядом — решения, компания и связь."""
-    def col(title, links):
-        return f'<div class="footer__col"><div><div class="footer__title">{title}</div><div class="footer__links">{links}</div></div></div>'
+    def col(title, links, href=None):
+        """Колонка — <details>: на компьютере всегда раскрыта (site.js), на телефоне — раскрывающийся список.
+        У направления заголовок на компьютере — ссылка, на телефоне — кнопка списка, а ссылка уходит первым пунктом."""
+        if href:
+            head = f'<a class="footer__title-link" href="{href}">{title}</a><span class="footer__title-text">{title}</span>'
+            links = f'<a class="footer__all" href="{href}">Всё о направлении</a>' + links
+        else:
+            head = title
+        return (f'<details class="footer__col footer__acc" open><summary class="footer__title">{head}{icon("chevron-down", "footer__chev")}</summary>'
+                f'<div class="footer__links">{links}</div></details>')
     dirs = ''
     for d in DIRECTIONS:
         links = ''.join(f'<a href="{m["href"]}">{m["name"]}</a>' for m in d['menu'])
         if d['id'] == 'events':
             links += '<a href="events.html#calc"><b>Калькулятор стоимости</b></a>'
-        dirs += col(f'<a href="{d["href"]}">{d["name"]}</a>', links)
+        dirs += col(f'Nematic <span class="dname dname--{d["id"]}">{d["short"]}</span>', links, d['href'])
     roles = ''.join(f'<a href="solutions.html#{r["id"]}">{r["title"]}</a>' for r in ROLES)
     return f'''<footer class="footer">
   <div class="container">

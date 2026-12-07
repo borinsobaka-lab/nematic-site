@@ -216,3 +216,16 @@
     new ResizeObserver(update).observe(track);
   });
 })();
+
+/* Подвал: на компьютере колонки раскрыты всегда, на телефоне — раскрывающиеся списки, все свёрнуты.
+   Без скрипта все колонки раскрыты (open в разметке). На компьютере клик по заголовку не сворачивает колонку. */
+(() => {
+  const accs = [...document.querySelectorAll('.footer__acc')];
+  if (!accs.length) return;
+  const mq = matchMedia('(max-width: 767px)');
+  const apply = () => accs.forEach(d => { d.open = !mq.matches; });
+  accs.forEach(d => d.querySelector('summary').addEventListener('click', e => {
+    if (!mq.matches && !e.target.closest('a')) e.preventDefault();
+  }));
+  mq.addEventListener('change', apply); apply();
+})();
