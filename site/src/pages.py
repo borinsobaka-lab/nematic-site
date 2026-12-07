@@ -88,7 +88,7 @@ def index():
   <div class="hero__grid">
     <div class="hero__copy">
       <a class="pill-badge" href="learning.html">{icon("sparkle")}Новое: Nematic Обучение<span class="pill-badge__go">{icon("arrow-right")}</span></a>
-      <h1 class="t-h1"><span class="text-grad-ai">Технологии</span> <span class="text-dim">для мероприятий, обучения и&nbsp;бизнеса</span></h1>
+      <h1 class="t-h1"><span class="text-grad-ai">Технологии</span> для мероприятий, обучения и&nbsp;бизнеса</h1>
       <p class="hero__lead">Nematic создаёт продукты с искусственным интеллектом для событий, обучения и развития сотрудников, а также разрабатывает системы под задачи бизнеса.</p>
       <div class="hero__actions">{btn("Обсудить задачу", "contacts.html")}{btn("Выбрать направление", "#directions", "secondary")}</div>
       <p class="cta-note">Четыре самостоятельных направления. Берите только то, что нужно вам.</p>
