@@ -555,3 +555,24 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
     new IntersectionObserver(([en]) => el.classList.toggle('is-paused', !en.isIntersecting), { rootMargin: '80px' }).observe(el);
   });
 })();
+
+/* Шапка над тёмным первым экраном прозрачная или тёмная; белой становится, когда первый экран
+   (с волнами под ним) уехал из-под неё. Страница без тёмного первого экрана — белая шапка сразу. */
+(() => {
+  const h = document.querySelector('.header');
+  if (!h) return;
+  const hero = document.querySelector('main > .hero-dark:first-child');
+  const wave = hero && hero.nextElementSibling && hero.nextElementSibling.classList.contains('wave-band') ? hero.nextElementSibling : null;
+  const update = () => {
+    let light = true;
+    if (hero) {
+      const r = (wave || hero).getBoundingClientRect();
+      const edge = wave ? r.top + r.height / 2 : r.bottom;
+      light = edge <= h.getBoundingClientRect().bottom;
+    }
+    h.classList.toggle('is-light', light);
+  };
+  update();
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+})();

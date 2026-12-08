@@ -1076,20 +1076,31 @@ label.bx-field > b { padding: 8px 10px; border-radius: 10px; background: var(--i
 /* ---------------------------------------------------------------- Тёмная шапка
    Первые экраны всех страниц тёмные, и шапка продолжает их (и полосу объявления над ней). Выпадающие меню
    остаются светлыми панелями: класс .on-dark на шапку не ставится, чтобы не перекрасить их содержимое. */
-.header { background: rgba(14, 15, 21, .95); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
-.header.is-scrolled, .header.is-open { border-color: rgba(255, 255, 255, .08); }
-.header .logo { color: var(--white); }
-.header .nav__link { color: rgba(255, 255, 255, .82); }
-.header .nav__link .icon { color: rgba(255, 255, 255, .45); }
-.header .nav__link:hover, .header .nav__ai:hover { background: rgba(255, 255, 255, .08); color: var(--white); }
-.header .nav__link[aria-expanded="true"], .header .nav__link[aria-current="page"], .header .nav__ai[aria-current="page"] { background: rgba(255, 255, 255, .12); color: var(--white); }
-.header .nav__link[aria-expanded="true"] .icon { color: var(--white); }
-.header .nav__ai::after { background: rgba(255, 255, 255, .16); }
-.header .nav__ai .icon { color: #c88bff; }
-.header .ai-shimmer { background-image: linear-gradient(100deg, var(--white) 0 35%, #ffa3b8 45%, #ffb020 55%, var(--white) 67% 100%); }
-.header .btn--tonal { background: rgba(255, 255, 255, .1); color: var(--white); }
-.header .btn--tonal:hover { background: rgba(255, 255, 255, .16); }
-.header .burger { color: var(--white); }
+/* Три состояния шапки (site.js ставит .is-light):
+   1) вверху страницы — прозрачная, лежит прямо на тёмном первом экране (он заходит под неё);
+   2) пока прокручивается первый экран — тёмное стекло;
+   3) после первого экрана — белая, как меню второго уровня (.anchor-bar) под ней. */
+.header { transition: background-color .3s var(--ease), border-color .3s var(--ease), -webkit-backdrop-filter .3s, backdrop-filter .3s; }
+.header:not(.is-light) { background: rgba(14, 15, 21, .78); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
+.header:not(.is-light):is(.is-scrolled, .is-open) { border-color: rgba(255, 255, 255, .08); }
+.header:not(.is-light):not(.is-scrolled):not(.is-open) { background: rgba(14, 15, 21, 0); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.header.is-light { background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
+.header :is(.logo, .nav__link, .nav__ai, .burger, .btn) { transition: color .3s var(--ease), background-color .3s var(--ease); }
+/* Тёмный первый экран заходит под шапку: она прозрачна вверху страницы, и под ней виден сам экран */
+main > .hero-dark:first-child { margin-top: calc(-1 * var(--header-h)); border-top: var(--header-h) solid transparent; background-origin: border-box; }
+main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h)); }
+.header:not(.is-light) .logo { color: var(--white); }
+.header:not(.is-light) .nav__link { color: rgba(255, 255, 255, .82); }
+.header:not(.is-light) .nav__link .icon { color: rgba(255, 255, 255, .45); }
+.header:not(.is-light) .nav__link:hover, .header:not(.is-light) .nav__ai:hover { background: rgba(255, 255, 255, .08); color: var(--white); }
+.header:not(.is-light) .nav__link[aria-expanded="true"], .header:not(.is-light) .nav__link[aria-current="page"], .header:not(.is-light) .nav__ai[aria-current="page"] { background: rgba(255, 255, 255, .12); color: var(--white); }
+.header:not(.is-light) .nav__link[aria-expanded="true"] .icon { color: var(--white); }
+.header:not(.is-light) .nav__ai::after { background: rgba(255, 255, 255, .16); }
+.header:not(.is-light) .nav__ai .icon { color: #c88bff; }
+.header:not(.is-light) .ai-shimmer { background-image: linear-gradient(100deg, var(--white) 0 35%, #ffa3b8 45%, #ffb020 55%, var(--white) 67% 100%); }
+.header:not(.is-light) .btn--tonal { background: rgba(255, 255, 255, .1); color: var(--white); }
+.header:not(.is-light) .btn--tonal:hover { background: rgba(255, 255, 255, .16); }
+.header:not(.is-light) .burger { color: var(--white); }
 
 /* ---------------------------------------------------------------- Тёмный первый экран (.hero-dark)
    Фон — --bg-dark с мягкими отсветами фирменного градиента сверху и еле заметной сеткой точек. К низу
@@ -1140,7 +1151,7 @@ label.bx-field > b { padding: 8px 10px; border-radius: 10px; background: var(--i
 .hero-dark.hero--dir, .hero-dark.hero--page { padding-bottom: var(--sp-10); }
 .contacts-hero.hero-dark { padding-bottom: var(--sp-12); }
 /* Акцентная кнопка шапки на тёмном — белая */
-.header .btn--primary, .header .btn--primary:hover { background: var(--white); color: var(--ink-900); }
+.header:not(.is-light) .btn--primary, .header:not(.is-light) .btn--primary:hover { background: var(--white); color: var(--ink-900); }
 /* Белая форма на тёмном первом экране контактов живёт по светлым правилам: кнопка чёрная, подписи серые */
 .hero-dark .form-card { color: var(--ink-900); }
 .hero-dark .form-card .btn--primary, .hero-dark .form-card .btn--primary:hover { background: var(--ink-900); color: var(--white); }
