@@ -1187,7 +1187,16 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
 .hero-reel__track { animation: reel-up var(--dur, 80s) linear infinite; will-change: transform; }
 .hero-reel__col--down .hero-reel__track { animation-direction: reverse; }
 /* Кусочки интерфейса в лентах: те же примеры экранов, что в плашках задач, только неподвижные и по ширине колонки */
-.reel-ui { --a1: var(--d1); --a2: var(--d2); margin: 0 0 26px; font-size: 13px; line-height: 18px; }
+.reel-ui { --a1: var(--d1); --a2: var(--d1); margin: 0 0 26px; font-size: 13px; line-height: 18px; }
+/* На первом экране градиентов нет: оба цвета направления равны (--a2 = --a1), и переливы «цвет → цвет» становятся
+   сплошной заливкой; ниже — те, что переливаются иначе (блики, «цвет → белый», янтарь → алый) */
+.reel-ui .sx-ticket__main { background: var(--white); }
+.reel-ui .sx-ticket__main b { background: none; color: var(--a1); }
+.reel-ui .sx-badge__top { background: var(--ink-900); }
+.reel-ui .bx-player__screen { background: var(--a1); }
+.reel-ui .bx-rank li.is-lead { background: color-mix(in oklab, var(--a1) 12%, var(--white)); }
+.reel-ui .sx-toast--warn .bx-toast__ic, .reel-ui .bx-toast__ic:has(.icon) { background: var(--a1); }
+.reel-ui .bx-area { fill: var(--a1); fill-opacity: .16; }
 .reel-ui .bx, .reel-ui .toast { box-shadow: 0 0 0 6px rgba(255, 255, 255, .2), 0 28px 56px -22px rgba(0, 0, 0, .6); }
 .reel-ui .bx-chart { height: 110px; gap: 8px; }
 .reel-ui .sx-big { font-size: 64px; line-height: 66px; }
@@ -1374,8 +1383,7 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 }
 .hero-type__line > * { grid-area: 1 / 1; }
 .hero-type__ghost { visibility: hidden; }
-.hero-type__text { background: linear-gradient(90deg, #9b3fd0, #e63c6e 50%, #ffb020); -webkit-background-clip: text; background-clip: text; color: transparent;
-  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hero-type__text { color: rgba(255, 255, 255, .62); }
 .hero-type__text::after { content: ""; display: inline-block; width: .07em; height: .9em; margin-left: .06em; vertical-align: -.08em; border-radius: 2px;
   background: var(--white); animation: type-caret 1s steps(1) infinite; }
 .hero-type.is-typing .hero-type__text::after { animation: none; }
