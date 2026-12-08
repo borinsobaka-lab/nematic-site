@@ -627,12 +627,14 @@ window.leadContext = (form, text, html) => {
 })();
 
 // Пиксельный след курсора на светлых плашках (образец владельца, 09.12.2026): под курсором проявляется сетка
-// мелких квадратов, рваная по краю, и гаснет следом за ним. Плашки «Сбер» и «Яндекс» на главной и ячейки
-// светлых бенто-сеток (.cells); на тёмных экранах не включается. Холст рисуется, только пока есть что гасить.
+// мелких квадратов, рваная по краю, и гаснет следом за ним. Только плашки поставщиков ИИ (.prov, .prov-card);
+// на тёмных экранах не включается. Холст рисуется, только пока есть что гасить.
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
   const STEP = 6, SQ = 3.5, R = 78, COLOR = '66, 104, 240';
-  const els = [...document.querySelectorAll('.prov, .cells .cell')]
+  // Эксклюзивно для плашек поставщиков ИИ (решение владельца 09.12.2026): «Сбер» и «Яндекс» на главной и карточки
+  // GigaChat и YandexGPT на «ИИ в продуктах»; с ячеек бенто-сеток снят
+  const els = [...document.querySelectorAll('.prov, .prov-card')]
     .filter(el => !el.closest('.on-dark, .hero-dark, .section--inset:not(.section--soft), .footer'));
   els.forEach(el => {
     el.classList.add('pix-hover');
