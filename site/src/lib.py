@@ -456,6 +456,28 @@ def wave_band(kind, cls=''):
     return f'<div class="wave-band{_c(cls)}" data-waves="{kind}" aria-hidden="true"><canvas></canvas></div>'
 
 
+def _footer_cta():
+    """Подвал справа: подписка на рассылку и карточка «Запросить демо» — на месте колонки «Связаться»,
+    чьи пункты ушли в «Компанию» (решение владельца 08.12.2026)."""
+    return f'''<div class="footer__cta">
+  <form class="footer__sub" data-validate="Вы подписаны. Это макет — адрес пока никуда не уходит">
+    <div class="footer__sub-title">Рассылка</div>
+    <p class="footer__sub-lead">Новое в продуктах, разборы проектов и приглашения на наши события.</p>
+    <div class="field" data-required data-msg-required="Укажите почту">
+      <div class="footer__sub-row"><label class="footer__sub-label" for="sub-mail">Почта</label>
+        <input class="footer__sub-input" id="sub-mail" name="email" type="email" placeholder="name@company.ru" autocomplete="email">
+        <button class="footer__sub-go" type="submit" aria-label="Подписаться">{icon("arrow-right")}</button></div>
+      <span class="field__error"></span></div>
+    <p class="footer__sub-note">Отправляя адрес, вы соглашаетесь получать письма Nematic и принимаете <a href="#">политику конфиденциальности</a>. Отписаться можно в любом письме.</p>
+  </form>
+  <div class="footer__card">
+    <div class="footer__card-title">Посмотреть продукты в деле</div>
+    <p class="footer__card-lead">Покажем продукты на примере вашей задачи и рассчитаем стоимость. Ответим в течение рабочего дня.</p>
+    {btn("Запросить демо", "contacts.html?topic=demo", size="md")}
+  </div>
+</div>'''
+
+
 def footer():
     """Подвал: бренд и по колонке на каждое направление (заголовок — ссылка на направление, ниже — его меню);
     вторым рядом — решения, компания и связь."""
@@ -487,8 +509,8 @@ def footer():
     <div class="footer__top footer__more">
       <div class="footer__spacer" aria-hidden="true"></div>
       {col('Решения', roles)}
-      {col('Компания', '<a href="ai.html">ИИ в продуктах</a><a href="index.html#security">Безопасность и данные</a><a href="contacts.html">Контакты</a><a class="footer__status" href="#" aria-label="Статус сервисов: работают">Статус<span class="footer__status-dot" aria-hidden="true"></span></a>')}
-      {col('Связаться', '<a href="contacts.html">Обсудить задачу</a><a href="contacts.html?topic=agency">Для агентств</a><a href="learning.html#request">Демо Обучения</a>')}
+      {col('Компания', '<a href="ai.html">ИИ в продуктах</a><a href="index.html#security">Безопасность и данные</a><a href="contacts.html">Обсудить задачу</a><a href="contacts.html?topic=agency">Для агентств</a><a href="learning.html#request">Демо Обучения</a><a href="contacts.html">Контакты</a><a class="footer__status" href="#" aria-label="Статус сервисов: работают">Статус<span class="footer__status-dot" aria-hidden="true"></span></a>')}
+      {_footer_cta()}
     </div>
     <div class="footer__bottom">
       <div class="footer__legal"><span>© 2026 Nematic</span><a href="#">Политика конфиденциальности</a></div>
