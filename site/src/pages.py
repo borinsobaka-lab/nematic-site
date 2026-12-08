@@ -297,6 +297,7 @@ def index():
   </div>
   <div class="card proof-cta"><div class="t-h4">Подбираете решение для своей задачи?</div><p class="t-sm t-secondary mt-2">Расскажите, что нужно: мероприятие, обучение сотрудников, контент или система под ваш бизнес. Подскажем, с чего начать.</p><div class="mt-6">{btn("Обсудить задачу", "contacts.html")}</div></div>
 </div>
+{founders_section()}
 <div class="logo-row logo-row--few mt-10"><span class="t-label">В партнёрстве с</span><div class="logo-row__items"><a class="partner-logo" href="https://1mice.online/" target="_blank" rel="noopener"><img src="media/partners/1mice.svg" alt="1MICE" width="71" height="36" style="height:36px"></a><a class="partner-logo" href="https://forum.pravpro.ru/" target="_blank" rel="noopener"><img src="media/partners/revolution-in-sales.svg" alt="Революция в продажах" width="295" height="100" style="height:52px"></a></div></div>''', '', 'proof')
 
     security = security_section()
@@ -309,7 +310,7 @@ def index():
         ('Какой искусственный интеллект вы используете?', 'Российский: Сбер (GigaChat) или Яндекс (YandexGPT) — поставщик выбирается для каждого проекта. Данные остаются в России.'),
         ('Можно выпустить продукт под нашим брендом?', 'Да. Приложение мероприятия можно выпустить с вашим логотипом, фирменными цветами, иконкой и доменом, а подпись Nematic — убрать.'),
     ]
-    main = (hero + directions + roles + ai + wave_band('down', 'wave-band--inset') + why + wave_band('up', 'wave-band--inset') + proof + founders_section() + security + faq_section(faqs)
+    main = (hero + directions + roles + ai + wave_band('down', 'wave-band--inset') + why + wave_band('up', 'wave-band--inset') + proof + security + faq_section(faqs)
             + lead_section('Обсудим <span class="text-dim">вашу задачу</span>',
                            ['Подберём направление и продукты под вашу задачу', 'Покажем продукт на живом примере', 'Рассчитаем стоимость и сроки']))
     return ('index.html', 'Nematic — ИИ-платформа для мероприятий и развития сотрудников',
@@ -352,9 +353,8 @@ def founders_section():
         f'<div class="founder__body"><div class="founder__head"><h3 class="t-h4">{name}</h3><span class="tag">{role}</span></div>'
         f'<p class="founder__bio">{bio}</p><p class="founder__past">{past}</p></div></li>'
         for k, name, role, w, bio, past, alt in FOUNDERS)
-    return section(head('Основатели <span class="text-dim">Nematic</span>',
-                        'Люди, которые отвечают за продукты и проекты всех четырёх направлений.')
-                   + f'<ul class="founders reveal">{cards}</ul>', '', 'team')
+    # Не отдельный раздел, а часть «Опыта и возможностей» (решение владельца): подпись вместо второго заголовка
+    return f'<div class="founders-wrap mt-10" id="team"><span class="t-label">Основатели</span><ul class="founders reveal">{cards}</ul></div>'
 
 
 # Факты и меры защиты — по блоку «Безопасность» сайта EVENTBASE (apps/site, home.security):
