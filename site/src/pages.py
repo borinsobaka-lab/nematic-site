@@ -79,24 +79,53 @@ def dir_cover(did, cls):
 DIR_CTA = {'events': 'Перейти', 'learning': 'Перейти', 'studio': 'Перейти', 'development': 'Перейти'}
 
 
+# Первый экран главной: по бокам от текста — колонки экранов продуктов, бесконечно едут навстречу друг другу.
+# Новый экран — строка в нужной колонке (файл из media/ без расширения). Колонки: левая внешняя, левая
+# внутренняя, правая внутренняя, правая внешняя; на планшете и телефоне вместо них — лента телефонных экранов.
+HERO_REEL = {
+    'l': [(['app-screen-home', 'learning-course', 'app-screen-shop', 'studio-script'], 'up', 74),
+          (['app-home', 'quest-1', 'app-screen-qr', 'dev-desktop'], 'down', 88)],
+    'r': [(['app-screen-profile', 'learning-home', 'app-screen-speaker', 'studio-transition'], 'up', 82),
+          (['app-screen-rating', 'studio-home', 'dev-mobile', 'app-screen-speakers'], 'down', 70)],
+}
+HERO_REEL_ROW = ['app-screen-home', 'app-screen-speakers', 'app-screen-qr', 'dev-mobile', 'app-screen-shop', 'app-home', 'app-screen-rating']
+
+
+def _reel_cards(names):
+    return ''.join(f'<figure class="reel-card"><img src="media/{n}.webp" alt="" decoding="async"></figure>' for n in names)
+
+
+def _reel_side(side):
+    cols = ''.join(f'<div class="hero-reel__col hero-reel__col--{d}" style="--dur:{t}s"><div class="hero-reel__track">'
+                   f'{_reel_cards(names)}{_reel_cards(names)}</div></div>' for names, d, t in HERO_REEL[side])
+    return f'<div class="hero-reel__side hero-reel__side--{side}" aria-hidden="true">{cols}</div>'
+
+
+def _reel_row():
+    return (f'<div class="hero-reel__row" aria-hidden="true"><div class="hero-reel__belt">'
+            f'{_reel_cards(HERO_REEL_ROW)}{_reel_cards(HERO_REEL_ROW)}</div></div>')
+
+
 def index():
     hero_tabs = ''.join(
         f'<a class="dir-link" href="{d["href"]}">{tile(d["icon"], dir_=d["id"], bold=True)}'
         f'<span class="dir-link__text"><span class="dir-link__name">{d["short"]}{icon("arrow-right", "dir-link__go")}</span>'
         f'<span class="dir-link__desc">{d["hero"]}</span></span></a>' for d in DIRECTIONS)
-    hero = f'''<section class="hero hero-dark on-dark" aria-label="Главный экран"><div class="container">
-  <div class="hero__grid">
-    <div class="hero__copy">
+    hero = f'''<section class="hero hero-dark on-dark hero--reel" aria-label="Главный экран">
+  <div class="hero-reel">
+    {_reel_side('l')}
+    <div class="hero__copy hero__copy--center">
       <a class="pill-badge" href="learning.html">{icon("sparkle")}Новое: Nematic Обучение<span class="pill-badge__go">{icon("arrow-right")}</span></a>
       <h1 class="t-h1"><span class="text-grad-ai">ИИ</span>-платформа <span class="text-dim">для мероприятий и&nbsp;развития сотрудников</span></h1>
       <p class="hero__lead">Мы создаём продукты с искусственным интеллектом для событий, обучения и развития сотрудников, а также разрабатываем системы под задачи бизнеса.</p>
       <div class="hero__actions">{btn("Обсудить задачу", "contacts.html")}{btn("Выбрать направление", "#directions", "secondary")}</div>
       <p class="cta-note">Четыре самостоятельных направления. Берите только то, что нужно вам.</p>
     </div>
-    <div class="hero__visual hero-3d" data-hero3d><canvas class="hero-3d__canvas" aria-hidden="true"></canvas><p class="hero-3d__hint" aria-hidden="true"><span class="hero-3d__hint-mouse">Потяните, чтобы повернуть, или щёлкните</span><span class="hero-3d__hint-touch">Проведите пальцем или коснитесь</span></p></div>
+    {_reel_side('r')}
+    {_reel_row()}
   </div>
-  <nav class="dir-links" aria-label="Направления">{hero_tabs}</nav>
-</div></section>'''
+  <div class="container"><nav class="dir-links" aria-label="Направления">{hero_tabs}</nav></div>
+</section>'''
 
     cards = []
     for d in DIRECTIONS:

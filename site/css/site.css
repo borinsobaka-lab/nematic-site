@@ -1156,19 +1156,50 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
   .screens__btn { display: none; }
 }
 
-/* ---------------------------------------------------------------- Первый экран главной: «магический шар» (site.js, [data-hero3d])
-   Стеклянная сфера с жидким кристаллом внутри, считается в шейдере: курсор закручивает жидкость, перетаскивание
-   вращает шар, щелчок пускает волну света. Под ним мягкое свечение в цветах бренда; без WebGL остаётся только оно. */
-.hero-3d { position: relative; aspect-ratio: 1; width: 100%; max-width: 600px; margin-inline: auto; }
-.hero-3d::before { content: ''; position: absolute; inset: 18%; border-radius: 50%; corner-shape: round; filter: blur(70px); opacity: .32;
-  background: radial-gradient(circle at 35% 40%, #9b3fd0, transparent 60%), radial-gradient(circle at 65% 60%, #ff5a4a, transparent 60%), radial-gradient(circle at 50% 50%, #2c3ec8, transparent 70%); }
-.hero-3d__canvas { position: relative; display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
-.hero-3d.is-drag .hero-3d__canvas { cursor: grabbing; }
-.hero-3d__hint { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; text-align: center; font-size: 13px; line-height: 1.4;
-  color: rgba(255, 255, 255, .42); pointer-events: none; transition: opacity .6s; }
-.hero-3d.is-used .hero-3d__hint { opacity: 0; }
-.hero-3d__hint-touch { display: none; }
-@media (hover: none) { .hero-3d__hint-mouse { display: none; } .hero-3d__hint-touch { display: inline; } }
+/* ---------------------------------------------------------------- Первый экран главной: текст по центру, по бокам —
+   колонки экранов продуктов (pages.HERO_REEL). Колонки бесконечно едут навстречу друг другу и гаснут к краям; на
+   планшете и телефоне вместо них под текстом — горизонтальная лента телефонных экранов. Экраны — в белой
+   полупрозрачной рамке, как все примеры на сайте. */
+.hero--reel { padding-top: 0; }
+.hero-reel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 640px) minmax(0, 1fr); align-items: center; gap: 40px; }
+.hero__copy--center { display: grid; justify-items: center; gap: var(--sp-5); text-align: center; padding-block: var(--sp-16) var(--sp-8); }
+.hero__copy--center .hero__actions { justify-content: center; }
+.hero__copy--center .hero__lead { max-width: 560px; }
+.hero-reel__side { display: flex; gap: 16px; height: 660px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 24%, #000 78%, transparent 100%), linear-gradient(var(--fade-dir), #000 30%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 24%, #000 78%, transparent 100%), linear-gradient(var(--fade-dir), #000 30%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+.hero-reel__side--l { --fade-dir: 270deg; justify-content: flex-end; }
+.hero-reel__side--r { --fade-dir: 90deg; justify-content: flex-start; }
+.hero-reel__col { flex: none; width: 184px; }
+.hero-reel__col:nth-child(2) { margin-top: -120px; }
+.hero-reel__col { opacity: .88; }
+.hero-reel__side--l .hero-reel__col:first-child, .hero-reel__side--r .hero-reel__col:last-child { opacity: .5; }
+.hero-reel__track { animation: reel-up var(--dur, 80s) linear infinite; will-change: transform; }
+.hero-reel__col--down .hero-reel__track { animation-direction: reverse; }
+.reel-card { margin: 0 0 16px; padding: 5px; border-radius: 22px; corner-shape: round; background: rgba(255, 255, 255, .1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), 0 24px 48px -24px rgba(0, 0, 0, .8); }
+.reel-card img { display: block; width: 100%; height: auto; border-radius: 17px; corner-shape: round; }
+.hero-reel__row { display: none; }
+@keyframes reel-up { to { transform: translateY(-50%); } }
+@keyframes reel-left { to { transform: translateX(-50%); } }
+@media (max-width: 1279px) {
+  .hero-reel { gap: 24px; grid-template-columns: minmax(0, 1fr) minmax(0, 560px) minmax(0, 1fr); }
+  .hero-reel__side--l .hero-reel__col:first-child, .hero-reel__side--r .hero-reel__col:last-child { display: none; }
+  .hero-reel__col:nth-child(2) { margin-top: 0; }
+  .hero-reel__col { width: 168px; }
+}
+@media (max-width: 1023px) {
+  .hero-reel { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .hero-reel__side { display: none; }
+  .hero__copy--center { padding-inline: var(--sp-6); padding-block: var(--sp-10) var(--sp-8); }
+  .hero-reel__row { display: block; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .hero-reel__belt { display: flex; width: max-content; animation: reel-left 60s linear infinite; }
+  .hero-reel__belt .reel-card { flex: none; width: 150px; margin: 0 14px 0 0; }
+}
+@media (max-width: 600px) { .hero__copy--center { padding-inline: var(--sp-4); } .hero__copy--center .hero__actions { flex-direction: column; align-self: stretch; } }
+@media (prefers-reduced-motion: reduce) { .hero-reel__track, .hero-reel__belt { animation: none; } }
 
 /* ---------------------------------------------------------------- Переход к тёмному фону волнами (site.js, [data-waves])
    Вместо резкой границы светлого и тёмного: тёмная волна поднимается из светлого фона, за ней полупрозрачные
@@ -1284,6 +1315,5 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
    ~120 px пустоты, и на экране 900 px они уходили под сгиб. Фигуру чуть уменьшили, зазор над плашками сократили,
    под ними — отступ до волн, равный зазору сверху. */
 .hero-dark:has(.dir-links) { padding-bottom: var(--sp-12); }
-.hero-dark:has(.dir-links) .hero-3d { max-width: 500px; }
 .hero-dark:has(.dir-links) .dir-links { margin-top: var(--sp-10); }
 @media (max-width: 767px) { .hero-dark:has(.dir-links) { padding-bottom: var(--sp-10); } }
