@@ -1156,9 +1156,9 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
   .screens__btn { display: none; }
 }
 
-/* ---------------------------------------------------------------- Первый экран главной: «нематик» (site.js, [data-hero3d])
-   Шар из палочек-молекул жидкого кристалла на canvas 2D: крутится рукой, откликается на курсор, по щелчку
-   выстраивается. Под ним мягкое свечение в цветах бренда; без скрипта остаётся только свечение. */
+/* ---------------------------------------------------------------- Первый экран главной: объёмный знак (site.js, [data-hero3d])
+   Три перекладины логотипа студийным 3D-рендером в шейдере: крутится рукой, следит за курсором, по щелчку
+   перекладины разворачиваются. Под ним мягкое свечение в цветах бренда; без WebGL остаётся только свечение. */
 .hero-3d { position: relative; aspect-ratio: 1; width: 100%; max-width: 600px; margin-inline: auto; }
 .hero-3d::before { content: ''; position: absolute; inset: 18%; border-radius: 50%; corner-shape: round; filter: blur(70px); opacity: .32;
   background: radial-gradient(circle at 35% 40%, #9b3fd0, transparent 60%), radial-gradient(circle at 65% 60%, #ff5a4a, transparent 60%), radial-gradient(circle at 50% 50%, #2c3ec8, transparent 70%); }

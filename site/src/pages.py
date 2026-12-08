@@ -93,7 +93,7 @@ def index():
       <div class="hero__actions">{btn("Обсудить задачу", "contacts.html")}{btn("Выбрать направление", "#directions", "secondary")}</div>
       <p class="cta-note">Четыре самостоятельных направления. Берите только то, что нужно вам.</p>
     </div>
-    <div class="hero__visual hero-3d" data-hero3d><canvas class="hero-3d__canvas" aria-hidden="true"></canvas><p class="hero-3d__hint" aria-hidden="true"><span class="hero-3d__hint-mouse">Потяните — шар повернётся, щёлкните — молекулы выстроятся</span><span class="hero-3d__hint-touch">Проведите пальцем или коснитесь шара</span></p></div>
+    <div class="hero__visual hero-3d" data-hero3d><canvas class="hero-3d__canvas" aria-hidden="true"></canvas><p class="hero-3d__hint" aria-hidden="true"><span class="hero-3d__hint-mouse">Потяните, чтобы повернуть, или щёлкните</span><span class="hero-3d__hint-touch">Проведите пальцем или коснитесь</span></p></div>
   </div>
   <nav class="dir-links" aria-label="Направления">{hero_tabs}</nav>
 </div></section>'''
