@@ -1327,13 +1327,13 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
   border: 0; } /* прозрачная рамка .btn оставляла по краю непрокрашенный тенями светлый ободок */
 .btn--primary:hover, .hero-dark .form-card .btn--primary:hover { background: var(--pb-sheen), var(--pb-base-hover); }
 .hero-dark .btn--primary, .header:not(.is-light) .btn--primary, .vivid .btn--primary {
-  /* Впуклая (решение владельца 09.12.2026), как чёрная: свет падает сверху, поэтому верхний край утоплен в тень,
-     а к низу кнопка светлеет до белого. Прошлые попытки темнели книзу или к середине и читались подушкой или валиком */
-  --pb-base: #fff; --pb-base-hover: #fff;
-  --pb-sheen: linear-gradient(#ececf0 0%, rgba(255, 255, 255, 0) 100%);
-  --pb-sh: inset 0 3px 6px rgba(14, 15, 21, .22), inset 0 -2px 3px rgba(255, 255, 255, .9);
+  /* Белая — тот же рецепт, что у чёрной, слой в слой (решение владельца 09.12.2026): светлая основа, перелив к белому
+     книзу, белый блик по верхней кромке изнутри и тёмная тень по нижней. Основа чуть серая, иначе белые слои не видны */
+  --pb-base: #e4e4e9; --pb-base-hover: #ececf0;
+  --pb-sheen: linear-gradient(rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .3) 50%, rgba(255, 255, 255, .8) 100%);
+  --pb-sh: inset 0 2px 3px #fff, inset 0 -2px 4px rgba(14, 15, 21, .28);
   background: var(--pb-sheen), var(--pb-base); box-shadow: var(--pb-sh); }
-:is(.hero-dark, .header:not(.is-light), .vivid) .btn--primary:hover { background: linear-gradient(#f3f3f6 0%, rgba(255, 255, 255, 0) 100%), #fff; }
+:is(.hero-dark, .header:not(.is-light), .vivid) .btn--primary:hover { background: var(--pb-sheen), var(--pb-base-hover); }
 .hero-dark .form-card .btn--primary { background: var(--pb-sheen), var(--pb-base); box-shadow: var(--pb-sh); }
 .hero-dark .form-card .btn--primary:hover { background: var(--pb-sheen), var(--pb-base-hover); }
 .btn-waves { position: absolute; z-index: -1; pointer-events: none; }
