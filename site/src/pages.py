@@ -722,6 +722,47 @@ def _bento_art(dir_, k):
             + _appicon(448, 18, 92, 'lock') + _at(566, 50, None, f'<span class="sx-chip sx-chip--glass">{I("shield", bold=True)}Права и журнал</span>'))
 
 
+def _bento_corner(dir_, k):
+    """Виджет для верхнего правого угла широкой плашки — справа от заголовка, где иначе пусто (не выше 130 px)."""
+    I = icon
+    if dir_ == 'events' and k == 0:
+        avas = ''.join(f'<span class="bx-ava" style="--i:{i}">{t}</span>' for i, t in enumerate(['АС', 'ИП', 'МК', 'ОК']))
+        return _bx(f'<div class="bx-head"><b>Новые регистрации</b><span class="sx-live">онлайн</span></div>'
+                   f'<div class="sx-avas">{avas}<span class="sx-avas__more">+</span></div>'
+                   '<svg class="sx-spark" viewBox="0 0 200 36" preserveAspectRatio="none"><path class="bx-stroke" '
+                   'd="M0 30 L25 27 L50 29 L75 20 L100 22 L125 13 L150 15 L175 6 L200 3" pathLength="1"/></svg>', 'sx-corner')
+    if dir_ == 'events':
+        legend = ''.join(f'<li><i style="background:{c}"></i>{t}</li>' for c, t in
+                         [('var(--white)', 'Опросы'), ('color-mix(in oklab, var(--a2) 80%, var(--white))', 'Чат'), ('rgba(255,255,255,.35)', 'Квест')])
+        return _bx(f'<span class="sx-donut"></span><div><b class="sx-corner__t">Активность</b><ul class="sx-legend">{legend}</ul></div>',
+                   'bx--glass sx-corner sx-corner--row')
+    if dir_ == 'learning' and k == 0:
+        days = ''.join(f'<li class="{c}" style="--d:{d}"><span>{I("check") if c == "is-done" else ""}</span>{t}</li>' for t, c, d in
+                       [('Пн', 'is-done', '.2s'), ('Вт', 'is-done', '.5s'), ('Ср', 'is-done', '.8s'), ('Чт', 'is-done', '1.1s'), ('Пт', 'is-now', '0s')])
+        return _bx(f'<div class="bx-head"><b>Первая неделя</b><span class="bx-pill">4 из 5</span></div><ul class="sx-week">{days}</ul>', 'sx-corner')
+    if dir_ == 'learning':
+        lv = [.25, .5, .75, 1, .5, .75, 1, .25, .75, 1, 1, .5, 1, .75, .5, 1, 1, .75, 1, 1, .75]
+        cells = ''.join(f'<i style="--o:{o};--d:{i * .05:.2f}s"></i>' for i, o in enumerate(lv))
+        return _bx(f'<b class="sx-corner__t">Прохождение по неделям</b><div class="sx-heat">{cells}</div>', 'bx--glass sx-corner')
+    if dir_ == 'studio' and k == 0:
+        timer = ('<svg class="sx-timer" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/>'
+                 '<circle class="sx-timer__v" cx="22" cy="22" r="18" pathLength="1"/></svg>')
+        return _bx(f'{timer}<span class="bx-txt"><b>Раунд 2</b><small>15 минут на ход</small></span>'
+                   f'<span class="bx-ava bx-ava--sq">{I("cup", bold=True)}</span>', 'sx-corner sx-corner--row')
+    if dir_ == 'studio':
+        cols = ''.join(f'<li class="{c}" style="--h:{h};--d:{d}"><span class="sx-podium__who">{t}</span><i>{n}</i></li>' for t, n, h, c, d in
+                       [('Зелёные', '2', '46px', '', '.3s'), ('Синие', '1', '64px', 'is-lead', '0s'), ('Оранжевые', '3', '34px', '', '.6s')])
+        return _bx(f'<ol class="sx-podium">{cols}</ol>', 'bx--glass sx-corner')
+    if k == 0:
+        return _bx('<div class="sx-code__bar"><i></i><i></i><i></i><span>api</span></div>'
+                   '<code class="sx-code"><span><em>GET</em> /orders?partner=vostok</span>'
+                   '<span class="bx-pop" style="--d:.8s"><b>200 OK</b> · 3 заказа</span>'
+                   '<span class="bx-pop" style="--d:1.6s"><em>POST</em> /shipments</span></code>', 'sx-corner sx-corner--code')
+    bars = ''.join(f'<i class="{"is-warn" if n == 17 else ""}"></i>' for n in range(30))
+    return _bx(f'<div class="bx-head"><b>Доступность</b><span class="sx-live">работает</span></div><div class="sx-uptime">{bars}</div>'
+               '<div class="sx-uptime__l"><span>30 дней назад</span><span>сегодня</span></div>', 'bx--glass sx-corner')
+
+
 # Раскладка: (широкая, подложка, текст снизу). Подложки разной насыщенности: светлая, яркая, чёрная, глубокая
 BENTO_LAYOUT = [(True, 'pale', False), (False, 'vivid', True), (False, 'dark', False), (True, 'deep', False)]
 
@@ -737,7 +778,8 @@ def _tasks(dir_):
         w, h = (800, 320) if wide else (390, 320)
         cards.append(f'<article class="{cls}"><div class="bento__text"><h3 class="bento__title">{t}</h3><p class="bento__lead">{lead}</p></div>'
                      f'<div class="bento__art" aria-hidden="true" data-stage="{w}x{h}"><div class="bento__stage" style="width:{w}px;height:{h}px">'
-                     f'{_bento_art(dir_, k)}</div></div></article>')
+                     f'{_bento_art(dir_, k)}</div></div>'
+                     + (f'<div class="bento__corner" aria-hidden="true">{_bento_corner(dir_, k)}</div>' if wide else '') + '</article>')
     return section(head('Какие задачи <span class="text-dim">решаем</span>')
                    + f'<div class="bento cover--{dir_} reveal" data-bento>{"".join(cards)}</div>', '', 'tasks')
 
