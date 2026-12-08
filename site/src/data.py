@@ -331,12 +331,12 @@ def _menu(items, tones):
 
 # ------------------------------------------------------------------ направления
 DIRECTIONS = [
-    dict(id='events', href='events.html', short='Мероприятия', name='Nematic Мероприятия', icon='dir-events', hero='Приложение и мини-сервисы для событий',
+    dict(id='events', href='events.html', short='Мероприятия', name='Nematic Мероприятия', icon='calendar', hero='Приложение и мини-сервисы для событий',
          for_whom='Ивент-отделам, агентствам и организаторам',
          task='Собрать регистрацию, быстро пропустить людей, удержать внимание зала и посчитать результат',
          desc='Запустите регистрацию, выдавайте билеты и общайтесь с участниками в приложении под вашим брендом.',
          menu=[dict(href=p['href'], icon=p['icon'], name=p['name'], menu_desc=p['menu_desc'], tag=None, tone=p['tone']) for p in PRODUCTS]),
-    dict(id='learning', href='learning.html', short='Обучение', name='Nematic Обучение', icon='dir-learning', tag=None, hero='Платформа обучения сотрудников',
+    dict(id='learning', href='learning.html', short='Обучение', name='Nematic Обучение', icon='academic', tag=None, hero='Платформа обучения сотрудников',
          for_whom='HR, обучению, сетям и франшизам',
          task='Быстро ввести новичка в должность, держать знания в одном месте и видеть, кто чему научился',
          desc='Платформа, на которой компания учит, вводит в должность и развивает сотрудников.',
@@ -348,7 +348,7 @@ DIRECTIONS = [
              ('learning.html#boards', 'layers', 'Онлайн-доски', 'Схемы, идеи и воркшопы команды на общей доске', None),
              ('learning.html#ai', 'sparkle', 'ИИ в обучении', 'Курс из документа и ответы по базе знаний', None),
          ], ['teal', 'azure', 'mint', 'berry', 'amber', 'violet'])),
-    dict(id='studio', href='studio.html', short='Контент', name='Nematic Контент', icon='dir-studio', hero='ИИ-видео, игры и программы обучения',
+    dict(id='studio', href='studio.html', short='Контент', name='Nematic Контент', icon='pen-new-square', hero='ИИ-видео, игры и программы обучения',
          for_whom='HR, обучению, маркетингу и внутренним коммуникациям',
          task='Развить сотрудников через игру, объяснить сложное через видео и сделать событие запоминающимся',
          desc='ИИ-видео, бизнес-игры, квесты, квизы и программы развития персонала — контент, который вовлекает и развивает.',
@@ -360,7 +360,7 @@ DIRECTIONS = [
              ('events-quest.html', 'gamepad', 'Квесты под ключ', 'Командная игра по площадке или городу', None),
              ('studio.html#events', 'star', 'Праздники и тимбилдинги', 'Сценарии корпоративных событий и проведение', None),
          ], ['scarlet', 'violet', 'teal', 'azure', 'amber', 'coral'])),
-    dict(id='development', href='development.html', short='Разработка', name='Nematic Разработка', icon='dir-development', hero='Приложения, сайты и системы под задачу',
+    dict(id='development', href='development.html', short='Разработка', name='Nematic Разработка', icon='code', hero='Приложения, сайты и системы под задачу',
          for_whom='Руководителям и ИТ',
          task='Заменить набор внешних сервисов своей системой и свести данные в одну аналитику',
          desc='Разрабатываем мобильные приложения, сайты и сервисы для компании, а для крупных задач — порталы, CRM и аналитику.',
@@ -415,9 +415,9 @@ ROLES = [
 
 # Ссылки ролей на направления (не продукты Мероприятий)
 EXTRA_LINKS = {
-    'learning': dict(dir='learning', href='learning.html', icon='dir-learning', name='Платформа обучения', desc='Академия, база знаний и ввод в должность', tag=None),
-    'studio': dict(dir='studio', href='studio.html', icon='dir-studio', name='Nematic Контент', desc='ИИ-ролики, бизнес-игры, квесты и программы обучения', tag=None),
-    'development': dict(dir='development', href='development.html', icon='dir-development', name='Nematic Разработка', desc='Мобильные приложения, сайты, сервисы и корпоративные системы', tag=None),
+    'learning': dict(dir='learning', href='learning.html', icon='academic', name='Платформа обучения', desc='Академия, база знаний и ввод в должность', tag=None),
+    'studio': dict(dir='studio', href='studio.html', icon='pen-new-square', name='Nematic Контент', desc='ИИ-ролики, бизнес-игры, квесты и программы обучения', tag=None),
+    'development': dict(dir='development', href='development.html', icon='code', name='Nematic Разработка', desc='Мобильные приложения, сайты, сервисы и корпоративные системы', tag=None),
 }
 
 

@@ -352,7 +352,7 @@ def ai_page():
     def _plan_cell(k, key, name, d):
         pr = product(key) if key != 'learning' else None
         ic = pr['icon'] if pr else 'academic'
-        t = tile(ic, pr['tone'], bold=True) if pr else tile('dir-learning', dir_='learning', bold=True)
+        t = tile(ic, pr['tone'], bold=True) if pr else tile('academic', dir_='learning', bold=True)
         href = pr['href'] if pr else 'learning.html#ai'
         return (f'<a class="cell ai-mod{" cell--wide glow-corner" if k == 0 else ""}" href="{href}"><div class="ai-mod__top">{t}'
                 f'<span class="ai-mod__badge">{icon("sparkle")}<span class="ai-shimmer">ИИ</span></span></div>'
