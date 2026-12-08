@@ -730,14 +730,14 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
 @keyframes dx-pulse { 50% { box-shadow: 0 0 0 4px color-mix(in oklab, var(--a1) 18%, transparent); } }
 .dx-st--work { color: #a66a00; background: #fff3dc; }
 .dx-st--ok { color: #138a5b; background: #e3f6ec; }
-.dx-phone { padding: 6px; border-radius: 34px; corner-shape: squircle; background: var(--ink-900); box-shadow: 0 24px 50px -24px rgba(14, 15, 21, .5); }
+.dx-phone { transform: perspective(1100px) rotateY(18deg) rotateX(6deg) rotateZ(-5deg); transform-origin: 50% 40%; padding: 6px; border-radius: 34px; corner-shape: squircle; background: var(--ink-900); box-shadow: 0 24px 50px -24px rgba(14, 15, 21, .5); }
 .dx-screen { display: grid; gap: 10px; padding: 10px 12px 12px; border-radius: 28px; corner-shape: squircle; background: var(--white); }
 .dx-status { display: flex; justify-content: space-between; align-items: center; padding: 0 6px; font-size: 10px; }
 .dx-status span { display: flex; gap: 3px; } .dx-status span i { width: 4px; height: 4px; border-radius: 50%; background: var(--ink-900); }
 .dx-ph { display: flex; align-items: center; justify-content: space-between; }
 .dx-ph span { display: grid; } .dx-ph small { font-size: 10px; color: var(--ink-400); } .dx-ph b { font-size: 17px; font-weight: 700; color: var(--ink-900); }
-.dx-ph .dx-me { margin: 0; width: 28px; height: 28px; }
-.dx-card { display: grid; gap: 3px; padding: 12px; border-radius: 16px; color: var(--white); background: linear-gradient(135deg, var(--a1), var(--a2)); }
+.dx-ph .dx-me { margin: 0; width: 28px; height: 28px; background: var(--a1); }
+.dx-card { display: grid; gap: 3px; padding: 12px; border-radius: 16px; color: var(--white); background: var(--a1); }
 .dx-card small { font-size: 10px; opacity: .8; } .dx-card b { font-size: 15px; font-weight: 600; }
 .dx-prog { display: block; height: 4px; margin: 6px 0 2px; border-radius: 2px; background: rgba(255, 255, 255, .3); }
 .dx-prog i { display: block; width: 70%; height: 100%; border-radius: inherit; background: var(--white); }
