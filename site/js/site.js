@@ -438,7 +438,7 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
 
 // Акцентная кнопка: при наведении из-за краёв чёрной кнопки выглядывают волны фирменного градиента
 // (.btn--primary, кроме светлых на цветном фоне). Вокруг кнопки — три волнистых контура разной прозрачности:
-// капсула, отодвинутая наружу на величину, которая колеблется вдоль края и во времени. Холст создаётся при первом
+// контур самой кнопки (её точная форма), отодвинутый наружу на величину, которая колеблется вдоль края и во времени. Холст создаётся при первом
 // наведении, рисуется только пока волны видны; при «уменьшить движение» и на сенсорных экранах эффекта нет.
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
@@ -449,6 +449,32 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
     { base: 7, amp: [2.6, 1.4], k: [4, 9], sp: [-2.8, 3.6], ph: 2, alpha: .42 },
     { base: 3.5, amp: [1.8, 1], k: [5, 11], sp: [3.3, -4.2], ph: 4, alpha: .85 },
   ];
+  // Контур кнопки в координатах холста: прямоугольник с углами-суперэллипсами (n = 4 — corner-shape: squircle,
+  // n = 2 — обычное скругление), равномерно по длине, у каждой точки — нормаль наружу.
+  const outline = (w, h, r, n) => {
+    const raw = [], m = 24, p = 2 / n;
+    const corner = (cx, cy, a0) => {
+      for (let j = 0; j <= m; j++) {
+        const a = a0 + j / m * Math.PI / 2, c = Math.cos(a), s = Math.sin(a);
+        raw.push([cx + r * Math.sign(c) * Math.abs(c) ** p, cy + r * Math.sign(s) * Math.abs(s) ** p]);
+      }
+    };
+    const x0 = PAD, y0 = PAD;
+    corner(x0 + w - r, y0 + r, -Math.PI / 2); corner(x0 + w - r, y0 + h - r, 0);
+    corner(x0 + r, y0 + h - r, Math.PI / 2); corner(x0 + r, y0 + r, Math.PI);
+    const len = [0];
+    for (let i = 1; i <= raw.length; i++) { const a = raw[i - 1], b = raw[i % raw.length]; len.push(len[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1])); }
+    const P = len[raw.length], N = Math.max(80, Math.round(P / 3)), pts = [];
+    for (let k = 0, i = 0; k < N; k++) {
+      const s = k / N * P; while (len[i + 1] < s) i++;
+      const a = raw[i], b = raw[(i + 1) % raw.length], f = (s - len[i]) / ((len[i + 1] - len[i]) || 1);
+      pts.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]);
+    }
+    return pts.map((q, k) => {
+      const a = pts[(k - 1 + N) % N], b = pts[(k + 1) % N], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
+      return [q[0], q[1], dy / l, -dx / l];
+    });
+  };
   const run = (btn) => {
     if (btn.closest('.vivid')) return;
     let st = btn._waves;
@@ -467,6 +493,13 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
       st.w = w; st.h = h;
       st.c.width = Math.round((w + PAD * 2) * dpr); st.c.height = Math.round((h + PAD * 2) * dpr);
       st.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const cs = getComputedStyle(btn);
+      const rr = Math.min(parseFloat(cs.borderTopLeftRadius) || 0, w / 2, h / 2);
+      // форма углов: squircle = superellipse(2), показатель кривой — 2^K; round (или нет поддержки) — 2
+      const shape = cs.cornerShape || cs.getPropertyValue('corner-shape') || '';
+      const se = /superellipse\(([-\d.]+)\)/.exec(shape);
+      const n = se ? Math.min(64, Math.max(2, 2 ** parseFloat(se[1]))) : shape.includes('squircle') ? 4 : 2;
+      st.pts = outline(w, h, rr, n);
       st.grad = st.ctx.createLinearGradient(PAD, 0, PAD + w, 0);
       STOPS.forEach((s, i) => st.grad.addColorStop(i / (STOPS.length - 1), s));
     }
@@ -477,30 +510,22 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
     const { ctx, w, h, e } = st, t = now / 1000;
     ctx.clearRect(0, 0, w + PAD * 2, h + PAD * 2);
     if (!st.hover && e < .01) { st.raf = 0; return; }
-    // капсула кнопки: радиус — половина высоты, прямые участки сверху и снизу
-    const R = h / 2, L = Math.max(0, w - h), P = 2 * L + 2 * Math.PI * R, cx = PAD + w / 2, cy = PAD + h / 2;
-    const at = (s) => {
-      if (s < L) return [cx - L / 2 + s, cy - R, 0, -1];
-      s -= L; if (s < Math.PI * R) { const a = -Math.PI / 2 + s / R; return [cx + L / 2 + R * Math.cos(a), cy + R * Math.sin(a), Math.cos(a), Math.sin(a)]; }
-      s -= Math.PI * R; if (s < L) return [cx + L / 2 - s, cy + R, 0, 1];
-      s -= L; const a = Math.PI / 2 + s / R; return [cx - L / 2 + R * Math.cos(a), cy + R * Math.sin(a), Math.cos(a), Math.sin(a)];
-    };
-    const N = Math.max(60, Math.round(P / 4));
+    // контур кнопки (st.pts — точки с нормалями наружу) отодвигаем наружу на колеблющуюся величину
+    const pts = st.pts, N = pts.length;
     ctx.fillStyle = st.grad;
     LAYERS.forEach((Ly) => {
       ctx.beginPath();
       for (let i = 0; i <= N; i++) {
-        const s = i / N * P, u = s / P * Math.PI * 2;
+        const q = pts[i % N], u = (i % N) / N * Math.PI * 2;
         const d = e * (Ly.base + Ly.amp[0] * Math.sin(u * Ly.k[0] + t * Ly.sp[0] + Ly.ph) + Ly.amp[1] * Math.sin(u * Ly.k[1] + t * Ly.sp[1] + Ly.ph * 1.7));
-        const [x, y, nx, ny] = at(s);
-        i ? ctx.lineTo(x + nx * d, y + ny * d) : ctx.moveTo(x + nx * d, y + ny * d);
+        i ? ctx.lineTo(q[0] + q[2] * d, q[1] + q[3] * d) : ctx.moveTo(q[0] + q[2] * d, q[1] + q[3] * d);
       }
       ctx.closePath();
       ctx.globalAlpha = Ly.alpha; ctx.fill();
     });
-    // вырезаем саму кнопку: внутри остаётся её чёрный фон
+    // вырезаем саму кнопку точно по её форме: внутри остаётся её чёрный фон, уголки не перекрываются
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'destination-out';
-    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(PAD, PAD, w, h, R) : ctx.rect(PAD, PAD, w, h); ctx.fill();
+    ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.closePath(); ctx.fill();
     ctx.globalCompositeOperation = 'source-over';
     st.raf = requestAnimationFrame(t2 => frame(st, t2));
   };
