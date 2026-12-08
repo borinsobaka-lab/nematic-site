@@ -456,18 +456,8 @@ def wave_band(kind, cls=''):
     return f'<div class="wave-band{_c(cls)}" data-waves="{kind}" aria-hidden="true"><canvas></canvas></div>'
 
 
-def _footer_demo():
-    """Плашка «Посмотреть продукты в деле» — на всю ширину под колонками подвала: в правой колонке
-    она вытягивала подвал в высоту (решение владельца 08.12.2026)."""
-    return f'''<div class="footer__card">
-  <div><div class="footer__card-title">Посмотреть продукты в деле</div>
-    <p class="footer__card-lead">Покажем продукты на примере вашей задачи и рассчитаем стоимость. Ответим в течение рабочего дня.</p></div>
-  {btn("Запросить демо", "contacts.html?topic=demo", size="md")}
-</div>'''
-
-
 def _footer_cta():
-    """Подвал справа: подписка на рассылку и карточка «Запросить демо» — на месте колонки «Связаться»,
+    """Подвал справа: подписка на рассылку — на месте колонки «Связаться»,
     чьи пункты ушли в «Компанию» (решение владельца 08.12.2026)."""
     return f'''<div class="footer__cta">
   <form class="footer__sub" data-validate="Вы подписаны. Это макет — адрес пока никуда не уходит">
@@ -514,10 +504,9 @@ def footer():
     <div class="footer__top footer__more">
       <div class="footer__spacer" aria-hidden="true"></div>
       {col('Решения', roles)}
-      {col('Компания', '<a href="ai.html">ИИ в продуктах</a><a href="index.html#security">Безопасность и данные</a><a href="contacts.html">Обсудить задачу</a><a href="contacts.html?topic=agency">Для агентств</a><a href="learning.html#request">Демо Обучения</a><a href="contacts.html">Контакты</a><a class="footer__status" href="#" aria-label="Статус сервисов: работают">Статус<span class="footer__status-dot" aria-hidden="true"></span></a>')}
+      {col('Компания', '<a href="ai.html">ИИ в продуктах</a><a href="contacts.html">Обсудить задачу</a><a href="contacts.html?topic=agency">Для агентств</a><a href="learning.html#request">Демо Обучения</a><a href="contacts.html">Контакты</a><a class="footer__status" href="#" aria-label="Статус сервисов: работают">Статус<span class="footer__status-dot" aria-hidden="true"></span></a>')}
       {_footer_cta()}
     </div>
-    {_footer_demo()}
     <div class="footer__bottom">
       <div class="footer__legal"><span>© 2026 Nematic</span><a href="#">Политика конфиденциальности</a></div>
       {legal_block()}
