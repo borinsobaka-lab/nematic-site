@@ -295,7 +295,7 @@ def index():
     <p class="t-sm t-secondary mt-2">Номинация «Лучшее внедрение цифровых технологий в реализацию и продвижение проекта», категория «Цифровые коммуникации».</p></div>
     <div class="award__media"><img class="award__diploma" src="media/award-diploma.webp" alt="Диплом лауреата премии «МедиаКульт» 2026" width="480" height="480" loading="lazy"><img class="award__trophy" src="media/award-trophy.webp" alt="Кубок премии «МедиаКульт» 2026" width="170" height="574" loading="lazy"></div>
   </div>
-  <div class="card proof-cta"><div class="t-h4">Подбираете решение для своей задачи?</div><p class="t-sm t-secondary mt-2">Расскажите, что нужно: мероприятие, обучение сотрудников, контент или система под ваш бизнес. Подскажем, с чего начать.</p><a class="link mt-4" href="contacts.html">Обсудить задачу</a></div>
+  <div class="card proof-cta"><div class="t-h4">Подбираете решение для своей задачи?</div><p class="t-sm t-secondary mt-2">Расскажите, что нужно: мероприятие, обучение сотрудников, контент или система под ваш бизнес. Подскажем, с чего начать.</p><div class="mt-6">{btn("Обсудить задачу", "contacts.html")}</div></div>
 </div>
 <div class="logo-row logo-row--few mt-10"><span class="t-label">В партнёрстве с</span><div class="logo-row__items"><a class="partner-logo" href="https://1mice.online/" target="_blank" rel="noopener"><img src="media/partners/1mice.svg" alt="1MICE" width="71" height="36" style="height:36px"></a><a class="partner-logo" href="https://forum.pravpro.ru/" target="_blank" rel="noopener"><img src="media/partners/revolution-in-sales.svg" alt="Революция в продажах" width="295" height="100" style="height:52px"></a></div></div>''', '', 'proof')
 
