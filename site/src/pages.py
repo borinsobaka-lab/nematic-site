@@ -1,5 +1,6 @@
 """Страницы сайта Nematic. Каждая функция возвращает (имя файла, заголовок, описание, разметка main, текущий пункт)."""
-from data import DIRECTIONS, PRODUCTS, ROLES, SCENES, SHOTS, PHOTOS, APP_SCREENS, SCREEN_TABS, direction, product, link_item
+import re
+from data import DEV_TYPE_IDS, DIRECTIONS, PRODUCTS, ROLES, SCENES, SHOTS, PHOTOS, APP_SCREENS, SCREEN_TABS, direction, product, link_item
 from lib import (_c, wave_band, screens, screen_tabs, point_cells, icon, icon_pair, arrow, btn, checklist, section, head, stage, stage_deco, feature, faq_section,
                  cta_band, crumbs, lead_section, lead_form, tile, dname, tag_new, shots, phone_cover, duo_cover)
 
@@ -216,7 +217,7 @@ def index():
       <a class="pill-badge" href="learning.html">{icon("sparkle")}Новое: Nematic Обучение<span class="pill-badge__go">{icon("arrow-right")}</span></a>
       <h1 class="t-h1 hero-type" data-type>Сервисы, которые сработают <span class="hero-type__line">{_type_line()}</span></h1>
       <p class="hero__lead">Мы создаём продукты с искусственным интеллектом для событий, обучения и развития сотрудников, а также разрабатываем системы под задачи бизнеса.</p>
-      <div class="hero__actions">{btn("Обсудить задачу", "contacts.html")}{btn("Выбрать направление", "#directions", "secondary")}</div>
+      <div class="hero__actions">{btn("Обсудить задачу", "#request")}{btn("Выбрать направление", "#directions", "secondary")}</div>
       <p class="cta-note">Четыре самостоятельных направления. Берите только то, что нужно вам.</p>
     </div>
     {_reel_side('r')}
@@ -295,7 +296,7 @@ def index():
     <p class="t-sm t-secondary mt-2">Номинация «Лучшее внедрение цифровых технологий в реализацию и продвижение проекта», категория «Цифровые коммуникации».</p></div>
     <div class="award__media"><img class="award__diploma" src="media/award-diploma.webp" alt="Диплом лауреата премии «МедиаКульт» 2026" width="480" height="480" loading="lazy"><img class="award__trophy" src="media/award-trophy.webp" alt="Кубок премии «МедиаКульт» 2026" width="170" height="574" loading="lazy"></div>
   </div>
-  <div class="card proof-cta"><div class="t-h4">Подбираете решение для своей задачи?</div><p class="t-sm t-secondary mt-2">Расскажите, что нужно: мероприятие, обучение сотрудников, контент или система под ваш бизнес. Подскажем, с чего начать.</p><div class="mt-6">{btn("Обсудить задачу", "contacts.html")}</div></div>
+  <div class="card proof-cta"><div class="t-h4">Подбираете решение для своей задачи?</div><p class="t-sm t-secondary mt-2">Расскажите, что нужно: мероприятие, обучение сотрудников, контент или система под ваш бизнес. Подскажем, с чего начать.</p><div class="mt-6">{btn("Обсудить задачу", "#request")}</div></div>
 </div>
 {founders_section()}
 <div class="logo-row logo-row--few mt-10"><span class="t-label">В партнёрстве с</span><div class="logo-row__items"><a class="partner-logo" href="https://1mice.online/" target="_blank" rel="noopener"><img src="media/partners/1mice.svg" alt="1MICE" width="71" height="36" style="height:36px"></a><a class="partner-logo" href="https://forum.pravpro.ru/" target="_blank" rel="noopener"><img src="media/partners/revolution-in-sales.svg" alt="Революция в продажах" width="295" height="100" style="height:52px"></a></div></div>''', '', 'proof')
@@ -520,11 +521,21 @@ def ai_page():
             ('Какие поставщики ИИ доступны?', 'Российские: Сбер (GigaChat) и Яндекс (YandexGPT). Поставщик выбирается для каждого проекта, а у Яндекса — ещё и модель под каждую задачу.'),
             ('Передаются ли в ИИ персональные данные участников?', 'Состав данных и условия их обработки зависят от выбранного сценария и поставщика. Обсудим их при подключении ИИ к проекту.')]
     main = hero + now + providers + control + roadmap + faq_section(faqs) + cta_band(
-        'Проведите событие <span class="text-grad-ai">с ИИ-помощником</span>', 'Покажем, как помощник отвечает по вашей программе.', 'Запросить демо')
+        'Проведите событие <span class="text-grad-ai">с ИИ-помощником</span>', 'Покажем, как помощник отвечает по вашей программе.', 'Запросить демо ИИ-функций', 'contacts.html?topic=demo&amp;about=ИИ-функции')
     return ('ai.html', 'ИИ в продуктах', 'ИИ в продуктах Nematic: помощник участника, рекомендации, голосовой ввод, чат-бот, переводы и ИИ-видео.', main, 'ai')
 
 
+def _plain(html):
+    """Текст без разметки — для data-атрибутов и скрытых полей заявки."""
+    return re.sub(r'<[^>]+>', '', html)
+
+
 # ======================================================================= РЕШЕНИЯ
+# Кнопка заявки в блоке роли: (текст, тема формы). Роль уходит в заявку строкой «По заявке» — посетитель,
+# пришедший из меню прямо на якорь роли, не должен объяснять заново, кто он
+ROLE_CTA = {'event-team': ('Обсудить мероприятие', 'events'), 'agency': ('Обсудить проект для клиента', 'agency'),
+            'hr': ('Обсудить задачу HR-команды', 'learning'), 'comms': ('Обсудить задачу', 'other'),
+            'marketing': ('Обсудить задачу', 'events'), 'it': ('Обсудить задачу', 'dev')}
 def solutions():
     hero = f'''<section class="hero hero--page hero-dark on-dark"><div class="container">
 {crumbs([("Главная", "index.html"), ("Решения по ролям", None)])}
@@ -541,7 +552,7 @@ def solutions():
     <h2 class="t-h2">{r["title"]}</h2>
     <p class="t-lead">{r["lead"]}</p>
     {checklist(r["tasks"])}
-    <div class="row gap-3">{btn("Обсудить задачу", "contacts.html")}</div>
+    <div class="row gap-3">{btn(ROLE_CTA[r["id"]][0], f'contacts.html?topic={ROLE_CTA[r["id"]][1]}&amp;about=Решения: {r["title"]}')}</div>
   </div>
   <div class="stack gap-6">{scene(r["scene"], wide=True, small=True)}{link_cards(r["products"])}</div>
 </div>''', cls, r['id']))
@@ -557,7 +568,7 @@ def contacts():
     <h1 class="t-h1">Обсудим <span class="text-dim">вашу задачу</span></h1>
     {checklist(["Подберём решение под вашу задачу", "Покажем подходящие возможности на демо", "Обсудим сроки и оценим стоимость"], "t-lead")}
     <div class="contact-list">
-      <div><span class="t-label">Почта</span><a class="t-h5" href="#">Уточняется</a></div>
+      <div><span class="t-label">Почта</span><span class="t-h5">Уточняется</span></div>
       <div><span class="t-label">Телефон</span><span class="t-h5">Уточняется</span></div>
       <div><span class="t-label">Telegram</span><span class="t-h5">Уточняется</span></div>
     </div>
@@ -1110,7 +1121,10 @@ def learning():
     platform = section(head('Платформа <span class="text-dim">обучения</span>')
                        + '<div class="grid grid-3 features">' + ''.join(feature(*f, tone=TONES[i]) for i, f in enumerate(feats)) + '</div>'
                        + '<div class="mt-15">' + shots('learning', [('screen', 'Главная сотрудника: курсы, задачи и новости'), ('screen', 'Урок с тестом в академии'),
-                                                                  ('screen', 'Статья базы знаний с отметкой «Ознакомлен»')]) + '</div>', 'section--soft', 'platform')
+                                                                  ('screen', 'Статья базы знаний с отметкой «Ознакомлен»')]) + '</div>'
+                       # Вторая точка входа в демо: верхняя кнопка — до знакомства с платформой, эта — после обзора
+                       + f'<div class="row gap-3 mt-10">{btn("Запросить демо платформы", "#request", extra=" data-lead=\"Демо платформы обучения\"")}</div>',
+                       'section--soft', 'platform')
     kb = section('<div id="knowledge"></div><div id="academy"></div>'
                  + head('База знаний <span class="text-dim">и академия</span>', 'Храните стандарты и назначайте обучение с учётом должностей, подразделений и филиалов.')
                  + point_cells([
@@ -1171,9 +1185,9 @@ def learning():
             ('Где хранятся данные?', 'В России. Направление работает только для компаний в России.'),
             ('Как ИИ помогает в обучении?', 'Делает урок с тестом из загруженного документа и отвечает сотрудникам по базе знаний со ссылками на статьи — с учётом их доступа.')]
     main = (hero + tasks + platform + kb + trainer + boards + ai + modules + who + faq_section(lfaq)
-            + lead_section('Обсудим <span class="text-dim">обучение в вашей компании</span>',
-                           ['Покажем платформу на демо', 'Обсудим, как вы обучаете сотрудников', 'Рассчитаем стоимость'],
-                           'Обучение сотрудников', hint='Число сотрудников и приоритеты в обучении или адаптации'))
+            + lead_section('Покажем платформу <span class="text-dim">на демо</span>',
+                           ['Покажем платформу на примере вашей компании', 'Обсудим, как вы обучаете сотрудников', 'Рассчитаем стоимость'],
+                           'Обучение сотрудников', hint='Число сотрудников и приоритеты в обучении или адаптации', submit='Запросить демо'))
     return ('learning.html', 'Nematic Обучение', 'Платформа обучения и развития сотрудников: база знаний, академия, ввод в должность, отчёты и ИИ.', main, 'learning')
 
 
@@ -1225,6 +1239,7 @@ def studio():
                      btn('Обсудить проект', '#request') + btn('Услуги', '#services', 'secondary'),
                      dir_cover('studio', 'phone-cover--hero'))
     tasks = _tasks('studio')
+    SVC_CTA = {'video': 'Обсудить видеоролик', 'events': 'Обсудить праздник или тимбилдинг'}
     services = [
         ('video', 'clapper', '<span class="text-grad-ai">ИИ</span>-видеопродакшен',
          'Корпоративные и имиджевые ролики, обучающие видео и итоговые ролики мероприятий — создаём с помощью генеративного ИИ.', None),
@@ -1242,7 +1257,7 @@ def studio():
     cards = ''.join(f'<article class="card card--bordered card-col svc" id="{sid}"><div class="svc__cover cover--studio" aria-hidden="true">'
                     f'{stage_deco(hidden=False)}<span class="svc__icon">{icon(ic, bold=True)}</span></div>'
                     f'<h3 class="t-h3 mt-6">{t}</h3><p class="t-body t-secondary mt-3">{s}</p>'
-                    f'<div class="push-end mt-6">{arrow(*link) if link else arrow("Обсудить проект", "#request")}</div></article>'
+                    f'<div class="push-end mt-6">{arrow(*link) if link else arrow(SVC_CTA[sid], "#request", extra=f' data-lead="{_plain(t)}"')}</div></article>'
                     for sid, ic, t, s, link in services)
     svc = section(head('Услуги <span class="dname dname--studio">Контента</span>',
                        'Каждую услугу можно заказать отдельно или собрать в один проект — например, бизнес-игру с видеоуроками и квизом на финале.')
@@ -1332,7 +1347,7 @@ def development():
              ('buildings', 'Корпоративные порталы', 'База знаний, обучение и аттестация, задачи и проекты, чаты и видеозвонки, календари, оргструктура, роли и права'),
              ('wallet', 'CRM и учётные системы', 'Клиентская база, продажи и абонементы, расписание и запись, персонал, смены и зарплаты, касса, контроль качества'),
              ('chart', 'Аналитика и интеграции', 'Автоматический сбор данных из 1С, CRM, учётных систем и рекламных кабинетов; отчёты по выручке, продажам и воронке; оповещения в Telegram')]
-    tcells = ''.join(f'<div class="cell"><span class="cell__icon tone tone--{TONES[k]}">{icon(i, bold=True)}</span><div class="cell__title">{t}</div><p class="cell__desc">{s}</p></div>' for k, (i, t, s) in enumerate(types))
+    tcells = ''.join(f'<div class="cell" id="{DEV_TYPE_IDS[k]}"><span class="cell__icon tone tone--{TONES[k]}">{icon(i, bold=True)}</span><div class="cell__title">{t}</div><p class="cell__desc">{s}</p></div>' for k, (i, t, s) in enumerate(types))
     tsec = section(head('Что мы делаем', 'Можно начать с одного сервиса или спроектировать систему для нескольких подразделений.')
                    + f'<div class="cells cells--light">{tcells}</div>', 'section--soft', 'types')
     why = section(head('Готовые компоненты <span class="text-dim">из продуктов Nematic</span>',
@@ -1415,7 +1430,7 @@ def product_page(p):
     main = (hero + price_strip(p['id']) + look + feats + how + ai + related + faq_section(p['faq'], cls=faq_cls)
             + lead_section(PRODUCT_LEAD[p['id']][1],
                            ['Покажем продукт на живом примере', 'Подберём мини-сервисы под формат события', 'Пришлём расчёт под ваше мероприятие'], 'Мероприятие',
-                           'section--soft' if faq_cls == '' else '', hint=PRODUCT_LEAD[p['id']][2]))
+                           'section--soft' if faq_cls == '' else '', hint=PRODUCT_LEAD[p['id']][2], context=p['name']))
     return (p['href'], p['name'], p['desc'] + '. Nematic Мероприятия.', main, 'events')
 
 

@@ -1029,6 +1029,18 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
 
 /* Форма заявки: углы скруглены сильнее */
 .form-card { border-radius: var(--r-2xl); padding: var(--sp-10); }
+/* «По заявке»: продукт, роль, услуга или расчёт, с которыми человек пришёл к форме (lead_context, site.js) */
+.lead-ctx { margin-bottom: var(--sp-6); padding: 14px 16px; border-radius: var(--r-lg); background: var(--ink-25); box-shadow: inset 0 0 0 1px var(--ink-100);
+  font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--ink-700); }
+.lead-ctx[hidden] { display: none; }
+.lead-ctx .t-label { display: block; margin-bottom: 4px; }
+.lead-ctx__text { color: var(--ink-900); }
+.lead-ctx__text ul { margin: 6px 0; padding-left: 18px; color: var(--ink-700); }
+.lead-ctx__text li + li { margin-top: 2px; }
+/* Строка калькулятора, с которой пришли со страницы продукта */
+.calc-hl { border-radius: var(--r-lg); background: color-mix(in srgb, var(--brand) 7%, transparent); box-shadow: 0 0 0 8px color-mix(in srgb, var(--brand) 7%, transparent); }
+/* Виды разработки — цели пунктов меню: не прятать под закреплённой шапкой */
+#types .cell[id] { scroll-margin-top: calc(var(--header-h) + 24px); }
 @media (max-width: 600px) { .form-card { padding: var(--sp-6) var(--sp-5); border-radius: var(--r-xl); } }
 
 /* Окно «Что изменилось»: сцена с логотипами в связанных плашках во всю ширину окна */

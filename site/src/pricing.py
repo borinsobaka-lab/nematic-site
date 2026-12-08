@@ -76,7 +76,7 @@ def price_strip(pid):
     return f'''<section class="price-strip" id="price"><div class="container"><div class="price-strip__row">
   <div class="price-strip__body"><span class="t-label">{"Цена за мероприятие, включая налоги" if rub_ else "Цена"}</span>
     <div class="price-strip__opts">{cells}</div>{f'<p class="price-strip__note">{note}</p>' if note else ''}</div>
-  <div class="price-strip__go">{(btn("Рассчитать в калькуляторе", "events.html#calc", "secondary", "md") if rub_ else btn("Обсудить серию", "#request", "secondary", "md"))}</div>
+  <div class="price-strip__go">{(btn("Рассчитать в калькуляторе", f"events.html?calc={pid}#calc", "secondary", "md") if rub_ else btn("Обсудить серию", "#request", "secondary", "md"))}</div>
 </div></div></section>'''
 
 
@@ -126,7 +126,7 @@ def calculator():
     <div class="calc__total" data-calc-total>{rub(APP["basic"])}</div>
     <div class="calc__rows" data-calc-rows></div>
     <p class="calc__note">Включая налоги. Расчёт предварительный — точную сумму закрепим в договоре.</p>
-    <a class="btn btn--light btn--md btn--block" href="#request">Получить предложение</a>
+    <a class="btn btn--light btn--md btn--block" href="#request" data-calc-lead>Запросить предложение по расчёту</a>
   </aside>
 </form>'''
 

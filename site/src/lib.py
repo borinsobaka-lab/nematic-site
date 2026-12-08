@@ -176,8 +176,8 @@ def tag_new(text):
     return f'<span class="tag tag--new">{text}</span>'
 
 
-def arrow(text, href, cls=''):
-    return f'<a class="link-arrow{_c(cls)}" href="{href}">{text} {icon("arrow-right", "icon--arrow")}</a>'
+def arrow(text, href, cls='', extra=''):
+    return f'<a class="link-arrow{_c(cls)}" href="{href}"{extra}>{text} {icon("arrow-right", "icon--arrow")}</a>'
 
 
 def btn(text, href, kind='primary', size='', arrow_icon=False, extra=''):
@@ -269,13 +269,22 @@ HINT = 'Формат, сроки, число участников или сот�
 TOPICS = ['Демо продуктов', 'Мероприятие', 'Обучение сотрудников', 'Видео, игра или обучающий контент', 'Своя система', 'Для агентства', 'Другое']
 
 
-def lead_form(topic=None, note='Ответим в течение рабочего дня', hint=HINT):
+def lead_context(text=''):
+    """Строка «По заявке» над полями: продукт, услуга, роль или расчёт, с которыми человек пришёл к форме.
+    Уходит менеджеру скрытым полем context. Пустая — скрыта; заполняют сборка или site.js (data-lead, ?about=, калькулятор)"""
+    hid = '' if text else ' hidden'
+    return (f'<div class="lead-ctx"{hid} data-lead-ctx><span class="t-label">По заявке</span>'
+            f'<div class="lead-ctx__text" data-lead-ctx-text>{text}</div><input type="hidden" name="context" value="{text}"></div>')
+
+
+def lead_form(topic=None, note='Ответим в течение рабочего дня', hint=HINT, context='', submit='Отправить заявку'):
     opts = ''.join(f'<div class="select__opt" role="option" data-value="{t}"'
                    f'{" aria-selected=\"true\"" if t == topic else ""}>{t}</div>' for t in TOPICS)
     val = topic or ''
     shown = topic or 'Выберите'
     empty = 'false' if topic else 'true'
     return f'''<form class="form-card" data-validate="Заявка отправлена. Это макет — данные пока никуда не уходят">
+  {lead_context(context)}
   <div class="form-grid">
     <div class="field" data-required data-msg-required="Укажите имя"><label class="field__label" for="f-name">Имя<span class="req">*</span></label><input class="input" id="f-name" name="name" placeholder="Как к вам обращаться" autocomplete="name"><span class="field__error"></span></div>
     <div class="field"><label class="field__label" for="f-company">Компания</label><input class="input" id="f-company" name="company" placeholder="Название компании" autocomplete="organization"></div>
@@ -288,19 +297,19 @@ def lead_form(topic=None, note='Ответим в течение рабочег�
     <div class="field span-2"><label class="field__label" for="f-msg">Расскажите о задаче</label><textarea class="textarea" id="f-msg" name="message" data-maxlength="1000" placeholder="{hint}"></textarea><div class="field__foot"><span class="field__error"></span><span class="field__count" data-count-for="f-msg"></span></div></div>
     <div class="field span-2" data-required data-msg-required="Без согласия мы не сможем ответить на заявку"><label class="check"><input type="checkbox" name="consent"><span class="check__box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Даю согласие на обработку персональных данных</label><span class="field__error"></span></div>
   </div>
-  <button class="btn btn--primary btn--block" type="submit">Отправить заявку</button>
+  <button class="btn btn--primary btn--block" type="submit">{submit}</button>
   <p class="t-xs t-muted">{note}. Для отправки заявки нужно согласие на обработку данных. Ознакомьтесь с <a class="link" href="#">политикой конфиденциальности</a>.</p>
 </form>'''
 
 
-def lead_section(title_html, points, topic=None, cls='section--soft', id_='request', hint=HINT):
+def lead_section(title_html, points, topic=None, cls='section--soft', id_='request', hint=HINT, context='', submit='Отправить заявку'):
     inner = f'''<div class="grid grid-2 lead-grid">
   <div class="stack gap-6">
     <h2 class="t-h1">{title_html}</h2>
     {checklist(points, "t-lead")}
     <div class="mt-6"><div class="t-h5">Уже работаете с нами?</div><p class="t-sm t-secondary mt-2">Свяжитесь со своим менеджером или напишите в поддержку. Контакты указаны в договоре и в панели управления.</p></div>
   </div>
-  {lead_form(topic, hint=hint)}
+  {lead_form(topic, hint=hint, context=context, submit=submit)}
 </div>'''
     return section(inner, cls, id_)
 
@@ -407,8 +416,8 @@ def header(current=''):
       <a class="nav__link" href="development.html"{cur("development")}>Заказная разработка</a>
     </nav>
     <div class="header__actions">
-      <a class="btn btn--tonal btn--md" href="contacts.html?topic=demo">Демо</a>
-      <a class="btn btn--primary btn--md" href="contacts.html">Обсудить задачу</a>
+      <a class="btn btn--tonal btn--md" href="contacts.html?topic=demo">Запросить демо</a>
+      <a class="btn btn--primary btn--md" href="contacts.html" data-to-request>Обсудить задачу</a>
     </div>
     <button class="burger" data-drawer-open="drawer" aria-label="Открыть меню">{icon("menu", "icon--lg")}</button>
   </div>
@@ -436,7 +445,7 @@ def drawer():
   <div class="drawer__head"><a class="logo" href="index.html" aria-label="Nematic — на главную">{LOGO}</a>
     <button class="btn-icon btn-icon--sm btn-icon--ghost" data-drawer-close aria-label="Закрыть меню">{icon("close")}</button></div>
   <div class="drawer__body"><div class="accordion" data-accordion="single" style="border-top:0">{"".join(groups)}</div></div>
-  <div class="drawer__foot"><a class="btn btn--tonal btn--lg" href="contacts.html?topic=demo" data-drawer-close>Демо</a><a class="btn btn--primary btn--lg drawer__cta" href="contacts.html" data-drawer-close>Обсудить задачу</a></div>
+  <div class="drawer__foot"><a class="btn btn--tonal btn--lg" href="contacts.html?topic=demo" data-drawer-close>Запросить демо</a><a class="btn btn--primary btn--lg drawer__cta" href="contacts.html" data-to-request data-drawer-close>Обсудить задачу</a></div>
 </aside>'''
 
 

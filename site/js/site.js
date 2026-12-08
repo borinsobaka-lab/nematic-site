@@ -1,4 +1,13 @@
 /* Сайт Nematic: мелочи поверх design-system/js/components.js. */
+// Контекст заявки: показывает строку «По заявке» в форме и кладёт тот же текст в скрытое поле context.
+// text — простой текст (может прийти из адреса, поэтому только textContent); html — разметка калькулятора, собранная на странице
+window.leadContext = (form, text, html) => {
+  const box = form.querySelector('[data-lead-ctx]'); if (!box) return;
+  const out = box.querySelector('[data-lead-ctx-text]');
+  if (html) out.innerHTML = html; else out.textContent = text;
+  box.querySelector('input[name="context"]').value = text;
+  box.hidden = !text;
+};
 (() => {
   // Лента функций [data-fscroll]: текущим становится пункт под курсором мыши, а без него — пункт, пересёкший середину экрана.
   // Наблюдатель дизайн-системы ловит только узкую полосу посередине и при быстрой прокрутке
@@ -39,16 +48,26 @@
   });
 
   // Тема заявки из адреса: contacts.html?topic=agency
-  const map = { demo: 'Демо продуктов', events: 'Мероприятие', learning: 'Обучение сотрудников', studio: 'Видео, игра или обучающий контент', dev: 'Своя система', agency: 'Для агентства' };
-  const t = map[new URLSearchParams(location.search).get('topic')];
-  if (!t) return;
-  document.querySelectorAll('.select[data-select]').forEach(sel => {
+  const map = { demo: 'Демо продуктов', events: 'Мероприятие', learning: 'Обучение сотрудников', studio: 'Видео, игра или обучающий контент', dev: 'Своя система', agency: 'Для агентства', other: 'Другое' };
+  const q = new URLSearchParams(location.search);
+  const t = map[q.get('topic')];
+  if (t) document.querySelectorAll('.select[data-select]').forEach(sel => {
     const input = sel.querySelector('input[name="topic"]'); if (!input) return;
     const btn = sel.querySelector('.select__btn');
     input.value = t; btn.dataset.empty = 'false';
     sel.querySelector('.select__value').textContent = t;
     sel.querySelectorAll('.select__opt').forEach(o => o.setAttribute('aria-selected', o.dataset.value === t));
   });
+  // Контекст заявки — строка «По заявке» над полями: с чем человек пришёл (?about=, ссылка с data-lead, калькулятор)
+  if (q.get('about')) document.querySelectorAll('form.form-card').forEach(f => window.leadContext(f, q.get('about')));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-lead]'); if (!a) return;
+    const f = document.querySelector(`${a.getAttribute('href')} form.form-card`);
+    if (f) window.leadContext(f, a.dataset.lead);
+  });
+  // Основная кнопка шапки ведёт к форме этой страницы, если она есть: читающий про квест попадёт в заявку о квесте
+  if (document.querySelector('#request form.form-card'))
+    document.querySelectorAll('[data-to-request]').forEach(a => a.setAttribute('href', '#request'));
 })();
 
 // Калькулятор стоимости [data-price-calc] — та же логика, что лист «Расчёт» в таблице ценообразования:
@@ -70,6 +89,7 @@
   const word = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
   const UNITS = { 'час': ['час', 'часа', 'часов'], 'месяц': ['месяц', 'месяца', 'месяцев'], 'смена': ['смена', 'смены', 'смен'], 'день': ['день', 'дня', 'дней'] };
   const row = (t, v, cls = '') => `<div class="calc__row${cls}"><span>${t}</span><b>${v}</b></div>`;
+  let last = null;   // последний расчёт — для заявки «Запросить предложение по расчёту»
 
   const calc = () => {
     const ev = qtyVal(evEl), ppl = +people.value, app = segVal('app'), d = disc(ev);
@@ -100,6 +120,7 @@
     if (off) html += row(`Скидка за пакет, ${d} %`, '−' + rub(off), ' calc__row--off');
     html += other.map(([t, v]) => row(t, rub(v))).join('');
     if (!prod.length && !other.length) html = '<div class="calc__row"><span>Выберите приложение или мини-сервис</span></div>';
+    last = { ev, ppl, total, off, d, items: [...prod.map(([t]) => t), ...other.map(([t]) => t)] };
     f.querySelector('[data-calc-rows]').innerHTML = html;
     f.querySelector('[data-calc-total]').textContent = rub(total);
     f.querySelector('[data-calc-total2]').textContent = rub(total);
@@ -121,7 +142,27 @@
   });
   f.addEventListener('input', calc);
   f.addEventListener('change', calc);
+
+  // Со страницы продукта (events.html?calc=map#calc) калькулятор открывается с этим продуктом —
+  // в том виде, что крупно в полосе цены продукта: мини-сервис разделом приложения, трансляции — в «Полном»
+  const pre = new URLSearchParams(location.search).get('calc');
+  const line = pre && f.querySelector(`[data-calc-svc="${CSS.escape(pre)}"]`);
+  if (line) setSeg('svc-' + pre, 'app');
+  if (pre === 'streams') setSeg('app', 'full');
+  const hl = line || (pre === 'app' || pre === 'streams' ? f.querySelector('[data-calc-seg="app"]').closest('.calc-step') : null);
+  if (hl) hl.classList.add('calc-hl');
   calc();
+
+  // «Запросить предложение по расчёту»: состав и сумма уходят в заявку и видны над её полями
+  const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  f.querySelector('[data-calc-lead]').addEventListener('click', () => {
+    const form = document.querySelector('#request form.form-card'); if (!form || !last) return;
+    const head = `Расчёт: ${last.ev} ${word(last.ev, 'мероприятие', 'мероприятия', 'мероприятий')}, до ${last.ppl.toLocaleString('ru-RU')} участников`;
+    const items = last.items.length ? last.items : ['Состав не выбран'];
+    const sum = `Итого ${rub(last.total)}${last.off ? `, со скидкой ${last.d} %` : ''}`;
+    window.leadContext(form, [head, ...items, sum].join('; '),
+      `<b>${esc(head)}</b><ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul><b>${esc(sum)}</b>`);
+  });
 })();
 
 (() => {
