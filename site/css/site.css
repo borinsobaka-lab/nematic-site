@@ -1218,3 +1218,8 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 .hero-dark:has(.dir-links) .hero-3d { max-width: 500px; }
 .hero-dark:has(.dir-links) .dir-links { margin-top: var(--sp-10); }
 @media (max-width: 767px) { .hero-dark:has(.dir-links) { padding-bottom: var(--sp-10); } }
+
+/* Мягкие волны на стыке светлых разделов (site.js): полоса нулевой высоты, холст поверх стыка — по 40 px в каждый раздел */
+.wave-soft { position: relative; z-index: 1; height: 0; pointer-events: none; }
+.wave-soft canvas { position: absolute; left: 0; top: -40px; display: block; width: 100%; height: 80px; }
+@media (max-width: 767px) { .wave-soft canvas { top: -28px; height: 56px; } }

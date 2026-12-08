@@ -465,6 +465,81 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
   });
 })();
 
+// Мягкие волны на стыке светлых разделов (белый ↔ светло-серый .section--soft). Проще волн у тёмного: без
+// фирменных цветов, два слоя — полупрозрачная тень и сплошной цвет нижнего раздела, амплитуда меньше, дрожь у
+// курсора слабее. Полоса высотой 80 px (на телефоне 56) лежит поверх стыка — по половине на каждый раздел, в
+// их отступах — и закрашивает обе стороны их цветами. Стыки находятся сами: соседние разделы main с разным
+// светлым однотонным фоном; разделы с картинкой или градиентом не трогаем.
+(() => {
+  const main = document.querySelector('main');
+  if (!main) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bodyBg = getComputedStyle(document.body).backgroundColor;
+  const bgOf = (el) => {
+    const cs = getComputedStyle(el);
+    if (cs.backgroundImage !== 'none') return null;
+    const c = cs.backgroundColor;
+    return /rgba\(.*,\s*0\)$/.test(c) || c === 'transparent' ? bodyBg : c;
+  };
+  const light = (c) => { const m = c && c.match(/\d+(\.\d+)?/g); return m && (+m[0] + +m[1] + +m[2]) / 3 > 225 && (m[3] === undefined || +m[3] === 1); };
+  const pairs = [];
+  [...main.children].forEach((el, i, all) => {
+    const nx = all[i + 1];
+    if (!nx || el.tagName !== 'SECTION' || nx.tagName !== 'SECTION') return;
+    const a = bgOf(el), b = bgOf(nx);
+    if (a && b && a !== b && light(a) && light(b)) pairs.push([el, nx, a, b]);
+  });
+  if (!pairs.length) return;
+  const LAYERS = [
+    { base: .4, amp: [8, 4, 2], k: [1.2, 2.7, 5.6], sp: [.2, -.28, .42], ph: .7, shade: true },
+    { base: .55, amp: [7, 4, 1.5], k: [1.6, 3.3, 6.4], sp: [-.24, .3, -.36], ph: 3.1 },
+  ];
+  const pointer = { x: -1e4, y: -1e4 };
+  window.addEventListener('pointermove', ev => { pointer.x = ev.clientX; pointer.y = ev.clientY; }, { passive: true });
+  pairs.forEach(([up, down, top, bottom]) => {
+    const box = document.createElement('div'); box.className = 'wave-soft'; box.setAttribute('aria-hidden', 'true');
+    const canvas = document.createElement('canvas'); box.append(canvas); up.after(box);
+    const ctx = canvas.getContext('2d');
+    let W = 0, H = 0, hx = -1e4, e = 0;
+    const setup = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      W = canvas.clientWidth; H = canvas.clientHeight;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    const yAt = (L, x, t) => {
+      const u = x / Math.max(W, 1) * Math.PI * 2 * Math.max(.45, Math.min(1, W / 1100));
+      const d = (x - hx) / 120, env = e * Math.exp(-d * d);
+      const jit = env > .002 ? env * (2.5 * Math.sin(x * .06 - t * 6 + L.ph * 3) + 1.2 * Math.sin(x * .12 + t * 10 + L.ph * 5)) : 0;
+      return jit + L.base * H + L.amp[0] * Math.sin(u * L.k[0] + t * L.sp[0] + L.ph)
+        + L.amp[1] * Math.sin(u * L.k[1] + t * L.sp[1] + L.ph * 1.7) + L.amp[2] * Math.sin(u * L.k[2] + t * L.sp[2] + L.ph * 2.3);
+    };
+    const draw = (now) => {
+      const t = now / 1000, r = canvas.getBoundingClientRect();
+      if (pointer.x >= r.left && pointer.x <= r.right && pointer.y >= r.top && pointer.y <= r.bottom) {
+        const mx = pointer.x - r.left; hx = hx < -1e3 ? mx : hx + (mx - hx) * .2; e = Math.min(1, e + (1 - e) * .08);
+      } else e *= .9;
+      ctx.globalAlpha = 1; ctx.fillStyle = top; ctx.fillRect(0, 0, W, H);
+      LAYERS.forEach((L) => {
+        ctx.beginPath(); ctx.moveTo(0, H + 2);
+        for (let x = 0; x <= W + 4; x += 4) ctx.lineTo(x, yAt(L, x, t));
+        ctx.lineTo(W + 8, H + 2); ctx.closePath();
+        // тень — чуть темнее светло-серого, чтобы гребень читался и на белом, и на сером
+        ctx.fillStyle = L.shade ? 'rgb(226,227,238)' : bottom; ctx.globalAlpha = L.shade ? .55 : 1; ctx.fill();
+      });
+    };
+    setup(); draw(performance.now());
+    new ResizeObserver(() => { setup(); draw(performance.now()); }).observe(canvas);
+    if (still) return;
+    let raf = 0, last = 0, on = false;
+    const loop = (now) => { raf = requestAnimationFrame(loop); if (now - last < 33) return; last = now; draw(now); };
+    new IntersectionObserver(([en]) => {
+      on = en.isIntersecting;
+      if (on && !raf) raf = requestAnimationFrame(loop);
+      if (!on && raf) { cancelAnimationFrame(raf); raf = 0; }
+    }).observe(canvas);
+  });
+})();
+
 // Акцентная кнопка: при наведении из-за краёв чёрной кнопки выглядывают волны фирменного градиента
 // (.btn--primary, кроме светлых на цветном фоне). Вокруг кнопки — три волнистых контура разной прозрачности:
 // контур самой кнопки (её точная форма), отодвинутый наружу на величину, которая колеблется вдоль края и во времени. Холст создаётся при первом
