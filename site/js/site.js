@@ -765,7 +765,7 @@ window.leadContext = (form, text, html) => {
   const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   const fs = `precision highp float;
 uniform vec2 uRes;uniform float uT;uniform mat3 uR;uniform vec2 uM;uniform float uMs;uniform float uW;
-const float F=2.45,CAM=3.6,RAD=1.;
+const float F=2.45,CAM=3.2,RAD=1.;
 float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float noise(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
   return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
@@ -813,7 +813,9 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
   // без обводки (решение владельца 09.12.2026): ни ореола вокруг, ни радужной плёнки и яркого блика по краю — шар
   // растворяется в фоне к краю, внутри всё как было
   float hk=0.;vec3 halo=vec3(0.);
-  if(h<0.||cov<=0.){gl_FragColor=vec4(halo,hk);return;}
+  // тонкий контур по краю шара — просто линия, без свечения (владелец 09.12.2026)
+  float ring=exp(-pow((dist-RAD)/px/1.1,2.))*.32;
+  if(h<0.||cov<=0.){gl_FragColor=vec4(vec3(ring),ring);return;}
   h=sqrt(max(h,0.));float t0=-b-h;
   vec3 p=ro+rd*t0,n=normalize(p),v=-rd;
   float nv=max(dot(n,v),0.),fr=.03+.97*pow(1.-nv,5.);
@@ -829,7 +831,7 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
   float flash=uW<2.?exp(-uW*3.)*.6:0.;col+=grad(.3+uT*.05)*nv*flash;
   col=pow(aces(col),vec3(1./2.2));
   float a=clamp(.25+dot(col,vec3(.33))*1.6,0.,1.)*ed;col*=ed;
-  gl_FragColor=vec4(col*cov+halo*(1.-cov),a*cov+(1.-cov)*hk);}`;
+  gl_FragColor=vec4(col*cov+vec3(ring),min(1.,a*cov+ring));}`;
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
   let prog;
