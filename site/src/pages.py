@@ -602,7 +602,7 @@ def anchor_bar(items):
 
 def _dir_hero(d, h1, lead, actions, sc, note=''):
     tag = tag_new(d['tag']) if d.get('tag') else ''
-    return f'''<section class="hero hero--dir hero-dark on-dark"><div class="container">
+    return f'''<section class="hero hero--dir hero-dark hero-tint cover--{d["id"]} on-dark"><div class="container">
 {crumbs([("Главная", "index.html"), (d["name"], None)])}
 <div class="hero__grid">
   <div class="hero__copy">
