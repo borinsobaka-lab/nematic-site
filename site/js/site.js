@@ -412,7 +412,7 @@
     // Волны выглядывают из-за кнопки на 2–8 px: шире они наезжали на соседние элементы
     { base: 6, amp: [1.8, 1], k: [3, 7], sp: [2.2, -3.1], ph: 0, alpha: .24 },
     { base: 4, amp: [1.4, .8], k: [4, 9], sp: [-2.8, 3.6], ph: 2, alpha: .45 },
-    { base: 2, amp: [1, .6], k: [5, 11], sp: [3.3, -4.2], ph: 4, alpha: .88 },
+    { base: 2.6, amp: [1, .6], k: [5, 11], sp: [3.3, -4.2], ph: 4, alpha: 1 },
   ];
   // Контур кнопки в координатах холста: прямоугольник с углами-суперэллипсами (n = 4 — corner-shape: squircle,
   // n = 2 — обычное скругление), равномерно по длине, у каждой точки — нормаль наружу.
@@ -488,9 +488,10 @@
       ctx.closePath();
       ctx.globalAlpha = Ly.alpha; ctx.fill();
     });
-    // вырезаем саму кнопку точно по её форме: внутри остаётся её чёрный фон, уголки не перекрываются
+    // вырезаем саму кнопку по её форме, но на 1,5 px внутрь: волны чуть заходят под край кнопки. Вырез точно по краю
+    // оставлял между чёрным и цветом светлый шов сглаживания — на светлом фоне он читался белой рамкой.
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'destination-out';
-    ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(q[0] - q[2] * 1.5, q[1] - q[3] * 1.5) : ctx.moveTo(q[0] - q[2] * 1.5, q[1] - q[3] * 1.5)); ctx.closePath(); ctx.fill();
     ctx.globalCompositeOperation = 'source-over';
     st.raf = requestAnimationFrame(t2 => frame(st, t2));
   };
