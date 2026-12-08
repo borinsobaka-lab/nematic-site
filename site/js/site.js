@@ -671,3 +671,45 @@ window.leadContext = (form, text, html) => {
     el.addEventListener('pointerleave', () => { on = false; kick(); });
   });
 })();
+
+/* Живые окна шагов «Процесса работы» (разработка, решение владельца 09.12.2026): у каждого окна свой цикл —
+   подсвечиваются этапы, прототипы меняются местами, растут шкалы и релизы. Идёт, только пока окно на экране;
+   при «уменьшить движение» окна стоят как свёрстаны. */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const TICK = 2200;
+  const setMeter = (m, pct, txt) => { m.querySelector('.mini-meter__track i').style.width = pct + '%'; if (txt) m.querySelector('.mini-meter__top b').textContent = txt; };
+  const players = [];
+  document.querySelectorAll('.launch.cover--development .stage__window').forEach(w => {
+    const chips = w.querySelectorAll('.mini-chips span'), wire = w.querySelectorAll('.mini-wire span'),
+      flow = w.querySelectorAll('.mini-flow > span'), bars = w.querySelectorAll('.mini-bars i'),
+      meters = w.querySelectorAll('.mini-meter'), title = w.querySelector('.mini-head')?.textContent || '';
+    let step;
+    if (chips.length) step = n => chips.forEach((c, i) => c.classList.toggle('is-hot', i === n % chips.length));
+    else if (wire.length) step = n => wire.forEach((c, i) => {
+      const slot = (i + n) % wire.length;
+      c.style.transform = `translateX(calc(${slot - i} * (100% + 8px)))${slot === 1 ? ' translateY(-6px)' : ''}`;
+      c.classList.toggle('is-hot', slot === 1);
+    });
+    else if (flow.length) step = n => flow.forEach((c, i) => c.classList.toggle('is-ping', i === n % flow.length));
+    else if (bars.length) {
+      const base = [...bars].map(b => parseFloat(b.style.height));
+      step = n => bars.forEach((b, i) => {
+        const k = n % 6, h = Math.min(100, base[i] * (0.72 + k * 0.07) + (i === bars.length - 1 && k === 5 ? 6 : 0));
+        b.style.height = h.toFixed(0) + '%'; b.classList.toggle('is-new', i === bars.length - 1 && k === 5);
+      });
+    } else if (meters.length === 1) step = n => { const done = 10 + n % 6; setMeter(meters[0], Math.round(done / 15 * 100), `${done} из 15`); };
+    else if (meters.length > 1) {
+      const S = [[[100, 'работает'], [40, 'перенос данных'], [10, 'перенос данных']], [[100, 'работает'], [60, 'обучение'], [25, 'перенос данных']],
+        [[100, 'работает'], [80, 'обучение'], [45, 'перенос данных']], [[100, 'работает'], [100, 'работает'], [60, 'обучение']],
+        [[100, 'работает'], [100, 'работает'], [85, 'обучение']], [[100, 'работает'], [100, 'работает'], [100, 'работает']]];
+      step = n => S[n % S.length].forEach(([p, t], i) => meters[i] && setMeter(meters[i], p, t));
+    }
+    if (!step) return;
+    w.classList.add('is-live');
+    const pl = { step, n: 0, on: false };
+    players.push(pl);
+    new IntersectionObserver(([e]) => { pl.on = e.isIntersecting; }, { rootMargin: '0px' }).observe(w);
+  });
+  if (players.length) setInterval(() => players.forEach(p => { if (p.on && !document.hidden) p.step(++p.n); }), TICK);
+})();
