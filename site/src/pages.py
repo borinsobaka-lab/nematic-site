@@ -79,20 +79,106 @@ def dir_cover(did, cls):
 DIR_CTA = {'events': 'Перейти', 'learning': 'Перейти', 'studio': 'Перейти', 'development': 'Перейти'}
 
 
-# Первый экран главной: по бокам от текста — колонки экранов продуктов, бесконечно едут навстречу друг другу.
-# Новый экран — строка в нужной колонке (файл из media/ без расширения). Колонки: левая внешняя, левая
-# внутренняя, правая внутренняя, правая внешняя; на планшете и телефоне вместо них — лента телефонных экранов.
+# Первый экран главной: по бокам от текста — колонки кусочков интерфейса продуктов (билет, бейдж, квиз, отчёт…),
+# бесконечно едут навстречу друг другу. Кусочки — те же примеры экранов, что в плашках «Какие задачи решаем», только
+# без анимации и по ширине колонки. Новый кусочек — функция в _reel_ui и строка в нужной колонке.
+# Колонки: левая внешняя, левая внутренняя, правая внутренняя, правая внешняя; на планшете и телефоне вместо них —
+# горизонтальная лента.
 HERO_REEL = {
-    'l': [(['app-screen-home', 'learning-course', 'app-screen-shop', 'studio-script'], 'up', 74),
-          (['app-home', 'quest-1', 'app-screen-qr', 'dev-desktop'], 'down', 88)],
-    'r': [(['app-screen-profile', 'learning-home', 'app-screen-speaker', 'studio-transition'], 'up', 82),
-          (['app-screen-rating', 'studio-home', 'dev-mobile', 'app-screen-speakers'], 'down', 70)],
+    'l': [(['reg', 'ai', 'rank', 'uptime', 'warn', 'stars'], 'up', 90),
+          (['ticket', 'plan', 'qr-sent', 'player', 'code', 'week'], 'down', 104)],
+    'r': [(['quiz', 'checkin', 'report', 'timer', 'search', 'order'], 'up', 98),
+          (['badge', 'big92', 'tl', 'regs', 'chart', 'cases', 'log'], 'down', 86)],
 }
-HERO_REEL_ROW = ['app-screen-home', 'app-screen-speakers', 'app-screen-qr', 'dev-mobile', 'app-screen-shop', 'app-home', 'app-screen-rating']
+HERO_REEL_ROW = ['ticket', 'qr-sent', 'quiz', 'plan', 'rank', 'checkin', 'code', 'week']
 
 
-def _reel_cards(names):
-    return ''.join(f'<figure class="reel-card"><img src="media/{n}.webp" alt="" decoding="async"></figure>' for n in names)
+def _reel_ui(key):
+    """Кусочек интерфейса для лент первого экрана: (направление — цвет, разметка)."""
+    I = icon
+    if key == 'reg':
+        return 'events', _bx('<p class="bx-cap">Регистрация на форум</p>'
+                             '<label class="bx-field"><span>Имя и фамилия</span><b>Анна Смирнова</b></label>'
+                             '<div class="bx-field"><span>Билет</span><div class="bx-seg"><b class="is-on">Стандарт</b><b>VIP</b></div></div>'
+                             f'<span class="bx-btn">{I("wallet")}Оплатить картой</span>')
+    if key == 'ticket':
+        return 'events', (f'<div class="sx-ticket"><div class="sx-ticket__main"><small>Билет</small><b>Стандарт</b><span>Анна Смирнова</span>'
+                          f'<em class="bx-pill bx-pill--ok">{I("check")}Оплачен</em></div><div class="sx-ticket__stub">{I("qr")}</div></div>')
+    if key == 'qr-sent':
+        return 'events', _toast('mail', 'QR-код отправлен', 'на почту участника')
+    if key == 'badge':
+        return 'events', (f'<div class="sx-badge"><div class="sx-badge__top">VIP</div><span class="bx-ava sx-badge__ava">ИП</span>'
+                          f'<b>Иван Петров</b><small>Участник форума</small>{I("qr", "sx-badge__qr")}</div>')
+    if key == 'checkin':
+        return 'events', _toast('check-circle', 'Отмечен на входе', 'вход № 2 · бейдж печатается')
+    if key == 'quiz':
+        opts = ''.join(f'<div class="bx-opt{" is-lead" if l == "Б" else ""}"><span class="bx-opt__k">{l}</span><span class="bx-opt__t"><i style="--w:{w}"></i></span></div>'
+                       for l, w in [('А', '38%'), ('Б', '86%'), ('В', '54%')])
+        return 'events', _bx(f'<p class="bx-cap">Квиз «Тренды года»</p>{opts}<p class="bx-foot">{I("users")}Ответили <b>312</b> человек</p>', 'bx--glass')
+    if key == 'report':
+        bars = ''.join(f'<i style="--h:{h}"></i>' for h in ['46%', '72%', '58%', '88%', '64%', '80%'])
+        return 'events', _bx(f'<div class="bx-head"><b>Отчёт по форуму</b><span class="bx-pill bx-pill--ghost">{I("download")}Excel</span></div>'
+                             f'<div class="bx-chart">{bars}</div><div class="bx-legend"><span>Зал А</span><span>Зал Б</span><span>Холл</span></div>')
+    if key == 'stars':
+        return 'events', _bx('<span class="bx-stars">★★★★<i>★</i></span><span class="bx-txt"><b>Оценки сессий</b><small>от участников</small></span>', 'bx--glass sx-kpi')
+    if key == 'regs':
+        return 'events', _bento_corner('events', 0)
+    if key == 'plan':
+        return 'learning', _bx(_bx_row('МК', 'Мария', 'Продавец-консультант', '<span class="bx-pill">7 из 10</span>')
+                               + '<span class="bx-prog"><i style="--w:70%"></i></span><ul class="bx-list">'
+                               + _bx_check('Знакомство с командой', '0s') + _bx_check('Курс «Стандарты сервиса»', '0s')
+                               + _bx_check('Работа с кассой', '0s', 'now') + _bx_check('Итоговый тест', '0s', 'todo') + '</ul>')
+    if key == 'search':
+        return 'learning', _bx(f'<div class="sx-search">{I("search")}<span>выкладка витрины</span></div>'
+                               f'<div class="bx-row"><span class="bx-ava bx-ava--sq">{I("doc")}</span><span class="bx-txt"><b>Стандарт выкладки</b><small>Раздел 3 · магазины</small></span></div>', 'sx-searchcard')
+    if key == 'ai':
+        return 'learning', _bx(f'<span class="bx-ai__ic">{I("sparkle", bold=True)}</span><p>Витрина обновляется каждый понедельник, до открытия магазина.</p>', 'sx-ai')
+    if key == 'big92':
+        return 'learning', _bx('<small class="sx-big__l">Филиал «Север»</small><b class="sx-big">92<span>%</span></b><span class="bx-prog"><i style="--w:92%"></i></span>'
+                               '<small class="sx-big__s">прошли курс по охране труда</small>', 'bx--glass sx-bigcard')
+    if key == 'week':
+        return 'learning', _bento_corner('learning', 0)
+    if key == 'warn':
+        return 'learning', _toast('warning', 'Четверо просрочили', 'напоминание ушло')
+    if key == 'cases':
+        cases = ''.join(f'<span class="bx-case{" bx-case--done" if n < 5 else ""}">{I("check") if n < 5 else ""}Кейс {n}</span>' for n in range(1, 7))
+        return 'studio', _bx(f'<div class="bx-head"><b>Игра «Новый рынок»</b><span class="bx-pill">Полуфинал</span></div><div class="bx-cases">{cases}</div>'
+                             f'<p class="bx-foot">{I("team")}12 команд в игре</p>')
+    if key == 'rank':
+        rows = ''.join(f'<li class="{c}"><span class="bx-dot"></span><b>{n}</b><em>{v}</em></li>' for c, n, v in
+                       [('is-lead', 'Синие', '540'), ('', 'Зелёные', '6 из 8'), ('', 'Оранжевые', '5 из 8')])
+        return 'studio', _bx(f'<div class="bx-head"><b>Рейтинг команд</b>{I("ranking", bold=True)}</div><ol class="bx-rank">{rows}</ol>')
+    if key == 'tl':
+        items = ''.join(f'<li><time>{t}</time>{x}</li>' for t, x in [('18:00', 'Сбор гостей'), ('19:00', 'Открытие вечера'), ('20:30', 'Шоу-программа'), ('22:00', 'Финал и фото')])
+        return 'studio', _bx(f'<div class="bx-head"><b>Вечер «Космос»</b><span class="bx-eq"><i></i><i></i><i></i><i></i></span></div><ol class="sx-tl">{items}</ol>')
+    if key == 'player':
+        return 'studio', _bx('<div class="bx-player__screen"><span class="bx-player__play">' + I('play') + '</span><span class="bx-player__cap">Как оформить возврат</span></div>'
+                             '<div class="bx-player__bar"><i></i></div><div class="bx-player__meta"><span>0:48</span><span>2:00</span></div>', 'bx--glass sx-player')
+    if key == 'timer':
+        return 'studio', _bento_corner('studio', 0)
+    if key == 'chart':
+        return 'development', _bx('<div class="bx-head"><b>Выручка за неделю</b><span class="sx-up">' + I('graph-up') + 'растёт</span></div>'
+                                  '<svg viewBox="0 0 300 110" preserveAspectRatio="none" class="sx-lc">'
+                                  '<path class="bx-area" d="M0 92 L45 76 L90 84 L135 54 L180 62 L225 30 L300 16 L300 110 L0 110 Z"/>'
+                                  '<path class="bx-stroke" d="M0 92 L45 76 L90 84 L135 54 L180 62 L225 30 L300 16" pathLength="1"/></svg>', 'bx--glass')
+    if key == 'log':
+        logs = ''.join(f'<li><time>{t}</time>{x}</li>' for t, x in [('10:02', 'Данные перенесены'), ('10:15', 'Мария → редактор'), ('10:16', 'Олег открыл отчёт')])
+        return 'development', _bx(f'<div class="bx-head"><b>Журнал действий</b></div><ul class="bx-log">{logs}</ul>')
+    if key == 'order':
+        return 'development', _toast('bell', 'Новый заказ', 'от партнёра «Восток»')
+    if key == 'code':
+        return 'development', _bento_corner('development', 0)
+    if key == 'uptime':
+        return 'development', _bento_corner('development', 3)
+    raise KeyError(key)
+
+
+def _reel_cards(keys):
+    out = ''
+    for k in keys:
+        d, html = _reel_ui(k)
+        out += f'<div class="reel-item reel-ui cover--{d}">{html}</div>'
+    return out
 
 
 def _reel_side(side):
