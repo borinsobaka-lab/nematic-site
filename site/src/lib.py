@@ -455,7 +455,8 @@ def footer():
     return wave_band('down', 'wave-band--footer') + f'''<footer class="footer">
   <div class="container">
     <div class="footer__top">
-      <div class="footer__brand"><p class="footer__about">Мероприятия, обучение, контент и разработка — с искусственным интеллектом внутри.</p>
+      <div class="footer__brand"><a class="logo" href="index.html" style="color:var(--white)" aria-label="Nematic — на главную">{_logo("height:32px")}</a>
+        <p class="footer__about">Мероприятия, обучение, контент и разработка — с искусственным интеллектом внутри.</p>
         <div class="footer__social"><a href="#" aria-label="Telegram">{icon("tg")}</a><a href="#" aria-label="YouTube">{icon("yt")}</a></div></div>
       {dirs}
     </div>
@@ -468,7 +469,6 @@ def footer():
     <div class="footer__bottom">
       <div class="footer__legal"><span>© 2026 Nematic</span><a href="#">Политика конфиденциальности</a><span class="dot"></span><span>Иконки — Solar Icon Set, 480 Design (CC BY 4.0)</span></div>
     </div>
-    <a class="footer__mega" href="index.html" aria-label="Nematic — на главную">{_logo()}</a>
   </div>
 </footer>'''
 
