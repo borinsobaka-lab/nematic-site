@@ -388,7 +388,7 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
       // на узком экране волн меньше, иначе они сжимаются в острые пики
       const u = x / Math.max(W, 1) * Math.PI * 2 * Math.max(.45, Math.min(1, W / 1100));
       const d = (x - hx) / 130, env = e * Math.exp(-d * d);
-      const jit = env > .002 ? env * (9 * Math.sin(x * .085 - t * 13 + L.ph * 3) + 4 * Math.sin(x * .16 + t * 23 + L.ph * 5) + 3 * Math.sin(t * 37 + L.ph * 7)) : 0;
+      const jit = env > .002 ? env * (5 * Math.sin(x * .07 - t * 8 + L.ph * 3) + 2.2 * Math.sin(x * .13 + t * 14 + L.ph * 5) + 1.4 * Math.sin(t * 22 + L.ph * 7)) : 0;
       return jit + L.base * H + L.amp[0] * Math.sin(u * L.k[0] + t * L.sp[0] + L.ph)
         + L.amp[1] * Math.sin(u * L.k[1] + t * L.sp[1] + L.ph * 1.7) + L.amp[2] * Math.sin(u * L.k[2] + t * L.sp[2] + L.ph * 2.3);
     };
@@ -405,7 +405,7 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
         const mx = pointer.x - r.left;
         hx = hx < -1e3 ? mx : hx + (mx - hx) * .25;
         const speed = lastMx === null ? 0 : Math.min(1, Math.abs(mx - lastMx) / 60);
-        e = Math.min(1.6, e + (1 - e) * .12 + speed * .25);
+        e = Math.min(1.15, e + (1 - e) * .1 + speed * .12);
         lastMx = mx;
       } else { e *= .9; lastMx = null; }
       ctx.save();
@@ -449,12 +449,13 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
 // наведении, рисуется только пока волны видны; при «уменьшить движение» и на сенсорных экранах эффекта нет.
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
-  const PAD = 18;
+  const PAD = 11;
   const STOPS = ['#2c3ec8', '#9b3fd0', '#e63c6e', '#ff5a4a', '#ffb020'];
   const LAYERS = [
-    { base: 11, amp: [3.2, 1.8], k: [3, 7], sp: [2.2, -3.1], ph: 0, alpha: .22 },
-    { base: 7, amp: [2.6, 1.4], k: [4, 9], sp: [-2.8, 3.6], ph: 2, alpha: .42 },
-    { base: 3.5, amp: [1.8, 1], k: [5, 11], sp: [3.3, -4.2], ph: 4, alpha: .85 },
+    // Волны выглядывают из-за кнопки на 2–8 px: шире они наезжали на соседние элементы
+    { base: 6, amp: [1.8, 1], k: [3, 7], sp: [2.2, -3.1], ph: 0, alpha: .24 },
+    { base: 4, amp: [1.4, .8], k: [4, 9], sp: [-2.8, 3.6], ph: 2, alpha: .45 },
+    { base: 2, amp: [1, .6], k: [5, 11], sp: [3.3, -4.2], ph: 4, alpha: .88 },
   ];
   // Контур кнопки в координатах холста: прямоугольник с углами-суперэллипсами (n = 4 — corner-shape: squircle,
   // n = 2 — обычное скругление), равномерно по длине, у каждой точки — нормаль наружу.
