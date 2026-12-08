@@ -327,7 +327,8 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
 
 // Переход к тёмному фону волнами [data-waves] (lib.wave_band). Слои сзади вперёд: три полупрозрачные волны
 // фирменного градиента (всё насыщеннее), сплошная тёмная и тонкая цветная линия по её гребню. Волна — сумма
-// синусов с разной скоростью, поэтому рисунок не повторяется. 'up' рисуется зеркально. Кадр ~30/с, только на
+// синусов с разной скоростью, поэтому рисунок не повторяется; там, где над полосой курсор, волны сильнее дрожат.
+// 'up' рисуется зеркально. Кадр ~30/с, только на
 // экране; при «уменьшить движение» — один неподвижный кадр.
 (() => {
   const els = document.querySelectorAll('[data-waves]');
@@ -350,6 +351,9 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
     { base: .6, amp: [14, 8, 4], k: [1.1, 2.4, 5.2], sp: [.18, -.24, .38], ph: 4.2, kind: 'grad', alpha: .55 },
     { base: .7, amp: [13, 7, 3], k: [1.5, 3.1, 6.6], sp: [-.2, .28, -.4], ph: 1.3, kind: 'dark', alpha: 1 },
   ];
+  const pointer = { x: -1e4, y: -1e4 };
+  window.addEventListener('pointermove', ev => { pointer.x = ev.clientX; pointer.y = ev.clientY; }, { passive: true });
+  document.addEventListener('pointerleave', () => { pointer.x = pointer.y = -1e4; });
   els.forEach((box) => {
     const kind = box.dataset.waves;
     const canvas = box.querySelector('canvas');
@@ -358,6 +362,9 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
     // полоса у плиты стоит в её полях (12 px) — на фоне страницы; над подвалом — продолжает последний блок
     box.style.background = box.classList.contains('wave-band--inset') ? getComputedStyle(document.body).backgroundColor : (nb ? bgOf(nb) : '#fff');
     let W = 0, H = 0, grad = null;
+    // Дрожь у курсора: hx — где она (плавно следует за курсором), e — сила (растёт, пока курсор над полосой,
+    // и быстро гаснет, когда ушёл; резкое движение мыши добавляет силы)
+    let hx = -1e4, e = 0, lastMx = null;
     const setup = () => {
       const dpr = Math.min(devicePixelRatio || 1, 2);
       W = box.clientWidth; H = box.clientHeight;
@@ -368,16 +375,27 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
     };
     const yAt = (L, x, t) => {
       const u = x / Math.max(W, 1) * Math.PI * 2;
-      return L.base * H + L.amp[0] * Math.sin(u * L.k[0] + t * L.sp[0] + L.ph)
+      const d = (x - hx) / 130, env = e * Math.exp(-d * d);
+      const jit = env > .002 ? env * (9 * Math.sin(x * .085 - t * 13 + L.ph * 3) + 4 * Math.sin(x * .16 + t * 23 + L.ph * 5) + 3 * Math.sin(t * 37 + L.ph * 7)) : 0;
+      return jit + L.base * H + L.amp[0] * Math.sin(u * L.k[0] + t * L.sp[0] + L.ph)
         + L.amp[1] * Math.sin(u * L.k[1] + t * L.sp[1] + L.ph * 1.7) + L.amp[2] * Math.sin(u * L.k[2] + t * L.sp[2] + L.ph * 2.3);
     };
     const path = (L, t) => {
       ctx.beginPath(); ctx.moveTo(0, H + 2);
-      for (let x = 0; x <= W + 8; x += 8) ctx.lineTo(x, yAt(L, x, t));
+      for (let x = 0; x <= W + 4; x += 4) ctx.lineTo(x, yAt(L, x, t));
       ctx.lineTo(W + 8, H + 2); ctx.closePath();
     };
     const draw = (now) => {
       const t = now / 1000;
+      const r = canvas.getBoundingClientRect();
+      const inside = pointer.x >= r.left && pointer.x <= r.right && pointer.y >= r.top - 20 && pointer.y <= r.bottom + 20;
+      if (inside) {
+        const mx = pointer.x - r.left;
+        hx = hx < -1e3 ? mx : hx + (mx - hx) * .25;
+        const speed = lastMx === null ? 0 : Math.min(1, Math.abs(mx - lastMx) / 60);
+        e = Math.min(1.6, e + (1 - e) * .12 + speed * .25);
+        lastMx = mx;
+      } else { e *= .9; lastMx = null; }
       ctx.save();
       ctx.clearRect(0, 0, W, H);
       if (kind === 'up') { ctx.translate(0, H); ctx.scale(1, -1); }
@@ -390,7 +408,7 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
       // цветная линия по гребню тёмной волны и её мягкое свечение
       const front = LAYERS[LAYERS.length - 1];
       ctx.beginPath();
-      for (let x = 0; x <= W + 8; x += 8) { const y = yAt(front, x, t) - 1; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      for (let x = 0; x <= W + 4; x += 4) { const y = yAt(front, x, t) - 1; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
       ctx.strokeStyle = grad;
       ctx.globalAlpha = .25; ctx.lineWidth = 8; ctx.stroke();
       ctx.globalAlpha = .95; ctx.lineWidth = 1.6; ctx.stroke();
