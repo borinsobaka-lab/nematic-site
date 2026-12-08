@@ -352,7 +352,18 @@ window.leadContext = (form, text, html) => {
     // Полоса прозрачная и заходит на светлый соседний раздел (над подвалом — на последний раздел страницы),
     // а тот получает столько же отступа: под волнами виден его настоящий фон — цвет, градиент или картинка,
     // и белой подложки на стыке не бывает. Содержимое раздела волна не перекрывает.
-    let nb = kind === 'down' ? box.previousElementSibling : box.nextElementSibling;
+    // Полоса внутри окрашенного первого экрана (.wave-band--in): над тёмным гребнем виден сам экран, а под ним
+    // полоса закрашивает светлым цветом следующего блока — тёмную волну не рисуем, градиентные — только под гребнем
+    const inner = box.classList.contains('wave-band--in');
+    let light = '';
+    if (inner) {
+      const nx = box.parentElement.nextElementSibling;
+      const c = nx && getComputedStyle(nx).backgroundColor;
+      // полупрозрачный фон (у меню разделов он матовый) над тёмным экраном дал бы серый — берём его цвет без прозрачности
+      const m = c && c.match(/rgba?\(([^)]+)\)/), ch = m ? m[1].split(',').map(Number) : null;
+      light = ch && (ch.length < 4 || ch[3] > 0) ? `rgb(${ch[0]}, ${ch[1]}, ${ch[2]})` : '#fff';
+    }
+    let nb = inner ? null : kind === 'down' ? box.previousElementSibling : box.nextElementSibling;
     if (nb && nb.tagName === 'MAIN') nb = nb.lastElementChild;
     const side = kind === 'down' ? 'Bottom' : 'Top';
     const pad0 = nb ? parseFloat(getComputedStyle(nb)['padding' + side]) || 0 : 0;
@@ -409,14 +420,24 @@ window.leadContext = (form, text, html) => {
       ctx.save();
       ctx.clearRect(0, 0, W, H);
       if (kind === 'up') { ctx.translate(0, H); ctx.scale(1, -1); }
+      const front0 = LAYERS[LAYERS.length - 1];
+      if (inner) {
+        // область по другую сторону тёмного гребня: светлый фон, и в ней же — полупрозрачные волны
+        ctx.beginPath(); ctx.moveTo(0, -2);
+        for (let x = 0; x <= W + 4; x += 4) ctx.lineTo(x, yAt(front0, x, t));
+        ctx.lineTo(W + 8, -2); ctx.closePath();
+        ctx.fillStyle = light; ctx.fill(); ctx.clip();
+      }
       LAYERS.forEach((L) => {
+        if (inner && L.kind === 'dark') return;
         path(L, t);
         ctx.globalAlpha = L.alpha;
         ctx.fillStyle = L.kind === 'grad' ? grad : DARK;
         ctx.fill();
       });
+      if (inner) { ctx.restore(); ctx.save(); if (kind === 'up') { ctx.translate(0, H); ctx.scale(1, -1); } }
       // цветная линия по гребню тёмной волны и её мягкое свечение
-      const front = LAYERS[LAYERS.length - 1];
+      const front = front0;
       ctx.beginPath();
       for (let x = 0; x <= W + 4; x += 4) { const y = yAt(front, x, t) - 1; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
       ctx.strokeStyle = grad;

@@ -1372,11 +1372,17 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 .hero-tint .phone-cover--hero { background: none; box-shadow: none; overflow: visible; }
 .hero-tint .phone-cover--hero::after, .hero-tint .phone-cover--hero .stage__bg { display: none; }
 /* Макеты на окрашенном экране крупнее: подложки больше нет, и в размер прежней сцены они терялись */
+/* …но экран не выше окна (просьба владельца 09.12.2026): сцена ниже прежней квадратной — 4 : 3, а телефон в ней крупнее */
 @media (min-width: 1140px) {
   .hero-tint .hero__visual { position: relative; z-index: 1; }
-  .hero-tint .phone-cover--hero { max-width: none; width: 108%; margin-inline: -4%; }
+  .hero-tint .phone-cover--hero { max-width: none; width: 108%; margin-inline: -4%; aspect-ratio: 4 / 3; }
+  .hero-tint .phone-cover--hero:not(.phone-cover--wide) .phone { width: 33%; top: 46%; }
 }
-@media (min-width: 1500px) { .hero-tint .phone-cover--hero { width: 122%; margin-inline: -4% -18%; } }
+@media (min-width: 1500px) { .hero-tint .phone-cover--hero { width: 118%; margin-inline: -4% -14%; } }
+/* Волны — внутри экрана, у его нижнего края; отступ снизу берёт их высоту */
+.wave-band--in { position: absolute; left: 0; right: 0; bottom: -1px; z-index: 0; }
+.hero-dark.hero-tint.hero--dir { padding-top: 48px; padding-bottom: 150px; }
+@media (max-width: 767px) { .hero-dark.hero-tint.hero--dir { padding-top: var(--sp-10); padding-bottom: 120px; } }
 /* Тематическая анимация фона (pages._hero_fx): под содержимым, едва заметная */
 .hero-tint > .container { position: relative; z-index: 1; }
 .hero-fx { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }

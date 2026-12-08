@@ -518,7 +518,12 @@ def footer():
 # ---------------------------------------------------------------- страница
 def page(filename, title, description, main, current='', ds='../design-system/'):
     # Первый экран тёмный (.hero-dark); под ним — волны из тёмного в светлое, как над подвалом
-    if 'hero-dark' in main:
+    if 'hero-tint' in main:
+        # Окрашенный первый экран направления: волны внутри него, у нижнего края — его свечение и анимация
+        # доходят до самых волн, а не обрываются тёмной полосой над ними
+        i = main.index('</section>', main.index('hero-tint'))
+        main = main[:i] + wave_band('up', 'wave-band--hero wave-band--in') + main[i:]
+    elif 'hero-dark' in main:
         i = main.index('</section>', main.index('hero-dark')) + len('</section>')
         main = main[:i] + wave_band('up', 'wave-band--hero') + main[i:]
     body = f'''{header(current)}
