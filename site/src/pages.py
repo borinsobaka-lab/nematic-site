@@ -514,22 +514,165 @@ TASKS = {
 }
 
 
+def _bx(inner, cls=''):
+    """Пример экрана внутри плашки бенто — всегда в белой полупрозрачной рамке."""
+    return f'<div class="bx{_c(cls)}">{inner}</div>'
+
+
+def _bx_row(ava, title, sub='', right='', cls=''):
+    sub_html = f'<small>{sub}</small>' if sub else ''
+    return f'<div class="bx-row{_c(cls)}"><span class="bx-ava">{ava}</span><span class="bx-txt"><b>{title}</b>{sub_html}</span>{right}</div>'
+
+
+def _bx_bar(label, w, d='0s', cls='', val=''):
+    v = f'<em>{val}</em>' if val else ''
+    return (f'<div class="bx-bar{_c(cls)}"><span class="bx-bar__l">{label}{v}</span>'
+            f'<span class="bx-bar__t"><i style="--w:{w};--d:{d}"></i></span></div>')
+
+
+def _bx_check(text, d, state='done'):
+    ic = icon('check') if state == 'done' else ''
+    return f'<li class="bx-check bx-check--{state}" style="--d:{d}"><span class="bx-check__box">{ic}</span>{text}</li>'
+
+
+def _toast(ic, title, sub='', cls='', d='0s'):
+    sub_html = f'<small>{sub}</small>' if sub else ''
+    return (f'<div class="bx bx-toast{_c(cls)}" style="--d:{d}"><span class="bx-toast__ic">{icon(ic, bold=True)}</span>'
+            f'<span class="bx-txt"><b>{title}</b>{sub_html}</span></div>')
+
+
+def _bento_art(dir_, k):
+    """Анимированная мини-иллюстрация задачи: собрана из наших же элементов интерфейса."""
+    I = icon
+    if dir_ == 'events':
+        if k == 0:
+            form = _bx('<p class="bx-cap">Регистрация на форум</p>'
+                       '<label class="bx-field"><span>Имя и фамилия</span><b class="bx-type">Анна Смирнова</b></label>'
+                       '<div class="bx-field"><span>Билет</span><div class="bx-seg"><b class="is-on">Стандарт</b><b>VIP</b></div></div>'
+                       f'<span class="bx-btn bx-press">{I("wallet")}Оплатить картой</span>', 'bx--form')
+            ticket = _bx(f'<span class="bx-qr">{I("qr")}</span><span class="bx-txt"><b>Билет «Стандарт»</b><small>Анна Смирнова</small></span>'
+                         '<span class="bx-pill bx-pill--ok">Оплачен</span>', 'bx--ticket bx-pop')
+            return (f'<div class="art art--reg">{form}<div class="art__side">{ticket}'
+                    f'{_toast("mail", "QR-код отправлен", "на почту участника", "bx-pop", "1.6s")}</div></div>')
+        if k == 1:
+            return ('<div class="art art--scan"><div class="bx bx--glass bx-scanner"><i class="bx-corner"></i><i class="bx-corner"></i><i class="bx-corner"></i><i class="bx-corner"></i>'
+                    f'{I("qr", "bx-scanner__qr")}<i class="bx-scanner__line"></i></div>'
+                    + _bx(_bx_row('ИП', 'Иван Петров', 'Отмечен у входа № 2', '<span class="bx-pill">VIP</span>'), 'bx--wide bx-pop')
+                    + f'<div class="bx bx--glass bx-print bx-pop" style="--d:1.2s">{I("printer")}<span>Бейдж печатается</span><i class="bx-print__dots"><i></i><i></i><i></i></i></div></div>')
+        if k == 2:
+            opts = ''.join(f'<div class="bx-opt{" is-lead" if l == "Б" else ""}"><span class="bx-opt__k">{l}</span><span class="bx-opt__t"><i style="--w:{w};--d:{d}"></i></span></div>'
+                           for l, w, d in [('А', '38%', '.2s'), ('Б', '86%', '.4s'), ('В', '54%', '.6s')])
+            return (f'<div class="art art--quiz"><div class="bx bx--glass bx-quiz"><p class="bx-cap">Квиз «Тренды года»</p>{opts}'
+                    f'<p class="bx-foot">{I("users")}Ответили <b class="bx-count">312</b> человек</p></div></div>')
+        bars = ''.join(f'<i style="--h:{h};--d:{d}"></i>' for h, d in [('46%', '0s'), ('72%', '.1s'), ('58%', '.2s'), ('88%', '.3s'), ('64%', '.4s'), ('80%', '.5s'), ('52%', '.6s')])
+        rep = _bx(f'<div class="bx-head"><b>Отчёт по форуму</b><span class="bx-pill bx-pill--ghost">{I("download")}Excel</span></div>'
+                  f'<div class="bx-chart">{bars}</div><div class="bx-legend"><span>Зал А</span><span>Зал Б</span><span>Зал В</span><span>Холл</span></div>', 'bx--report')
+        tiles = (_bx('<span class="bx-ring" style="--p:.78"></span><span class="bx-txt"><b>Явка</b><small>по регистрациям</small></span>', 'bx--stat bx-pop')
+                 + _bx('<span class="bx-stars">★★★★<i>★</i></span><span class="bx-txt"><b>Оценки сессий</b><small>от участников</small></span>', 'bx--stat bx-pop', ))
+        return f'<div class="art art--report">{rep}<div class="art__side">{tiles}</div></div>'
+
+    if dir_ == 'learning':
+        if k == 0:
+            plan = _bx(_bx_row('МК', 'Мария', 'Продавец-консультант', '<span class="bx-pill">7 из 10</span>')
+                       + '<span class="bx-prog"><i style="--w:70%"></i></span>'
+                       + '<ul class="bx-list">' + _bx_check('Знакомство с командой', '.2s') + _bx_check('Курс «Стандарты сервиса»', '.8s')
+                       + _bx_check('Работа с кассой', '1.4s', 'now') + _bx_check('Итоговый тест', '0s', 'todo') + '</ul>', 'bx--plan')
+            return (f'<div class="art art--plan">{plan}<div class="art__side">'
+                    + _toast('user-speak', 'Наставник — Олег', 'видит прогресс', 'bx-pop', '.6s')
+                    + _toast('diploma', 'Итоговый тест', 'откроется после 9 шагов', 'bx-pop', '1.8s') + '</div></div>')
+        if k == 1:
+            return (f'<div class="art art--kb"><div class="bx bx--glass bx-search">{I("search")}<b class="bx-type">выкладка витрины</b></div>'
+                    + _bx(f'<span class="bx-doc">{I("doc")}</span><span class="bx-txt"><b>Стандарт выкладки</b><small>Раздел 3 · магазины</small></span>', 'bx--wide bx-pop')
+                    + f'<div class="bx bx--glass bx-ai bx-pop" style="--d:1.4s"><span class="bx-ai__ic">{I("sparkle", bold=True)}</span><p>Витрина обновляется каждый понедельник.</p></div></div>')
+        if k == 2:
+            lessons = ''.join(f'<li class="bx-pop" style="--d:{d}"><span>{n}</span>{t}</li>' for n, t, d in
+                              [('1', 'Открытие смены', '.8s'), ('2', 'Оплата и чек', '1.1s'), ('3', 'Возврат товара', '1.4s'), ('✓', 'Итоговый тест', '1.7s')])
+            return (f'<div class="art art--course"><div class="bx bx--glass bx-file">{I("doc")}<span class="bx-txt"><b>Работа с кассой</b><small>регламент.docx</small></span></div>'
+                    f'<span class="bx-flow">{I("sparkle", bold=True)}<em class="ai-shimmer">ИИ собирает курс</em></span>'
+                    f'<div class="bx bx--glass bx-lessons"><ul>{lessons}</ul></div></div>')
+        rep = _bx(f'<div class="bx-head"><b>Охрана труда</b><span class="bx-pill bx-pill--ghost">{I("download")}Excel</span></div>'
+                  + _bx_bar('Филиал «Север»', '92%', '.1s', '', '92 %') + _bx_bar('Филиал «Центр»', '78%', '.3s') + _bx_bar('Филиал «Юг»', '64%', '.5s'), 'bx--report')
+        return (f'<div class="art art--report">{rep}<div class="art__side">'
+                + _toast('warning', 'Четверо просрочили', 'филиал «Север»', 'bx-pop bx-toast--warn', '.8s')
+                + _toast('bell', 'Напоминание ушло', 'тем, кто не прошёл', 'bx-pop', '1.8s') + '</div></div>')
+
+    if dir_ == 'studio':
+        if k == 0:
+            cases = ''.join(f'<span class="bx-case{" bx-case--done" if n < 5 else ""}" style="--d:{d}">{I("check") if n < 5 else ""}Кейс {n}</span>'
+                            for n, d in [(1, '.2s'), (2, '.6s'), (3, '1s'), (4, '1.4s'), (5, '0s'), (6, '0s')])
+            game = _bx(f'<div class="bx-head"><b>Игра «Новый рынок»</b><span class="bx-pill">Полуфинал</span></div><div class="bx-cases">{cases}</div>'
+                       f'<p class="bx-foot">{I("team")}12 команд в игре</p>', 'bx--game')
+            hr = _bx(_bx_row('ОК', 'Ольга К.', 'Итоги для HR') + _bx_bar('Решения', '82%', '.4s') + _bx_bar('Работа в команде', '68%', '.6s') + _bx_bar('Лидерство', '74%', '.8s'), 'bx--hr bx-pop')
+            return f'<div class="art art--game">{game}<div class="art__side">{hr}</div></div>'
+        if k == 1:
+            items = ''.join(f'<li style="--i:{i}"><time>{t}</time>{x}</li>' for i, (t, x) in
+                            enumerate([('18:00', 'Сбор гостей'), ('19:00', 'Открытие вечера'), ('20:30', 'Шоу-программа'), ('22:00', 'Финал и фото')]))
+            return (f'<div class="art art--show"><div class="bx bx--glass bx-timeline"><div class="bx-head"><b>Вечер «Космос»</b>'
+                    f'<span class="bx-eq"><i></i><i></i><i></i><i></i></span></div><ol>{items}</ol></div>'
+                    + _toast('check-circle', 'Сценарий согласован', 'репетиция в пятницу', 'bx-pop', '1s') + '</div>')
+        if k == 2:
+            return ('<div class="art art--video"><div class="bx bx--glass bx-player"><div class="bx-player__screen">'
+                    f'<span class="bx-player__play">{I("play")}</span><span class="bx-player__cap">Как оформить возврат</span></div>'
+                    '<div class="bx-player__bar"><i></i></div><div class="bx-player__meta"><span>0:48</span><span>2:00</span></div></div>'
+                    '<div class="bx-formats">' + ''.join(f'<span class="bx-pill bx-pop" style="--d:{d}">{t}</span>' for t, d in [('Для курса', '.6s'), ('Для сайта', '1s'), ('Для соцсетей', '1.4s')])
+                    + '</div></div>')
+        pts = ''.join(f'<i class="bx-map__pt" style="--x:{x};--y:{y};--d:{d}"></i>' for x, y, d in
+                      [('8%', '72%', '0s'), ('24%', '38%', '.4s'), ('42%', '62%', '.8s'), ('58%', '24%', '1.2s'), ('74%', '52%', '1.6s'), ('90%', '30%', '2s')])
+        mp = ('<div class="bx bx--map"><svg class="bx-map__route" viewBox="0 0 100 100" preserveAspectRatio="none">'
+              '<path d="M8 72 C 14 50, 18 40, 24 38 S 38 64, 42 62 S 52 24, 58 24 S 70 54, 74 52 S 86 30, 90 30" pathLength="1"/></svg>'
+              f'{pts}<span class="bx-map__flag">{I("map-point", bold=True)}</span></div>')
+        rows = ''.join(f'<li class="{c}"><span class="bx-dot"></span><b>{n}</b><em>{v}</em></li>' for c, n, v in
+                       [('is-lead', 'Синие', '540'), ('', 'Зелёные', '6 из 8'), ('', 'Оранжевые', '5 из 8')])
+        board = _bx(f'<div class="bx-head"><b>Рейтинг команд</b>{I("ranking", bold=True)}</div><ol class="bx-rank">{rows}</ol>', 'bx--rank bx-pop')
+        return f'<div class="art art--quest">{mp}<div class="art__side">{board}</div></div>'
+
+    # development
+    if k == 0:
+        phone = ('<div class="bx bx--phone"><div class="bx-phone__screen">'
+                 '<div class="bx-tabs"><b class="is-on">Заказы</b><b>Склад</b><b>Чат</b></div>'
+                 + ''.join(f'<div class="bx-line"><span class="bx-ava bx-ava--sq">{I(ic)}</span><span class="bx-txt"><b>{t}</b><small>{s}</small></span></div>'
+                           for ic, t, s in [('bill', 'Заказ партнёра «Восток»', '120 позиций'), ('calendar', 'Отгрузка', 'в четверг'), ('chat', 'Чат с менеджером', '2 новых')])
+                 + '</div></div>')
+        return (f'<div class="art art--app">{phone}<div class="art__side">'
+                + _toast('bell', 'Новый заказ', 'от партнёра «Восток»', 'bx-pop', '.4s')
+                + _toast('key', 'Единый вход', 'роли: партнёр, менеджер', 'bx-pop', '1.4s')
+                + '</div></div>')
+    if k == 1:
+        nodes = ''.join(f'<span class="bx-node bx-node--{n}">{I(ic, bold=True)}<em>{t}</em></span>' for n, ic, t in
+                        [(1, 'list-check', 'Задачи'), (2, 'doc', 'Документы'), (3, 'academic', 'Обучение'), (4, 'chat', 'Чаты')])
+        return (f'<div class="art art--hub"><svg class="bx-wires" viewBox="0 0 100 100" preserveAspectRatio="none">'
+                '<path d="M50 50 L24 20" pathLength="1"/><path d="M50 50 L76 20" pathLength="1"/><path d="M50 50 L24 80" pathLength="1"/><path d="M50 50 L76 80" pathLength="1"/></svg>'
+                f'{nodes}<span class="bx-core">{I("layers")}</span></div>')
+    if k == 2:
+        src = ''.join(f'<span class="bx-pill bx-pop" style="--d:{d}">{I(ic)}{t}</span>' for ic, t, d in [('database', '1С', '0s'), ('users', 'CRM', '.2s'), ('graph-up', 'Реклама', '.4s')])
+        return (f'<div class="art art--data"><div class="bx-sources">{src}</div><div class="bx bx--glass bx-line-chart">'
+                '<div class="bx-head"><b>Выручка за неделю</b></div><svg viewBox="0 0 200 80" preserveAspectRatio="none">'
+                '<defs><linearGradient id="bx-area-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".45"/><stop offset="1" stop-opacity="0"/></linearGradient></defs>'
+                '<path class="bx-area" d="M0 64 L30 52 L60 58 L90 36 L120 42 L150 20 L200 12 L200 80 L0 80 Z"/>'
+                '<path class="bx-stroke" d="M0 64 L30 52 L60 58 L90 36 L120 42 L150 20 L200 12" pathLength="1"/></svg></div>'
+                + _toast('bell', 'Отчёт обновлён', 'оповещение в Telegram', 'bx-pop', '1.8s') + '</div>')
+    rack = ''.join(f'<div class="bx-srv"><i style="--d:{d}"></i><i style="--d:{d2}"></i><span></span></div>' for d, d2 in [('0s', '.7s'), ('.4s', '1.1s'), ('.9s', '.2s')])
+    srv = _bx(f'<div class="bx-head"><b>Серверы</b><span class="bx-pill">{I("map-point")}Россия</span></div>{rack}', 'bx--rack')
+    logs = ''.join(f'<li class="bx-pop" style="--d:{d}"><time>{t}</time>{x}</li>' for t, x, d in
+                   [('10:02', 'Данные перенесены', '.3s'), ('10:15', 'Мария → редактор', '.9s'), ('10:16', 'Олег открыл отчёт', '1.5s')])
+    log = _bx(f'<div class="bx-head"><b>Журнал действий</b>{I("lock", bold=True)}</div><ul class="bx-log">{logs}</ul>', 'bx--log')
+    return f'<div class="art art--servers">{srv}<div class="art__side">{log}</div></div>'
+
+
+# Раскладка бенто: широкая + узкая сверху, узкая + широкая снизу; тёмные — по диагонали
+BENTO_LAYOUT = [('wide', False), ('', True), ('', True), ('wide', False)]
+
+
 def _tasks(dir_):
-    """Секция «Какие задачи решаем»: связанные раскладные карточки дизайн-системы (.fold, v1.20)."""
-    dir_name = direction(dir_)['name']
+    """Секция «Какие задачи решаем»: бенто-сетка плашек с анимированными мини-экранами (цвет — направления)."""
     cards = []
     for k, (ic, t, lead, steps, prod, msg) in enumerate(TASKS[dir_]):
-        st = ''.join(f'<li><span class="fold__step-ico">{icon(si)}</span>{stx}</li>' for si, stx in steps)
-        cards.append(
-            f'<article class="fold__card" aria-expanded="{"true" if k == 0 else "false"}"><div class="fold__inner">'
-            f'<div class="fold__head fold__head--peek" aria-hidden="true"><p class="fold__title">{t}</p><p class="fold__lead">{lead}</p></div>'
-            f'<div class="fold__head"><h3 class="fold__title">{t}</h3><p class="fold__lead">{lead}</p></div>'
-            f'<ul class="fold__steps">{st}</ul>'
-            f'<div class="fold__media" aria-hidden="true">{stage_deco("div", hidden=False)}<div class="stage__window"><div class="fold__who"><span class="fold__avatar">{icon(ic, bold=True)}</span>'
-            f'<span><b>{prod}</b><small>{dir_name}</small></span></div><p class="fold__msg">{msg}</p></div></div>'
-            f'</div></article>')
+        size, dark = BENTO_LAYOUT[k]
+        cls = 'bento__card' + (' bento__card--wide' if size else '') + (' bento__card--dark on-dark' if dark else '')
+        cards.append(f'<article class="{cls}"><div class="bento__text"><h3 class="bento__title">{t}</h3><p class="bento__lead">{lead}</p></div>'
+                     f'<div class="bento__art" aria-hidden="true">{_bento_art(dir_, k)}</div></article>')
     return section(head('Какие задачи <span class="text-dim">решаем</span>')
-                   + f'<div class="fold tasks-fold cover--{dir_} reveal" data-fold style="--fold-n:{len(cards)}">{"".join(cards)}</div>', '', 'tasks')
+                   + f'<div class="bento cover--{dir_} reveal" data-bento>{"".join(cards)}</div>', '', 'tasks')
 
 
 def _hub():

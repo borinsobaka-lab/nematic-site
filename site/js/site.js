@@ -546,3 +546,12 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
     if (btn && btn._waves && !btn.contains(ev.relatedTarget)) btn._waves.hover = false;
   });
 })();
+
+/* Бенто «Какие задачи решаем»: анимации мини-экранов идут, только пока сетка на экране */
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  document.querySelectorAll('[data-bento]').forEach((el) => {
+    el.classList.add('is-paused');
+    new IntersectionObserver(([en]) => el.classList.toggle('is-paused', !en.isIntersecting), { rootMargin: '80px' }).observe(el);
+  });
+})();
