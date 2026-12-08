@@ -604,3 +604,49 @@ window.leadContext = (form, text, html) => {
   };
   setTimeout(() => { h.classList.remove('is-typing'); step(); }, 2600);
 })();
+
+// Пиксельный след курсора на светлых плашках (образец владельца, 09.12.2026): под курсором проявляется сетка
+// мелких квадратов, рваная по краю, и гаснет следом за ним. Плашки «Сбер» и «Яндекс» на главной и ячейки
+// светлых бенто-сеток (.cells); на тёмных экранах не включается. Холст рисуется, только пока есть что гасить.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
+  const STEP = 6, SQ = 3.5, R = 78, COLOR = '66, 104, 240';
+  const els = [...document.querySelectorAll('.prov, .cells .cell')]
+    .filter(el => !el.closest('.on-dark, .hero-dark, .section--inset:not(.section--soft), .footer'));
+  els.forEach(el => {
+    el.classList.add('pix-hover');
+    let cv, ctx, cols, rows, v, noise, w, h, dpr, raf = 0, mx = -1e3, my = -1e3, on = false;
+    const setup = () => {
+      const r = el.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2);
+      w = r.width; h = r.height; cols = Math.ceil(w / STEP); rows = Math.ceil(h / STEP);
+      if (!cv) { cv = document.createElement('canvas'); cv.className = 'pix-hover__cv'; cv.setAttribute('aria-hidden', 'true'); el.prepend(cv); ctx = cv.getContext('2d'); }
+      cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      v = new Float32Array(cols * rows); noise = new Float32Array(cols * rows).map(Math.random);
+    };
+    const frame = t => {
+      raf = 0; ctx.clearRect(0, 0, w, h); let live = false;
+      const ox = (STEP - SQ) / 2;
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+        const i = y * cols + x, cx = x * STEP + STEP / 2, cy = y * STEP + STEP / 2;
+        let a = v[i] * .9;
+        if (on) {
+          // Рваный край: радиус для каждой клетки свой и чуть дышит во времени
+          const d = Math.hypot(cx - mx, cy - my), rr = R * (.55 + .45 * noise[i]) * (.9 + .1 * Math.sin(t / 240 + noise[i] * 6.3));
+          if (d < rr) a = Math.max(a, 1 - d / rr);
+        }
+        v[i] = a < .02 ? 0 : a;
+        if (!v[i]) continue;
+        live = true;
+        // Дизеринг: клетка видна, если её шум ниже силы следа — к краю квадраты редеют
+        if (noise[(i * 7919) % noise.length] > v[i] * 1.15) continue;
+        ctx.fillStyle = `rgba(${COLOR}, ${(.12 + .5 * v[i]) * (.55 + .45 * noise[i])})`;
+        ctx.fillRect(x * STEP + ox, y * STEP + ox, SQ, SQ);
+      }
+      if (live || on) raf = requestAnimationFrame(frame);
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    el.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; setup(); on = true; kick(); });
+    el.addEventListener('pointermove', e => { if (!cv) return; const r = el.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+    el.addEventListener('pointerleave', () => { on = false; kick(); });
+  });
+})();
