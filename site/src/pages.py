@@ -891,19 +891,29 @@ def _bento_art(dir_, k):
 
     # development
     if k == 0:
-        win = _bx('<div class="sx-win__bar"><i></i><i></i><i></i><span>Кабинет менеджера</span></div><div class="sx-win__body"><div class="sx-win__side">'
-                  + ''.join(f'<span{" class=is-on" if i == 0 else ""}>{t}</span>' for i, t in enumerate(['Заказы', 'Партнёры', 'Склад', 'Отчёты']))
-                  + '</div><div class="sx-win__main">'
-                  + ''.join(f'<div class="sx-trow"><b>{a}</b><span>{b}</span><em class="bx-pill{c}">{s}</em></div>' for a, b, s, c in
-                            [('«Восток»', '120 позиций', 'Новый', ''), ('«Север»', '48 позиций', 'В сборке', ' bx-pill--ghost'), ('«Юг»', '64 позиции', 'Отгружен', ' bx-pill--ok')])
-                  + '</div></div>', 'sx-win')
-        phone = ('<div class="bx bx--phone"><div class="bx-phone__screen"><div class="bx-tabs"><b class="is-on">Заказы</b><b>Склад</b><b>Чат</b></div>'
-                 + ''.join(f'<div class="bx-line"><span class="bx-ava bx-ava--sq">{I(ic)}</span><span class="bx-txt"><b>{t}</b><small>{s}</small></span></div>'
-                           for ic, t, s in [('bill', 'Заказ № 2041', '120 позиций'), ('calendar', 'Отгрузка', 'в четверг'), ('chat', 'Менеджер', '2 новых')])
-                 + '</div></div>')
-        return ('<div class="sx-dots"></div>' + _at(330, 34, 500, win) + _at(60, 16, 210, phone)
-                + _at(150, 236, 280, _toast('bell', 'Новый заказ', 'от партнёра «Восток»'), 'bx-pop', _pop('1s'))
-                + _cursor(150, 150, 'Партнёр', 'a', 90, 60, '0s') + _cursor(640, 220, 'Менеджер', 'b', 100, 60, '2s'))
+        # Кабинет менеджера и приложение партнёра — аккуратная схема, без наложений (просьба владельца 09.12.2026)
+        side = ''.join(f'<span{" class=is-on" if i == 0 else ""}>{I(ic)}{t}</span>' for i, (ic, t) in
+                       enumerate([('doc', 'Заказы'), ('users', 'Партнёры'), ('cube', 'Склад'), ('chart', 'Отчёты')]))
+        kpi = ''.join(f'<span><small>{t}</small><b>{v}</b></span>' for t, v in [('В работе', '12'), ('Сегодня', '3'), ('Отгружено', '48')])
+        rows = ''.join(f'<div class="dx-tr"><span class="dx-who"><i style="--h:{h}">{n[1]}</i>{n}</span><span>{q}</span><em class="dx-st dx-st--{c}">{st}</em></div>'
+                       for n, q, st, c, h in [('«Восток»', '120', 'Новый', 'new', '250'), ('«Север»', '48', 'В сборке', 'work', '30'), ('«Юг»', '64', 'Отгружен', 'ok', '160')])
+        win = _bx('<div class="dx-bar"><i></i><i></i><i></i><span>Кабинет менеджера</span><b class="dx-me">ИП</b></div>'
+                  f'<div class="dx-body"><nav class="dx-side">{side}</nav><div class="dx-main">'
+                  '<div class="dx-h"><b>Заказы</b><span class="dx-btn">+ Заказ</span></div>'
+                  f'<div class="dx-kpi">{kpi}</div>'
+                  '<div class="dx-tr dx-tr--head"><span>Партнёр</span><span>Позиций</span><span>Статус</span></div>'
+                  f'{rows}</div></div>', 'dx-win')
+        tabs = ''.join(f'<i{" class=is-on" if i == 0 else ""}>{I(ic)}</i>' for i, ic in enumerate(['home', 'doc', 'chat', 'user']))
+        phone = ('<div class="dx-phone"><div class="dx-screen">'
+                 '<div class="dx-status"><b>9:41</b><span><i></i><i></i><i></i></span></div>'
+                 '<div class="dx-ph"><span><small>Партнёр «Восток»</small><b>Заказы</b></span><i class="dx-me">В</i></div>'
+                 '<div class="dx-card"><small>Заказ № 2041</small><b>120 позиций</b>'
+                 '<span class="dx-prog"><i></i></span><small>Отгрузка в четверг</small></div>'
+                 + ''.join(f'<div class="dx-li"><span class="dx-li__ic">{I(ic)}</span><span><b>{t}</b><small>{d}</small></span></div>'
+                           for ic, t, d in [('calendar', 'Отгрузка', 'чт, 10:00'), ('chat', 'Менеджер', '2 новых')])
+                 + f'<div class="dx-tabbar">{tabs}</div></div></div>')
+        return ('<div class="sx-dots"></div>' + _at(318, 8, 452, win) + _at(60, 0, 200, phone)
+                + _cursor(688, 200, 'Менеджер', 'b', -90, 70, '1s'))
     if k == 1:
         nodes = ''.join(f'<span class="bx-node" style="left:{x}px;top:{y}px">{I(ic, bold=True)}<em>{t}</em></span>' for x, y, ic, t in
                         [(88, 62, 'list-check', 'Задачи'), (302, 62, 'doc', 'Документы'), (88, 252, 'academic', 'Обучение'), (302, 252, 'chat', 'Чаты')])
