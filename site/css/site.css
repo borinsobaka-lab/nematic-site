@@ -1210,3 +1210,11 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 .footer::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background-image: radial-gradient(rgba(255, 255, 255, .11) 1px, transparent 1px); background-size: 22px 22px;
   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 45%); mask-image: linear-gradient(180deg, transparent 0, #000 45%); }
+
+/* Главная, первый экран: плашки направлений стояли вплотную к волнам (нижний отступ 0), а над ними оставалось
+   ~120 px пустоты, и на экране 900 px они уходили под сгиб. Фигуру чуть уменьшили, зазор над плашками сократили,
+   под ними — отступ до волн, равный зазору сверху. */
+.hero-dark:has(.dir-links) { padding-bottom: var(--sp-12); }
+.hero-dark:has(.dir-links) .hero-3d { max-width: 500px; }
+.hero-dark:has(.dir-links) .dir-links { margin-top: var(--sp-10); }
+@media (max-width: 767px) { .hero-dark:has(.dir-links) { padding-bottom: var(--sp-10); } }
