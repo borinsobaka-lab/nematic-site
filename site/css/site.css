@@ -1250,23 +1250,25 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
    Холст лежит внутри кнопки под её текстом (isolation) и вырезан по форме кнопки — чёрный фон виден как есть. */
 .btn--primary { isolation: isolate; }
 
-/* Объёмная основная кнопка: чёрная «плитка» — сверху тонкий блик, снизу мягкий подсвет изнутри, тёмный кант
-   по краю; тени под кнопкой нет (решение владельца). На тёмных экранах та же кнопка белая, с тем же объёмом. */
+/* Объёмная основная кнопка — по рецепту кнопки sketch.com (образец владельца): ровный тёмный цвет, поверх — перелив
+   от прозрачного к белому 15 % книзу; изнутри — мягкий белый блик по верхнему краю (1px 4px) и почти чёрная тень
+   по нижнему (−2px 4px). Тени ПОД кнопкой нет (решение владельца). При наведении цвет на ступень светлее.
+   На тёмных экранах та же кнопка белая: те же слои, свет у верхнего края и тень у нижнего. */
 .btn--primary, .hero-dark .form-card .btn--primary {
-  --pb-bg: linear-gradient(180deg, #141519 0%, #1b1c21 50%, #323339 100%);
-  --pb-bg-hover: linear-gradient(180deg, #1d1e24 0%, #24252c 52%, #34353d 100%);
-  --pb-sh: inset 0 1.5px 0 rgba(255, 255, 255, .18), inset 0 -6px 10px rgba(255, 255, 255, .09), inset 0 0 0 1px rgba(0, 0, 0, .55);
-  background: var(--pb-bg); box-shadow: var(--pb-sh); color: var(--white); }
-.btn--primary:hover, .hero-dark .form-card .btn--primary:hover { background: var(--pb-bg-hover); }
+  --pb-base: #151518; --pb-base-hover: #25252a;
+  --pb-sheen: linear-gradient(rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .05) 50%, rgba(255, 255, 255, .15) 100%);
+  --pb-sh: inset 0 1px 1px rgba(0, 0, 0, .05), inset 0 1px 4px rgba(255, 255, 255, .55), inset 0 -2px 4px rgba(0, 0, 0, .94);
+  background: var(--pb-sheen), var(--pb-base); box-shadow: var(--pb-sh); color: var(--white);
+  border: 0; } /* прозрачная рамка .btn оставляла по краю непрокрашенный тенями светлый ободок */
+.btn--primary:hover, .hero-dark .form-card .btn--primary:hover { background: var(--pb-sheen), var(--pb-base-hover); }
 .hero-dark .btn--primary, .header:not(.is-light) .btn--primary, .vivid .btn--primary {
-  --pb-bg: linear-gradient(180deg, #dcdce2 0%, #ebebef 50%, #fdfdfe 100%);
-  --pb-bg-hover: linear-gradient(180deg, #e4e4e9 0%, #f1f1f4 50%, #ffffff 100%);
-  /* как у чёрной: сверху темнее, снизу светлый подсвет изнутри — кнопка читается вдавленной, а не выпуклой */
-  --pb-sh: inset 0 1.5px 0 rgba(255, 255, 255, .7), inset 0 -6px 10px rgba(255, 255, 255, .95), inset 0 0 0 1px rgba(14, 15, 21, .18); background: var(--pb-bg); box-shadow: var(--pb-sh); }
-:is(.hero-dark, .header:not(.is-light), .vivid) .btn--primary:hover { background: var(--pb-bg-hover); }
-.hero-dark .form-card .btn--primary { background: var(--pb-bg); box-shadow: var(--pb-sh); }
-.hero-dark .form-card .btn--primary:hover { background: var(--pb-bg-hover); }
-:is(*, .hero-dark, .vivid) .btn--primary:active:not(:disabled) { box-shadow: inset 0 2px 6px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(0, 0, 0, .55); }
+  --pb-base: #e6e6ea; --pb-base-hover: #efeff2;
+  --pb-sheen: linear-gradient(rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .4) 50%, rgba(255, 255, 255, .85) 100%);
+  --pb-sh: inset 0 1px 1px rgba(0, 0, 0, .05), inset 0 1px 4px #fff, inset 0 -2px 4px rgba(14, 15, 21, .32);
+  background: var(--pb-sheen), var(--pb-base); box-shadow: var(--pb-sh); }
+:is(.hero-dark, .header:not(.is-light), .vivid) .btn--primary:hover { background: var(--pb-sheen), var(--pb-base-hover); }
+.hero-dark .form-card .btn--primary { background: var(--pb-sheen), var(--pb-base); box-shadow: var(--pb-sh); }
+.hero-dark .form-card .btn--primary:hover { background: var(--pb-sheen), var(--pb-base-hover); }
 .btn-waves { position: absolute; z-index: -1; pointer-events: none; }
 
 /* ---------------------------------------------------------------- Тёмная шапка
