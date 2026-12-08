@@ -232,7 +232,7 @@ def index():
         items = d['menu']
         plinks = ''.join(f'<li><a href="{p["href"]}"><span class="tone-ico tone--{p["tone"]}">{icon(p["icon"], bold=True)}</span><span>{p["name"]}</span></a></li>' for p in items)
         cards.append(f'''<article class="card dir-card card-col reveal">
-  {dir_cover(d["id"], "dir-card__cover")}
+  {_card_cover(d["id"])}
   <div class="dir-card__head">{tile(d["icon"], dir_=d["id"], bold=True)}<h3 class="t-h3"><a href="{d["href"]}">{dname(d)}</a>{tag}</h3></div>
   <p class="t-body t-secondary">{d["desc"]}</p>
   <ul class="dir-card__list">{plinks}</ul>
@@ -633,6 +633,13 @@ def _hero_fx(did):
     ics = ''.join(f'<span class="hero-fx__ic" style="left:{x}%;top:{y}%;--s:{sz}px;--dur:{du}s;--del:{de}s">{icon(n)}</span>'
                   for n, (x, y, sz, du, de) in zip(names, _FX_SPOTS))
     return f'<div class="hero-fx" aria-hidden="true">{beams}{ics}</div>'
+
+
+def _card_cover(did):
+    # Та же тематическая анимация — и на обложке карточки направления на главной (решение владельца 09.12.2026)
+    html = dir_cover(did, 'dir-card__cover')
+    i = html.index('>') + 1
+    return html[:i] + _hero_fx(did).replace('class="hero-fx"', 'class="hero-fx hero-fx--card"', 1) + html[i:]
 
 
 def _dir_hero(d, h1, lead, actions, sc, note=''):

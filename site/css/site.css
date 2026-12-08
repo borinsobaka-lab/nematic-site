@@ -1413,6 +1413,13 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 .hero-fx__code b { font-weight: 400; }
 .hero-fx__code .fx-kw { color: color-mix(in oklab, var(--d1) 55%, transparent); }
 @media (prefers-reduced-motion: reduce) { .hero-fx__ic, .hero-fx__beam, .hero-fx__track { animation: none; } .hero-fx__ic { opacity: .14; } }
+/* Та же анимация на обложке карточки направления на главной: мельче и в рамках обложки */
+.hero-fx--card .hero-fx__ic { --s: 18px !important; }
+.hero-fx--card .hero-fx__code { font-size: 10px; line-height: 18px; width: 46%; opacity: .9; }
+.hero-fx--card .hero-fx__code--l { display: block; left: 3%; width: 46%; }
+.hero-fx--card .hero-fx__code--r { left: 54%; }
+.hero-fx--card .hero-fx__beam { width: 60%; left: 50%; }
+.hero-fx--card .hero-fx__beam--2 { display: block; left: 10%; }
 @media (max-width: 1023px) { .hero-fx__code--r { left: 50%; width: 50%; opacity: .7; } .hero-fx__beam--2 { display: none; } }
 .hero-dark :is(.t-h1, .t-display, h1) { color: var(--white); }
 .hero-dark .hero__lead { color: rgba(255, 255, 255, .72); }
