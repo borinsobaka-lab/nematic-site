@@ -600,9 +600,44 @@ def anchor_bar(items):
     return f'<nav class="anchor-bar" data-spy aria-label="Разделы страницы"><div class="container anchor-bar__row">{links}</div></nav>'
 
 
+# Фон первого экрана направления — тихая анимация по теме (решение владельца 09.12.2026): значки события, обучения,
+# видео плывут вверх; у разработки — строки кода. Раскладка задана здесь, а не случайно, чтобы экран не менялся от сборки к сборке
+HERO_FX_ICONS = {
+    'events': ['ticket', 'qr', 'mic', 'calendar', 'star', 'users', 'map-point', 'chat', 'presentation', 'cup'],
+    'learning': ['academic', 'book', 'diploma', 'check-circle', 'notebook', 'list-check', 'graph-up', 'sparkle', 'bookmark', 'user-check'],
+    'studio': ['clapper', 'play', 'camera-rec', 'music', 'image', 'mic', 'gamepad', 'star', 'tv', 'pen'],
+}
+# (левый край %, верх %, размер px, длительность с, задержка с)
+_FX_SPOTS = [(3, 70, 30, 26, 0), (14, 18, 22, 31, -9), (27, 82, 26, 28, -17), (38, 35, 20, 34, -5), (47, 62, 34, 29, -21),
+             (58, 12, 24, 33, -12), (68, 76, 28, 27, -3), (79, 30, 22, 30, -19), (88, 66, 32, 25, -8), (95, 20, 24, 32, -25)]
+HERO_FX_CODE = [
+    ('kw', 'export async function', ' syncOrders(batch) {'), ('', '  const rows = await', ' erp.fetch(batch.since)'),
+    ('', '  for (const r of rows)', ' crm.upsert(r)'), ('kw', '  return', ' { synced: rows.length }'), ('', '}', ''),
+    ('kw', 'SELECT', ' id, client, total'), ('kw', '  FROM', ' sales WHERE paid = true'), ('kw', '  ORDER BY', ' created_at DESC;'),
+    ('', "router.get('/api/schedule',", ' auth, list)'), ('kw', 'const', ' bot = new Bot(env.TOKEN)'),
+    ('', "bot.on('message',", ' reply)'), ('kw', 'type', ' Shift = { start: Date; end: Date }'),
+    ('', 'await notify.push(user,', " 'Заказ готов')"), ('kw', 'if', ' (!session) redirect(login)'),
+    ('', 'chart.render(', 'revenueByWeek)'), ('kw', 'import', " { report } from './bi'"),
+]
+
+
+def _hero_fx(did):
+    if did == 'development':
+        lines = ''.join(f'<span><b class="{"fx-kw" if k else ""}">{a}</b>{b}</span>' for k, a, b in HERO_FX_CODE)
+        col = lambda cls, dur: f'<div class="hero-fx__code {cls}" style="--dur:{dur}s"><div class="hero-fx__track">{lines}{lines}</div></div>'
+        return f'<div class="hero-fx" aria-hidden="true">{col("hero-fx__code--l", 70)}{col("hero-fx__code--r", 90)}</div>'
+    names = HERO_FX_ICONS.get(did)
+    if not names:
+        return ''
+    beams = '<i class="hero-fx__beam"></i><i class="hero-fx__beam hero-fx__beam--2"></i>' if did == 'events' else ''
+    ics = ''.join(f'<span class="hero-fx__ic" style="left:{x}%;top:{y}%;--s:{sz}px;--dur:{du}s;--del:{de}s">{icon(n)}</span>'
+                  for n, (x, y, sz, du, de) in zip(names, _FX_SPOTS))
+    return f'<div class="hero-fx" aria-hidden="true">{beams}{ics}</div>'
+
+
 def _dir_hero(d, h1, lead, actions, sc, note=''):
     tag = tag_new(d['tag']) if d.get('tag') else ''
-    return f'''<section class="hero hero--dir hero-dark hero-tint cover--{d["id"]} on-dark"><div class="container">
+    return f'''<section class="hero hero--dir hero-dark hero-tint cover--{d["id"]} on-dark">{_hero_fx(d["id"])}<div class="container">
 {crumbs([("Главная", "index.html"), (d["name"], None)])}
 <div class="hero__grid">
   <div class="hero__copy">
