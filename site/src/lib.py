@@ -481,9 +481,9 @@ def footer():
       {col('Компания', '<a href="ai.html">ИИ в продуктах</a><a href="index.html#security">Безопасность и данные</a><a href="contacts.html">Контакты</a><a class="footer__status" href="#" aria-label="Статус сервисов: работают">Статус<span class="footer__status-dot" aria-hidden="true"></span></a>')}
       {col('Связаться', '<a href="contacts.html">Обсудить задачу</a><a href="contacts.html?topic=agency">Для агентств</a><a href="learning.html#request">Демо Обучения</a>')}
     </div>
-    {legal_block()}
     <div class="footer__bottom">
       <div class="footer__legal"><span>© 2026 Nematic</span><a href="#">Политика конфиденциальности</a></div>
+      {legal_block()}
     </div>
   </div>
 </footer>'''

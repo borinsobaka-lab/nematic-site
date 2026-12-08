@@ -1413,9 +1413,10 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 }
 
 /* ---------------------------------------------------------------- Подвал: реквизиты продавца (lib.py, LEGAL)
+   Последний блок подвала под строкой «© Nematic · Политика», за одним общим разделителем (решение владельца).
    Справка, а не раздел: строкой через зазоры, подпись приглушена. На телефоне — столбиком «подпись над значением»,
    иначе переносы рвут адрес посреди улицы. */
-.footer__req { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 48px 0 8px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .12);
+.footer__req { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0;
   font-size: 12px; line-height: 18px; color: rgba(255, 255, 255, .5); }
 .footer__req > div { display: flex; gap: 6px; }
 .footer__req dd { margin: 0; color: rgba(255, 255, 255, .78); }
