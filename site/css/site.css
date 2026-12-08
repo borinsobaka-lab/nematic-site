@@ -1390,3 +1390,22 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 @keyframes type-caret { 50% { opacity: 0; } }
 /* На самых узких телефонах «цифровизации» — длинное слово — сталкивало последнюю фразу на третью строку */
 @media (max-width: 380px) { .hero__copy--center .hero-type { font-size: 34px; } }
+
+/* ---------------------------------------------------------------- Основатели (главная, #team)
+   Лежачие карточки сеткой 2×2: портрет слева, справа имя с должностью, строка опыта и прошлое место работы. */
+.founders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.founder { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 24px; align-items: start; padding: 20px; border-radius: 24px; corner-shape: squircle;
+  background: var(--ink-50); }
+.founder__photo { display: block; width: 160px; height: 160px; object-fit: cover; border-radius: 18px; corner-shape: squircle; background: var(--ink-100); }
+.founder__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.founder__bio { margin-top: 12px; color: var(--ink-600); line-height: 1.5; }
+.founder__past { margin-top: 10px; font-size: 13px; color: var(--ink-400); }
+@media (max-width: 1023px) { .founders { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 639px) {
+  .founder { grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding: 16px; }
+  .founder__photo { width: 112px; height: 112px; }
+  .founder__bio, .founder__past { grid-column: 1 / -1; }
+  .founder__bio { margin-top: 0; }
+  .founder__past { margin-top: -6px; }
+  .founder__body { display: contents; }
+}

@@ -281,12 +281,12 @@ def index():
 <div class="cells">{why_cells}</div>
 </div></section>'''
 
-    proof = section(head('Опыт и возможности <span class="text-dim">Nematic Мероприятий</span>')
+    proof = section(head('Опыт и возможности <span class="text-dim">Nematic</span>')
                     + f'''<div class="metrics reveal">
-  <div class="metric"><span class="t-label metric__label">Масштаб</span><span class="metric__value">до 100&nbsp;000</span><span class="metric__desc">участников на одном мероприятии</span></div>
-  <div class="metric"><span class="t-label metric__label">Языки</span><span class="metric__value">116</span><span class="metric__desc">языков в приложении мероприятия</span></div>
-  <div class="metric"><span class="t-label metric__label">ИИ</span><span class="metric__value">2</span><span class="metric__desc">российских поставщика ИИ на выбор</span></div>
-  <div class="metric"><span class="t-label metric__label">Направления</span><span class="metric__value">4</span><span class="metric__desc">мероприятия, обучение, контент, разработка</span></div>
+  <div class="metric"><span class="t-label metric__label">Направления</span><span class="metric__value">4</span><span class="metric__desc">мероприятия, обучение, контент и разработка</span></div>
+  <div class="metric"><span class="t-label metric__label">Опыт</span><span class="metric__value">20+</span><span class="metric__desc">лет у основателей в бизнесе, цифровых продуктах и мероприятиях</span></div>
+  <div class="metric"><span class="t-label metric__label">Данные</span><span class="metric__value">152-ФЗ</span><span class="metric__desc">данные клиентов хранятся в России</span></div>
+  <div class="metric"><span class="t-label metric__label">ИИ</span><span class="metric__value">2</span><span class="metric__desc">российских поставщика ИИ на выбор: Сбер и Яндекс</span></div>
 </div>
 <div class="grid grid-2-1 mt-10 proof-grid">
   <div class="grad-ring grad-ring--glow award">
@@ -295,7 +295,7 @@ def index():
     <p class="t-sm t-secondary mt-2">Номинация «Лучшее внедрение цифровых технологий в реализацию и продвижение проекта», категория «Цифровые коммуникации».</p></div>
     <div class="award__media"><img class="award__diploma" src="media/award-diploma.webp" alt="Диплом лауреата премии «МедиаКульт» 2026" width="480" height="480" loading="lazy"><img class="award__trophy" src="media/award-trophy.webp" alt="Кубок премии «МедиаКульт» 2026" width="170" height="574" loading="lazy"></div>
   </div>
-  <div class="card proof-cta"><div class="t-h4">Подбираете решение для своего события?</div><p class="t-sm t-secondary mt-2">Расскажите о формате и числе гостей. Покажем, как могут работать регистрация, приложение и мини-сервисы.</p><a class="link mt-4" href="events.html">Посмотреть решения для мероприятий</a></div>
+  <div class="card proof-cta"><div class="t-h4">Подбираете решение для своей задачи?</div><p class="t-sm t-secondary mt-2">Расскажите, что нужно: мероприятие, обучение сотрудников, контент или система под ваш бизнес. Подскажем, с чего начать.</p><a class="link mt-4" href="contacts.html">Обсудить задачу</a></div>
 </div>
 <div class="logo-row logo-row--few mt-10"><span class="t-label">В партнёрстве с</span><div class="logo-row__items"><a class="partner-logo" href="https://1mice.online/" target="_blank" rel="noopener"><img src="media/partners/1mice.svg" alt="1MICE" width="71" height="36" style="height:36px"></a><a class="partner-logo" href="https://forum.pravpro.ru/" target="_blank" rel="noopener"><img src="media/partners/revolution-in-sales.svg" alt="Революция в продажах" width="295" height="100" style="height:52px"></a></div></div>''', '', 'proof')
 
@@ -309,7 +309,7 @@ def index():
         ('Какой искусственный интеллект вы используете?', 'Российский: Сбер (GigaChat) или Яндекс (YandexGPT) — поставщик выбирается для каждого проекта. Данные остаются в России.'),
         ('Можно выпустить продукт под нашим брендом?', 'Да. Приложение мероприятия можно выпустить с вашим логотипом, фирменными цветами, иконкой и доменом, а подпись Nematic — убрать.'),
     ]
-    main = (hero + directions + roles + ai + wave_band('down', 'wave-band--inset') + why + wave_band('up', 'wave-band--inset') + proof + security + faq_section(faqs)
+    main = (hero + directions + roles + ai + wave_band('down', 'wave-band--inset') + why + wave_band('up', 'wave-band--inset') + proof + founders_section() + security + faq_section(faqs)
             + lead_section('Обсудим <span class="text-dim">вашу задачу</span>',
                            ['Подберём направление и продукты под вашу задачу', 'Покажем продукт на живом примере', 'Рассчитаем стоимость и сроки']))
     return ('index.html', 'Nematic — ИИ-платформа для мероприятий и развития сотрудников',
@@ -329,6 +329,32 @@ def providers_strip():
     return (f'<div class="prov-strip"><div class="prov-strip__text"><div class="t-h4">Российский ИИ и данные в России</div>'
             f'<p class="t-sm t-secondary">Поставщик выбирается для каждого проекта — под задачу, бюджет и требования безопасности.</p></div>'
             f'<div class="prov-strip__list prov-strip__list--2">{cells}</div></div>')
+
+
+# Основатели — по блоку «О нас» сайта EVENTBASE (apps/site, home.expertise.founders): те же люди, должности,
+# строки опыта и снимки (media/team, рядом уменьшенные -sm для телефона). Снимки настоящие, стоковых лиц тут быть не может.
+FOUNDERS = [
+    ('roman', 'Роман Крученик', 'CEO', 667, 'Коммерческий лидер с 20+ годами опыта в продажах, развитии бизнеса и управлении командами.',
+     'Ex-коммерческий директор Eventicious', 'Роман Крученик говорит в микрофон, выступая на конференции'),
+    ('vladimir', 'Владимир Борин', 'CTO', 640, 'Продуктовый директор с 10+ годами опыта в разработке цифровых продуктов, 7 из них — для event-индустрии.',
+     'Ex-продуктовый директор EventPlatform', 'Владимир Борин с микрофоном на панельной дискуссии конференции'),
+    ('vladislav', 'Владислав Лопатин', 'CSO', 1696, 'Предприниматель с многолетним опытом в digital и управлении проектами. Определяет стратегию компании и отвечает за развитие новых направлений.',
+     'Ранее — команда EventPlatform', 'Владислав Лопатин в пиджаке улыбается, выступая на конференции'),
+    ('dina', 'Дина Гимадиева', 'Head of Production', 640, 'Руководитель продакшн-отдела с опытом сотен проектов. Переводит бриф в план работ, собирает команду под задачу, держит сроки и отвечает за то, чтобы всё сработало так, как задумано.',
+     'Ранее — команда EventPlatform', 'Дина Гимадиева с бейджем на ленте в холле площадки мероприятия'),
+]
+
+
+def founders_section():
+    cards = ''.join(
+        f'<li class="founder"><img class="founder__photo" src="media/team/{k}.webp" srcset="media/team/{k}-sm.webp {w // 2}w, media/team/{k}.webp {w}w" '
+        f'sizes="(min-width: 640px) 160px, 112px" alt="{alt}" width="160" height="160" loading="lazy" decoding="async">'
+        f'<div class="founder__body"><div class="founder__head"><h3 class="t-h4">{name}</h3><span class="tag">{role}</span></div>'
+        f'<p class="founder__bio">{bio}</p><p class="founder__past">{past}</p></div></li>'
+        for k, name, role, w, bio, past, alt in FOUNDERS)
+    return section(head('Основатели <span class="text-dim">Nematic</span>',
+                        'Люди, которые отвечают за продукты и проекты всех четырёх направлений.')
+                   + f'<ul class="founders reveal">{cards}</ul>', '', 'team')
 
 
 # Факты и меры защиты — по блоку «Безопасность» сайта EVENTBASE (apps/site, home.security):
