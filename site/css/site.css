@@ -1251,11 +1251,10 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
   background: var(--pb-bg); box-shadow: var(--pb-sh); color: var(--white); }
 .btn--primary:hover, .hero-dark .form-card .btn--primary:hover { background: var(--pb-bg-hover); }
 .hero-dark .btn--primary, .header:not(.is-light) .btn--primary, .vivid .btn--primary {
-  --pb-bg: linear-gradient(180deg, #ffffff 0%, #f7f7f9 45%, #ececf0 100%);
-  --pb-bg-hover: linear-gradient(180deg, #ffffff 0%, #fbfbfc 52%, #ececf0 100%);
-  /* у белой объём держат края: лёгкий кант, блик сверху и мягкая серая тень изнутри по краям и снизу */
-  --pb-sh: inset 0 0 0 1px rgba(14, 15, 21, .16), inset 0 2px 1px rgba(255, 255, 255, .95),
-    inset 0 -7px 12px -3px rgba(14, 15, 21, .17), inset 0 0 10px 1px rgba(14, 15, 21, .1),
+  --pb-bg: linear-gradient(180deg, #dcdce2 0%, #ebebef 50%, #fdfdfe 100%);
+  --pb-bg-hover: linear-gradient(180deg, #e4e4e9 0%, #f1f1f4 50%, #ffffff 100%);
+  /* как у чёрной: сверху темнее, снизу светлый подсвет изнутри — кнопка читается вдавленной, а не выпуклой */
+  --pb-sh: inset 0 1.5px 0 rgba(255, 255, 255, .7), inset 0 -6px 10px rgba(255, 255, 255, .95), inset 0 0 0 1px rgba(14, 15, 21, .18),
     0 1px 2px rgba(0, 0, 0, .35), 0 12px 24px -10px rgba(0, 0, 0, .75); background: var(--pb-bg); box-shadow: var(--pb-sh); }
 :is(.hero-dark, .header:not(.is-light), .vivid) .btn--primary:hover { background: var(--pb-bg-hover); }
 .hero-dark .form-card .btn--primary { background: var(--pb-bg); box-shadow: var(--pb-sh); }
