@@ -1383,10 +1383,8 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 }
 .hero-type__line > * { grid-area: 1 / 1; }
 .hero-type__ghost { visibility: hidden; }
-/* Белая, книзу уходит в лёгкую прозрачность: отличается от первой строки, но не бледно-серая. Перелив сверху вниз,
-   а не слева направо — он не растягивается, пока фраза набирается. */
-.hero-type__text { background: linear-gradient(180deg, #fff 40%, rgba(255, 255, 255, .55) 92%); -webkit-background-clip: text; background-clip: text;
-  color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* Ровный приглушённый белый, чуть светлее прежних .62: отличается от первой строки, но не бледный */
+.hero-type__text { color: rgba(255, 255, 255, .7); }
 .hero-type__text::after { content: ""; display: inline-block; width: .07em; height: .9em; margin-left: .06em; vertical-align: -.08em; border-radius: 2px;
   background: var(--white); animation: type-caret 1s steps(1) infinite; }
 .hero-type.is-typing .hero-type__text::after { animation: none; }
