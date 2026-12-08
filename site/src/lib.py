@@ -371,6 +371,21 @@ def rebrand_modal():
 </div>'''
 
 
+# Реквизиты продавца — те же, что в подвале сайта EVENTBASE (apps/site, src/lib/site.ts → legal): закон «О защите
+# прав потребителей» требует показывать их на сайте, а не прятать в договоре. Меняются там и здесь вместе.
+LEGAL = [
+    ('Индивидуальный предприниматель', 'Лопатин Владислав Романович'),
+    ('ИНН', '502498648291'),
+    ('ОГРНИП', '326508100562670'),
+    ('Адрес', '143409, Московская обл., г. Красногорск, ул. Вилора Трифонова, д. 1'),
+]
+
+
+def legal_block():
+    rows = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in LEGAL)
+    return f'<dl class="footer__req" aria-label="Реквизиты">{rows}</dl>'
+
+
 def header(current=''):
     def cur(key):
         return ' aria-current="page"' if key == current else ''
@@ -466,8 +481,9 @@ def footer():
       {col('Компания', '<a href="ai.html">ИИ в продуктах</a><a href="index.html#security">Безопасность и данные</a><a href="contacts.html">Контакты</a><a class="footer__status" href="#" aria-label="Статус сервисов: работают">Статус<span class="footer__status-dot" aria-hidden="true"></span></a>')}
       {col('Связаться', '<a href="contacts.html">Обсудить задачу</a><a href="contacts.html?topic=agency">Для агентств</a><a href="learning.html#request">Демо Обучения</a>')}
     </div>
+    {legal_block()}
     <div class="footer__bottom">
-      <div class="footer__legal"><span>© 2026 Nematic</span><a href="#">Политика конфиденциальности</a><span class="dot"></span><span>Иконки — Solar Icon Set, 480 Design (CC BY 4.0)</span></div>
+      <div class="footer__legal"><span>© 2026 Nematic</span><a href="#">Политика конфиденциальности</a></div>
     </div>
   </div>
 </footer>'''

@@ -1411,3 +1411,16 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
   .founder__past { margin-top: -6px; }
   .founder__body { display: contents; }
 }
+
+/* ---------------------------------------------------------------- Подвал: реквизиты продавца (lib.py, LEGAL)
+   Справка, а не раздел: строкой через зазоры, подпись приглушена. На телефоне — столбиком «подпись над значением»,
+   иначе переносы рвут адрес посреди улицы. */
+.footer__req { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 48px 0 8px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .12);
+  font-size: 12px; line-height: 18px; color: rgba(255, 255, 255, .5); }
+.footer__req > div { display: flex; gap: 6px; }
+.footer__req dd { margin: 0; color: rgba(255, 255, 255, .78); }
+@media (max-width: 639px) {
+  .footer__req { flex-direction: column; gap: 12px; }
+  .footer__req > div { flex-direction: column; gap: 2px; }
+  .footer__req dd { font-size: 14px; }
+}
