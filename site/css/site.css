@@ -102,19 +102,24 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 .footer__sub-title, .footer__card-title { font-size: var(--fs-lg, 18px); font-weight: var(--fw-semibold); line-height: 1.3; color: var(--white); }
 .footer__sub-lead, .footer__card-lead { margin-top: var(--sp-2); font-size: var(--fs-sm); line-height: var(--lh-sm); color: rgba(255, 255, 255, .6); }
 .footer__sub .field { margin-top: var(--sp-5); display: grid; gap: 6px; }
-.footer__sub-row { display: flex; align-items: center; gap: var(--sp-4); border-bottom: 1px solid rgba(255, 255, 255, .22); transition: border-color var(--dur); }
+/* Поле почты — того же суперэллипса, что поля и кнопки дизайн-системы; стрелка отправки внутри поля справа */
+.footer__sub-row { --sq-h: 48px; display: flex; align-items: center; gap: var(--sp-2); height: var(--sq-h); padding: 0 6px 0 16px;
+  border: 1px solid rgba(255, 255, 255, .18); border-radius: calc(var(--sq-h) * var(--btn-round-fb)); background: color-mix(in srgb, var(--bg-dark) 94%, var(--white));
+  transition: border-color var(--dur), background var(--dur); }
+@supports (corner-shape: squircle) { .footer__sub-row { border-radius: calc(var(--sq-h) * var(--btn-round)); corner-shape: var(--btn-corner); } }
+.footer__sub-row:hover { border-color: rgba(255, 255, 255, .28); }
 .footer__sub-row:focus-within { border-color: rgba(255, 255, 255, .6); }
 .footer__sub .field.is-invalid .footer__sub-row { border-color: var(--danger); }
-.footer__sub-label { flex: none; font-size: var(--fs-sm); color: rgba(255, 255, 255, .78); }
-.footer__sub-input { flex: 1; min-width: 0; height: 48px; padding: 0; border: 0; background: none; outline: none; font: inherit; font-size: var(--fs-sm); color: var(--white); }
+.footer__sub-input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; outline: none; font: inherit; font-size: var(--fs-sm); color: var(--white); }
 .footer__sub-input::placeholder { color: rgba(255, 255, 255, .32); }
-.footer__sub-go { flex: none; display: grid; place-items: center; width: 36px; height: 36px; margin-right: -8px; border: 0; border-radius: 50%; background: none; color: rgba(255, 255, 255, .6); cursor: pointer; transition: color var(--dur), background var(--dur); }
+.footer__sub-go { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: rgba(255, 255, 255, .6); cursor: pointer; transition: color var(--dur), background var(--dur); }
 .footer__sub-go:hover, .footer__sub-go:focus-visible { color: var(--white); background: rgba(255, 255, 255, .08); }
 .footer__sub-go .icon { width: 20px; height: 20px; }
 .footer__sub-note { margin-top: var(--sp-3); font-size: var(--fs-xs); line-height: var(--lh-xs); color: rgba(255, 255, 255, .45); }
 .footer__sub-note a { color: rgba(255, 255, 255, .7); text-decoration: underline; text-underline-offset: 3px; }
 .footer__sub-note a:hover { color: var(--white); }
-.footer__card { padding: var(--sp-6); border-radius: var(--r-xl); background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+/* Плашка непрозрачная: точки фона подвала под ней мешали читать текст */
+.footer__card { padding: var(--sp-6); border-radius: var(--r-xl); background: color-mix(in srgb, var(--bg-dark) 94%, var(--white)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
 .footer__card .btn { margin-top: var(--sp-5); }
 @media (max-width: 1023px) { .footer__cta { grid-column: 1 / -1; margin-block: var(--sp-8); } }
 @media (max-width: 1023px) { .footer__spacer { display: none; } .footer__more { margin-top: var(--sp-8); } }
