@@ -1392,14 +1392,20 @@ def development():
     tcells = ''.join(f'<div class="cell" id="{DEV_TYPE_IDS[k]}"><span class="cell__icon tone tone--{TONES[k]}">{icon(i, bold=True)}</span><div class="cell__title">{t}</div><p class="cell__desc">{s}</p></div>' for k, (i, t, s) in enumerate(types))
     tsec = section(head('Что мы делаем', 'Можно начать с одного сервиса или спроектировать систему для нескольких подразделений.')
                    + f'<div class="cells cells--light">{tcells}</div>', 'section--soft', 'types')
-    why = section(head('Готовые компоненты <span class="text-dim">из продуктов Nematic</span>',
-                       'Используем проверенные компоненты для базы знаний, обучения, чатов и управления доступом. Это позволяет быстрее собрать первую версию и сосредоточиться на ваших процессах и интеграциях.')
-                  + point_cells([
-                      ("server", "Данные в России", "Системы размещаем на серверах в России."),
-                      ("sparkle", "Российский ИИ на выбор", "Сбер или Яндекс — под задачу и бюджет."),
-                      ("link", "Интеграции по API", "1С, CRM, платёжные и рекламные сервисы — через API и вебхуки."),
-                      ("code", "Своя команда разработки", "Доработки планируем с вашей командой.")], 'ultra'),
-                  '', 'why-dev')
+    # Тёмный блок с точками, лучами и волнами по краям — как «Четыре направления» на главной (решение владельца 09.12.2026)
+    why_items = [("server", "Данные в России", "Системы размещаем на серверах в России."),
+                 ("sparkle", "Российский ИИ на выбор", "Сбер или Яндекс — под задачу и бюджет."),
+                 ("link", "Интеграции по API", "1С, CRM, платёжные и рекламные сервисы — через API и вебхуки."),
+                 ("code", "Своя команда разработки", "Доработки планируем с вашей командой.")]
+    why_cells = ''.join(
+        f'<div class="cell{" cell--wide" if k in (0, 3) else ""} glow-corner glow-corner--{("ultra", "", "", "violet")[k]}">'
+        f'<span class="cell__icon">{icon(ic)}</span><div class="cell__title">{t}</div><p class="cell__desc">{d}</p></div>'
+        for k, (ic, t, d) in enumerate(why_items)).replace(' glow-corner glow-corner--"', '"')
+    why = (wave_band('down', 'wave-band--inset')
+           + f'''<section class="section section--inset bg-dots on-dark" id="why-dev" data-beams><div class="container">
+{head('Готовые компоненты <span class="text-dim">из продуктов Nematic</span>', 'Используем проверенные компоненты для базы знаний, обучения, чатов и управления доступом. Это позволяет быстрее собрать первую версию и сосредоточиться на ваших процессах и интеграциях.')}
+<div class="cells reveal">{why_cells}</div>
+</div></section>''' + wave_band('up', 'wave-band--inset'))
     process = _launch('Процесс <span class="text-dim">работы</span>',
                       'Не только пишем код: подключаем продуктовую команду и проектного менеджера, погружаемся в процессы компании и ведём систему после запуска.',
                       DEV_PROCESS, 'development', 'section--soft', 'process')
