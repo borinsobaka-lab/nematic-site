@@ -736,3 +736,11 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
   .screen { width: min(62vw, 240px); }
   .screens__btn { display: none; }
 }
+
+/* ---------------------------------------------------------------- Первый экран главной: 3D-фигура (site.js, [data-hero3d])
+   Фигура считается в шейдере (raymarching) и всё время перетекает из формы в форму; фон прозрачный,
+   под ней мягкое свечение в цветах бренда. Без WebGL остаётся только свечение. */
+.hero-3d { position: relative; aspect-ratio: 1; width: 100%; max-width: 600px; margin-inline: auto; }
+.hero-3d::before { content: ''; position: absolute; inset: 14%; border-radius: 50%; corner-shape: round; filter: blur(60px); opacity: .45;
+  background: radial-gradient(circle at 35% 40%, #9b3fd0, transparent 60%), radial-gradient(circle at 65% 60%, #ff5a4a, transparent 60%), radial-gradient(circle at 50% 50%, #2c3ec8, transparent 70%); }
+.hero-3d__canvas { position: relative; display: block; width: 100%; height: 100%; }

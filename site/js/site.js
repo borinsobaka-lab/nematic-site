@@ -229,3 +229,98 @@
   }));
   mq.addEventListener('change', apply); apply();
 })();
+
+// Первый экран главной: 3D-фигура [data-hero3d]. Считается в шейдере (raymarching по полям расстояний) и всё время
+// перетекает из формы в форму: капли → скрученный тор → решётчатая сфера → скрученный куб. Цвет — градиент бренда
+// по нормали, с бликом и светлой кромкой. Курсор слегка наклоняет фигуру. Рисуется, только пока видна;
+// при «уменьшить движение» — один неподвижный кадр.
+(() => {
+  const box = document.querySelector('[data-hero3d]');
+  if (!box) return;
+  const canvas = box.querySelector('canvas');
+  const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
+  if (!gl) { canvas.remove(); return; }
+  const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const fs = `precision highp float;
+uniform vec2 uRes;uniform float uT;uniform vec2 uM;
+mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+float box2(vec2 p,vec2 b){vec2 d=abs(p)-b;return length(max(d,0.))+min(max(d.x,d.y),0.);}
+float box3(vec3 p,vec3 b){vec3 d=abs(p)-b;return length(max(d,0.))+min(max(d.x,max(d.y,d.z)),0.);}
+float blobs(vec3 p,float t){float d=1e3;for(int i=0;i<5;i++){float f=float(i);
+  vec3 c=vec3(sin(t*.7+f*1.3),cos(t*.9+f*2.1),sin(t*.6+f*.7))*.5;d=smin(d,length(p-c)-.4,.45);}return d;}
+float torus(vec3 p,float t){float a=atan(p.z,p.x);vec2 q=vec2(length(p.xz)-.78,p.y);q*=rot(a*1.5+t*.8);return box2(q,vec2(.17,.17))-.09;}
+float lattice(vec3 p,float t){float k=4.6;vec3 q=p*k+vec3(0.,t*.6,0.);
+  float g=abs(dot(sin(q),cos(q.yzx)))/k-.045;return max(length(p)-1.,g*.8);}
+float cube(vec3 p,float t){p.xz*=rot(p.y*(1.4+.6*sin(t*.5)));return box3(p,vec3(.52))-.16;}
+float shape(int i,vec3 p,float t){if(i==0)return blobs(p,t);if(i==1)return torus(p,t);if(i==2)return lattice(p,t);return cube(p,t);}
+float map(vec3 p){float t=uT;
+  p.yz*=rot(uM.y*.5+.25*sin(t*.23));p.xz*=rot(t*.25+uM.x*.7);p.xy*=rot(.3*sin(t*.17));
+  float ph=t/7.;float fi=floor(ph);float fr=smoothstep(.62,1.,fract(ph));
+  int a=int(mod(fi,4.));int b=int(mod(fi+1.,4.));
+  float d=mix(shape(a,p,t),shape(b,p,t),fr);
+  d+=.025*sin(p.x*7.+t)*sin(p.y*7.+t*1.3)*sin(p.z*7.-t*.8);
+  return d;}
+vec3 nrm(vec3 p){vec2 e=vec2(.0015,0.);return normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));}
+vec3 grad(float u){u=fract(u);
+  vec3 c0=vec3(.173,.243,.784),c1=vec3(.608,.247,.816),c2=vec3(.902,.235,.431),c3=vec3(1.,.353,.29),c4=vec3(1.,.69,.125);
+  vec3 c=mix(c0,c1,smoothstep(0.,.2,u));c=mix(c,c2,smoothstep(.2,.42,u));c=mix(c,c3,smoothstep(.42,.6,u));
+  c=mix(c,c4,smoothstep(.6,.74,u));c=mix(c,c0,smoothstep(.8,1.,u));return c;}
+void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
+  vec3 ro=vec3(0.,0.,2.75),rd=normalize(vec3(uv,-1.75));
+  float t=0.,md=1e3;bool hit=false;
+  for(int i=0;i<90;i++){vec3 p=ro+rd*t;float d=map(p);md=min(md,d);if(d<.001){hit=true;break;}t+=d*.75;if(t>6.)break;}
+  if(!hit){gl_FragColor=vec4(0.);return;}
+  vec3 p=ro+rd*t,n=nrm(p),l=normalize(vec3(.5,.8,.6));
+  float u=.5+.32*n.y+.18*n.x+.06*uT;
+  vec3 base=grad(u);
+  float dif=.68+.32*max(dot(n,l),0.);
+  float spec=pow(max(dot(reflect(-l,n),-rd),0.),40.);
+  float fre=pow(1.-max(dot(n,-rd),0.),3.);
+  vec3 col=base*dif+vec3(1.)*spec*.55+mix(vec3(1.),grad(u+.3),.4)*fre*.6;
+  float ao=clamp(map(p+n*.12)/.12,0.,1.);col*=.82+.18*ao;col=mix(col,vec3(1.),.06);
+  gl_FragColor=vec4(col,1.);}`;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+  let prog;
+  try {
+    prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  } catch (e) { console.warn('hero3d', e); canvas.remove(); return; }
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const uRes = gl.getUniformLocation(prog, 'uRes'), uT = gl.getUniformLocation(prog, 'uT'), uM = gl.getUniformLocation(prog, 'uM');
+
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, innerWidth < 768 ? 1 : 1.5);
+    const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
+  };
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+  window.addEventListener('pointermove', e => { mouse.tx = e.clientX / innerWidth * 2 - 1; mouse.ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start = performance.now() - 2000;
+  const draw = (now) => {
+    resize();
+    mouse.x += (mouse.tx - mouse.x) * .05; mouse.y += (mouse.ty - mouse.y) * .05;
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.uniform1f(uT, still ? 3 : (now - start) / 1000);
+    gl.uniform2f(uM, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  if (still) { draw(0); new ResizeObserver(() => draw(0)).observe(canvas); return; }
+  let raf = 0, visible = true;
+  const loop = (now) => { draw(now); raf = requestAnimationFrame(loop); };
+  new IntersectionObserver(([en]) => {
+    visible = en.isIntersecting;
+    if (visible && !raf && !document.hidden) raf = requestAnimationFrame(loop);
+    if (!visible && raf) { cancelAnimationFrame(raf); raf = 0; }
+  }).observe(box);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0; }
+    else if (!document.hidden && visible && !raf) raf = requestAnimationFrame(loop);
+  });
+})();
