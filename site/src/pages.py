@@ -84,7 +84,7 @@ def index():
         f'<a class="dir-link" href="{d["href"]}">{tile(d["icon"], dir_=d["id"], bold=True)}'
         f'<span class="dir-link__text"><span class="dir-link__name">{d["short"]}{icon("arrow-right", "dir-link__go")}</span>'
         f'<span class="dir-link__desc">{d["hero"]}</span></span></a>' for d in DIRECTIONS)
-    hero = f'''<section class="hero" aria-label="Главный экран"><div class="container">
+    hero = f'''<section class="hero hero-dark on-dark" aria-label="Главный экран"><div class="container">
   <div class="hero__grid">
     <div class="hero__copy">
       <a class="pill-badge" href="learning.html">{icon("sparkle")}Новое: Nematic Обучение<span class="pill-badge__go">{icon("arrow-right")}</span></a>
@@ -295,7 +295,7 @@ def security_section(cls='section--soft'):
 
 # ======================================================================= ИИ
 def ai_page():
-    hero = f'''<section class="hero hero--page"><div class="container">
+    hero = f'''<section class="hero hero--page hero-dark on-dark"><div class="container">
 {crumbs([("Главная", "index.html"), ("ИИ в продуктах", None)])}
 <div class="hero__grid">
   <div class="hero__copy">
@@ -373,7 +373,7 @@ def ai_page():
 
 # ======================================================================= РЕШЕНИЯ
 def solutions():
-    hero = f'''<section class="hero hero--page"><div class="container">
+    hero = f'''<section class="hero hero--page hero-dark on-dark"><div class="container">
 {crumbs([("Главная", "index.html"), ("Решения по ролям", None)])}
 <div class="hero-page__copy"><h1 class="t-display">Решения <span class="text-dim">для вашей команды</span></h1>
 <p class="t-lead">Выберите свою команду и найдите подходящие продукты: от регистрации гостей и обучения сотрудников до корпоративного видео, порталов и интеграций.</p>
@@ -412,7 +412,7 @@ def contacts():
   </div>
   {lead_form()}
 </div>'''
-    main = f'<section class="section contacts-hero"><div class="container">{inner}</div></section>'
+    main = f'<section class="section contacts-hero hero-dark on-dark"><div class="container">{inner}</div></section>'
     return ('contacts.html', 'Контакты', 'Свяжитесь с Nematic: мероприятия, обучение сотрудников, видео и квесты, заказная разработка.', main, 'contacts')
 
 
@@ -438,7 +438,7 @@ def anchor_bar(items):
 
 def _dir_hero(d, h1, lead, actions, sc, note=''):
     tag = tag_new(d['tag']) if d.get('tag') else ''
-    return f'''<section class="hero hero--dir"><div class="container">
+    return f'''<section class="hero hero--dir hero-dark on-dark"><div class="container">
 {crumbs([("Главная", "index.html"), (d["name"], None)])}
 <div class="hero__grid">
   <div class="hero__copy">
@@ -975,7 +975,7 @@ def product_page(p):
     from pricing import price_strip, PRODUCT_PRICE
     anchors = ([('price', 'Цена')] if p['id'] in PRODUCT_PRICE else []) + [('look', 'Экраны'), ('overview', 'Возможности')] + ([('how', 'Принцип работы')] if p['how'] else []) + \
               ([('ai', 'ИИ')] if has_ai else []) + [('related', 'Другие мини-сервисы'), ('faq', 'Вопросы')]
-    hero = f'''<section class="hero hero--dir"><div class="container">
+    hero = f'''<section class="hero hero--dir hero-dark on-dark"><div class="container">
 {crumbs([("Главная", "index.html"), (d["name"], d["href"]), (p["name"], None)])}
 <div class="hero__grid">
   <div class="hero__copy">

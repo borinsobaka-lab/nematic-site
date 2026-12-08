@@ -475,6 +475,10 @@ def footer():
 
 # ---------------------------------------------------------------- страница
 def page(filename, title, description, main, current='', ds='../design-system/'):
+    # Первый экран тёмный (.hero-dark); под ним — волны из тёмного в светлое, как над подвалом
+    if 'hero-dark' in main:
+        i = main.index('</section>', main.index('hero-dark')) + len('</section>')
+        main = main[:i] + wave_band('up', 'wave-band--hero') + main[i:]
     body = f'''{header(current)}
 <main id="main">
 {main}

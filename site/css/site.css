@@ -761,3 +761,77 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 .btn--primary:hover { background: var(--ink-900); }
 .vivid .btn--primary:hover { background: rgba(255, 255, 255, .88); }
 .btn-waves { position: absolute; z-index: -1; pointer-events: none; }
+
+/* ---------------------------------------------------------------- Тёмная шапка
+   Первые экраны всех страниц тёмные, и шапка продолжает их (и полосу объявления над ней). Выпадающие меню
+   остаются светлыми панелями: класс .on-dark на шапку не ставится, чтобы не перекрасить их содержимое. */
+.header { background: rgba(14, 15, 21, .95); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
+.header.is-scrolled, .header.is-open { border-color: rgba(255, 255, 255, .08); }
+.header .logo { color: var(--white); }
+.header .nav__link { color: rgba(255, 255, 255, .82); }
+.header .nav__link .icon { color: rgba(255, 255, 255, .45); }
+.header .nav__link:hover, .header .nav__ai:hover { background: rgba(255, 255, 255, .08); color: var(--white); }
+.header .nav__link[aria-expanded="true"], .header .nav__link[aria-current="page"], .header .nav__ai[aria-current="page"] { background: rgba(255, 255, 255, .12); color: var(--white); }
+.header .nav__link[aria-expanded="true"] .icon { color: var(--white); }
+.header .nav__ai::after { background: rgba(255, 255, 255, .16); }
+.header .nav__ai .icon { color: #c88bff; }
+.header .ai-shimmer { background-image: linear-gradient(100deg, var(--white) 0 35%, #ffa3b8 45%, #ffb020 55%, var(--white) 67% 100%); }
+.header .btn--tonal { background: rgba(255, 255, 255, .1); color: var(--white); }
+.header .btn--tonal:hover { background: rgba(255, 255, 255, .16); }
+.header .burger { color: var(--white); }
+
+/* ---------------------------------------------------------------- Тёмный первый экран (.hero-dark)
+   Фон — --bg-dark с мягкими отсветами фирменного градиента сверху и еле заметной сеткой точек. К низу
+   отсветы гаснут: экран кончается чистым тёмным цветом, из которого начинаются волны (.wave-band--hero). */
+.hero-dark { position: relative; isolation: isolate; overflow: hidden; color: var(--white);
+  background:
+    radial-gradient(42% 58% at 88% 0%, rgba(155, 63, 208, .30), transparent 70%),
+    radial-gradient(36% 50% at 62% 8%, rgba(230, 60, 110, .16), transparent 70%),
+    radial-gradient(40% 55% at 4% 0%, rgba(44, 62, 200, .30), transparent 70%),
+    var(--bg-dark); }
+.hero-dark::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, .09) 1px, transparent 1px); background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(90% 75% at 50% 0%, #000 0%, transparent 85%); mask-image: radial-gradient(90% 75% at 50% 0%, #000 0%, transparent 85%); }
+.hero-dark :is(.t-h1, .t-display, h1) { color: var(--white); }
+.hero-dark .hero__lead { color: rgba(255, 255, 255, .72); }
+.hero-dark .cta-note { color: rgba(255, 255, 255, .45); }
+.hero-dark .checklist li { color: rgba(255, 255, 255, .74); }
+.hero-dark .checklist .icon { color: #c88bff; }
+/* Хлебные крошки */
+.hero-dark .crumbs { color: rgba(255, 255, 255, .4); }
+.hero-dark .crumbs a { color: rgba(255, 255, 255, .6); }
+.hero-dark .crumbs a:hover { color: var(--white); }
+.hero-dark .crumbs [aria-current] { color: rgba(255, 255, 255, .9); }
+.hero-dark .crumbs .icon { color: rgba(255, 255, 255, .3); }
+/* Кнопки: акцентная на тёмном — белая (волны при наведении остаются), вторая — контурная */
+.hero-dark .btn--primary, .hero-dark .btn--primary:hover { background: var(--white); color: var(--ink-900); }
+.hero-dark .btn--secondary { background: rgba(255, 255, 255, .04); color: var(--white); border-color: rgba(255, 255, 255, .22); }
+.hero-dark .btn--secondary:hover { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .34); }
+/* Плашка «Новое», значок направления, чипы ролей */
+.hero-dark .pill-badge { background: rgba(255, 255, 255, .06); color: var(--white); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
+.hero-dark .pill-badge__go { background: rgba(255, 255, 255, .12); }
+.hero-dark .chip--outline { background: rgba(255, 255, 255, .04); color: rgba(255, 255, 255, .85); border-color: rgba(255, 255, 255, .18); }
+.hero-dark .chip--outline:hover { background: rgba(255, 255, 255, .1); color: var(--white); }
+/* Карточки направлений под первым экраном главной — стекло */
+.hero-dark .dir-link { background: rgba(255, 255, 255, .04); border-color: rgba(255, 255, 255, .1); box-shadow: none;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.hero-dark .dir-link:hover { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .2); box-shadow: 0 18px 40px -22px rgba(0, 0, 0, .8); }
+.hero-dark .dir-link__name { color: var(--white); }
+.hero-dark .dir-link__desc { color: rgba(255, 255, 255, .58); }
+.hero-dark .dir-link__go, .hero-dark .dir-link:hover .dir-link__go { color: rgba(255, 255, 255, .7); }
+/* Карточка-сцена справа: тонкая светлая кромка, чтобы цветной блок не «висел» на тёмном */
+.hero-dark .hero__visual--stage .stage { box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 40px 90px -40px rgba(155, 63, 208, .55); }
+/* Контакты: список контактов */
+.hero-dark .contact-list { border-color: rgba(255, 255, 255, .12); }
+.hero-dark .contact-list .t-h5 { color: var(--white); }
+.hero-dark .form-card { box-shadow: 0 40px 90px -40px rgba(0, 0, 0, .7); }
+/* Первый экран кончается ровным тёмным: нижний отступ меньше, его продолжают волны */
+.hero-dark.hero--dir, .hero-dark.hero--page { padding-bottom: var(--sp-10); }
+.contacts-hero.hero-dark { padding-bottom: var(--sp-12); }
+/* Акцентная кнопка шапки на тёмном — белая */
+.header .btn--primary, .header .btn--primary:hover { background: var(--white); color: var(--ink-900); }
+/* Белая форма на тёмном первом экране контактов живёт по светлым правилам: кнопка чёрная, подписи серые */
+.hero-dark .form-card { color: var(--ink-900); }
+.hero-dark .form-card .btn--primary, .hero-dark .form-card .btn--primary:hover { background: var(--ink-900); color: var(--white); }
+.hero-dark .form-card :is(.t-muted, .t-body, .t-lead) { color: var(--ink-500); }
+.hero-dark .form-card .t-label { color: var(--ink-500); }

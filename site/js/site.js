@@ -358,6 +358,13 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
     if (nb && nb.tagName === 'MAIN') nb = nb.lastElementChild;
     const side = kind === 'down' ? 'Bottom' : 'Top';
     const pad0 = nb ? parseFloat(getComputedStyle(nb)['padding' + side]) || 0 : 0;
+    // заходить можно только на раздел; если сосед — меню разделов страницы (.anchor-bar), полоса стоит рядом
+    // и берёт его цвет
+    if (nb && nb.tagName !== 'SECTION') {
+      const c = getComputedStyle(nb).backgroundColor;
+      box.style.background = c && !/rgba\(.*,\s*0\)$/.test(c) && c !== 'transparent' ? c : getComputedStyle(document.body).backgroundColor;
+      nb = null;
+    }
     const overlap = () => {
       if (!nb) return;
       const h = box.clientHeight;
