@@ -1204,3 +1204,9 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 .hero-dark .form-card .btn--primary, .hero-dark .form-card .btn--primary:hover { background: var(--ink-900); color: var(--white); }
 .hero-dark .form-card :is(.t-muted, .t-body, .t-lead) { color: var(--ink-500); }
 .hero-dark .form-card .t-label { color: var(--ink-500); }
+
+/* Подвал — тот же узор точек, что на тёмном первом экране: сетка 22 px, к волнам сверху гаснет */
+.footer { position: relative; isolation: isolate; }
+.footer::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, .11) 1px, transparent 1px); background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 45%); mask-image: linear-gradient(180deg, transparent 0, #000 45%); }
