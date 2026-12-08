@@ -137,58 +137,80 @@
   }));
 })();
 
-// Бегущие полоски по сетке точек [data-beams]: короткие светящиеся штрихи идут по рядам и столбцам точек .bg-dots
-// (шаг 20 px, точка в центре клетки) и подсвечивают точки, мимо которых проходят. Холст рисуется, только пока блок
-// на экране; при «уменьшить движение» эффекта нет.
+// Знаки кода по сетке точек [data-beams]: то тут, то там на месте точек .bg-dots (шаг 20 px) проявляются цифры,
+// буквы и короткие фрагменты кода. Знаки сначала перебираются, как при наборе, потом встают на место, держатся
+// и гаснут. Холст рисуется, только пока блок на экране; при «уменьшить движение» эффекта нет.
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const STEP = 20, OFF = 10;
-  const COLORS = ['155,63,208', '230,60,110', '60,140,255', '255,176,32', '24,160,144'];
+  const COLORS = ['155,63,208', '230,60,110', '60,140,255', '255,176,32', '24,160,144', '255,255,255'];
+  const WORDS = ['0', '1', '7', 'A', 'F', 'x', '{ }', '</>', '01', '1010', '0x1F', 'fn()', 'AI', '=>', '&&', '[ ]', 'if', 'let', '404', '200',
+    'null', 'true', 'git', 'sql', 'api', '#', ';', '%', '::', '++', 'ok', 'id', 'await', 'json', 'λ', 'Σ'];
+  const POOL = '0123456789ABCDEFabcdef{}[]<>/=+*#;:%$&|_';
+  const rnd = n => Math.floor(Math.random() * n);
   document.querySelectorAll('[data-beams]').forEach(sec => {
     const cv = document.createElement('canvas'); cv.className = 'beams'; cv.setAttribute('aria-hidden', 'true');
     sec.prepend(cv);
     const ctx = cv.getContext('2d');
-    let w = 0, h = 0, dpr = 1, beams = [], raf = 0, last = 0, on = false;
+    let w = 0, h = 0, dpr = 1, items = [], raf = 0, last = 0, on = false, acc = 0;
     const size = () => {
       dpr = Math.min(devicePixelRatio || 1, 2); w = sec.clientWidth; h = sec.clientHeight;
       cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    const spawn = () => {
-      const horiz = Math.random() < .6, dir = Math.random() < .5 ? 1 : -1;
-      const len = 80 + Math.random() * 140, speed = 90 + Math.random() * 140;
-      const line = horiz ? OFF + STEP * Math.floor(Math.random() * (h / STEP)) : OFF + STEP * Math.floor(Math.random() * (w / STEP));
-      const span = horiz ? w : h;
-      return { horiz, dir, len, speed, line, pos: dir > 0 ? -len : span + len, span, c: COLORS[Math.floor(Math.random() * COLORS.length)] };
+    // Знаки не появляются под заголовком и карточками: там они спорят с текстом или скрыты
+    let busy = [];
+    const measure = () => {
+      const r0 = sec.getBoundingClientRect();
+      busy = [...sec.querySelectorAll('.container > *')].map(el => {
+        const r = el.getBoundingClientRect();
+        return [r.left - r0.left - 16, r.top - r0.top - 12, r.right - r0.left + 16, r.bottom - r0.top + 12];
+      });
     };
-    const draw = b => {
-      const head = b.pos, tail = b.pos - b.dir * b.len;
-      const [x1, y1, x2, y2] = b.horiz ? [tail, b.line, head, b.line] : [b.line, tail, b.line, head];
-      const g = ctx.createLinearGradient(x1, y1, x2, y2);
-      g.addColorStop(0, `rgba(${b.c},0)`); g.addColorStop(1, `rgba(${b.c},.45)`);
-      ctx.strokeStyle = g; ctx.lineWidth = 1.2; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-      // подсвеченные точки по пути
-      const lo = Math.min(head, tail), hi = Math.max(head, tail);
-      for (let p = OFF + STEP * Math.ceil((lo - OFF) / STEP); p <= hi; p += STEP) {
-        const a = 1 - Math.abs(head - p) / b.len;
-        ctx.fillStyle = `rgba(${b.c},${(a * .5).toFixed(3)})`;
-        ctx.beginPath(); b.horiz ? ctx.arc(p, b.line, 1.6, 0, 7) : ctx.arc(b.line, p, 1.6, 0, 7); ctx.fill();
+    const spawn = (now) => {
+      const text = WORDS[rnd(WORDS.length)];
+      const cols = Math.floor(w / STEP), rows = Math.floor(h / STEP);
+      let x = 0, y = 0;
+      for (let n = 0; n < 12; n++) {
+        x = OFF + rnd(Math.max(1, cols - text.length)) * STEP; y = OFF + rnd(rows) * STEP;
+        const x2 = x + text.length * STEP * .5;
+        if (!busy.some(([l, t, r, b]) => x2 > l && x < r && y > t && y < b)) break;
+        if (n === 11) return null;
       }
-      ctx.fillStyle = `rgba(${b.c},.6)`; ctx.shadowColor = `rgba(${b.c},.5)`; ctx.shadowBlur = 6;
-      ctx.beginPath(); b.horiz ? ctx.arc(head, b.line, 2, 0, 7) : ctx.arc(b.line, head, 2, 0, 7); ctx.fill();
+      return { text, x, y, t0: now, life: 2600 + Math.random() * 2600,
+        c: COLORS[rnd(COLORS.length)], peak: .32 + Math.random() * .3, size: 12 + rnd(2) * 2 };
+    };
+    const draw = (it, now) => {
+      const age = now - it.t0, k = age / it.life;
+      const alpha = it.peak * Math.min(1, age / 300) * Math.min(1, (it.life - age) / 700);
+      if (alpha <= 0) return;
+      ctx.font = `500 ${it.size}px ui-monospace, "SF Mono", Menlo, Consolas, monospace`;
+      ctx.fillStyle = `rgba(${it.c},${alpha.toFixed(3)})`;
+      if (it.c !== '255,255,255') { ctx.shadowColor = `rgba(${it.c},${(alpha * .8).toFixed(3)})`; ctx.shadowBlur = 8; }
+      for (let i = 0; i < it.text.length; i++) {
+        const ch = it.text[i];
+        if (ch === ' ') continue;
+        const show = age - i * 70;                    // знаки проявляются по одному, как при наборе
+        if (show < 0) continue;
+        const settled = show > 260 && k < .86;         // перебор при появлении и перед исчезновением
+        ctx.fillText(settled ? ch : POOL[rnd(POOL.length)], it.x + i * STEP * .5, it.y);
+      }
       ctx.shadowBlur = 0;
     };
     const tick = t => {
-      const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
+      const dt = Math.min(50, t - (last || t)); last = t;
       ctx.clearRect(0, 0, w, h);
-      const want = Math.max(2, Math.round(w * h / 260000));
-      while (beams.length < want) { const b = spawn(); b.pos += b.dir * Math.random() * b.span * .6; beams.push(b); }
-      beams = beams.filter(b => { b.pos += b.dir * b.speed * dt; draw(b); return b.dir > 0 ? b.pos - b.len < b.span : b.pos + b.len > 0; });
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const want = Math.max(4, Math.round(w * h / 70000));
+      acc += dt;
+      if (items.length < want && acc > 140) { const it = spawn(t); if (it) items.push(it); acc = 0; }
+      items = items.filter(it => t - it.t0 < it.life);
+      items.forEach(it => draw(it, t));
       raf = on ? requestAnimationFrame(tick) : 0;
     };
-    new ResizeObserver(size).observe(sec); size();
+    new ResizeObserver(() => { size(); measure(); }).observe(sec); size();
     new IntersectionObserver(([e]) => {
       on = e.isIntersecting;
+      if (on) measure();
       if (on && !raf) { last = 0; raf = requestAnimationFrame(tick); }
     }).observe(sec);
   });
