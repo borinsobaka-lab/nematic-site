@@ -1240,8 +1240,25 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
    Чёрная кнопка при наведении остаётся чёрной, а из-за её краёв выглядывают волны фирменного градиента.
    Холст лежит внутри кнопки под её текстом (isolation) и вырезан по форме кнопки — чёрный фон виден как есть. */
 .btn--primary { isolation: isolate; }
-.btn--primary:hover { background: var(--ink-900); }
-.vivid .btn--primary:hover { background: rgba(255, 255, 255, .88); }
+
+/* Объёмная основная кнопка: чёрная «плитка» — сверху тонкий блик, снизу мягкий подсвет изнутри, тёмный кант
+   по краю и мягкая тень под кнопкой. На тёмных экранах та же кнопка белая, с тем же объёмом. */
+.btn--primary, .hero-dark .form-card .btn--primary {
+  --pb-bg: linear-gradient(180deg, #141519 0%, #1b1c21 50%, #323339 100%);
+  --pb-bg-hover: linear-gradient(180deg, #1d1e24 0%, #24252c 52%, #34353d 100%);
+  --pb-sh: inset 0 1.5px 0 rgba(255, 255, 255, .18), inset 0 -6px 10px rgba(255, 255, 255, .09), inset 0 0 0 1px rgba(0, 0, 0, .55),
+    0 1px 2px rgba(14, 15, 21, .2), 0 10px 22px -10px rgba(14, 15, 21, .5);
+  background: var(--pb-bg); box-shadow: var(--pb-sh); color: var(--white); }
+.btn--primary:hover, .hero-dark .form-card .btn--primary:hover { background: var(--pb-bg-hover); }
+.hero-dark .btn--primary, .header:not(.is-light) .btn--primary, .vivid .btn--primary {
+  --pb-bg: linear-gradient(180deg, #ffffff 0%, #f6f6f8 52%, #e4e4e9 100%);
+  --pb-bg-hover: linear-gradient(180deg, #ffffff 0%, #fbfbfc 52%, #ececf0 100%);
+  --pb-sh: inset 0 1.5px 0 #fff, inset 0 -4px 8px rgba(14, 15, 21, .08), inset 0 0 0 1px rgba(255, 255, 255, .6),
+    0 1px 2px rgba(0, 0, 0, .3), 0 10px 22px -10px rgba(0, 0, 0, .7); background: var(--pb-bg); box-shadow: var(--pb-sh); }
+:is(.hero-dark, .header:not(.is-light), .vivid) .btn--primary:hover { background: var(--pb-bg-hover); }
+.hero-dark .form-card .btn--primary { background: var(--pb-bg); box-shadow: var(--pb-sh); }
+.hero-dark .form-card .btn--primary:hover { background: var(--pb-bg-hover); }
+:is(*, .hero-dark, .vivid) .btn--primary:active:not(:disabled) { box-shadow: inset 0 2px 6px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(0, 0, 0, .55); }
 .btn-waves { position: absolute; z-index: -1; pointer-events: none; }
 
 /* ---------------------------------------------------------------- Тёмная шапка
@@ -1299,7 +1316,7 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 .hero-dark .crumbs [aria-current] { color: rgba(255, 255, 255, .9); }
 .hero-dark .crumbs .icon { color: rgba(255, 255, 255, .3); }
 /* Кнопки: акцентная на тёмном — белая (волны при наведении остаются), вторая — контурная */
-.hero-dark .btn--primary, .hero-dark .btn--primary:hover { background: var(--white); color: var(--ink-900); }
+.hero-dark .btn--primary, .hero-dark .btn--primary:hover { color: var(--ink-900); }
 .hero-dark .btn--secondary { background: rgba(255, 255, 255, .04); color: var(--white); border-color: rgba(255, 255, 255, .22); }
 .hero-dark .btn--secondary:hover { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .34); }
 /* Плашка «Новое», значок направления, чипы ролей */
@@ -1324,10 +1341,10 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 .hero-dark.hero--dir, .hero-dark.hero--page { padding-bottom: var(--sp-10); }
 .contacts-hero.hero-dark { padding-bottom: var(--sp-12); }
 /* Акцентная кнопка шапки на тёмном — белая */
-.header:not(.is-light) .btn--primary, .header:not(.is-light) .btn--primary:hover { background: var(--white); color: var(--ink-900); }
+.header:not(.is-light) .btn--primary, .header:not(.is-light) .btn--primary:hover { color: var(--ink-900); }
 /* Белая форма на тёмном первом экране контактов живёт по светлым правилам: кнопка чёрная, подписи серые */
 .hero-dark .form-card { color: var(--ink-900); }
-.hero-dark .form-card .btn--primary, .hero-dark .form-card .btn--primary:hover { background: var(--ink-900); color: var(--white); }
+.hero-dark .form-card .btn--primary, .hero-dark .form-card .btn--primary:hover { color: var(--white); }
 .hero-dark .form-card :is(.t-muted, .t-body, .t-lead) { color: var(--ink-500); }
 .hero-dark .form-card .t-label { color: var(--ink-500); }
 
