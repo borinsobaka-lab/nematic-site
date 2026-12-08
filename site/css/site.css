@@ -1368,10 +1368,10 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
    высоту, чтобы текст под заголовком не прыгал. */
 .hero-type__line { display: grid; justify-items: center; }
 /* На компьютере «Сервисы, которые сработают» стоит в одну строку: шрифт не больше, чем позволяет ширина колонки
-   (строка — около 14,3 размера шрифта), а набираемые фразы короче неё */
+   (самая длинная фраза, «для диджитализации компании», — около 15 размеров шрифта) */
 @media (min-width: 1140px) {
   .hero__copy--center { container-type: inline-size; }
-  .hero__copy--center .hero-type { font-size: min(clamp(36px, 2.2vw + 30px, 68px), 6.9cqw); }
+  .hero__copy--center .hero-type { font-size: min(clamp(36px, 2.2vw + 30px, 68px), 6.6cqw); }
 }
 .hero-type__line > * { grid-area: 1 / 1; }
 .hero-type__ghost { visibility: hidden; }
