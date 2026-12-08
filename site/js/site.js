@@ -252,13 +252,13 @@
   mq.addEventListener('change', apply); apply();
 })();
 
-// Первый экран главной: объёмный знак Nematic [data-hero3d] — три перекладины логотипа, отрисованные как студийный
-// 3D-рендер. Шейдер считает форму лучами (raymarching): скруглённые «капсулы» со скосом, свет — как в фотостудии:
-// большой софтбокс сверху-слева, тёплый контровой справа, холодная заливка снизу; блики — отражение этих софтбоксов,
-// поэтому при повороте они бегут по граням. Покрытие — глянцевый лак поверх градиента бренда, мягкие тени и
-// затенение в щелях между перекладинами, ореол вокруг. Знак сам чуть покачивается, следит за курсором, тянется рукой
-// с инерцией; щелчок разворачивает перекладины по очереди. Рисуется, только пока виден; при «уменьшить движение» —
-// стоит и откликается только на руку. Без WebGL остаётся свечение под ним.
+// Первый экран главной: «магический шар» [data-hero3d] — стеклянная сфера с жидким кристаллом внутри (имя Nematic —
+// нематическая фаза жидкого кристалла). Шейдер: стекло считается точно (пересечение луча со сферой), преломляет
+// взгляд внутрь, отражает студийные софтбоксы и переливается радужной плёнкой у края, как мыльный пузырь. Внутри —
+// объём: светящиеся ленты кристалла, закрученные спиралью по оси шара (холестерик), вихрятся шумом и текут, в цветах
+// бренда, с мерцающими искрами и тёплым ядром. Курсор закручивает жидкость в своём месте, перетаскивание вращает
+// шар с инерцией, щелчок пускает из центра волну света. Рисуется, только пока виден; при «уменьшить движение» —
+// один кадр и отклик только на руку. Без WebGL остаётся свечение под шаром.
 (() => {
   const box = document.querySelector('[data-hero3d]');
   if (!box) return;
@@ -267,58 +267,71 @@
   if (!gl) { canvas.remove(); return; }
   const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   const fs = `precision highp float;
-uniform vec2 uRes;uniform float uT;uniform mat3 uR;uniform vec3 uSpin;uniform vec3 uSlide;
-const vec2 AX=vec2(.3749,.9271);
-const float R2=.15,H=.085,RR=.075;
-float bar(vec3 p,vec2 c,float L,float s){
-  vec3 q=p-vec3(c,0.);vec2 n1=vec2(-AX.y,AX.x);
-  float a=dot(q.xy,AX),b=dot(q.xy,n1),z=q.z;
-  float cs=cos(s),sn=sin(s);vec2 bz=vec2(cs*b-sn*z,sn*b+cs*z);
-  float d2=length(vec2(max(abs(a)-L,0.),bz.x))-R2;
-  vec2 w=vec2(d2,abs(bz.y)-H);return min(max(w.x,w.y),0.)+length(max(w,0.))-RR;}
-float map(vec3 p){p=uR*p;p.y-=.035*sin(uT*.8);
-  float d=bar(p,vec2(-.762,-.3625)+AX*uSlide.x,.476,uSpin.x);
-  d=min(d,bar(p,vec2(.0085,0.)+AX*uSlide.y,.906,uSpin.y));
-  return min(d,bar(p,vec2(.7785,.3625)+AX*uSlide.z,.476,uSpin.z));}
-vec3 nrm(vec3 p){vec2 e=vec2(.0007,0.);return normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));}
-float soft(vec3 p,vec3 l){float r=1.,t=.02;for(int i=0;i<28;i++){float h=map(p+l*t);r=min(r,10.*h/t);t+=clamp(h,.02,.2);if(r<.002||t>3.)break;}return clamp(r,0.,1.);}
-float occ(vec3 p,vec3 n){float o=0.,w=1.;for(int i=1;i<=5;i++){float h=.04*float(i);o+=w*(h-map(p+n*h));w*=.7;}return clamp(1.-2.2*o,0.,1.);}
-vec3 grad(float u){u=clamp(u,0.,1.);
-  vec3 c0=vec3(.12,.1,.62),c1=vec3(.45,.12,.82),c2=vec3(.9,.12,.42),c3=vec3(1.,.34,.14),c4=vec3(1.,.6,.08);
-  vec3 c=mix(c0,c1,smoothstep(0.,.28,u));c=mix(c,c2,smoothstep(.28,.55,u));c=mix(c,c3,smoothstep(.55,.8,u));return mix(c,c4,smoothstep(.8,1.,u));}
-float sbox(vec3 d,vec3 c,vec2 s){c=normalize(c);vec3 t1=normalize(cross(c,vec3(0.,1.,.001)));vec3 t2=cross(t1,c);float z=dot(d,c);if(z<=0.)return 0.;
-  vec2 q=abs(vec2(dot(d,t1),dot(d,t2))/z);return smoothstep(s.x,s.x*.7,q.x)*smoothstep(s.y,s.y*.7,q.y);}
-vec3 env(vec3 d){vec3 c=mix(vec3(.015,.014,.03),vec3(.06,.05,.11),clamp(d.y*.5+.5,0.,1.));
-  c+=vec3(1.)*3.2*sbox(d,vec3(-.55,.75,.55),vec2(.55,.28));
-  c+=vec3(1.,.62,.5)*2.4*sbox(d,vec3(1.,.15,-.25),vec2(.09,.9));
-  c+=vec3(.55,.5,1.)*.9*sbox(d,vec3(-.2,-.8,.6),vec2(.9,.3));
-  c+=vec3(.8,.85,1.)*1.2*sbox(d,vec3(.3,.9,-.5),vec2(.7,.05));
-  c+=vec3(.5,.45,.75)*.35*smoothstep(-.3,.9,d.y)*max(d.z,0.);
+uniform vec2 uRes;uniform float uT;uniform mat3 uR;uniform vec2 uM;uniform float uMs;uniform float uW;
+const float F=2.45,CAM=3.6,RAD=1.;
+float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float noise(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+  return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
+vec3 grad(float u){u=fract(u);
+  vec3 c0=vec3(.22,.26,1.),c1=vec3(.62,.22,1.),c2=vec3(1.,.2,.55),c3=vec3(1.,.42,.22),c4=vec3(1.,.72,.2);
+  vec3 c=mix(c0,c1,smoothstep(0.,.2,u));c=mix(c,c2,smoothstep(.2,.42,u));c=mix(c,c3,smoothstep(.42,.6,u));
+  c=mix(c,c4,smoothstep(.6,.75,u));return mix(c,c0,smoothstep(.82,1.,u));}
+mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+// объём жидкого кристалла: p — точка в мире внутри шара
+vec3 vol(vec3 pw){
+  vec3 p=uR*pw;float r=length(p);
+  vec2 sp=pw.xy*F/(CAM-pw.z);float hv=uMs*exp(-dot(sp-uM,sp-uM)*5.);
+  float wave=uW<2.?exp(-pow((r-uW*.9)*6.,2.))*(1.-uW*.5):0.;
+  p.xz*=rot(p.y*2.4+uT*.3+hv*2.2);
+  vec3 q=p*1.7+vec3(0.,uT*.12,0.);
+  q+=(vec3(noise(q*1.2+uT*.15),noise(q*1.2+9.1-uT*.1),noise(q*1.2+17.3))-.5)*(1.1+hv*1.5+wave*2.);
+  float n=noise(q*1.9)*.65+noise(q*4.)*.35;
+  float sheet=exp(-abs(n-.5)*(38.-hv*14.));
+  float fall=smoothstep(1.,.6,r);
+  vec3 c=grad(atan(p.z,p.x)*.159+p.y*.35+n*.5+uT*.04)*sheet*fall*1.6;
+  c+=vec3(1.,.7,.5)*exp(-r*r*14.)*.25;
+  vec3 g=q*6.;vec3 id=floor(g);float h=hash(id);
+  float sp2=pow(max(0.,1.-length(fract(g)-.5)*3.),10.)*step(.9,h)*(.5+.5*sin(uT*2.5+h*60.));
+  c+=vec3(1.)*sp2*fall*2.2;
+  c+=grad(r+uT*.1)*wave*1.6;
+  c*=1.+hv*.8;
   return c;}
-vec3 shade(vec3 p,vec3 rd){vec3 n=nrm(p),v=-rd,r=reflect(rd,n);
-  vec3 po=uR*p;float u=.5+.32*po.x+.24*po.y;vec3 base=grad(u);
-  vec3 lk=normalize(vec3(-.55,.75,.55)),lf=normalize(vec3(-.2,-.8,.6)),lr=normalize(vec3(1.,.15,-.25));
-  float sh=soft(p+n*.004,lk),ao=occ(p,n);
-  float nv=max(dot(n,v),0.),F=.04+.96*pow(1.-nv,5.);
-  vec3 col=base*(.03+.82*max(dot(n,lk),0.)*sh+.2*max(dot(n,lf),0.))*ao;
-  col+=base*vec3(1.,.7,.6)*.55*pow(max(dot(n,lr),0.),2.);
-  col+=base*.22*pow(1.-nv,2.5);
-  vec3 e=env(r);col+=e*mix(.07,1.,F)*mix(.35,1.,sh)*ao+e*base*.12;
-  vec3 h=normalize(lk+v);col+=vec3(1.)*1.6*pow(max(dot(n,h),0.),120.)*sh;
-  return col;}
+float sbox(vec3 d,vec3 c,vec2 s){c=normalize(c);vec3 t1=normalize(cross(c,vec3(0.,1.,.001)));vec3 t2=cross(t1,c);float z=dot(d,c);if(z<=0.)return 0.;
+  vec2 q=abs(vec2(dot(d,t1),dot(d,t2))/z);return smoothstep(s.x,s.x*.6,q.x)*smoothstep(s.y,s.y*.6,q.y);}
+vec3 env(vec3 d){vec3 c=vec3(.01,.01,.025);
+  c+=vec3(1.)*3.*pow(max(dot(d,normalize(vec3(-.5,.6,.65))),0.),90.);
+  c+=vec3(1.)*.5*pow(max(dot(d,normalize(vec3(-.5,.6,.65))),0.),12.);
+  c+=vec3(1.,.6,.5)*1.4*sbox(d,vec3(1.,.1,-.1),vec2(.05,.8));
+  c+=vec3(.5,.5,1.)*.7*sbox(d,vec3(-.9,-.3,.2),vec2(.04,.7));
+  return c;}
+vec3 film(float c){return .5+.5*cos(6.2831*(vec3(0.,.33,.67)+c*1.6+uT*.03));}
 vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
 void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
-  vec3 ro=vec3(0.,0.,4.2),rd=normalize(vec3(uv,-2.45));
-  float t=0.,md=1e3,mt=0.,glow=0.;bool hit=false;
-  for(int i=0;i<110;i++){vec3 p=ro+rd*t;float d=map(p);if(d<md){md=d;mt=t;}glow+=exp(-d*14.)*.012;
-    if(d<.0006){hit=true;break;}t+=d*.9;if(t>7.)break;}
-  float px=2.2/min(uRes.x,uRes.y)*mt/2.45;
-  vec3 col=vec3(0.);float a=0.;
-  if(hit){col=shade(ro+rd*t,rd);a=1.;}
-  else if(md<px){col=shade(ro+rd*mt,rd);a=1.-md/px;}
-  col=pow(aces(col*1.05),vec3(1./2.2));
-  vec3 halo=mix(vec3(.45,.25,.95),vec3(1.,.4,.35),uv.x*.5+.5)*min(glow,.6)*.35;
-  gl_FragColor=vec4(col*a+halo*(1.-a),a+(1.-a)*min(glow,.6)*.35);}`;
+  vec3 ro=vec3(0.,0.,CAM),rd=normalize(vec3(uv,-F));
+  float b=dot(ro,rd),c=dot(ro,ro)-RAD*RAD,h=b*b-c;
+  // мягкий край: насколько луч проходит внутри круга шара (в пикселях)
+  float dist=length(cross(ro,rd));float px=2./min(uRes.x,uRes.y)*CAM/F;
+  float cov=clamp((RAD-dist)/px+.5,0.,1.);
+  float hk=exp(-max(dist-RAD,0.)*9.)*.2;vec3 halo=grad(.15+uv.x*.25+uT*.02)*hk;
+  if(h<0.||cov<=0.){gl_FragColor=vec4(halo,hk);return;}
+  h=sqrt(max(h,0.));float t0=-b-h;
+  vec3 p=ro+rd*t0,n=normalize(p),v=-rd;
+  float nv=max(dot(n,v),0.),fr=.03+.97*pow(1.-nv,5.);
+  vec3 rr=refract(rd,n,1./1.22);
+  float tb=dot(p,rr),tl=-2.*tb;
+  vec3 acc=vec3(0.);const int N=36;float dt=tl/float(N);
+  float jt=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453+uT*.618);
+  for(int i=0;i<N;i++){vec3 q=p+rr*(float(i)+jt)*dt;acc+=vol(q)*dt;}
+  acc*=.62;
+  vec3 pe=p+rr*tl,ne=-normalize(pe);
+  vec3 col=acc*(1.-fr);
+  col+=env(reflect(rd,n))*mix(fr,1.,.12)*mix(vec3(1.),film(nv),.45)*1.4;
+  col+=film(nv*1.3+.2)*pow(1.-nv,5.)*.35;
+  float flash=uW<2.?exp(-uW*3.)*.6:0.;col+=grad(.3+uT*.05)*pow(1.-nv,2.)*flash;
+  col=pow(aces(col),vec3(1./2.2));
+  float a=clamp(.7+fr+dot(col,vec3(.33))*.6,0.,1.);
+  gl_FragColor=vec4(col*cov+halo*(1.-cov),a*cov+(1.-cov)*hk);}`;
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
   let prog;
@@ -332,75 +345,65 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const U = (n) => gl.getUniformLocation(prog, n);
-  const uRes = U('uRes'), uT = U('uT'), uR = U('uR'), uSpin = U('uSpin'), uSlide = U('uSlide');
+  const uRes = U('uRes'), uT = U('uT'), uR = U('uR'), uM = U('uM'), uMs = U('uMs'), uW = U('uW');
 
+  // объём тяжёлый: чёткость не выше 1×, а если кадры тормозят — разрешение снижается само (туманности это не видно)
+  let scale = 1, slow = 0;
   const resize = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1) * scale;
     const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
   };
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // рука: наклон к курсору, перетаскивание с инерцией, щелчок — разворот перекладин
-  const hov = { x: 0, y: 0, tx: 0, ty: 0 };
-  let ux = 0, uy = 0, vx = 0, vy = 0, down = false, moved = 0, lx = 0, ly = 0, wake = () => {};
-  const spin = [0, 0, 0], spinFrom = [0, 0, 0], spinTo = [0, 0, 0];
-  let spinAt = -1e9;
-  window.addEventListener('pointermove', (e) => {
-    const r = canvas.getBoundingClientRect();
-    hov.tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width * .9)));
-    hov.ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height * .9)));
-    if (!down) { wake(); return; }
-    const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
-    const k = 4 / Math.max(r.width, 1); ux += dx * k; uy += dy * k; vx = dx * k; vy = dy * k;
-  }, { passive: true });
+  // рука: курсор над шаром закручивает жидкость, перетаскивание вращает, щелчок — волна света из центра
+  const m = { x: 0, y: 0, s: 0, in: false };
+  let yaw = 0, pitch = 0, vx = 0, vy = 0, down = false, moved = 0, lx = 0, ly = 0, waveAt = -1e9, wake = () => {};
+  const toUv = (e) => {
+    const r = canvas.getBoundingClientRect(), k = Math.min(r.width, r.height);
+    return [(e.clientX - r.left - r.width / 2) * 2 / k, -(e.clientY - r.top - r.height / 2) * 2 / k];
+  };
+  canvas.addEventListener('pointermove', (e) => {
+    [m.x, m.y] = toUv(e); m.in = true; wake();
+    if (!down) return;
+    const r = canvas.getBoundingClientRect(), dx = e.clientX - lx, dy = e.clientY - ly;
+    lx = e.clientX; ly = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
+    const k = 4 / Math.max(r.width, 1); yaw += dx * k; pitch += dy * k; vx = dx * k; vy = dy * k;
+  });
+  canvas.addEventListener('pointerleave', () => { m.in = false; });
   canvas.addEventListener('pointerdown', (e) => {
-    down = true; moved = 0; lx = e.clientX; ly = e.clientY; vx = vy = 0;
+    down = true; moved = 0; lx = e.clientX; ly = e.clientY; vx = vy = 0; [m.x, m.y] = toUv(e); m.in = true;
     canvas.setPointerCapture(e.pointerId); box.classList.add('is-drag', 'is-used'); wake();
   });
   const up = (e) => {
     if (!down) return;
     down = false; box.classList.remove('is-drag');
-    if (e.type === 'pointerup' && moved < 6) {
-      const now = performance.now();
-      for (let i = 0; i < 3; i++) { spinFrom[i] = spin[i]; spinTo[i] = spinTo[i] + Math.PI; }
-      spinAt = now;
-    }
+    if (e.type === 'pointerup' && moved < 6) waveAt = performance.now();
+    if (e.pointerType !== 'mouse') m.in = false;
     wake();
   };
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
 
-  const ease = (x) => x < 0 ? 0 : x > 1 ? 1 : 1 - Math.pow(1 - x, 3) * (1 - 2.2 * x * (1 - x));
-  let clock = 0, prev = performance.now();
+  let clock = 8, prev = performance.now();
   const draw = (now) => {
     resize();
-    const dt = Math.min(.05, (now - prev) / 1000); prev = now;
+    const raw = (now - prev) / 1000, dt = Math.min(.05, raw); prev = now;
+    if (raw > .034 && raw < .5) { if (++slow > 20 && scale > .55) { scale *= .85; slow = 0; } } else slow = Math.max(0, slow - 1);
     if (!still) clock += dt;
-    const t = clock;
-    hov.x += (hov.tx - hov.x) * Math.min(1, dt * 3); hov.y += (hov.ty - hov.y) * Math.min(1, dt * 3);
-    if (!down) {
-      ux += vx; uy += vy; vx *= Math.pow(.04, dt); vy *= Math.pow(.04, dt);
-      // после броска знак медленно возвращается к своему покачиванию
-      ux *= Math.pow(.55, dt); uy *= Math.pow(.4, dt);
-    }
-    for (let i = 0; i < 3; i++) spin[i] = spinFrom[i] + (spinTo[i] - spinFrom[i]) * ease((now - spinAt - i * 110) / 900);
-    const yaw = (still ? -.5 : -.5 + .3 * Math.sin(t * .37)) + ux + hov.x * .32;
-    const pitch = (still ? .2 : .2 + .1 * Math.sin(t * .29)) + uy + hov.y * .22;
-    const roll = still ? 0 : .04 * Math.sin(t * .23);
-    // мировое → объект: Rz(-roll)·Rx(-pitch)·Ry(-yaw), по столбцам
-    const cy = Math.cos(-yaw), sy = Math.sin(-yaw), cx = Math.cos(-pitch), sx = Math.sin(-pitch), cz = Math.cos(-roll), sz = Math.sin(-roll);
-    const Ry = [cy, 0, -sy, 0, 1, 0, sy, 0, cy], Rx = [1, 0, 0, 0, cx, sx, 0, -sx, cx], Rz = [cz, sz, 0, -sz, cz, 0, 0, 0, 1];
-    const mul = (A, B) => { const o = []; for (let c = 0; c < 3; c++) for (let r = 0; r < 3; r++) o[c * 3 + r] = A[r] * B[c * 3] + A[3 + r] * B[c * 3 + 1] + A[6 + r] * B[c * 3 + 2]; return o; };
+    if (!down) { yaw += vx; pitch += vy; vx *= Math.pow(.05, dt); vy *= Math.pow(.05, dt); pitch *= Math.pow(.5, dt); }
+    m.s += ((m.in ? 1 : 0) - m.s) * Math.min(1, dt * 3);
+    const Y = yaw + (still ? 0 : clock * .12), P = pitch + .25;
+    const cy = Math.cos(-Y), sy = Math.sin(-Y), cx = Math.cos(-P), sx = Math.sin(-P);
+    // мир → объект: Rx(-P)·Ry(-Y), по столбцам
+    const R = [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy];
     gl.uniform2f(uRes, canvas.width, canvas.height);
-    gl.uniform1f(uT, t);
-    gl.uniformMatrix3fv(uR, false, new Float32Array(mul(Rz, mul(Rx, Ry))));
-    gl.uniform3f(uSpin, spin[0], spin[1], spin[2]);
-    const sl = still ? [0, 0, 0] : [.045 * Math.sin(t * .9), .045 * Math.sin(t * .9 + 2.1), .045 * Math.sin(t * .9 + 4.2)];
-    gl.uniform3f(uSlide, sl[0], sl[1], sl[2]);
+    gl.uniform1f(uT, clock);
+    gl.uniformMatrix3fv(uR, false, new Float32Array(R));
+    gl.uniform2f(uM, m.x, m.y); gl.uniform1f(uMs, m.s);
+    gl.uniform1f(uW, (now - waveAt) / 1000);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
   let raf = 0, visible = true;
-  const busy = (now) => !still || down || Math.abs(vx) + Math.abs(vy) + Math.abs(ux) + Math.abs(uy) > 1e-3
-    || Math.abs(hov.tx - hov.x) + Math.abs(hov.ty - hov.y) > 1e-3 || now - spinAt < 1400;
+  const busy = (now) => !still || down || m.in || m.s > .01 || Math.abs(vx) + Math.abs(vy) > 1e-4 || Math.abs(pitch) > 1e-3 || now - waveAt < 2000;
   const loop = (now) => { draw(now); raf = visible && !document.hidden && busy(now) ? requestAnimationFrame(loop) : 0; };
   wake = () => { if (!raf && visible && !document.hidden) { prev = performance.now(); raf = requestAnimationFrame(loop); } };
   new IntersectionObserver(([en]) => {

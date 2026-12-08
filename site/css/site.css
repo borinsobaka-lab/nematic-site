@@ -1156,9 +1156,9 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
   .screens__btn { display: none; }
 }
 
-/* ---------------------------------------------------------------- Первый экран главной: объёмный знак (site.js, [data-hero3d])
-   Три перекладины логотипа студийным 3D-рендером в шейдере: крутится рукой, следит за курсором, по щелчку
-   перекладины разворачиваются. Под ним мягкое свечение в цветах бренда; без WebGL остаётся только свечение. */
+/* ---------------------------------------------------------------- Первый экран главной: «магический шар» (site.js, [data-hero3d])
+   Стеклянная сфера с жидким кристаллом внутри, считается в шейдере: курсор закручивает жидкость, перетаскивание
+   вращает шар, щелчок пускает волну света. Под ним мягкое свечение в цветах бренда; без WebGL остаётся только оно. */
 .hero-3d { position: relative; aspect-ratio: 1; width: 100%; max-width: 600px; margin-inline: auto; }
 .hero-3d::before { content: ''; position: absolute; inset: 18%; border-radius: 50%; corner-shape: round; filter: blur(70px); opacity: .32;
   background: radial-gradient(circle at 35% 40%, #9b3fd0, transparent 60%), radial-gradient(circle at 65% 60%, #ff5a4a, transparent 60%), radial-gradient(circle at 50% 50%, #2c3ec8, transparent 70%); }
