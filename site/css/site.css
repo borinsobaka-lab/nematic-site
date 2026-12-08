@@ -1173,7 +1173,7 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
   -webkit-mask-composite: source-in; mask-composite: intersect; }
 .hero-reel__side--l { --fade-dir: 270deg; justify-content: flex-end; }
 .hero-reel__side--r { --fade-dir: 90deg; justify-content: flex-start; }
-.hero-reel__col { flex: none; width: 240px; }
+.hero-reel__col { flex: none; width: 240px; padding-inline: 8px; } /* место под полупрозрачную рамку карточек, иначе край полосы её срезает */
 /* Ближняя к тексту колонка сжимается по ширине полосы, а не обрезается её краем; дальняя уходит за край экрана */
 .hero-reel__side--l .hero-reel__col:last-child, .hero-reel__side--r .hero-reel__col:first-child { flex: 0 1 240px; min-width: min(240px, 100% - 24px); max-width: calc(100% - 24px); }
 .hero-reel__col:nth-child(2) { margin-top: -120px; }
