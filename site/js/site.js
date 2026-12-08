@@ -336,14 +336,7 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const DARK = '#0e0f15';
   const STOPS = ['#2c3ec8', '#9b3fd0', '#e63c6e', '#ff5a4a', '#ffb020'];
-  const bgOf = (el) => {
-    for (let n = el; n; n = n.lastElementChild) {
-      const c = getComputedStyle(n).backgroundColor;
-      if (c && c !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(c)) return c;
-      if (n === el && el.tagName !== 'MAIN') break;
-    }
-    return getComputedStyle(document.body).backgroundColor || '#fff';
-  };
+
   // [доля высоты, амплитуды (px), волновые числа, скорости, фаза]
   const LAYERS = [
     { base: .36, amp: [18, 10, 5], k: [1.3, 2.9, 6.1], sp: [.22, -.31, .5], ph: 0, kind: 'grad', alpha: .16 },
@@ -358,9 +351,20 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
     const kind = box.dataset.waves;
     const canvas = box.querySelector('canvas');
     const ctx = canvas.getContext('2d');
-    const nb = kind === 'down' ? box.previousElementSibling : box.nextElementSibling;
-    // светлая часть полосы продолжает соседний светлый блок, чтобы на стыке не было подложки другого цвета
-    box.style.background = nb ? bgOf(nb) : '#fff';
+    // Полоса прозрачная и заходит на светлый соседний раздел (над подвалом — на последний раздел страницы),
+    // а тот получает столько же отступа: под волнами виден его настоящий фон — цвет, градиент или картинка,
+    // и белой подложки на стыке не бывает. Содержимое раздела волна не перекрывает.
+    let nb = kind === 'down' ? box.previousElementSibling : box.nextElementSibling;
+    if (nb && nb.tagName === 'MAIN') nb = nb.lastElementChild;
+    const side = kind === 'down' ? 'Bottom' : 'Top';
+    const pad0 = nb ? parseFloat(getComputedStyle(nb)['padding' + side]) || 0 : 0;
+    const overlap = () => {
+      if (!nb) return;
+      const h = box.clientHeight;
+      box.style[kind === 'down' ? 'marginTop' : 'marginBottom'] = -h + 'px';
+      nb.style['padding' + side] = pad0 + h + 'px';
+    };
+    overlap();
     let W = 0, H = 0, grad = null;
     // Дрожь у курсора: hx — где она (плавно следует за курсором), e — сила (растёт, пока курсор над полосой,
     // и быстро гаснет, когда ушёл; резкое движение мыши добавляет силы)
@@ -374,7 +378,8 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
       STOPS.forEach((c, i) => grad.addColorStop(i / (STOPS.length - 1), c));
     };
     const yAt = (L, x, t) => {
-      const u = x / Math.max(W, 1) * Math.PI * 2;
+      // на узком экране волн меньше, иначе они сжимаются в острые пики
+      const u = x / Math.max(W, 1) * Math.PI * 2 * Math.max(.45, Math.min(1, W / 1100));
       const d = (x - hx) / 130, env = e * Math.exp(-d * d);
       const jit = env > .002 ? env * (9 * Math.sin(x * .085 - t * 13 + L.ph * 3) + 4 * Math.sin(x * .16 + t * 23 + L.ph * 5) + 3 * Math.sin(t * 37 + L.ph * 7)) : 0;
       return jit + L.base * H + L.amp[0] * Math.sin(u * L.k[0] + t * L.sp[0] + L.ph)
@@ -415,7 +420,7 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
       ctx.restore();
     };
     setup(); draw(performance.now());
-    new ResizeObserver(() => { if (box.clientWidth !== W || box.clientHeight !== H) { setup(); draw(performance.now()); } }).observe(box);
+    new ResizeObserver(() => { if (box.clientWidth !== W || box.clientHeight !== H) { overlap(); setup(); draw(performance.now()); } }).observe(box);
     if (still) return;
     let raf = 0, last = 0, on = false;
     const loop = (now) => { raf = requestAnimationFrame(loop); if (now - last < 33) return; last = now; draw(now); };

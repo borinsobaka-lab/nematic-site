@@ -748,7 +748,7 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 /* ---------------------------------------------------------------- Переход к тёмному фону волнами (site.js, [data-waves])
    Вместо резкой границы светлого и тёмного: тёмная волна поднимается из светлого фона, за ней полупрозрачные
    волны фирменного градиента и цветная линия по гребню. Стоит над подвалом и с двух сторон тёмной плиты главной. */
-.wave-band { position: relative; height: 180px; pointer-events: none; }
+.wave-band { position: relative; z-index: 1; height: 180px; pointer-events: none; }
 .wave-band canvas { display: block; width: 100%; height: 100%; }
 /* Тёмные разделы-плиты — во всю ширину экрана, без полей и скругления: иначе волна и плита обрезаны по краям */
 .section--inset { margin: 0; border-radius: 0; }
