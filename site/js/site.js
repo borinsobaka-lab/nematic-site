@@ -672,7 +672,7 @@ window.leadContext = (form, text, html) => {
   });
 })();
 
-/* Живые окна шагов «Процесса работы» (разработка, решение владельца 09.12.2026): у каждого окна свой цикл —
+/* Живые окна шагов «Процесса работы» и «Запуска мероприятия» (решение владельца 09.12.2026): у каждого окна свой цикл —
    подсвечиваются этапы, прототипы меняются местами, растут шкалы и релизы. Идёт, только пока окно на экране;
    при «уменьшить движение» окна стоят как свёрстаны. */
 (() => {
@@ -680,7 +680,7 @@ window.leadContext = (form, text, html) => {
   const TICK = 2200;
   const setMeter = (m, pct, txt) => { m.querySelector('.mini-meter__track i').style.width = pct + '%'; if (txt) m.querySelector('.mini-meter__top b').textContent = txt; };
   const players = [];
-  document.querySelectorAll('.launch.cover--development .stage__window').forEach(w => {
+  document.querySelectorAll('.launch:is(.cover--development, .cover--events) .stage__window').forEach(w => {
     const chips = w.querySelectorAll('.mini-chips span'), wire = w.querySelectorAll('.mini-wire span'),
       flow = w.querySelectorAll('.mini-flow > span'), bars = w.querySelectorAll('.mini-bars i'),
       meters = w.querySelectorAll('.mini-meter'), title = w.querySelector('.mini-head')?.textContent || '';
@@ -704,6 +704,23 @@ window.leadContext = (form, text, html) => {
         [[100, 'работает'], [80, 'обучение'], [45, 'перенос данных']], [[100, 'работает'], [100, 'работает'], [60, 'обучение']],
         [[100, 'работает'], [100, 'работает'], [85, 'обучение']], [[100, 'работает'], [100, 'работает'], [100, 'работает']]];
       step = n => S[n % S.length].forEach(([p, t], i) => meters[i] && setMeter(meters[i], p, t));
+    }
+    if (!step) {
+      const tiles = w.querySelectorAll('.mini-tiles span'), sw = w.querySelectorAll('.mini-swatches i'), nums = w.querySelectorAll('.mini-row b');
+      if (tiles.length) {
+        // Прогон площадки: «6/6» досчитывает с 3/6, словесная плитка стоит; готовые плитки разом подсвечиваются
+        const vals = [...tiles].map(t => t.querySelector('b').textContent);
+        step = n => tiles.forEach((t, i) => {
+          const k = n % 4, v = vals[i], m = v.match(/^(\d+)\/(\d+)$/), b = t.querySelector('b');
+          if (m) b.textContent = `${Math.max(0, +m[2] - 3 + Math.min(k, 3))}/${m[2]}`;
+          t.classList.toggle('is-hot', k === 3);
+        });
+      } else if (sw.length) step = n => sw.forEach((c, i) => { c.style.color = getComputedStyle(c).backgroundColor; c.classList.toggle('is-hot', i === n % sw.length); });
+      else if (nums.length) {
+        // Идёт мероприятие: счётчики растут, а не стоят
+        const base = [...nums].map(b => +b.textContent.replace(/\D/g, ''));
+        step = n => nums.forEach((b, i) => { b.textContent = (base[i] + (n % 12) * (7 + i * 5)).toLocaleString('ru-RU'); });
+      }
     }
     if (!step) return;
     w.classList.add('is-live');

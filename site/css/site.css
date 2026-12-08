@@ -956,16 +956,16 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
 .launch .step__media .stage { border-radius: 0 0 var(--r-xl) var(--r-xl); }
 .launch .stage { --c1: color-mix(in oklab, var(--d1) 45%, var(--white)); --c2: var(--d1); --c3: var(--d2);
   --stage-base: linear-gradient(180deg, color-mix(in oklab, var(--d1) 10%, var(--white)) 0%, color-mix(in oklab, var(--d2) 45%, var(--white)) 100%); }
-/* Сцены шагов в языке тёмных первых экранов (решение владельца 09.12.2026, начали с разработки): тёмная основа,
+/* Сцены шагов в языке тёмных первых экранов (решение владельца 09.12.2026: разработка, затем мероприятия): тёмная основа,
    свечение двух цветов направления, точечная сетка; белых палочек нет, рамка окна — тонкое светлое стекло */
-.launch.cover--development .stage { --c1: var(--d1); --c2: var(--d2); --c3: transparent;
+.launch:is(.cover--development, .cover--events) .stage { --c1: var(--d1); --c2: var(--d2); --c3: transparent;
   --stage-base: radial-gradient(rgba(255, 255, 255, .09) 1px, transparent 1px) 0 0 / 18px 18px,
     radial-gradient(70% 70% at 90% 100%, color-mix(in oklab, var(--d2) 50%, transparent), transparent 72%),
     radial-gradient(60% 60% at 5% 0%, color-mix(in oklab, var(--d1) 42%, transparent), transparent 72%),
     linear-gradient(180deg, #17171f 0%, var(--bg-dark) 100%); }
-.launch.cover--development .stage__bg i { opacity: .3; }
-.launch.cover--development .stage__rods { display: none; }
-.launch.cover--development .stage__window { box-shadow: 0 0 0 6px rgba(255, 255, 255, .12), 0 30px 60px -24px rgba(0, 0, 0, .7); }
+.launch:is(.cover--development, .cover--events) .stage__bg i { opacity: .3; }
+.launch:is(.cover--development, .cover--events) .stage__rods { display: none; }
+.launch:is(.cover--development, .cover--events) .stage__window { box-shadow: 0 0 0 6px rgba(255, 255, 255, .12), 0 30px 60px -24px rgba(0, 0, 0, .7); }
 /* Живые окна шагов (site.js): плавные переходы между состояниями */
 .launch .is-live .mini-meter__track i { transition: width .9s var(--ease); }
 .launch .is-live .mini-chips span { transition: background-color .4s, color .4s, transform .4s; }
@@ -974,6 +974,11 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
 .launch .is-live .mini-wire span.is-hot { box-shadow: inset 0 0 0 1.5px var(--d1), 0 10px 20px -10px color-mix(in oklab, var(--d1) 60%, transparent); }
 .launch .is-live .mini-flow i { transition: transform .4s, box-shadow .4s; }
 .launch .is-live .mini-flow .is-ping i { transform: scale(1.12); box-shadow: 0 0 0 5px color-mix(in oklab, var(--d1) 22%, transparent); }
+.launch .is-live .mini-tiles span { transition: box-shadow .4s, background-color .4s; }
+.launch .is-live .mini-tiles span.is-hot { background: var(--white); box-shadow: inset 0 0 0 1.5px var(--d1); }
+.launch .is-live .mini-swatches i { transition: transform .4s var(--ease), box-shadow .4s; }
+.launch .is-live .mini-swatches i.is-hot { transform: scale(1.3); box-shadow: 0 0 0 3px var(--white), 0 0 0 4.5px currentColor; }
+.launch .is-live .mini-row b { font-variant-numeric: tabular-nums; }
 .launch .is-live .mini-bars i.is-new { background: linear-gradient(180deg, var(--d1), var(--d2)); }
 .launch .stage__window .mini-head { margin-bottom: 8px; justify-content: space-between; }
 .launch .stage__window .mini-bars { height: 64px; margin-top: 6px; }
