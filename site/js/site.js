@@ -547,14 +547,24 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
   });
 })();
 
-/* Бенто «Какие задачи решаем»: анимации мини-экранов идут, только пока сетка на экране */
+/* Бенто «Какие задачи решаем»: сцены свёрстаны в пикселях и масштабируются под ширину плашки (--k).
+   Широкая сцена на телефоне не мельчит ниже .72 — её правый край уходит за плашку. Анимации идут,
+   только пока сетка на экране. */
 (() => {
-  if (!('IntersectionObserver' in window)) return;
   document.querySelectorAll('[data-bento]').forEach((el) => {
+    const arts = [...el.querySelectorAll('[data-stage]')];
+    const fit = () => arts.forEach((a) => {
+      const w = parseFloat(a.dataset.stage);
+      a.style.setProperty('--k', Math.min(1.15, Math.max(w > 500 ? .72 : .5, a.clientWidth / w)).toFixed(4));
+    });
+    fit();
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(el); else addEventListener('resize', fit);
+    if (!('IntersectionObserver' in window)) return;
     el.classList.add('is-paused');
     new IntersectionObserver(([en]) => el.classList.toggle('is-paused', !en.isIntersecting), { rootMargin: '80px' }).observe(el);
   });
 })();
+
 
 /* Шапка над тёмным первым экраном прозрачная или тёмная; белой становится, когда первый экран
    (с волнами под ним) уехал из-под неё. Страница без тёмного первого экрана — белая шапка сразу. */
