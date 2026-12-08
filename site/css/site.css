@@ -1327,14 +1327,13 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
   border: 0; } /* прозрачная рамка .btn оставляла по краю непрокрашенный тенями светлый ободок */
 .btn--primary:hover, .hero-dark .form-card .btn--primary:hover { background: var(--pb-sheen), var(--pb-base-hover); }
 .hero-dark .btn--primary, .header:not(.is-light) .btn--primary, .vivid .btn--primary {
-  /* Вдавленная, как чёрная (выбор владельца 08.12.2026): белая основа, к низу лёгкое затемнение до 9 %,
-     светлый блик по верхнему краю изнутри и тёмная тень по нижнему */
-  /* Впуклая (решение владельца 09.12.2026): середина темнее, верх и низ светлее — чаша, а не подушка */
-  --pb-base: #fff; --pb-base-hover: #f7f7f9;
-  --pb-sheen: linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, .1) 48%, rgba(0, 0, 0, .1) 55%, rgba(0, 0, 0, 0) 100%);
-  --pb-sh: inset 0 1px 1px rgba(255, 255, 255, 1), inset 0 -1px 1px rgba(255, 255, 255, 1), inset 0 0 0 1px rgba(14, 15, 21, .06);
+  /* Впуклая (решение владельца 09.12.2026), как чёрная: свет падает сверху, поэтому верхний край утоплен в тень,
+     а к низу кнопка светлеет до белого. Прошлые попытки темнели книзу или к середине и читались подушкой или валиком */
+  --pb-base: #fff; --pb-base-hover: #fff;
+  --pb-sheen: linear-gradient(#ececf0 0%, rgba(255, 255, 255, 0) 100%);
+  --pb-sh: inset 0 3px 6px rgba(14, 15, 21, .22), inset 0 -2px 3px rgba(255, 255, 255, .9);
   background: var(--pb-sheen), var(--pb-base); box-shadow: var(--pb-sh); }
-:is(.hero-dark, .header:not(.is-light), .vivid) .btn--primary:hover { background: var(--pb-sheen), var(--pb-base-hover); }
+:is(.hero-dark, .header:not(.is-light), .vivid) .btn--primary:hover { background: linear-gradient(#f3f3f6 0%, rgba(255, 255, 255, 0) 100%), #fff; }
 .hero-dark .form-card .btn--primary { background: var(--pb-sheen), var(--pb-base); box-shadow: var(--pb-sh); }
 .hero-dark .form-card .btn--primary:hover { background: var(--pb-sheen), var(--pb-base-hover); }
 .btn-waves { position: absolute; z-index: -1; pointer-events: none; }
