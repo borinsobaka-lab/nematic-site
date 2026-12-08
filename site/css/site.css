@@ -1367,10 +1367,10 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
    высоту, чтобы текст под заголовком не прыгал. */
 .hero-type__line { display: grid; justify-items: center; }
 /* На компьютере «Сервисы, которые сработают» стоит в одну строку: шрифт не больше, чем позволяет ширина колонки
-   (самая длинная фраза, «для диджитализации компании», — около 15 размеров шрифта) */
+   (строка — около 14,3 размера шрифта), а набираемые фразы короче неё */
 @media (min-width: 1140px) {
   .hero__copy--center { container-type: inline-size; }
-  .hero__copy--center .hero-type { font-size: min(clamp(36px, 2.2vw + 30px, 68px), 6.6cqw); }
+  .hero__copy--center .hero-type { font-size: min(clamp(36px, 2.2vw + 30px, 68px), 6.9cqw); }
 }
 .hero-type__line > * { grid-area: 1 / 1; }
 .hero-type__ghost { visibility: hidden; }
@@ -1380,3 +1380,5 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
   background: var(--white); animation: type-caret 1s steps(1) infinite; }
 .hero-type.is-typing .hero-type__text::after { animation: none; }
 @keyframes type-caret { 50% { opacity: 0; } }
+/* На самых узких телефонах «цифровизации» — длинное слово — сталкивало последнюю фразу на третью строку */
+@media (max-width: 380px) { .hero__copy--center .hero-type { font-size: 34px; } }
