@@ -750,10 +750,6 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
    волны фирменного градиента и цветная линия по гребню. Стоит над подвалом и с двух сторон тёмной плиты главной. */
 .wave-band { position: relative; height: 180px; pointer-events: none; }
 .wave-band canvas { display: block; width: 100%; height: 100%; }
-/* Тёмная плита «Четыре направления» вырастает из волны: края стыка без скругления и отступа */
-.wave-band--inset { margin-inline: 12px; }
-.wave-band--inset[data-waves="down"] { margin-top: 12px; }
-.wave-band--inset[data-waves="down"] + .section--inset { margin-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
-.section--inset:has(+ .wave-band--inset[data-waves="up"]) { margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-.wave-band--inset[data-waves="up"] { margin-bottom: 12px; }
+/* Тёмные разделы-плиты — во всю ширину экрана, без полей и скругления: иначе волна и плита обрезаны по краям */
+.section--inset { margin: 0; border-radius: 0; }
 @media (max-width: 767px) { .wave-band { height: 120px; } }

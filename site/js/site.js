@@ -359,8 +359,8 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
     const canvas = box.querySelector('canvas');
     const ctx = canvas.getContext('2d');
     const nb = kind === 'down' ? box.previousElementSibling : box.nextElementSibling;
-    // полоса у плиты стоит в её полях (12 px) — на фоне страницы; над подвалом — продолжает последний блок
-    box.style.background = box.classList.contains('wave-band--inset') ? getComputedStyle(document.body).backgroundColor : (nb ? bgOf(nb) : '#fff');
+    // светлая часть полосы продолжает соседний светлый блок, чтобы на стыке не было подложки другого цвета
+    box.style.background = nb ? bgOf(nb) : '#fff';
     let W = 0, H = 0, grad = null;
     // Дрожь у курсора: hx — где она (плавно следует за курсором), e — сила (растёт, пока курсор над полосой,
     // и быстро гаснет, когда ушёл; резкое движение мыши добавляет силы)
