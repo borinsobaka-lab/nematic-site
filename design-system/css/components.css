@@ -1576,3 +1576,148 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .num-grad { background: linear-gradient(90deg, #2c3ec8 0%, #9b3fd0 55%, #e63c6e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 @media (prefers-reduced-motion: reduce) { .ai-shimmer, .ai-orb::before { animation: none; } }
+
+/* ---------- 32. v1.21 — РАБОЧИЕ ИНТЕРФЕЙСЫ: АДМИНКИ (.adm-*) ----------
+   Правила — раздел 8.52 DESIGN-SYSTEM.md, токены — блок 9a tokens.css.
+   Классы самодостаточные: на сайте не используются, витрина показывает
+   ими экран админки. Ультрамарин здесь — только «здесь и выбрано». */
+.adm { display: grid; grid-template-columns: var(--admin-sidebar-w) 1fr; background: var(--admin-sidebar); border-radius: var(--r-lg, 24px); overflow: hidden; font-size: var(--admin-fs-body); line-height: var(--admin-lh-body); color: var(--ink-900); text-align: left; }
+.adm :focus-visible { outline: none; box-shadow: var(--admin-focus-ring); border-radius: 10px; }
+.adm-canvas :is(.adm-tab, .adm-crumbs a):focus-visible { box-shadow: var(--admin-focus-ring-canvas); }
+
+/* Боковое меню */
+.adm-side { padding: 16px 12px; display: flex; flex-direction: column; gap: 2px; color: rgba(255,255,255,.7); }
+.adm-side :focus-visible { box-shadow: 0 0 0 2px var(--admin-sidebar), 0 0 0 4px var(--info-on-dark); }
+.adm-side__logo { height: 40px; display: flex; align-items: center; padding: 0 12px; margin-bottom: 12px; color: var(--white); font-weight: 700; letter-spacing: .02em; }
+.adm-side__group { margin: 20px 12px 6px; font-size: var(--admin-fs-group); line-height: 16px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.45); }
+.adm-nav { position: relative; display: flex; align-items: center; gap: 10px; height: var(--admin-nav-h); padding: 0 12px; border-radius: 10px; font-weight: 500; color: inherit; text-decoration: none; transition: background-color var(--dur-fast), color var(--dur-fast); }
+.adm-nav .icon { width: 20px; height: 20px; flex: none; }
+.adm-nav:hover { background: rgba(255,255,255,.06); color: var(--white); }
+.adm-nav[aria-current="page"] { background: rgba(255,255,255,.1); color: var(--white); }
+.adm-nav[aria-current="page"]::before { content: ""; position: absolute; left: -12px; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0; background: var(--info-on-dark); }
+.adm-nav__count { margin-left: auto; min-width: 22px; height: 20px; padding: 0 7px; border-radius: 999px; background: rgba(255,255,255,.12); font-size: var(--admin-fs-meta); line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
+.adm-nav__count--urgent { background: var(--danger); color: var(--white); }
+.adm-nav--sub { padding-left: 42px; font-weight: 400; }
+.adm-side__foot { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.08); }
+
+/* Канва и поверхности */
+.adm-canvas:has(> .adm-bulk) { padding-bottom: 88px; }
+.adm-canvas { position: relative; background: var(--admin-canvas); margin: 8px 8px 8px 0; border-radius: 18px; padding: 24px 28px 32px; min-width: 0; }
+.adm-crumbs { font-size: var(--admin-fs-meta); color: var(--admin-canvas-muted); }
+.adm-crumbs a { color: inherit; text-decoration: none; } .adm-crumbs a:hover { color: var(--ink-900); }
+.adm-title { margin: 4px 0 0; font-size: var(--admin-fs-page); line-height: var(--admin-lh-page); font-weight: 600; letter-spacing: -.01em; }
+.adm-surface { background: var(--admin-surface); border-radius: 16px; box-shadow: var(--sh-surface); }
+.adm-surface--link { transition: box-shadow var(--dur) var(--ease-lift), transform var(--dur) var(--ease-lift); }
+.adm-surface--link:hover { box-shadow: var(--sh-surface-hover); transform: translateY(-2px); }
+.adm-block__head { padding: 18px 20px 0; }
+.adm-block__title { margin: 0; font-size: var(--admin-fs-block); line-height: var(--admin-lh-block); font-weight: 600; }
+.adm-block__sub { margin: 2px 0 0; font-size: var(--admin-fs-label); line-height: var(--admin-lh-label); color: var(--ink-400); }
+
+/* Вкладки раздела — на канве */
+.adm-tabs { display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none; margin: 20px 0 16px; border-bottom: 1px solid var(--admin-canvas-line); }
+.adm-tab { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; margin-bottom: -1px; padding: 4px 0 8px; border-bottom: 2px solid transparent; font-size: var(--admin-fs-label); font-weight: 500; color: var(--admin-canvas-muted); background: none; cursor: pointer; }
+.adm-tab:hover { color: var(--ink-900); }
+.adm-tab[aria-selected="true"] { color: var(--ink-900); border-bottom-color: var(--ink-900); }
+.adm-tab__count { height: 20px; min-width: 22px; padding: 0 7px; border-radius: 999px; background: var(--white); color: var(--admin-canvas-muted); font-size: var(--admin-fs-meta); line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
+.adm-tab[aria-selected="true"] .adm-tab__count { background: var(--ink-900); color: var(--white); }
+
+/* Сегменты внутри белого: активная — белая с тенью */
+.adm-seg { display: inline-flex; width: fit-content; gap: 2px; padding: 3px; border-radius: 999px; background: var(--admin-sunken); }
+.adm-seg button { height: 30px; padding: 0 14px; border-radius: 999px; font-size: var(--admin-fs-label); font-weight: 500; color: var(--ink-500); background: none; cursor: pointer; }
+.adm-seg button:hover { color: var(--ink-900); }
+.adm-seg button[aria-pressed="true"] { background: var(--white); color: var(--ink-900); box-shadow: var(--sh-sm); }
+
+/* Плашка инструментов */
+.adm-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px; margin-bottom: 12px; }
+.adm-toolbar__count { font-size: var(--admin-fs-meta); color: var(--ink-400); font-variant-numeric: tabular-nums; margin: 0 4px; }
+.adm-toolbar__end { margin-left: auto; display: flex; gap: 8px; }
+
+/* Контролы: одна высота */
+.adm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: var(--admin-control-h); padding: 0 14px; border-radius: 12px; border: 1px solid transparent; font-size: var(--admin-fs-body); font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-fast), border-color var(--dur-fast); }
+.adm-btn .icon { width: 18px; height: 18px; }
+.adm-btn--primary { background: var(--ink-900); color: var(--white); } .adm-btn--primary:hover { background: var(--ink-700); }
+.adm-btn--secondary { background: var(--white); border-color: var(--ink-100); color: var(--ink-900); } .adm-btn--secondary:hover { background: var(--ink-25); border-color: var(--ink-200); }
+.adm-btn--danger { background: var(--danger); color: var(--white); }
+.adm-btn--on-dark { background: transparent; border-color: rgba(255,255,255,.3); color: var(--white); } .adm-btn--on-dark:hover { background: rgba(255,255,255,.08); }
+.adm-btn--sm { height: var(--admin-control-h-sm); padding: 0 10px; border-radius: 10px; font-size: var(--admin-fs-label); }
+.adm-btn--icon { width: var(--admin-control-h); padding: 0; }
+.adm-btn--icon.adm-btn--sm { width: var(--admin-control-h-sm); }
+.adm-btn.is-busy { pointer-events: none; opacity: .75; }
+.adm-chip { display: inline-flex; align-items: center; gap: 6px; height: var(--admin-control-h); padding: 0 12px; border-radius: 12px; border: 1px solid var(--ink-100); background: var(--white); font-size: var(--admin-fs-label); font-weight: 500; color: var(--ink-600); cursor: pointer; }
+.adm-chip[aria-pressed="true"] { background: var(--ink-900); border-color: var(--ink-900); color: var(--white); }
+.adm-field { display: grid; gap: 6px; }
+.adm-field__label { font-size: var(--admin-fs-label); line-height: var(--admin-lh-label); font-weight: 500; color: var(--ink-900); }
+.adm-field__label small { font-weight: 400; color: var(--ink-400); font-size: inherit; }
+.adm-field__hint { font-size: var(--admin-fs-meta); line-height: var(--admin-lh-meta); color: var(--ink-400); }
+.adm-field__error { display: flex; gap: 6px; align-items: center; font-size: var(--admin-fs-meta); line-height: var(--admin-lh-meta); color: var(--danger-ink); }
+.adm-input { height: var(--admin-control-h); width: 100%; padding: 0 12px; border: 1px solid var(--ink-150); border-radius: 12px; background: var(--white); font: inherit; color: var(--ink-900); transition: border-color var(--dur-fast), box-shadow var(--dur-fast); }
+.adm-input::placeholder { color: var(--ink-300); }
+.adm-input:hover { border-color: var(--ink-200); }
+.adm .adm-input:focus, .adm .adm-input:focus-visible { outline: none; border-color: var(--admin-focus); box-shadow: var(--admin-field-ring); border-radius: 12px; }
+.adm-input[aria-invalid="true"] { border-color: var(--danger); }
+.adm-search { position: relative; flex: 1 1 220px; max-width: 320px; }
+.adm-search .icon { position: absolute; left: 12px; top: 50%; translate: 0 -50%; width: 16px; height: 16px; color: var(--ink-300); }
+.adm-search .adm-input { padding-left: 36px; }
+
+/* Таблица */
+.adm-table-wrap { overflow: hidden; }
+.adm-table { width: 100%; border-collapse: collapse; font-size: var(--admin-fs-body); }
+.adm-table th { position: sticky; top: 0; z-index: var(--admin-z-sticky); height: 40px; padding: 0 16px; background: var(--admin-sunken); font-size: var(--admin-fs-label); font-weight: 500; color: var(--ink-400); text-align: left; white-space: nowrap; }
+.adm-table th[aria-sort] { color: var(--ink-900); }
+.adm-table td { height: var(--admin-row-h); padding: 0 16px; border-top: 1px solid var(--admin-divider); }
+.adm-table--dense td { height: var(--admin-row-h-dense); }
+.adm-table tbody tr { transition: background-color var(--dur-fast); }
+.adm-table tbody tr:hover { background: var(--admin-row-hover); }
+.adm-table tbody tr[aria-selected="true"] { background: var(--admin-row-selected); }
+.adm-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.adm-table .muted { color: var(--ink-400); }
+.adm-table .act { width: 1%; text-align: right; }
+.adm-table mark { background: var(--admin-find); color: inherit; border-radius: 3px; padding: 0 1px; }
+.adm-check { width: 18px; height: 18px; accent-color: var(--ink-900); vertical-align: middle; }
+.adm-pager { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--admin-divider); font-size: var(--admin-fs-meta); color: var(--ink-400); font-variant-numeric: tabular-nums; }
+.adm-pager__pages { margin-left: auto; display: flex; gap: 4px; }
+.adm-pager__pages button { min-width: 32px; height: 32px; border-radius: 10px; font-size: var(--admin-fs-label); color: var(--ink-600); background: none; cursor: pointer; }
+.adm-pager__pages button:hover { background: var(--ink-25); }
+.adm-pager__pages button[aria-current="page"] { background: var(--ink-900); color: var(--white); }
+.adm-empty-search { padding: 40px 16px; text-align: center; color: var(--ink-500); }
+.adm-empty-search p { margin: 0 0 12px; }
+
+/* Панель массовых действий и полоса «Сохранить» — тёмные, внизу */
+.adm-bulk { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; z-index: var(--admin-z-savebar); display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 16px; border-radius: 16px; background: var(--ink-900); color: var(--white); box-shadow: var(--sh-modal); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.adm-savebar { display: inline-flex; align-items: center; gap: 12px; padding: 6px 6px 6px 16px; border-radius: 16px; background: var(--ink-900); color: var(--white); box-shadow: var(--sh-modal); }
+.adm-savebar--done { background: var(--success); }
+
+/* Бейджи */
+.adm-badge { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: 999px; font-size: var(--admin-fs-meta); font-weight: 500; white-space: nowrap; }
+.adm-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.adm-badge--ok { background: color-mix(in srgb, var(--success) 10%, transparent); color: var(--success-ink); }
+.adm-badge--warn { background: color-mix(in srgb, var(--warning) 10%, transparent); color: var(--warning-ink); }
+.adm-badge--danger { background: color-mix(in srgb, var(--danger) 10%, transparent); color: var(--danger-ink); }
+.adm-badge--neutral { background: var(--ink-50); color: var(--ink-500); }
+.adm-badge--info { background: var(--info-bg); color: var(--info); }
+.adm-badge--neutral::before, .adm-badge--info::before { display: none; }
+
+/* Плитка выбора: выбранная — ультрамарин */
+.adm-tile { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border: 1px solid var(--ink-100); border-radius: 14px; background: var(--white); cursor: pointer; }
+.adm-tile:hover { border-color: var(--ink-200); }
+.adm-tile:has(input:checked) { border-color: var(--admin-selected-line); background: var(--admin-selected); box-shadow: inset 0 0 0 1px var(--admin-selected-line); }
+
+/* Скелетон: вид раздела серыми полосами */
+.adm-skel { display: block; height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--ink-50) 0%, var(--ink-75) 50%, var(--ink-50) 100%); background-size: 200% 100%; animation: adm-skel 1.4s linear infinite; }
+@keyframes adm-skel { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .adm-skel { animation: none; } .adm-surface--link:hover { transform: none; } }
+
+/* Боковая панель справа */
+.adm-drawer { position: absolute; top: 8px; right: 8px; bottom: 8px; width: min(var(--admin-drawer-w), 60%); z-index: var(--admin-z-drawer); background: var(--white); border-radius: 18px; box-shadow: var(--sh-drawer); display: flex; flex-direction: column; }
+.adm-drawer__head { display: flex; align-items: center; gap: 8px; padding: 16px 16px 12px 20px; border-bottom: 1px solid var(--admin-divider); }
+.adm-drawer__body { padding: 20px; display: grid; gap: 16px; overflow: auto; }
+
+@media (max-width: 900px) {
+  .adm { grid-template-columns: 1fr; }
+  .adm-side { display: none; }
+  .adm-canvas { margin: 8px; padding: 20px 16px 88px; }
+  .adm-drawer { width: auto; left: 8px; }
+  .adm-table .hide-sm { display: none; }
+  .adm-savebar { display: flex; flex-wrap: wrap; padding: 12px; }
+  .adm-savebar .adm-btn { flex: 1; }
+}
