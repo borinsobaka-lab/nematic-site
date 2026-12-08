@@ -84,6 +84,18 @@ DIR_CTA = {'events': 'Перейти', 'learning': 'Перейти', 'studio': '
 # без анимации и по ширине колонки. Новый кусочек — функция в _reel_ui и строка в нужной колонке.
 # Колонки: левая внешняя, левая внутренняя, правая внутренняя, правая внешняя; на планшете и телефоне вместо них —
 # горизонтальная лента.
+# Заголовок главной: «Сервисы, которые сработают» — постоянно, а вторая строка набирается и стирается (site.js,
+# [data-type]). Фразы — по направлениям; первая же стоит в разметке, её видят без скриптов и читалки экрана.
+HERO_TYPE = ['для вашего мероприятия', 'для развития сотрудников', 'для яркого праздника', 'для роста компании']
+
+
+def _type_line():
+    # Все фразы лежат невидимыми в одной ячейке сетки: строка заранее занимает высоту самой длинной, и заголовок
+    # не прыгает, когда фраза переносится на узком экране.
+    ghosts = ''.join(f'<span class="hero-type__ghost" aria-hidden="true">{t}</span>' for t in HERO_TYPE)
+    return (f'{ghosts}<span class="hero-type__text" data-phrases="{"|".join(HERO_TYPE)}">{HERO_TYPE[0]}</span>')
+
+
 HERO_REEL = {
     'l': [(['reg', 'ai', 'rank', 'uptime', 'warn', 'stars'], 'up', 90),
           (['ticket', 'plan', 'qr-sent', 'player', 'code', 'week'], 'down', 104)],
@@ -202,7 +214,7 @@ def index():
     {_reel_side('l')}
     <div class="hero__copy hero__copy--center">
       <a class="pill-badge" href="learning.html">{icon("sparkle")}Новое: Nematic Обучение<span class="pill-badge__go">{icon("arrow-right")}</span></a>
-      <h1 class="t-h1"><span class="text-grad-ai">ИИ</span>-платформа <span class="text-dim">для мероприятий и&nbsp;развития сотрудников</span></h1>
+      <h1 class="t-h1 hero-type" data-type>Сервисы, которые сработают <span class="hero-type__line">{_type_line()}</span></h1>
       <p class="hero__lead">Мы создаём продукты с искусственным интеллектом для событий, обучения и развития сотрудников, а также разрабатываем системы под задачи бизнеса.</p>
       <div class="hero__actions">{btn("Обсудить задачу", "contacts.html")}{btn("Выбрать направление", "#directions", "secondary")}</div>
       <p class="cta-note">Четыре самостоятельных направления. Берите только то, что нужно вам.</p>

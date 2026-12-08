@@ -1362,3 +1362,22 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 .hero-dark:has(.dir-links) { padding-bottom: var(--sp-12); }
 .hero-dark:has(.dir-links) .dir-links { margin-top: var(--sp-10); }
 @media (max-width: 767px) { .hero-dark:has(.dir-links) { padding-bottom: var(--sp-10); } }
+
+/* ---------------------------------------------------------------- Заголовок главной с набором (site.js, [data-type])
+   Вторая строка набирается и стирается под мигающим вертикальным курсором. Невидимые копии всех фраз держат её
+   высоту, чтобы текст под заголовком не прыгал. */
+.hero-type__line { display: grid; justify-items: center; }
+/* На компьютере «Сервисы, которые сработают» стоит в одну строку: шрифт не больше, чем позволяет ширина колонки
+   (строка — около 14,3 размера шрифта), а набираемые фразы короче неё */
+@media (min-width: 1140px) {
+  .hero__copy--center { container-type: inline-size; }
+  .hero__copy--center .hero-type { font-size: min(clamp(36px, 2.2vw + 30px, 68px), 6.9cqw); }
+}
+.hero-type__line > * { grid-area: 1 / 1; }
+.hero-type__ghost { visibility: hidden; }
+.hero-type__text { background: linear-gradient(90deg, #9b3fd0, #e63c6e 50%, #ffb020); -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hero-type__text::after { content: ""; display: inline-block; width: .07em; height: .9em; margin-left: .06em; vertical-align: -.08em; border-radius: 2px;
+  background: var(--white); animation: type-caret 1s steps(1) infinite; }
+.hero-type.is-typing .hero-type__text::after { animation: none; }
+@keyframes type-caret { 50% { opacity: 0; } }

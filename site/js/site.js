@@ -545,3 +545,21 @@
   addEventListener('scroll', update, { passive: true });
   addEventListener('resize', update);
 })();
+
+// Заголовок главной [data-type]: вторая строка печатает фразы направлений по буквам, держит, стирает и берёт
+// следующую. Пока идёт набор, курсор не мигает (класс is-typing). При «уменьшить движение» остаётся первая фраза.
+(() => {
+  const h = document.querySelector('[data-type]');
+  if (!h || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const el = h.querySelector('[data-phrases]'), list = el.dataset.phrases.split('|');
+  h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim().split(list[0])[0] + list.join(', '));
+  let i = 0, n = list[0].length, dir = -1;
+  const step = () => {
+    const t = list[i];
+    if (dir < 0 && n === 0) { i = (i + 1) % list.length; dir = 1; return setTimeout(step, 350); }
+    if (dir > 0 && n === list[i].length) { dir = -1; h.classList.remove('is-typing'); return setTimeout(step, 2200); }
+    n += dir; el.textContent = list[i].slice(0, n); h.classList.add('is-typing');
+    setTimeout(step, dir > 0 ? 55 + Math.random() * 50 : 28);
+  };
+  setTimeout(() => { h.classList.remove('is-typing'); step(); }, 2600);
+})();
