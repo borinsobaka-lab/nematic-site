@@ -1291,9 +1291,11 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
   border: 0; } /* прозрачная рамка .btn оставляла по краю непрокрашенный тенями светлый ободок */
 .btn--primary:hover, .hero-dark .form-card .btn--primary:hover { background: var(--pb-sheen), var(--pb-base-hover); }
 .hero-dark .btn--primary, .header:not(.is-light) .btn--primary, .vivid .btn--primary {
-  --pb-base: #e6e6ea; --pb-base-hover: #efeff2;
-  --pb-sheen: linear-gradient(rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .4) 50%, rgba(255, 255, 255, .85) 100%);
-  --pb-sh: inset 0 1px 1px rgba(0, 0, 0, .05), inset 0 1px 4px #fff, inset 0 -2px 4px rgba(14, 15, 21, .32);
+  /* Вдавленная, как чёрная (выбор владельца 08.12.2026): белая основа, к низу лёгкое затемнение до 9 %,
+     светлый блик по верхнему краю изнутри и тёмная тень по нижнему */
+  --pb-base: #fff; --pb-base-hover: #f4f4f6;
+  --pb-sheen: linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, .03) 50%, rgba(0, 0, 0, .09) 100%);
+  --pb-sh: inset 0 1px 1px rgba(0, 0, 0, .05), inset 0 1px 4px rgba(255, 255, 255, .9), inset 0 -2px 4px rgba(14, 15, 21, .45);
   background: var(--pb-sheen), var(--pb-base); box-shadow: var(--pb-sh); }
 :is(.hero-dark, .header:not(.is-light), .vivid) .btn--primary:hover { background: var(--pb-sheen), var(--pb-base-hover); }
 .hero-dark .form-card .btn--primary { background: var(--pb-sheen), var(--pb-base); box-shadow: var(--pb-sh); }
