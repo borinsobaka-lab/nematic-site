@@ -753,3 +753,11 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 /* Тёмные разделы-плиты — во всю ширину экрана, без полей и скругления: иначе волна и плита обрезаны по краям */
 .section--inset { margin: 0; border-radius: 0; }
 @media (max-width: 767px) { .wave-band { height: 120px; } }
+
+/* ---------------------------------------------------------------- Акцентная кнопка: волны при наведении (site.js, .btn-waves)
+   Чёрная кнопка при наведении остаётся чёрной, а из-за её краёв выглядывают волны фирменного градиента.
+   Холст лежит внутри кнопки под её текстом (isolation) и вырезан по форме кнопки — чёрный фон виден как есть. */
+.btn--primary { isolation: isolate; }
+.btn--primary:hover { background: var(--ink-900); }
+.vivid .btn--primary:hover { background: rgba(255, 255, 255, .88); }
+.btn-waves { position: absolute; z-index: -1; pointer-events: none; }

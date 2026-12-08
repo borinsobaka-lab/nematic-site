@@ -435,3 +435,82 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
     });
   });
 })();
+
+// Акцентная кнопка: при наведении из-за краёв чёрной кнопки выглядывают волны фирменного градиента
+// (.btn--primary, кроме светлых на цветном фоне). Вокруг кнопки — три волнистых контура разной прозрачности:
+// капсула, отодвинутая наружу на величину, которая колеблется вдоль края и во времени. Холст создаётся при первом
+// наведении, рисуется только пока волны видны; при «уменьшить движение» и на сенсорных экранах эффекта нет.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
+  const PAD = 18;
+  const STOPS = ['#2c3ec8', '#9b3fd0', '#e63c6e', '#ff5a4a', '#ffb020'];
+  const LAYERS = [
+    { base: 11, amp: [3.2, 1.8], k: [3, 7], sp: [2.2, -3.1], ph: 0, alpha: .22 },
+    { base: 7, amp: [2.6, 1.4], k: [4, 9], sp: [-2.8, 3.6], ph: 2, alpha: .42 },
+    { base: 3.5, amp: [1.8, 1], k: [5, 11], sp: [3.3, -4.2], ph: 4, alpha: .85 },
+  ];
+  const run = (btn) => {
+    if (btn.closest('.vivid')) return;
+    let st = btn._waves;
+    if (!st) {
+      const c = document.createElement('canvas');
+      c.className = 'btn-waves'; c.setAttribute('aria-hidden', 'true');
+      btn.prepend(c);
+      st = btn._waves = { c, ctx: c.getContext('2d'), e: 0, hover: false, raf: 0, w: 0, h: 0 };
+    }
+    st.hover = true;
+    // размер берём заново при каждом наведении: кнопка могла поменять ширину
+    const w = btn.offsetWidth, h = btn.offsetHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+    const bw = parseFloat(getComputedStyle(btn).borderLeftWidth) || 0;
+    Object.assign(st.c.style, { left: -PAD - bw + 'px', top: -PAD - bw + 'px', width: w + PAD * 2 + 'px', height: h + PAD * 2 + 'px' });
+    if (st.w !== w || st.h !== h) {
+      st.w = w; st.h = h;
+      st.c.width = Math.round((w + PAD * 2) * dpr); st.c.height = Math.round((h + PAD * 2) * dpr);
+      st.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      st.grad = st.ctx.createLinearGradient(PAD, 0, PAD + w, 0);
+      STOPS.forEach((s, i) => st.grad.addColorStop(i / (STOPS.length - 1), s));
+    }
+    if (!st.raf) st.raf = requestAnimationFrame(t => frame(st, t));
+  };
+  const frame = (st, now) => {
+    st.e += ((st.hover ? 1 : 0) - st.e) * (st.hover ? .12 : .1);
+    const { ctx, w, h, e } = st, t = now / 1000;
+    ctx.clearRect(0, 0, w + PAD * 2, h + PAD * 2);
+    if (!st.hover && e < .01) { st.raf = 0; return; }
+    // капсула кнопки: радиус — половина высоты, прямые участки сверху и снизу
+    const R = h / 2, L = Math.max(0, w - h), P = 2 * L + 2 * Math.PI * R, cx = PAD + w / 2, cy = PAD + h / 2;
+    const at = (s) => {
+      if (s < L) return [cx - L / 2 + s, cy - R, 0, -1];
+      s -= L; if (s < Math.PI * R) { const a = -Math.PI / 2 + s / R; return [cx + L / 2 + R * Math.cos(a), cy + R * Math.sin(a), Math.cos(a), Math.sin(a)]; }
+      s -= Math.PI * R; if (s < L) return [cx + L / 2 - s, cy + R, 0, 1];
+      s -= L; const a = Math.PI / 2 + s / R; return [cx - L / 2 + R * Math.cos(a), cy + R * Math.sin(a), Math.cos(a), Math.sin(a)];
+    };
+    const N = Math.max(60, Math.round(P / 4));
+    ctx.fillStyle = st.grad;
+    LAYERS.forEach((Ly) => {
+      ctx.beginPath();
+      for (let i = 0; i <= N; i++) {
+        const s = i / N * P, u = s / P * Math.PI * 2;
+        const d = e * (Ly.base + Ly.amp[0] * Math.sin(u * Ly.k[0] + t * Ly.sp[0] + Ly.ph) + Ly.amp[1] * Math.sin(u * Ly.k[1] + t * Ly.sp[1] + Ly.ph * 1.7));
+        const [x, y, nx, ny] = at(s);
+        i ? ctx.lineTo(x + nx * d, y + ny * d) : ctx.moveTo(x + nx * d, y + ny * d);
+      }
+      ctx.closePath();
+      ctx.globalAlpha = Ly.alpha; ctx.fill();
+    });
+    // вырезаем саму кнопку: внутри остаётся её чёрный фон
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(PAD, PAD, w, h, R) : ctx.rect(PAD, PAD, w, h); ctx.fill();
+    ctx.globalCompositeOperation = 'source-over';
+    st.raf = requestAnimationFrame(t2 => frame(st, t2));
+  };
+  document.addEventListener('pointerover', (ev) => {
+    if (ev.pointerType !== 'mouse') return;
+    const btn = ev.target.closest?.('.btn--primary');
+    if (btn && !btn.contains(ev.relatedTarget)) run(btn);
+  });
+  document.addEventListener('pointerout', (ev) => {
+    const btn = ev.target.closest?.('.btn--primary');
+    if (btn && btn._waves && !btn.contains(ev.relatedTarget)) btn._waves.hover = false;
+  });
+})();
