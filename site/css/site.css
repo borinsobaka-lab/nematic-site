@@ -282,6 +282,20 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
   --c1: color-mix(in oklab, var(--d1) 45%, var(--white)); --c2: color-mix(in oklab, var(--d2) 55%, var(--white)); --c3: var(--white); --rods: rgba(255, 255, 255, .6);
   --float-ease: cubic-bezier(.45, 0, .55, 1); }
 .phone-cover .stage__rods { top: 40%; }
+/* Обложки направлений в языке тёмных первых экранов (решение владельца 08.12.2026): тёмная основа, мягкое свечение
+   двух цветов направления снизу и сверху, точечная сетка, как на первых экранах. Белых штрихов нет; рамки окон —
+   тонкое светлое стекло вместо молочного */
+.phone-cover { background: radial-gradient(70% 60% at 85% 100%, color-mix(in oklab, var(--d2) 55%, transparent), transparent 70%),
+    radial-gradient(60% 55% at 10% 0%, color-mix(in oklab, var(--d1) 45%, transparent), transparent 70%),
+    linear-gradient(180deg, #17171f 0%, var(--bg-dark) 100%);
+  --c1: var(--d1); --c2: var(--d2); --c3: transparent; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+.phone-cover .stage__bg i { opacity: .32; }
+.phone-cover .stage__rods { display: none; }
+.phone-cover::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, .1) 1px, transparent 1px); background-size: 18px 18px;
+  -webkit-mask-image: radial-gradient(85% 80% at 50% 45%, #000 0%, transparent 90%); mask-image: radial-gradient(85% 80% at 50% 45%, #000 0%, transparent 90%); }
+.phone-cover :is(.phone, .laptop, .float-card) { background: rgba(255, 255, 255, .1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22), 0 30px 60px -24px rgba(0, 0, 0, .7); }
 .phone, .laptop, .float-card { background: rgba(255, 255, 255, .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .phone img, .laptop img, .float-card img { display: block; width: 100%; height: auto; box-shadow: 0 1px 2px rgba(14, 15, 21, .08); }
 
