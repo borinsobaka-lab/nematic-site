@@ -814,7 +814,7 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
   // растворяется в фоне к краю, внутри всё как было
   float hk=0.;vec3 halo=vec3(0.);
   // тонкий контур по краю шара — просто линия, без свечения (владелец 09.12.2026)
-  float ring=exp(-pow((dist-RAD)/px/1.1,2.))*.32;
+  float ring=exp(-pow((dist-RAD)/px/.9,2.))*.09;
   if(h<0.||cov<=0.){gl_FragColor=vec4(vec3(ring),ring);return;}
   h=sqrt(max(h,0.));float t0=-b-h;
   vec3 p=ro+rd*t0,n=normalize(p),v=-rd;
