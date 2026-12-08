@@ -196,9 +196,39 @@
       }
       ctx.shadowBlur = 0;
     };
+    // Точки под курсором: в круге вокруг него точки фона разгораются цветами бренда, подрастают и чуть
+    // расступаются; курсор ушёл — круг плавно гаснет. Только для мыши: на тач-экранах водить нечем.
+    const R = 150, ptr = { x: 0, y: 0, tx: 0, ty: 0, k: 0, on: false };
+    sec.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = sec.getBoundingClientRect();
+      ptr.tx = e.clientX - r.left; ptr.ty = e.clientY - r.top;
+      if (!ptr.on && ptr.k < .01) { ptr.x = ptr.tx; ptr.y = ptr.ty; }
+      ptr.on = true;
+    });
+    sec.addEventListener('pointerleave', () => { ptr.on = false; });
+    const DOT = [[155, 63, 208], [230, 60, 110], [255, 140, 60]];
+    const dots = () => {
+      ptr.k += ((ptr.on ? 1 : 0) - ptr.k) * .08;
+      ptr.x += (ptr.tx - ptr.x) * .18; ptr.y += (ptr.ty - ptr.y) * .18;
+      if (ptr.k < .01) return;
+      const i0 = Math.max(0, Math.floor((ptr.x - R) / STEP)), i1 = Math.ceil((ptr.x + R) / STEP);
+      const j0 = Math.max(0, Math.floor((ptr.y - R) / STEP)), j1 = Math.ceil((ptr.y + R) / STEP);
+      for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) {
+        const x = OFF + i * STEP, y = OFF + j * STEP, dx = x - ptr.x, dy = y - ptr.y, d = Math.hypot(dx, dy);
+        if (d >= R) continue;
+        let f = 1 - d / R; f = f * f * (3 - 2 * f) * ptr.k;
+        const push = f * 5 / (d || 1);
+        const u = Math.min(1, Math.max(0, (x - ptr.x + R) / (2 * R))) * 2, c0 = DOT[Math.floor(u) % 3], c1 = DOT[Math.min(2, Math.floor(u) + 1)], m = u % 1;
+        const c = c0.map((v, n) => Math.round(v + (c1[n] - v) * m));
+        ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${(.15 + f * .8).toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(x + dx * push, y + dy * push, 1 + f * 2, 0, 6.2832); ctx.fill();
+      }
+    };
     const tick = t => {
       const dt = Math.min(50, t - (last || t)); last = t;
       ctx.clearRect(0, 0, w, h);
+      dots();
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       const want = Math.max(4, Math.round(w * h / 70000));
       acc += dt;
