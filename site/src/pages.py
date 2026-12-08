@@ -457,7 +457,7 @@ def ai_page():
     <p class="hero__lead">ИИ-помощник отвечает на вопросы по программе и площадке, предлагает доклады и встречи, а организатору помогает переводить материалы. В платформе обучения ИИ делает уроки из документов и отвечает по базе знаний.</p>
     <div class="hero__actions">{btn("Обсудить задачу", "contacts.html")}{btn("Посмотреть ИИ-функции", "#now", "secondary")}</div>
   </div>
-  <div class="hero__visual hero__visual--stage">{scene("assistant")}</div>
+  <div class="hero__visual hero-3d" data-hero3d><canvas class="hero-3d__canvas" aria-hidden="true"></canvas><p class="hero-3d__hint" aria-hidden="true"><span class="hero-3d__hint-mouse">Потяните, чтобы повернуть, или щёлкните</span><span class="hero-3d__hint-touch">Проведите пальцем или коснитесь</span></p></div>
 </div></div></section>'''
 
     rows = [
