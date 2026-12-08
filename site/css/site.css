@@ -1191,7 +1191,8 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
 @keyframes reel-up { to { transform: translateY(-50%); } }
 @keyframes reel-left { to { transform: translateX(-50%); } }
 @media (max-width: 1279px) {
-  .hero-reel { gap: 8px; grid-template-columns: minmax(0, 1fr) minmax(0, 660px) minmax(0, 1fr); }
+  .hero-reel { gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 640px) minmax(0, 1fr); }
+  .hero-reel__side--l, .hero-reel__side--r { margin: 0; }
   .hero-reel__side--l .hero-reel__col:first-child, .hero-reel__side--r .hero-reel__col:last-child { display: none; }
   .hero-reel__col:nth-child(2) { margin-top: 0; }
   .hero-reel__col { width: 210px; }
