@@ -425,6 +425,12 @@ def drawer():
 </aside>'''
 
 
+def glyph_band(kind, cls=''):
+    """Полоса-переход из букв и цифр на границе светлого и тёмного фона (site.js, [data-glyphs]).
+    kind: 'down' — сверху светлый фон, снизу тёмный; 'up' — наоборот. Светлый цвет полоса берёт у соседнего блока."""
+    return f'<div class="glyph-band{_c(cls)}" data-glyphs="{kind}" aria-hidden="true"><canvas></canvas></div>'
+
+
 def footer():
     """Подвал: бренд и по колонке на каждое направление (заголовок — ссылка на направление, ниже — его меню);
     вторым рядом — решения, компания и связь."""
@@ -445,7 +451,7 @@ def footer():
             links += '<a href="events.html#calc"><b>Калькулятор стоимости</b></a>'
         dirs += col(f'Nematic <span class="dname dname--{d["id"]}">{d["short"]}</span>', links, d['href'])
     roles = ''.join(f'<a href="solutions.html#{r["id"]}">{r["title"]}</a>' for r in ROLES)
-    return f'''<footer class="footer">
+    return glyph_band('down', 'glyph-band--footer') + f'''<footer class="footer">
   <div class="container">
     <div class="footer__top">
       <div class="footer__brand"><a class="logo" href="index.html" style="color:var(--white)" aria-label="Nematic — на главную">{_logo("height:32px")}</a>

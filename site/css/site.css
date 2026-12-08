@@ -744,3 +744,20 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 .hero-3d::before { content: ''; position: absolute; inset: 14%; border-radius: 50%; corner-shape: round; filter: blur(60px); opacity: .45;
   background: radial-gradient(circle at 35% 40%, #9b3fd0, transparent 60%), radial-gradient(circle at 65% 60%, #ff5a4a, transparent 60%), radial-gradient(circle at 50% 50%, #2c3ec8, transparent 70%); }
 .hero-3d__canvas { position: relative; display: block; width: 100%; height: 100%; }
+
+/* ---------------------------------------------------------------- Поле из букв и цифр (site.js, [data-glyphs])
+   Моноширинные знаки складываются в слова продуктов, мерцают, перебираются и сгущаются у курсора.
+   .glyph-field — редкие знаки на первом экране главной; .glyph-band — полоса-переход светлое → тёмное:
+   знаки густеют, собираются в тёмные плашки и сливаются с тёмным блоком. */
+.glyph-field { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.glyph-field canvas, .glyph-band canvas { display: block; width: 100%; height: 100%; }
+.hero > .container { position: relative; z-index: 1; }
+.glyph-band { position: relative; height: 220px; pointer-events: none; }
+.glyph-band--footer { margin-top: 0; }
+/* Тёмная плита «Почему мы» вырастает из полосы: края, которыми они стыкуются, без скругления и отступа */
+.glyph-band--inset { margin-inline: 12px; }
+.glyph-band--inset[data-glyphs="down"] { margin-top: 12px; }
+.glyph-band--inset[data-glyphs="down"] + .section--inset { margin-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
+.section--inset:has(+ .glyph-band--inset[data-glyphs="up"]) { margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.glyph-band--inset[data-glyphs="up"] { margin-bottom: 12px; }
+@media (max-width: 767px) { .glyph-band { height: 150px; } }
