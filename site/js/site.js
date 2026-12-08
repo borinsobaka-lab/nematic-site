@@ -672,7 +672,8 @@ window.leadContext = (form, text, html) => {
   });
 })();
 
-/* Живые окна шагов «Процесса работы» и «Запуска мероприятия» (решение владельца 09.12.2026): у каждого окна свой цикл —
+/* Живые окна сцен без своей демонстрации (data-demo): шаги «Процесса работы», «Запуска мероприятия», первые экраны
+   продуктов, «Решения» (решение владельца 09.12.2026): у каждого окна свой цикл —
    подсвечиваются этапы, прототипы меняются местами, растут шкалы и релизы. Идёт, только пока окно на экране;
    при «уменьшить движение» окна стоят как свёрстаны. */
 (() => {
@@ -680,7 +681,7 @@ window.leadContext = (form, text, html) => {
   const TICK = 2200;
   const setMeter = (m, pct, txt) => { m.querySelector('.mini-meter__track i').style.width = pct + '%'; if (txt) m.querySelector('.mini-meter__top b').textContent = txt; };
   const players = [];
-  document.querySelectorAll('.launch:is(.cover--development, .cover--events) .stage__window').forEach(w => {
+  document.querySelectorAll('.stage:not([data-demo]):not(.rebrand__stage) .stage__window').forEach(w => {
     const chips = w.querySelectorAll('.mini-chips span'), wire = w.querySelectorAll('.mini-wire span'),
       flow = w.querySelectorAll('.mini-flow > span'), bars = w.querySelectorAll('.mini-bars i'),
       meters = w.querySelectorAll('.mini-meter'), title = w.querySelector('.mini-head')?.textContent || '';
@@ -698,7 +699,8 @@ window.leadContext = (form, text, html) => {
         const k = n % 6, h = Math.min(100, base[i] * (0.72 + k * 0.07) + (i === bars.length - 1 && k === 5 ? 6 : 0));
         b.style.height = h.toFixed(0) + '%'; b.classList.toggle('is-new', i === bars.length - 1 && k === 5);
       });
-    } else if (meters.length === 1) step = n => { const done = 10 + n % 6; setMeter(meters[0], Math.round(done / 15 * 100), `${done} из 15`); };
+    } else if (meters.length === 1 && /из/.test(meters[0].textContent)) step = n => { const done = 10 + n % 6; setMeter(meters[0], Math.round(done / 15 * 100), `${done} из 15`); };
+    else if (meters.length === 1) { const w0 = parseFloat(meters[0].querySelector('.mini-meter__track i').style.width) || 60; step = n => setMeter(meters[0], Math.min(100, Math.round(w0 * (0.6 + (n % 5) * 0.1)))); }
     else if (meters.length > 1) {
       const S = [[[100, 'работает'], [40, 'перенос данных'], [10, 'перенос данных']], [[100, 'работает'], [60, 'обучение'], [25, 'перенос данных']],
         [[100, 'работает'], [80, 'обучение'], [45, 'перенос данных']], [[100, 'работает'], [100, 'работает'], [60, 'обучение']],
@@ -716,7 +718,22 @@ window.leadContext = (form, text, html) => {
           t.classList.toggle('is-hot', k === 3);
         });
       } else if (sw.length) step = n => sw.forEach((c, i) => { c.style.color = getComputedStyle(c).backgroundColor; c.classList.toggle('is-hot', i === n % sw.length); });
-      else if (nums.length) {
+      else if (w.querySelector('.mini-switch')) {
+        // Переключатели: по одному щёлкают туда и обратно
+        const sws = w.querySelectorAll('.mini-switch');
+        step = n => sws[Math.floor(n / 2) % sws.length].classList.toggle('is-on', n % 2 === 1);
+      } else if (w.querySelector('.mini-check')) {
+        // Список отметок: пункты отмечаются по очереди, потом всё сначала
+        const cs = w.querySelectorAll('.mini-check');
+        step = n => { const k = n % (cs.length + 2); cs.forEach((c, i) => c.classList.toggle('is-wait', i >= k)); };
+      } else if (w.querySelector('.chain__item')) {
+        const it = w.querySelectorAll('.chain__item');
+        step = n => it.forEach((c, i) => c.classList.toggle('is-hot', i === n % it.length));
+      } else if (w.querySelector('.mini-rank')) {
+        // Рейтинг: баллы растут, у лидера быстрее
+        const vs = w.querySelectorAll('.mini-rank .chip-value'), base = [...vs].map(v => +v.textContent.replace(/\D/g, ''));
+        step = n => vs.forEach((v, i) => { v.textContent = String(base[i] + (n % 10) * (12 - i * 3)); });
+      } else if (nums.length) {
         // Идёт мероприятие: счётчики растут, а не стоят
         const base = [...nums].map(b => +b.textContent.replace(/\D/g, ''));
         step = n => nums.forEach((b, i) => { b.textContent = (base[i] + (n % 12) * (7 + i * 5)).toLocaleString('ru-RU'); });
