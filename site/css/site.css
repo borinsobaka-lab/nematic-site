@@ -1161,19 +1161,18 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
    планшете и телефоне вместо них под текстом — горизонтальная лента телефонных экранов. Экраны — в белой
    полупрозрачной рамке, как все примеры на сайте. */
 .hero--reel { padding-top: 0; }
-.hero-reel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px) minmax(0, 1fr); align-items: center; gap: 16px; }
-.hero__copy--center { display: grid; justify-items: center; gap: var(--sp-5); text-align: center; padding-block: var(--sp-16) var(--sp-8); }
+.hero-reel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 820px) minmax(0, 1fr); align-items: center; gap: 8px; }
+.hero__copy--center { position: relative; z-index: 1; display: grid; justify-items: center; gap: var(--sp-5); text-align: center; padding-block: var(--sp-16) var(--sp-8); }
 .hero__copy--center .hero__actions { justify-content: center; }
 /* Заголовок главной крупнее, чем H1 остальных страниц: он здесь один и стоит по центру */
 .hero__copy--center .t-h1 { font-size: clamp(36px, 2.2vw + 30px, 68px); line-height: 1.04; letter-spacing: -.035em; }
-@media (min-width: 1024px) { .hero__copy--center .t-h1 { margin-inline: -40px; } }
-.hero__copy--center .hero__lead { max-width: 560px; }
+.hero__copy--center .hero__lead { max-width: 620px; }
 .hero-reel__side { display: flex; gap: 20px; height: 700px; overflow: hidden; perspective: 1100px;
   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 24%, #000 78%, transparent 100%), linear-gradient(var(--fade-dir), #000 55%, transparent 100%);
   mask-image: linear-gradient(180deg, transparent 0, #000 24%, #000 78%, transparent 100%), linear-gradient(var(--fade-dir), #000 55%, transparent 100%);
   -webkit-mask-composite: source-in; mask-composite: intersect; }
-.hero-reel__side--l { --fade-dir: 270deg; justify-content: flex-end; }
-.hero-reel__side--r { --fade-dir: 90deg; justify-content: flex-start; }
+.hero-reel__side--l { --fade-dir: 270deg; justify-content: flex-end; margin-right: -36px; }
+.hero-reel__side--r { --fade-dir: 90deg; justify-content: flex-start; margin-left: -36px; }
 .hero-reel__col { flex: none; width: 240px; }
 .hero-reel__col:nth-child(2) { margin-top: -120px; }
 .hero-reel__col { opacity: .88; }
@@ -1192,7 +1191,7 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
 @keyframes reel-up { to { transform: translateY(-50%); } }
 @keyframes reel-left { to { transform: translateX(-50%); } }
 @media (max-width: 1279px) {
-  .hero-reel { gap: 24px; grid-template-columns: minmax(0, 1fr) minmax(0, 540px) minmax(0, 1fr); }
+  .hero-reel { gap: 8px; grid-template-columns: minmax(0, 1fr) minmax(0, 660px) minmax(0, 1fr); }
   .hero-reel__side--l .hero-reel__col:first-child, .hero-reel__side--r .hero-reel__col:last-child { display: none; }
   .hero-reel__col:nth-child(2) { margin-top: 0; }
   .hero-reel__col { width: 210px; }
