@@ -1344,6 +1344,10 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 .hero-dark .form-card { box-shadow: 0 40px 90px -40px rgba(0, 0, 0, .7); }
 /* Первый экран кончается ровным тёмным: нижний отступ меньше, его продолжают волны */
 .hero-dark.hero--dir, .hero-dark.hero--page { padding-bottom: var(--sp-10); }
+/* Первому экрану направления вплотную к шапке и волне ему тесно: на широком экране отступы щедрые, фиксированные */
+@media (min-width: 1024px) {
+  .hero-dark.hero--dir { padding-top: 88px; padding-bottom: 120px; }
+}
 .contacts-hero.hero-dark { padding-bottom: var(--sp-12); }
 /* Акцентная кнопка шапки на тёмном — белая */
 .header:not(.is-light) .btn--primary, .header:not(.is-light) .btn--primary:hover { color: var(--ink-900); }
