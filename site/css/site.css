@@ -1632,8 +1632,3 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
   background: radial-gradient(circle at 35% 40%, #9b3fd0, transparent 60%), radial-gradient(circle at 65% 60%, #ff5a4a, transparent 60%), radial-gradient(circle at 50% 50%, #2c3ec8, transparent 70%); }
 .hero-3d__canvas { position: relative; display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
 .hero-3d.is-drag .hero-3d__canvas { cursor: grabbing; }
-.hero-3d__hint { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; text-align: center; font-size: 13px; line-height: 1.4;
-  color: rgba(255, 255, 255, .42); pointer-events: none; transition: opacity .6s; }
-.hero-3d.is-used .hero-3d__hint { opacity: 0; }
-.hero-3d__hint-touch { display: none; }
-@media (hover: none) { .hero-3d__hint-mouse { display: none; } .hero-3d__hint-touch { display: inline; } }

@@ -810,7 +810,9 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
   // мягкий край: насколько луч проходит внутри круга шара (в пикселях)
   float dist=length(cross(ro,rd));float px=2./min(uRes.x,uRes.y)*CAM/F;
   float cov=clamp((RAD-dist)/px+.5,0.,1.);
-  float hk=exp(-max(dist-RAD,0.)*9.)*.2;vec3 halo=grad(.15+uv.x*.25+uT*.02)*hk;
+  // без обводки (решение владельца 09.12.2026): ни ореола вокруг, ни радужной плёнки и яркого блика по краю — шар
+  // растворяется в фоне к краю, внутри всё как было
+  float hk=0.;vec3 halo=vec3(0.);
   if(h<0.||cov<=0.){gl_FragColor=vec4(halo,hk);return;}
   h=sqrt(max(h,0.));float t0=-b-h;
   vec3 p=ro+rd*t0,n=normalize(p),v=-rd;
@@ -823,11 +825,10 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
   acc*=.62;
   vec3 pe=p+rr*tl,ne=-normalize(pe);
   vec3 col=acc*(1.-fr);
-  col+=env(reflect(rd,n))*mix(fr,1.,.12)*mix(vec3(1.),film(nv),.45)*1.4;
-  col+=film(nv*1.3+.2)*pow(1.-nv,5.)*.35;
-  float flash=uW<2.?exp(-uW*3.)*.6:0.;col+=grad(.3+uT*.05)*pow(1.-nv,2.)*flash;
+  float ed=smoothstep(0.,.45,nv);
+  float flash=uW<2.?exp(-uW*3.)*.6:0.;col+=grad(.3+uT*.05)*nv*flash;
   col=pow(aces(col),vec3(1./2.2));
-  float a=clamp(.7+fr+dot(col,vec3(.33))*.6,0.,1.);
+  float a=clamp(.25+dot(col,vec3(.33))*1.6,0.,1.)*ed;col*=ed;
   gl_FragColor=vec4(col*cov+halo*(1.-cov),a*cov+(1.-cov)*hk);}`;
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
