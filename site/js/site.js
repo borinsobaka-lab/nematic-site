@@ -252,99 +252,170 @@
   mq.addEventListener('change', apply); apply();
 })();
 
-// Первый экран главной: 3D-фигура [data-hero3d]. Считается в шейдере (raymarching по полям расстояний) и всё время
-// перетекает из формы в форму: капли → скрученный тор → решётчатая сфера → скрученный куб. Цвет — градиент бренда
-// по нормали, с бликом и светлой кромкой. Курсор слегка наклоняет фигуру. Рисуется, только пока видна;
-// при «уменьшить движение» — один неподвижный кадр.
+// Первый экран главной: «нематик» [data-hero3d]. Шар из палочек-молекул жидкого кристалла: имя компании — это
+// нематическая фаза, где молекулы текут, как жидкость, но держат общее направление. В покое поле закручено
+// спиралью вдоль оси шара и медленно проворачивается, молекулы чуть дрожат. Цвет палочки — её наклон на экране,
+// как текстура жидкого кристалла в поляризованном свете, только в градиенте бренда (палочка симметрична, поэтому
+// градиент взят по кругу с периодом в пол-оборота). Курсор закручивает молекулы вихрем, перетаскивание вращает
+// шар с инерцией, щелчок — «фазовый переход»: от точки щелчка расходится волна, все молекулы выстраиваются в одну
+// сторону и шар становится одного цвета, потом снова плавится. Рисуется на canvas 2D и только пока виден; при
+// «уменьшить движение» шар стоит и откликается только на руку.
 (() => {
   const box = document.querySelector('[data-hero3d]');
   if (!box) return;
   const canvas = box.querySelector('canvas');
-  const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
-  if (!gl) { canvas.remove(); return; }
-  const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-  const fs = `precision highp float;
-uniform vec2 uRes;uniform float uT;uniform vec2 uM;
-mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
-float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
-float box2(vec2 p,vec2 b){vec2 d=abs(p)-b;return length(max(d,0.))+min(max(d.x,d.y),0.);}
-float box3(vec3 p,vec3 b){vec3 d=abs(p)-b;return length(max(d,0.))+min(max(d.x,max(d.y,d.z)),0.);}
-float blobs(vec3 p,float t){float d=1e3;for(int i=0;i<5;i++){float f=float(i);
-  vec3 c=vec3(sin(t*.7+f*1.3),cos(t*.9+f*2.1),sin(t*.6+f*.7))*.5;d=smin(d,length(p-c)-.4,.45);}return d;}
-float torus(vec3 p,float t){float a=atan(p.z,p.x);vec2 q=vec2(length(p.xz)-.78,p.y);q*=rot(a*1.5+t*.8);return box2(q,vec2(.17,.17))-.09;}
-float lattice(vec3 p,float t){float k=4.6;vec3 q=p*k+vec3(0.,t*.6,0.);
-  float g=abs(dot(sin(q),cos(q.yzx)))/k-.045;return max(length(p)-1.,g*.8);}
-float cube(vec3 p,float t){p.xz*=rot(p.y*(1.4+.6*sin(t*.5)));return box3(p,vec3(.52))-.16;}
-float shape(int i,vec3 p,float t){if(i==0)return blobs(p,t);if(i==1)return torus(p,t);if(i==2)return lattice(p,t);return cube(p,t);}
-float map(vec3 p){float t=uT;
-  p.yz*=rot(uM.y*.5+.25*sin(t*.23));p.xz*=rot(t*.25+uM.x*.7);p.xy*=rot(.3*sin(t*.17));
-  float ph=t/7.;float fi=floor(ph);float fr=smoothstep(.62,1.,fract(ph));
-  int a=int(mod(fi,4.));int b=int(mod(fi+1.,4.));
-  float d=mix(shape(a,p,t),shape(b,p,t),fr);
-  d+=.025*sin(p.x*7.+t)*sin(p.y*7.+t*1.3)*sin(p.z*7.-t*.8);
-  return d;}
-vec3 nrm(vec3 p){vec2 e=vec2(.0015,0.);return normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));}
-vec3 grad(float u){u=fract(u);
-  vec3 c0=vec3(.173,.243,.784),c1=vec3(.608,.247,.816),c2=vec3(.902,.235,.431),c3=vec3(1.,.353,.29),c4=vec3(1.,.69,.125);
-  vec3 c=mix(c0,c1,smoothstep(0.,.2,u));c=mix(c,c2,smoothstep(.2,.42,u));c=mix(c,c3,smoothstep(.42,.6,u));
-  c=mix(c,c4,smoothstep(.6,.74,u));c=mix(c,c0,smoothstep(.8,1.,u));return c;}
-void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
-  vec3 ro=vec3(0.,0.,2.75),rd=normalize(vec3(uv,-1.75));
-  float t=0.,md=1e3;bool hit=false;
-  for(int i=0;i<90;i++){vec3 p=ro+rd*t;float d=map(p);md=min(md,d);if(d<.001){hit=true;break;}t+=d*.75;if(t>6.)break;}
-  if(!hit){gl_FragColor=vec4(0.);return;}
-  vec3 p=ro+rd*t,n=nrm(p),l=normalize(vec3(.5,.8,.6));
-  float u=.5+.32*n.y+.18*n.x+.06*uT;
-  vec3 base=grad(u);
-  float dif=.68+.32*max(dot(n,l),0.);
-  float spec=pow(max(dot(reflect(-l,n),-rd),0.),40.);
-  float fre=pow(1.-max(dot(n,-rd),0.),3.);
-  vec3 col=base*dif+vec3(1.)*spec*.55+mix(vec3(1.),grad(u+.3),.4)*fre*.6;
-  float ao=clamp(map(p+n*.12)/.12,0.,1.);col*=.82+.18*ao;col=mix(col,vec3(1.),.06);
-  gl_FragColor=vec4(col,1.);}`;
-  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
-  let prog;
-  try {
-    prog = gl.createProgram();
-    gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
-  } catch (e) { console.warn('hero3d', e); canvas.remove(); return; }
-  gl.useProgram(prog);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const uRes = gl.getUniformLocation(prog, 'uRes'), uT = gl.getUniformLocation(prog, 'uT'), uM = gl.getUniformLocation(prog, 'uM');
-
-  const resize = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, innerWidth < 768 ? 1 : 1.5);
-    const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
-    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
-  };
-  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
-  window.addEventListener('pointermove', e => { mouse.tx = e.clientX / innerWidth * 2 - 1; mouse.ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const start = performance.now() - 2000;
-  const draw = (now) => {
-    resize();
-    mouse.x += (mouse.tx - mouse.x) * .05; mouse.y += (mouse.ty - mouse.y) * .05;
-    gl.uniform2f(uRes, canvas.width, canvas.height);
-    gl.uniform1f(uT, still ? 3 : (now - start) / 1000);
-    gl.uniform2f(uM, mouse.x, mouse.y);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  const small = innerWidth < 768;
+  const nrm = (v) => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  // молекулы — узлы решётки внутри шара со случайным сдвигом, чтобы не читались ряды
+  const N = small ? 7 : 9, S = 2 / N, L = S * .78;
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const rods = [];
+  for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) for (let k = 0; k <= N; k++) {
+    const p = [-1 + i * S, -1 + j * S, -1 + k * S].map(c => c + (rnd() - .5) * S * .75);
+    if (Math.hypot(p[0], p[1], p[2]) > 1.02) continue;
+    rods.push({ p, a: nrm([rnd() - .5, rnd() - .5, rnd() - .5]), ph: rnd() * 6.283, z: 0, sx: 0, sy: 0 });
+  }
+  // градиент бренда по кругу: синий → фиолетовый → малиновый → коралловый → жёлтый → синий
+  const STOPS = [[44, 62, 200], [155, 63, 208], [230, 60, 110], [255, 90, 74], [255, 176, 32], [44, 62, 200]];
+  const grad = (u) => {
+    u = ((u % 1) + 1) % 1 * (STOPS.length - 1);
+    const i = Math.floor(u), f = u - i, a = STOPS[i], b = STOPS[i + 1];
+    return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
   };
-  if (still) { draw(0); new ResizeObserver(() => draw(0)).observe(canvas); return; }
+  const BG = [12, 13, 28];
+  // поворот шара: матрица 3×3 (объект → вид), вращается вокруг осей экрана
+  let M = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+  const turn = (ax, ang) => {
+    const [x, y, z] = ax, c = Math.cos(ang), s = Math.sin(ang), t = 1 - c;
+    const R = [t * x * x + c, t * x * y - s * z, t * x * z + s * y, t * x * y + s * z, t * y * y + c, t * y * z - s * x, t * x * z - s * y, t * y * z + s * x, t * z * z + c];
+    const o = new Array(9);
+    for (let r = 0; r < 3; r++) for (let q = 0; q < 3; q++) o[r * 3 + q] = R[r * 3] * M[q] + R[r * 3 + 1] * M[3 + q] + R[r * 3 + 2] * M[6 + q];
+    // Грама — Шмидта, чтобы матрица не «поплыла» за тысячи кадров
+    const a = nrm([o[0], o[3], o[6]]), b0 = [o[1], o[4], o[7]], d = dot(a, b0), b = nrm([b0[0] - a[0] * d, b0[1] - a[1] * d, b0[2] - a[2] * d]);
+    const c3 = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    M = [a[0], b[0], c3[0], a[1], b[1], c3[1], a[2], b[2], c3[2]];
+  };
+  const toView = (v) => [M[0] * v[0] + M[1] * v[1] + M[2] * v[2], M[3] * v[0] + M[4] * v[1] + M[5] * v[2], M[6] * v[0] + M[7] * v[1] + M[8] * v[2]];
+  const toObj = (v) => [M[0] * v[0] + M[3] * v[1] + M[6] * v[2], M[1] * v[0] + M[4] * v[1] + M[7] * v[2], M[2] * v[0] + M[5] * v[1] + M[8] * v[2]];
+  turn([1, 0, 0], .45); turn([0, 0, 1], -.2);
+
+  let W = 0, H = 0, dpr = 1;
+  const resize = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+  };
+  // рука: наведение, перетаскивание с инерцией, щелчок
+  const ptr = { x: 0, y: 0, in: false, down: false, moved: 0, lx: 0, ly: 0 };
+  let hov = 0, vx = 0, vy = 0, lastUse = -1e4, pulse = null, wake = () => {};
+  const local = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  canvas.addEventListener('pointerenter', () => { ptr.in = true; wake(); });
+  canvas.addEventListener('pointerleave', () => { ptr.in = false; });
+  canvas.addEventListener('pointerdown', (e) => {
+    [ptr.x, ptr.y] = local(e); ptr.lx = ptr.x; ptr.ly = ptr.y; ptr.down = true; ptr.moved = 0; ptr.in = true;
+    canvas.setPointerCapture(e.pointerId); box.classList.add('is-drag', 'is-used'); wake();
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    [ptr.x, ptr.y] = local(e); ptr.in = true; wake();
+    if (!ptr.down) return;
+    const dx = ptr.x - ptr.lx, dy = ptr.y - ptr.ly; ptr.lx = ptr.x; ptr.ly = ptr.y; ptr.moved += Math.abs(dx) + Math.abs(dy);
+    const k = 3.2 / Math.max(W, 1);
+    turn([0, 1, 0], dx * k); turn([1, 0, 0], dy * k); vx = dx * k; vy = dy * k; lastUse = performance.now();
+  });
+  const up = (e) => {
+    if (!ptr.down) return;
+    ptr.down = false; box.classList.remove('is-drag'); lastUse = performance.now();
+    if (e.type === 'pointerup' && ptr.moved < 6) {
+      // фазовый переход: направление — случайный наклон на экране, то есть случайный цвет градиента
+      const ang = rnd() * Math.PI;
+      pulse = { t0: performance.now(), x: ptr.x, y: ptr.y, d: toObj([Math.cos(ang), Math.sin(ang), 0]) };
+    }
+    if (e.pointerType !== 'mouse') ptr.in = false;
+  };
+  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+
+  let prev = performance.now(), clock = 0;
+  const draw = (now) => {
+    const dt = Math.min(.05, (now - prev) / 1000); prev = now;
+    if (!still) clock += dt;
+    const t = clock;
+    // вращение: инерция после броска, потом медленное собственное вокруг вертикали
+    if (!ptr.down) {
+      vx *= Math.pow(.05, dt); vy *= Math.pow(.05, dt);
+      const idle = still ? 0 : Math.min(1, (now - lastUse) / 1500) * .16 * dt;
+      turn([0, 1, 0], vx + idle); turn([1, 0, 0], vy);
+    }
+    hov += ((ptr.in && !ptr.down ? 1 : 0) - hov) * Math.min(1, dt * 4);
+    const size = Math.min(W, H), unit = size * .4, cx = W / 2, cy = H / 2, cam = 3.4, R2 = (unit * .55) ** 2;
+    // фазовый переход: фронт идёт от точки щелчка, держится, потом молекулы плавятся
+    let po = null;
+    if (pulse) {
+      const s = (now - pulse.t0) / 1000;
+      if (s > 4.2) pulse = null;
+      else po = { front: s * unit * 2.4, melt: s < 2.6 ? 1 : 1 - (s - 2.6) / 1.6 };
+    }
+    const ease = 1 - Math.exp(-dt * 6);
+    for (const r of rods) {
+      const v = toView(r.p), kz = cam / (cam - v[2]);
+      r.z = v[2]; r.k = kz; r.sx = cx + v[0] * unit * kz; r.sy = cy - v[1] * unit * kz;
+      // поле в покое: спираль вдоль оси шара плюс тепловая дрожь
+      const phi = 2.6 * r.p[1] + t * .35;
+      let g = nrm([Math.cos(phi) + .17 * Math.sin(t * .9 + r.ph), .18 * Math.sin(t * .7 + r.ph * 1.7), Math.sin(phi) + .17 * Math.cos(t * .8 + r.ph * 1.3)]);
+      if (hov > .01) {
+        const dx = r.sx - ptr.x, dy = r.sy - ptr.y, d2 = dx * dx + dy * dy, h = hov * Math.exp(-d2 / R2);
+        if (h > .01) {
+          let sw = toObj(nrm([-dy, -dx, .35 * Math.sqrt(d2) / unit]));
+          if (dot(sw, g) < 0) sw = [-sw[0], -sw[1], -sw[2]];
+          g = nrm([g[0] + (sw[0] - g[0]) * h, g[1] + (sw[1] - g[1]) * h, g[2] + (sw[2] - g[2]) * h]);
+        }
+      }
+      if (po) {
+        const d = Math.hypot(r.sx - pulse.x, r.sy - pulse.y), o = Math.max(0, Math.min(1, (po.front - d) / (unit * .5))) * po.melt;
+        if (o > 0) {
+          let D = pulse.d; if (dot(D, g) < 0) D = [-D[0], -D[1], -D[2]];
+          g = nrm([g[0] + (D[0] - g[0]) * o, g[1] + (D[1] - g[1]) * o, g[2] + (D[2] - g[2]) * o]);
+        }
+      }
+      // палочка симметрична: поворачивается к ближнему из двух концов цели
+      if (dot(g, r.a) < 0) g = [-g[0], -g[1], -g[2]];
+      r.a = nrm([r.a[0] + (g[0] - r.a[0]) * ease, r.a[1] + (g[1] - r.a[1]) * ease, r.a[2] + (g[2] - r.a[2]) * ease]);
+    }
+    const order = rods.slice().sort((a, b) => a.z - b.z);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineCap = 'round';
+    for (const r of order) {
+      const a = toView(r.a), hl = L * .5 * unit * r.k;
+      const ax = a[0] * hl, ay = -a[1] * hl;
+      const u = Math.atan2(ay, ax) / Math.PI + .12;
+      const fade = .3 + .7 * (r.z + 1) / 2, c = grad(u);
+      const col = c.map((x, i) => Math.round(BG[i] + (x - BG[i]) * fade));
+      const w = unit * .034 * r.k;
+      ctx.strokeStyle = `rgb(${col[0]},${col[1]},${col[2]})`; ctx.lineWidth = w;
+      ctx.beginPath(); ctx.moveTo(r.sx - ax, r.sy - ay); ctx.lineTo(r.sx + ax, r.sy + ay); ctx.stroke();
+      if (r.z > -.3) {
+        // блик сверху-слева: палочка читается объёмной капсулой
+        const o = w * .22, lw = col.map(x => Math.round(x + (255 - x) * .5));
+        ctx.strokeStyle = `rgba(${lw[0]},${lw[1]},${lw[2]},${(.25 + .6 * fade).toFixed(2)})`; ctx.lineWidth = w * .32;
+        ctx.beginPath(); ctx.moveTo(r.sx - ax * .8 - o, r.sy - ay * .8 - o); ctx.lineTo(r.sx + ax * .8 - o, r.sy + ay * .8 - o); ctx.stroke();
+      }
+    }
+  };
+  resize();
+  new ResizeObserver(() => { resize(); draw(performance.now()); }).observe(canvas);
+  // кадр нужен, пока шар виден и что-то движется; при «уменьшить движение» — только пока его трогают
   let raf = 0, visible = true;
-  const loop = (now) => { draw(now); raf = requestAnimationFrame(loop); };
+  const busy = () => !still || ptr.down || ptr.in || hov > .01 || pulse || Math.abs(vx) + Math.abs(vy) > 1e-4;
+  const loop = (now) => { draw(now); raf = visible && !document.hidden && busy() ? requestAnimationFrame(loop) : 0; };
+  wake = () => { if (!raf && visible && !document.hidden) { prev = performance.now(); raf = requestAnimationFrame(loop); } };
   new IntersectionObserver(([en]) => {
     visible = en.isIntersecting;
-    if (visible && !raf && !document.hidden) raf = requestAnimationFrame(loop);
-    if (!visible && raf) { cancelAnimationFrame(raf); raf = 0; }
+    if (visible) wake(); else if (raf) { cancelAnimationFrame(raf); raf = 0; }
   }).observe(box);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0; }
-    else if (!document.hidden && visible && !raf) raf = requestAnimationFrame(loop);
-  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
+  draw(performance.now());
 })();
 
 // Переход к тёмному фону волнами [data-waves] (lib.wave_band). Слои сзади вперёд: три полупрозрачные волны
