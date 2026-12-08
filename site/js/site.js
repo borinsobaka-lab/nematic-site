@@ -325,30 +325,16 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
   });
 })();
 
-// Поле из букв и цифр [data-glyphs] (lib.glyph_band, первый экран главной). Сетка моноширинных знаков: строки
-// складываются из слов наших продуктов, знаки мерцают и перебираются, у курсора поле сгущается в тёмные плашки.
-// field — редкие знаки по первому экрану; down/up — полоса-переход: сверху (снизу) светлый фон, к тёмному краю
-// знаки густеют, собираются в плашки и сливаются в сплошной тёмный цвет. Рисуется ~30 кадров/с и только на экране;
-// при «уменьшить движение» — один неподвижный кадр.
+// Переход к тёмному фону волнами [data-waves] (lib.wave_band). Слои сзади вперёд: три полупрозрачные волны
+// фирменного градиента (всё насыщеннее), сплошная тёмная и тонкая цветная линия по её гребню. Волна — сумма
+// синусов с разной скоростью, поэтому рисунок не повторяется. 'up' рисуется зеркально. Кадр ~30/с, только на
+// экране; при «уменьшить движение» — один неподвижный кадр.
 (() => {
-  const els = document.querySelectorAll('[data-glyphs]');
+  const els = document.querySelectorAll('[data-waves]');
   if (!els.length) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const WORDS = ['NEMATIC', 'ИИ', 'МЕРОПРИЯТИЯ', 'ОБУЧЕНИЕ', 'КОНТЕНТ', 'РАЗРАБОТКА', 'API', 'QR', '2026', 'ЗАПУСК', 'ПРОГРАММА',
-    'СПИКЕРЫ', 'ГОЛОСОВАНИЕ', 'РЕГИСТРАЦИЯ', 'КВЕСТ', 'БЕЙДЖ', 'КАРТА', 'ТРАНСЛЯЦИЯ', 'ТРЕНАЖЁР', 'КУРС', 'СЦЕНАРИЙ', 'ВИДЕО',
-    'БАЗА ЗНАНИЙ', 'TELEGRAM', 'MAX', 'POSTGRES', 'NEXT.JS', '1С', 'CRM', '200 OK', 'BUILD', 'PUBLISH', 'DEPLOY', 'LOAD',
-    'v1.7', '16:9', 'ЭФИР', 'ЧАТ-БОТ', 'ВЕБХУК', 'ДАШБОРД', 'ОТЧЁТ', '100 000', '116 ЯЗЫКОВ', 'SSO', 'PWA', 'iPAD'];
-  const RAND = 'АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789·:./-';
   const DARK = '#0e0f15';
-  const FONT = '500 11px ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace';
-  const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-  const vnoise = (x, s) => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return hash(i + s) * (1 - u) + hash(i + 1 + s) * u; };
-  const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-  const line = (n) => { let s = ''; while (s.length < n) s += WORDS[Math.floor(Math.random() * WORDS.length)] + (Math.random() < .3 ? '  ' : ' · '); return s; };
-  const mouse = { x: -1e4, y: -1e4 };
-  window.addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-  document.addEventListener('pointerleave', () => { mouse.x = mouse.y = -1e4; });
-
+  const STOPS = ['#2c3ec8', '#9b3fd0', '#e63c6e', '#ff5a4a', '#ffb020'];
   const bgOf = (el) => {
     for (let n = el; n; n = n.lastElementChild) {
       const c = getComputedStyle(n).backgroundColor;
@@ -357,83 +343,62 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
     }
     return getComputedStyle(document.body).backgroundColor || '#fff';
   };
-
+  // [доля высоты, амплитуды (px), волновые числа, скорости, фаза]
+  const LAYERS = [
+    { base: .36, amp: [18, 10, 5], k: [1.3, 2.9, 6.1], sp: [.22, -.31, .5], ph: 0, kind: 'grad', alpha: .16 },
+    { base: .48, amp: [16, 9, 4], k: [1.7, 3.6, 7.3], sp: [-.27, .36, -.45], ph: 2.1, kind: 'grad', alpha: .3 },
+    { base: .6, amp: [14, 8, 4], k: [1.1, 2.4, 5.2], sp: [.18, -.24, .38], ph: 4.2, kind: 'grad', alpha: .55 },
+    { base: .7, amp: [13, 7, 3], k: [1.5, 3.1, 6.6], sp: [-.2, .28, -.4], ph: 1.3, kind: 'dark', alpha: 1 },
+  ];
   els.forEach((box) => {
-    const kind = box.dataset.glyphs;
+    const kind = box.dataset.waves;
     const canvas = box.querySelector('canvas');
     const ctx = canvas.getContext('2d');
-    let W = 0, H = 0, cw = 7, ch = 15, cols = 0, rows = 0, grid = [], light = '#fff';
-    if (kind !== 'field') {
-      // полоса у плиты стоит в её полях (12 px) — на фоне страницы; полоса над подвалом продолжает последний блок
-      const nb = kind === 'down' ? box.previousElementSibling : box.nextElementSibling;
-      light = box.classList.contains('glyph-band--inset') ? getComputedStyle(document.body).backgroundColor : (nb ? bgOf(nb) : light);
-      box.style.background = light;
-    }
+    const nb = kind === 'down' ? box.previousElementSibling : box.nextElementSibling;
+    // полоса у плиты стоит в её полях (12 px) — на фоне страницы; над подвалом — продолжает последний блок
+    box.style.background = box.classList.contains('wave-band--inset') ? getComputedStyle(document.body).backgroundColor : (nb ? bgOf(nb) : '#fff');
+    let W = 0, H = 0, grad = null;
     const setup = () => {
       const dpr = Math.min(devicePixelRatio || 1, 2);
       W = box.clientWidth; H = box.clientHeight;
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.font = FONT; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
-      cw = Math.ceil(ctx.measureText('M').width + 1.5); ch = 16;
-      cols = Math.ceil(W / cw) + 1; rows = Math.ceil(H / ch);
-      grid = [];
-      for (let r = 0; r < rows; r++) {
-        const txt = line(cols + 20), off = Math.floor(Math.random() * 10);
-        for (let c = 0; c < cols; c++) grid.push({ base: txt[c + off], ch: txt[c + off], r: Math.random(), ph: Math.random() * 6.28, until: 0 });
-      }
+      grad = ctx.createLinearGradient(0, 0, W, 0);
+      STOPS.forEach((c, i) => grad.addColorStop(i / (STOPS.length - 1), c));
+    };
+    const yAt = (L, x, t) => {
+      const u = x / Math.max(W, 1) * Math.PI * 2;
+      return L.base * H + L.amp[0] * Math.sin(u * L.k[0] + t * L.sp[0] + L.ph)
+        + L.amp[1] * Math.sin(u * L.k[1] + t * L.sp[1] + L.ph * 1.7) + L.amp[2] * Math.sin(u * L.k[2] + t * L.sp[2] + L.ph * 2.3);
+    };
+    const path = (L, t) => {
+      ctx.beginPath(); ctx.moveTo(0, H + 2);
+      for (let x = 0; x <= W + 8; x += 8) ctx.lineTo(x, yAt(L, x, t));
+      ctx.lineTo(W + 8, H + 2); ctx.closePath();
     };
     const draw = (now) => {
       const t = now / 1000;
-      const rect = canvas.getBoundingClientRect();
-      const mx = mouse.x - rect.left, my = mouse.y - rect.top;
+      ctx.save();
       ctx.clearRect(0, 0, W, H);
-      for (let r = 0; r < rows; r++) {
-        // y — доля пути от светлого края к тёмному
-        const yy = (r + .5) / rows, y = kind === 'up' ? 1 - yy : yy;
-        for (let c = 0; c < cols; c++) {
-          const g = grid[r * cols + c];
-          const x = c * cw, py = r * ch;
-          const dx = x + cw / 2 - mx, dy = py + ch / 2 - my;
-          const k = Math.exp(-(dx * dx + dy * dy) / (kind === 'field' ? 15000 : 11000));
-          // перебор знаков: редко сам по себе, часто у курсора
-          if (!still) {
-            if (now > g.until && Math.random() < .0015 + k * .12) { g.ch = RAND[Math.floor(Math.random() * RAND.length)]; g.until = now + 120 + Math.random() * 500; }
-            else if (now > g.until && g.ch !== g.base) g.ch = g.base;
-          }
-          const flick = .16 * Math.sin(t * .9 + g.ph);
-          // плашки — горизонтальные отрезки: шум вдоль строки, медленно плывёт
-          const run = vnoise(c / 5 + t * (r % 2 ? .25 : -.2), r * 17.3);
-          let pText, pInv;
-          if (kind === 'field') {
-            const xf = c / cols;
-            pText = .012 + .05 * smooth(.35, 1, xf) * vnoise(c / 14 + t * .08, r * 7.1) + .75 * k;
-            pInv = .62 * k;
-          } else {
-            pText = .05 + .7 * smooth(0, .75, y) + .6 * k;
-            pInv = smooth(.3, 1.02, y) * 1.05 + .45 * k - .1;
-          }
-          const inv = run < pInv && (kind !== 'field' || g.r < .8);
-          const solid = kind !== 'field' && y > .93;
-          if (inv && kind === 'field') {
-            // на первом экране плашки светлые: под ними заголовок и текст, тёмный блок съел бы буквы
-            ctx.fillStyle = 'rgba(14,15,21,.07)'; ctx.fillRect(x, py, cw + .5, ch + .5);
-            if (g.r < pText) { ctx.fillStyle = 'rgba(14,15,21,.7)'; ctx.fillText(g.ch, x + cw / 2, py + ch / 2 + .5); }
-          } else if (inv || solid) {
-            ctx.fillStyle = DARK; ctx.fillRect(x, py, cw + .5, ch + .5);
-            const deep = kind === 'field' ? 0 : smooth(.6, 1, y);
-            const a = g.r < pText ? (deep > .5 ? .22 + .12 * (1 - deep) : .92) : 0;
-            if (a > 0) { ctx.fillStyle = `rgba(255,255,255,${a})`; ctx.fillText(g.ch, x + cw / 2, py + ch / 2 + .5); }
-          } else if (g.r + flick < pText) {
-            const a = kind === 'field' ? .3 + .45 * k : .42;
-            ctx.fillStyle = `rgba(14,15,21,${a})`; ctx.fillText(g.ch, x + cw / 2, py + ch / 2 + .5);
-          }
-        }
-      }
+      if (kind === 'up') { ctx.translate(0, H); ctx.scale(1, -1); }
+      LAYERS.forEach((L) => {
+        path(L, t);
+        ctx.globalAlpha = L.alpha;
+        ctx.fillStyle = L.kind === 'grad' ? grad : DARK;
+        ctx.fill();
+      });
+      // цветная линия по гребню тёмной волны и её мягкое свечение
+      const front = LAYERS[LAYERS.length - 1];
+      ctx.beginPath();
+      for (let x = 0; x <= W + 8; x += 8) { const y = yAt(front, x, t) - 1; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.strokeStyle = grad;
+      ctx.globalAlpha = .25; ctx.lineWidth = 8; ctx.stroke();
+      ctx.globalAlpha = .95; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.restore();
     };
-    setup();
+    setup(); draw(performance.now());
     new ResizeObserver(() => { if (box.clientWidth !== W || box.clientHeight !== H) { setup(); draw(performance.now()); } }).observe(box);
-    if (still) { draw(0); return; }
+    if (still) return;
     let raf = 0, last = 0, on = false;
     const loop = (now) => { raf = requestAnimationFrame(loop); if (now - last < 33) return; last = now; draw(now); };
     new IntersectionObserver(([en]) => {

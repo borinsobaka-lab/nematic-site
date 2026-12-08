@@ -1,6 +1,6 @@
 """Страницы сайта Nematic. Каждая функция возвращает (имя файла, заголовок, описание, разметка main, текущий пункт)."""
 from data import DIRECTIONS, PRODUCTS, ROLES, SCENES, SHOTS, PHOTOS, APP_SCREENS, SCREEN_TABS, direction, product, link_item
-from lib import (_c, glyph_band, screens, screen_tabs, point_cells, icon, icon_pair, arrow, btn, checklist, section, head, stage, stage_deco, feature, faq_section,
+from lib import (_c, wave_band, screens, screen_tabs, point_cells, icon, icon_pair, arrow, btn, checklist, section, head, stage, stage_deco, feature, faq_section,
                  cta_band, crumbs, lead_section, lead_form, tile, dname, tag_new, shots, phone_cover, duo_cover)
 
 TONES = ['violet', 'azure', 'berry', 'teal', 'amber', 'scarlet', 'mint', 'coral']
@@ -84,7 +84,7 @@ def index():
         f'<a class="dir-link" href="{d["href"]}">{tile(d["icon"], dir_=d["id"], bold=True)}'
         f'<span class="dir-link__text"><span class="dir-link__name">{d["short"]}{icon("arrow-right", "dir-link__go")}</span>'
         f'<span class="dir-link__desc">{d["hero"]}</span></span></a>' for d in DIRECTIONS)
-    hero = f'''<section class="hero" aria-label="Главный экран"><div class="glyph-field" data-glyphs="field" aria-hidden="true"><canvas></canvas></div><div class="container">
+    hero = f'''<section class="hero" aria-label="Главный экран"><div class="container">
   <div class="hero__grid">
     <div class="hero__copy">
       <a class="pill-badge" href="learning.html">{icon("sparkle")}Новое: Nematic Обучение<span class="pill-badge__go">{icon("arrow-right")}</span></a>
@@ -182,7 +182,7 @@ def index():
         ('Какой искусственный интеллект вы используете?', 'Российский: Сбер (GigaChat) или Яндекс (YandexGPT) — поставщик выбирается для каждого проекта. Данные остаются в России.'),
         ('Можно выпустить продукт под нашим брендом?', 'Да. Приложение мероприятия можно выпустить с вашим логотипом, фирменными цветами, иконкой и доменом, а подпись Nematic — убрать.'),
     ]
-    main = (hero + directions + roles + ai + glyph_band('down', 'glyph-band--inset') + why + glyph_band('up', 'glyph-band--inset') + proof + security + faq_section(faqs)
+    main = (hero + directions + roles + ai + wave_band('down', 'wave-band--inset') + why + wave_band('up', 'wave-band--inset') + proof + security + faq_section(faqs)
             + lead_section('Обсудим <span class="text-dim">вашу задачу</span>',
                            ['Подберём направление и продукты под вашу задачу', 'Покажем продукт на живом примере', 'Рассчитаем стоимость и сроки']))
     return ('index.html', 'Nematic — ИИ-платформа для мероприятий и развития сотрудников',
