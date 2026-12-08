@@ -511,6 +511,8 @@ def page(filename, title, description, main, current='', ds='../design-system/')
 {body}
 <script src="{ds}js/components.js" defer></script>
 <script src="js/site.js" defer></script>
+<!-- Онлайн-чат JivoSite на всех страницах. Адрес с https: без протокола скрипт не грузится при открытии файла с диска -->
+<script src="https://code.jivosite.com/widget/H88LieyWrQ" async></script>
 </body>
 </html>
 '''
