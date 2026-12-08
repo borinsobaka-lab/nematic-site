@@ -1381,8 +1381,8 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 @media (min-width: 1500px) { .hero-tint .phone-cover--hero { width: 118%; margin-inline: -4% -14%; } }
 /* Волны — внутри экрана, у его нижнего края; отступ снизу берёт их высоту */
 .wave-band--in { position: absolute; left: 0; right: 0; bottom: -1px; z-index: 0; }
-.hero-dark.hero-tint.hero--dir { padding-top: 48px; padding-bottom: 150px; }
-@media (max-width: 767px) { .hero-dark.hero-tint.hero--dir { padding-top: var(--sp-10); padding-bottom: 120px; } }
+.hero-dark.hero-tint.hero--dir { padding-top: 48px; padding-bottom: 240px; }
+@media (max-width: 767px) { .hero-dark.hero-tint.hero--dir { padding-top: var(--sp-10); padding-bottom: 170px; } }
 /* Тематическая анимация фона (pages._hero_fx): под содержимым, едва заметная */
 .hero-tint > .container { position: relative; z-index: 1; }
 .hero-fx { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
