@@ -126,7 +126,7 @@ def calculator():
     <div class="calc__total" data-calc-total>{rub(APP["basic"])}</div>
     <div class="calc__rows" data-calc-rows></div>
     <p class="calc__note">Включая налоги. Расчёт предварительный — точную сумму закрепим в договоре.</p>
-    <a class="btn btn--light btn--md btn--block" href="#request" data-calc-lead>Запросить предложение по расчёту</a>
+    <a class="btn btn--light btn--lg btn--block" href="#request" data-calc-lead>Запросить предложение по расчёту</a>
   </aside>
 </form>'''
 
