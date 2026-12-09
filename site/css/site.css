@@ -1675,3 +1675,5 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
     radial-gradient(80% 90% at 92% 100%, color-mix(in oklab, var(--d2) 62%, transparent), transparent 72%),
     radial-gradient(70% 80% at 4% 0%, color-mix(in oklab, var(--d1) 55%, transparent), transparent 72%),
     linear-gradient(180deg, #17171f 0%, var(--bg-dark) 100%); }
+/* Пункты ИИ на главной: высота по тексту, а не 200px минимум — под короткими описаниями было пусто (замечание владельца 09.12.2026) */
+@media (min-width: 901px) { .fscroll__item { min-height: 0; padding: 28px 0; } }
