@@ -1770,3 +1770,6 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 /* …и сверху так же: точки проявляются из тёмной волны, а не начинаются чертой */
 .lead-dark::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 200px; z-index: 0; pointer-events: none;
   background: linear-gradient(0deg, transparent, var(--bg-dark) 85%); }
+/* Плашку «По заявке» в форме не показываем — она удлиняла форму (решение владельца 09.12.2026).
+   Продукт, роль или расчёт по-прежнему уходят менеджеру скрытым полем context. */
+.lead-ctx { display: none !important; }
