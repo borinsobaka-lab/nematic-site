@@ -683,6 +683,20 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
 .bx-rank li.is-lead { background: linear-gradient(90deg, color-mix(in oklab, var(--a1) 16%, var(--white)), color-mix(in oklab, var(--a2) 12%, var(--white))); }
 .bx-rank li.is-lead em { color: var(--ink-900); font-weight: 700; }
 .bx-dot { width: 10px; height: 10px; border-radius: 50%; background: #2f6bff; }
+/* Цвета команд квеста: маршрут, точки, курсор, рейтинг и пьедестал говорят одним цветом */
+.tm-blue { --tm: #3b74ff; } .tm-green { --tm: #1fb57a; } .tm-orange { --tm: #ff8a1f; }
+.sx-cursor--blue { --cur: #3b74ff; } .sx-cursor--green { --cur: #17a06b; } .sx-cursor--orange { --cur: #f07b12; }
+.bx-map__route--teams path { stroke: var(--tm); stroke-width: 3.5; filter: drop-shadow(0 0 6px var(--tm)); animation-delay: var(--d); }
+.bx-map__pt[class*="tm-"] { width: 14px; height: 14px; margin: -7px 0 0 -7px; box-shadow: 0 0 0 3px var(--tm), 0 0 14px 1px var(--tm); }
+.bx-map__pt--start { box-shadow: 0 0 0 4px rgba(255, 255, 255, .35), 0 0 16px 2px rgba(255, 255, 255, .3); }
+.bx-rank li[class*="tm-"] .bx-dot { background: var(--tm); }
+.bx-rank li.is-lead[class*="tm-"] { background: color-mix(in oklab, var(--tm) 12%, var(--white)); }
+.sx-podium li[class*="tm-"] i { background: color-mix(in oklab, var(--tm) 72%, transparent); color: var(--white); }
+.sx-podium li.is-lead[class*="tm-"] i { background: var(--tm); }
+/* Спокойные окна сцены «Развить сотрудников»: без оранжевых переливов, акцент — только рамка выделения */
+.sx-calm .bx-case--done { background: var(--ink-900); color: var(--white); }
+.sx-calm .bx-bar__t i { background: var(--ink-800, #2a2b33); }
+.sx-calm .bx-ava { background: var(--ink-100); color: var(--ink-900); }
 .bx-rank li:nth-child(2) .bx-dot { background: #18a06a; }
 .bx-rank li:nth-child(3) .bx-dot { background: var(--amber-400); }
 

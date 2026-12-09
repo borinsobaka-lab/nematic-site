@@ -857,13 +857,13 @@ def _bento_art(dir_, k):
             cases = ''.join(f'<span class="bx-case{" bx-case--done" if n < 5 else ""}" style="--d:{d}">{I("check") if n < 5 else ""}Кейс {n}</span>'
                             for n, d in [(1, '.2s'), (2, '.6s'), (3, '1s'), (4, '1.4s'), (5, '0s'), (6, '0s')])
             game = _bx(f'<div class="bx-head"><b>Игра «Новый рынок»</b><span class="bx-pill">Полуфинал</span></div><div class="bx-cases">{cases}</div>'
-                       f'<p class="bx-foot">{I("team")}12 команд в игре</p>', 'bx--tall')
+                       f'<p class="bx-foot">{I("team")}12 команд в игре</p>', 'bx--tall sx-calm')
             hr = _bx(_bx_row('ОК', 'Ольга К.', 'Итоги для HR') + _bx_bar('Решения', '82%', '.4s') + _bx_bar('Работа в команде', '68%', '.6s')
-                     + _bx_bar('Лидерство', '74%', '.8s'))
+                     + _bx_bar('Лидерство', '74%', '.8s'), 'sx-calm')
             sel = ('<div class="sx sx-select" style="left:470px;top:36px;width:290px;height:214px"><i></i><i></i><i></i><i></i>'
                    '<span class="sx-select__tag">Итоги для HR</span></div>')
             return ('<div class="sx-dots"></div>' + _at(40, 18, 380, game) + _at(470, 36, 290, hr, 'bx-pop', _pop('.8s')) + sel
-                    + _cursor(200, 150, 'Команда 3', 'b', 110, 90, '1s', True) + _cursor(330, 98, 'Команда 7', 'c', 70, -40, '2.2s'))
+                    + _cursor(200, 150, 'Команда 3', 'a', 110, 90, '1s', True) + _cursor(330, 98, 'Команда 7', 'c', 70, -40, '2.2s'))
         if k == 1:
             items = ''.join(f'<li style="--i:{i}"><time>{t}</time>{x}</li>' for i, (t, x) in
                             enumerate([('18:00', 'Сбор гостей'), ('19:00', 'Открытие вечера'), ('20:30', 'Шоу-программа'), ('22:00', 'Финал и фото')]))
@@ -877,17 +877,32 @@ def _bento_art(dir_, k):
                          '<div class="bx-player__bar"><i></i></div><div class="bx-player__meta"><span>0:48</span><span>2:00</span></div>', 'bx--glass sx-player')
             fmts = ''.join(f'<span class="sx-chip sx-chip--glass bx-pop" style="--d:{d}">{t}</span>' for t, d in [('Для курса', '.6s'), ('Для сайта', '1s'), ('Для соцсетей', '1.4s')])
             return _rings(195, 120) + _at(30, 24, 330, player) + _at(30, 262, 340, fmts, 'sx-row')
-        pts = ''.join(f'<i class="bx-map__pt" style="left:{x}px;top:{y}px;--d:{d}"></i>' for x, y, d in
-                      [(40, 250, '0s'), (150, 120, '.4s'), (260, 220, '.8s'), (370, 90, '1.2s'), (470, 190, '1.6s'), (560, 80, '2s')])
-        route = ('<svg class="sx bx-map__route" style="left:0;top:0" width="800" height="320" viewBox="0 0 800 320">'
-                 '<path d="M40 250 C 80 170, 110 120, 150 120 S 230 220, 260 220 S 330 90, 370 90 S 440 190, 470 190 S 530 80, 560 80" pathLength="1"/></svg>')
-        rows = ''.join(f'<li class="{c}"><span class="bx-dot"></span><b>{n}</b><em>{v}</em></li>' for c, n, v in
-                       [('is-lead', 'Синие', '540'), ('', 'Зелёные', '6 из 8'), ('', 'Оранжевые', '5 из 8')])
+        # У каждой команды свой маршрут своего цвета, курсор и рейтинг — того же цвета (замечание владельца 09.12.2026)
+        def _curve(ps):
+            d = f'M{ps[0][0]} {ps[0][1]}'
+            for i in range(1, len(ps)):
+                p0, p1, p2 = ps[max(i - 2, 0)], ps[i - 1], ps[i]
+                p3 = ps[min(i + 1, len(ps) - 1)]
+                c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
+                c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
+                d += f' C{c1[0]:.0f} {c1[1]:.0f}, {c2[0]:.0f} {c2[1]:.0f}, {p2[0]} {p2[1]}'
+            return d
+        start = (44, 230)
+        teams = [('blue', 'Синие', [start, (130, 140), (240, 92), (350, 140), (452, 66)], '0s'),
+                 ('green', 'Зелёные', [start, (150, 220), (262, 166), (372, 204)], '.5s'),
+                 ('orange', 'Оранжевые', [start, (172, 270), (290, 248)], '1s')]
+        paths = ''.join(f'<path class="tm-{t}" style="--d:{d}" d="{_curve(ps)}" pathLength="1"/>' for t, _, ps, d in teams)
+        route = f'<svg class="sx bx-map__route bx-map__route--teams" style="left:0;top:0" width="800" height="320" viewBox="0 0 800 320">{paths}</svg>'
+        pts = ''.join(f'<i class="bx-map__pt tm-{t}" style="left:{x}px;top:{y}px;--d:{i * .35 + float(d[:-1]):.2f}s"></i>'
+                      for t, _, ps, d in teams for i, (x, y) in enumerate(ps[1:]))
+        pts += f'<i class="bx-map__pt bx-map__pt--start" style="left:{start[0]}px;top:{start[1]}px;--d:0s"></i>'
+        curs = ''.join(_cursor(ps[-1][0] + 4, ps[-1][1] + 4, n, t, -90, 30, f'{1 + i * .6:.1f}s') for i, (t, n, ps, _) in enumerate(teams))
+        rows = ''.join(f'<li class="{c} tm-{t}"><span class="bx-dot"></span><b>{n}</b><em>{v}</em></li>' for c, t, n, v in
+                       [('is-lead', 'blue', 'Синие', '540'), ('', 'green', 'Зелёные', '495'), ('', 'orange', 'Оранжевые', '430')])
         board = _bx(f'<div class="bx-head"><b>Рейтинг команд</b>{I("ranking", bold=True)}</div><ol class="bx-rank">{rows}</ol>')
         return ('<div class="sx-dots sx-dots--light"></div>' + route + pts
-                + _at(548, 40, None, f'<span class="sx-flag">{I("map-point", bold=True)}</span>')
-                + _cursor(372, 92, 'Синие', 'b', -110, 30, '1s') + _cursor(262, 222, 'Зелёные', 'c', -120, 40, '1.8s')
-                + _at(580, 110, 200, board, 'bx-pop', _pop('.6s')))
+                + _at(530, 36, None, f'<span class="sx-flag">{I("map-point", bold=True)}</span>')
+                + curs + _at(580, 110, 200, board, 'bx-pop', _pop('.6s')))
 
     # development
     if k == 0:
@@ -967,7 +982,7 @@ def _bento_corner(dir_, k):
                    f'<span class="bx-ava bx-ava--sq">{I("cup", bold=True)}</span>', 'sx-corner sx-corner--row')
     if dir_ == 'studio':
         cols = ''.join(f'<li class="{c}" style="--h:{h};--d:{d}"><span class="sx-podium__who">{t}</span><i>{n}</i></li>' for t, n, h, c, d in
-                       [('Зелёные', '2', '46px', '', '.3s'), ('Синие', '1', '64px', 'is-lead', '0s'), ('Оранжевые', '3', '34px', '', '.6s')])
+                       [('Зелёные', '2', '46px', 'tm-green', '.3s'), ('Синие', '1', '64px', 'is-lead tm-blue', '0s'), ('Оранжевые', '3', '34px', 'tm-orange', '.6s')])
         return _bx(f'<ol class="sx-podium">{cols}</ol>', 'bx--glass sx-corner')
     if k == 0:
         return _bx('<div class="sx-code__bar"><i></i><i></i><i></i><span>api</span></div>'
