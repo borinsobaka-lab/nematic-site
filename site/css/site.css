@@ -1753,7 +1753,8 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 @media (prefers-reduced-motion: reduce) { .lead-glow { animation: none; } }
 @media (max-width: 767px) { .lead-steps__t { font-size: var(--fs-body); } .lead-glow { inset: -6% -4%; } }
 /* Форма в тёмном блоке остаётся светлой карточкой: её подписи — светлой темы, а не белые от .on-dark */
-.lead-dark .form-card .t-muted { color: var(--text-muted, #6b7280); }
+.lead-dark .form-card .t-muted, .lead-dark .form-card .t-label { color: var(--ink-500); }
+.lead-dark .form-card .t-secondary { color: var(--ink-700); }
 .lead-dark .form-card .t-muted .link, .lead-dark .form-card .t-muted a { color: var(--text-primary, #111); }
 /* На телефоне «Уже работаете с нами?» — под формой, чтобы до формы было ближе */
 @media (max-width: 900px) {
