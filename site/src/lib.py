@@ -329,17 +329,13 @@ def flag(code):
 
 
 def phone_input():
-    opts = ''.join(f'<li role="option" tabindex="-1" data-cc="{c}" data-code="{code}"><span class="tel__flag">{flag(c)}</span>'
-                   f'<span class="tel__name">{n}</span><span class="tel__code">{code}</span></li>'
-                   for c, n, code in PHONE_COUNTRIES)
-    return (f'<div class="tel" data-tel>'
+    # Код страны редактируется прямо в «таблетке» (просьба владельца 09.12.2026): флаг подбирается по коду
+    cmap = ','.join(f'{code[1:]}:{c}' for c, _n, code in PHONE_COUNTRIES)
+    flags = ''.join(f'<template data-flag="{c}">{flag(c)}</template>' for c, _n, _code in PHONE_COUNTRIES if c != 'kz') + f'<template data-flag="none">{flag("")}</template>'
+    return (f'<div class="tel" data-tel data-codes="{cmap}">'
             f'<input class="tel__num" id="f-tel" name="phone" type="tel" inputmode="tel" placeholder="(999) 123-45-67" autocomplete="tel-national">'
-            f'<button type="button" class="tel__cc" aria-haspopup="listbox" aria-expanded="false" aria-label="Код страны: Россия, +7">'
-            f'<span class="tel__ccv">+7</span><span class="tel__flag">{flag("ru")}</span></button>'
-            f'<input type="hidden" name="phone_code" value="+7">'
-            f'<div class="tel__pop" hidden><div class="tel__search">{icon("search")}'
-            f'<input type="text" inputmode="search" placeholder="Страна или код, например +375" aria-label="Поиск страны или кода"></div>'
-            f'<ul class="tel__list" role="listbox">{opts}</ul><button type="button" class="tel__own" hidden></button></div></div>')
+            f'<label class="tel__cc"><input class="tel__ccv" name="phone_code" value="+7" inputmode="tel" maxlength="5" autocomplete="tel-country-code" aria-label="Код страны" size="2">'
+            f'<span class="tel__flag">{flag("ru")}</span></label>{flags}</div>')
 
 
 def lead_form(topic=None, note='Ответим в течение рабочего дня', hint=HINT, context='', submit='Отправить заявку'):
