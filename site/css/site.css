@@ -1677,3 +1677,6 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
     linear-gradient(180deg, #17171f 0%, var(--bg-dark) 100%); }
 /* Пункты ИИ на главной: высота по тексту, а не 200px минимум — под короткими описаниями было пусто (замечание владельца 09.12.2026) */
 @media (min-width: 901px) { .fscroll__item { min-height: 0; padding: 28px 0; } }
+/* Главная: углы первого экрана тёмные — карточки по бокам уходят в темноту, и цветное свечение общего .hero-dark
+   в верхних углах читалось как засвет (замечание владельца 09.12.2026). Остаётся только мягкий свет за заголовком */
+.hero-dark.hero--reel { background: radial-gradient(38% 46% at 50% 42%, rgba(155, 63, 208, .14), transparent 72%), var(--bg-dark); }
