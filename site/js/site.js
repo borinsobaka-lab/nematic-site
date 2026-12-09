@@ -946,15 +946,15 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
       const head = b.pos, tail = b.pos - b.dir * b.len;
       const [x1, y1, x2, y2] = b.horiz ? [tail, b.line, head, b.line] : [b.line, tail, b.line, head];
       const g = ctx.createLinearGradient(x1, y1, x2, y2);
-      g.addColorStop(0, `rgba(${b.c},0)`); g.addColorStop(1, `rgba(${b.c},.5)`);
+      g.addColorStop(0, `rgba(${b.c},0)`); g.addColorStop(1, `rgba(${b.c},.75)`);
       ctx.strokeStyle = g; ctx.lineWidth = 1.2; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
       const lo = Math.min(head, tail), hi = Math.max(head, tail);
       for (let p = OFF + STEP * Math.ceil((lo - OFF) / STEP); p <= hi; p += STEP) {
-        ctx.fillStyle = `rgba(${b.c},${((1 - Math.abs(head - p) / b.len) * .55).toFixed(3)})`;
+        ctx.fillStyle = `rgba(${b.c},${((1 - Math.abs(head - p) / b.len) * .8).toFixed(3)})`;
         ctx.beginPath(); b.horiz ? ctx.arc(p, b.line, 1.5, 0, 7) : ctx.arc(b.line, p, 1.5, 0, 7); ctx.fill();
       }
-      ctx.fillStyle = `rgba(${b.c},.75)`; ctx.shadowColor = `rgba(${b.c},.6)`; ctx.shadowBlur = 8;
+      ctx.fillStyle = `rgba(${b.c},.95)`; ctx.shadowColor = `rgba(${b.c},.7)`; ctx.shadowBlur = 10;
       ctx.beginPath(); b.horiz ? ctx.arc(head, b.line, 2, 0, 7) : ctx.arc(b.line, head, 2, 0, 7); ctx.fill();
       ctx.shadowBlur = 0;
     };
@@ -964,7 +964,9 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
       ctx.save(); ctx.beginPath(); ctx.rect(w / 2, 0, w / 2, h / 2); ctx.clip();
       // Реже: не больше двух полосок разом, новая — с паузой
       gap -= dt;
-      if (beams.length < 2 && gap <= 0) { beams.push(spawn()); gap = .6 + Math.random() * 1.4; }
+      // пустой четверти не бывает: если полосок нет, новая сразу выходит из середины пути
+      if (!beams.length) { const b = spawn(); b.pos += b.dir * (b.len + Math.random() * (b.to - b.from) * .5); beams.push(b); gap = .4 + Math.random() * .8; }
+      else if (beams.length < 2 && gap <= 0) { beams.push(spawn()); gap = .4 + Math.random() * .8; }
       beams = beams.filter(b => { b.pos += b.dir * b.speed * dt; draw(b); return b.dir > 0 ? b.pos - b.len < b.to : b.pos + b.len > b.from; });
       ctx.restore();
       raf = on ? requestAnimationFrame(tick) : 0;
