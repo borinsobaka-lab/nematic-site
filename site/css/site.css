@@ -260,7 +260,7 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
   transform: translateY(-50%) rotate(-6deg); box-shadow: 0 24px 40px -18px rgba(14, 30, 80, .45); }
 .award__trophy { position: absolute; right: 12%; bottom: -6%; height: 104%; width: auto; transform: rotate(4deg);
   filter: drop-shadow(0 22px 24px rgba(14, 30, 80, .35)); }
-@media (max-width: 1023px) {
+@media (max-width: 1139px) {
   .award { grid-template-columns: 48px minmax(0, 1fr); }
   .award__media { grid-column: 1 / -1; margin: var(--sp-2) calc(-1 * var(--sp-8)) calc(-1 * var(--sp-8)); min-height: 240px; }
   .award__diploma { left: calc(50% - 160px); width: auto; height: 76%; max-width: none; }
@@ -917,7 +917,7 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
 }
 
 /* Планшет: широкие — на всю строку, узкие — парой */
-@media (max-width: 1023px) {
+@media (max-width: 1139px) {
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bento__card { --pad: 28px; min-height: 0; }
 }
@@ -1130,7 +1130,7 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
   .calc-seg button { flex: 1 1 auto; justify-content: center; padding: 0 12px; }
 }
 .calc-bar { display: none; }
-@media (max-width: 1023px) {
+@media (max-width: 1139px) {
   .calc-bar { position: sticky; bottom: 12px; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 12px;
     padding: 14px 20px; border-radius: var(--r-pill); background: var(--ink-900); color: var(--white); box-shadow: var(--sh-featured); font-size: var(--fs-sm); }
   .calc-bar b { font-size: var(--fs-h5); font-variant-numeric: tabular-nums; }
@@ -1216,7 +1216,7 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
   .dir-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .plinks--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1139px) {
   .role-panel, .prov-strip { grid-template-columns: minmax(0, 1fr); }
   .core, .role-block, .lead-grid { gap: var(--sp-10); }
   .ai-grid { grid-template-columns: minmax(0, 1fr); }
@@ -1758,6 +1758,7 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 .lead-dark .form-card .t-muted .link, .lead-dark .form-card .t-muted a { color: var(--text-primary, #111); }
 /* На телефоне «Уже работаете с нами?» — под формой, чтобы до формы было ближе */
 @media (max-width: 900px) {
+  .lead-dark .lead-grid { grid-template-columns: minmax(0, 1fr); }
   .lead-dark .lead-side { display: contents; }
   .lead-dark .lead-formwrap { order: 1; }
   .lead-dark .lead-client { order: 2; margin-top: 0; }
@@ -1776,3 +1777,13 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 /* Пункты верхнего меню — чуть крупнее (просьба владельца 09.12.2026) */
 .nav__link, .nav__ai { font-size: 16px; }
 .nav__link .icon { width: 15px; height: 15px; }
+/* Лента карточек под первым экраном главной на телефоне: карточки разной высоты (60–230 px) давали
+   полосу в 260 px, где между редкими обрывками зияла пустота. Уменьшаем их и тесним — лента
+   становится плотной и вдвое ниже (проверка вёрстки по ширинам, 09.12.2026). */
+@media (max-width: 1139px) {
+  .hero-reel__belt { padding-block: 6px; }
+  .hero-reel__belt .reel-ui { zoom: .66; margin-right: 18px; }
+}
+/* Планшет (768–900): в две колонки форма заявки сжималась до 170 px, поля обрезали подсказки.
+   До 900 px форма и текст идут друг под другом (проверка вёрстки по ширинам, 09.12.2026). */
+@media (max-width: 900px) { .contacts-hero .lead-grid { grid-template-columns: minmax(0, 1fr); } }
