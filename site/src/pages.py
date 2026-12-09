@@ -63,15 +63,12 @@ STUDIO_DOC = ('media/studio-script.webp', 'Сценарий квеста для 
 STUDIO_SHOT = ('media/studio-home.webp', 'Интерактивная 3D-сцена с пушистым персонажем: материалы, свет и ветер настраиваются на ходу')
 LEARN_SHOT = ('media/learning-home.webp', 'Главная сотрудника в платформе обучения: обязательные курсы, сроки и разминка дня')
 APP_SHOT = ('media/app-home.webp', 'Главный экран приложения мероприятия: разделы, новости и ИИ-помощник')
-APP_SIDE = (('media/app-screen-qr.webp', 'Личный QR-код участника для входа на площадку'),
-            ('media/app-screen-speakers.webp', 'Список спикеров с поиском и избранным'))
 
 
 def dir_cover(did, cls):
     """Обложка направления — одна и та же на карточке главной (dir-card__cover) и на первом экране (phone-cover--hero)."""
     if did == 'events':
-        side = APP_SIDE if 'phone-cover--hero' in cls else ()
-        return phone_cover(APP_SHOT[0], 'events', APP_SHOT[1], chips=APP_CHIPS, cls=cls, side=side)
+        return phone_cover(APP_SHOT[0], 'events', APP_SHOT[1], chips=APP_CHIPS, cls=cls)
     if did == 'learning':
         return phone_cover(LEARN_SHOT[0], 'learning', LEARN_SHOT[1], chips=LEARN_CHIPS, cls=cls, device='laptop', card=LEARN_CARD)
     if did == 'studio':

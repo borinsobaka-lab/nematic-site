@@ -105,18 +105,15 @@ def _chips(chips):
                    for i, c in enumerate(chips) if c for ic, t, tn in [c])
 
 
-def phone_cover(src, dir_, alt, chips=(), cls='', device='phone', card=None, card_left=None, side=()):
+def phone_cover(src, dir_, alt, chips=(), cls='', device='phone', card=None, card_left=None):
     """Скриншот продукта в стеклянной рамке под углом на нежной сцене направления.
     device: phone — телефон, laptop — окно ноутбука. chips — см. _chips.
     card: (путь, alt) — карточка из интерфейса продукта, плавающая поверх окна; card_left — вторая, в левом нижнем углу."""
     wide = ' phone-cover--wide' if device == 'laptop' else ''
     fc = f'<span class="float-card">{img(*card)}</span>' if card else ''
     fc += f'<span class="float-card float-card--left">{img(*card_left)}</span>' if card_left else ''
-    # side: экраны по бокам от главного — меньше и позади него (первый экран «Мероприятий», просьба владельца 09.12.2026)
-    sides = ''.join(f'<span class="phone phone--side phone--{k}">{img(*sc)}</span>' for k, sc in zip(('l', 'r'), side))
-    trio = ' phone-cover--trio' if side else ''
-    return (f'<figure class="phone-cover cover--{dir_}{wide}{trio}{_c(cls)}">{stage_deco()}'
-            f'{sides}<span class="{device}">{img(src, alt)}</span>{_chips(chips)}{fc}</figure>')
+    return (f'<figure class="phone-cover cover--{dir_}{wide}{_c(cls)}">{stage_deco()}'
+            f'<span class="{device}">{img(src, alt)}</span>{_chips(chips)}{fc}</figure>')
 
 
 def duo_cover(desk, mob, dir_, cls='', chips=()):
