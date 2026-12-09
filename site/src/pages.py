@@ -422,9 +422,9 @@ def _sec_facts():
     for k, i in enumerate(order):
         v, t, d = SEC_FACTS[i]
         teal = k % 2 == 0
-        deco = '<span class="stage__rods" aria-hidden="true"></span>' if teal else ''
         cls = 'card--teal sec-fact--teal' if teal else 'card--dark glow-corner sec-fact--dark'
-        cards.append(f'<li class="card {cls} sec-fact reveal">{deco}{_sec_visual(i)}'
+        runs = ' data-runners' if teal else ''
+        cards.append(f'<li class="card {cls} sec-fact reveal"{runs}>{_sec_visual(i)}'
                      f'<div class="sec-fact__body"><span class="sec-fact__value">{v}</span>'
                      f'<span class="sec-fact__title">{t}</span><p class="sec-fact__text">{d}</p></div></li>')
     return '<ul class="sec-facts">' + ''.join(cards) + '</ul>'

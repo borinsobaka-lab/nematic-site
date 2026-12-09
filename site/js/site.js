@@ -915,3 +915,57 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
   new ResizeObserver(() => draw(performance.now())).observe(canvas);
 })();
+
+// Бегущие полоски по сетке точек [data-runners] (плашки безопасности на главной, просьба владельца 09.12.2026):
+// короткие светящиеся штрихи идут по рядам и столбцам точек фона (шаг 18 px, точка в центре клетки) и подсвечивают
+// точки на пути — как данные по сети. Цвет — бирюза плашки и белый. Рисуется, только пока плашка на экране;
+// при «уменьшить движение» эффекта нет.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const STEP = 18, OFF = 9, COLORS = ['120,240,220', '255,255,255', '60,210,190'];
+  document.querySelectorAll('[data-runners]').forEach(box => {
+    const cv = document.createElement('canvas'); cv.className = 'runners'; cv.setAttribute('aria-hidden', 'true');
+    box.prepend(cv);
+    const ctx = cv.getContext('2d');
+    let w = 0, h = 0, beams = [], raf = 0, last = 0, on = false;
+    const size = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2); w = box.clientWidth; h = box.clientHeight;
+      cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    const spawn = () => {
+      const horiz = Math.random() < .65, dir = Math.random() < .5 ? 1 : -1;
+      const len = 70 + Math.random() * 120, speed = 80 + Math.random() * 120, span = horiz ? w : h;
+      const line = OFF + STEP * Math.floor(Math.random() * ((horiz ? h : w) / STEP));
+      return { horiz, dir, len, speed, line, span, pos: dir > 0 ? -len : span + len, c: COLORS[Math.floor(Math.random() * COLORS.length)] };
+    };
+    const draw = b => {
+      const head = b.pos, tail = b.pos - b.dir * b.len;
+      const [x1, y1, x2, y2] = b.horiz ? [tail, b.line, head, b.line] : [b.line, tail, b.line, head];
+      const g = ctx.createLinearGradient(x1, y1, x2, y2);
+      g.addColorStop(0, `rgba(${b.c},0)`); g.addColorStop(1, `rgba(${b.c},.5)`);
+      ctx.strokeStyle = g; ctx.lineWidth = 1.2; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      const lo = Math.min(head, tail), hi = Math.max(head, tail);
+      for (let p = OFF + STEP * Math.ceil((lo - OFF) / STEP); p <= hi; p += STEP) {
+        ctx.fillStyle = `rgba(${b.c},${((1 - Math.abs(head - p) / b.len) * .55).toFixed(3)})`;
+        ctx.beginPath(); b.horiz ? ctx.arc(p, b.line, 1.5, 0, 7) : ctx.arc(b.line, p, 1.5, 0, 7); ctx.fill();
+      }
+      ctx.fillStyle = `rgba(${b.c},.75)`; ctx.shadowColor = `rgba(${b.c},.6)`; ctx.shadowBlur = 8;
+      ctx.beginPath(); b.horiz ? ctx.arc(head, b.line, 2, 0, 7) : ctx.arc(b.line, head, 2, 0, 7); ctx.fill();
+      ctx.shadowBlur = 0;
+    };
+    const tick = t => {
+      const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
+      ctx.clearRect(0, 0, w, h);
+      const want = Math.max(3, Math.round(w * h / 60000));
+      while (beams.length < want) { const b = spawn(); b.pos += b.dir * Math.random() * b.span * .6; beams.push(b); }
+      beams = beams.filter(b => { b.pos += b.dir * b.speed * dt; draw(b); return b.dir > 0 ? b.pos - b.len < b.span : b.pos + b.len > 0; });
+      raf = on ? requestAnimationFrame(tick) : 0;
+    };
+    size(); addEventListener('resize', size);
+    new IntersectionObserver(([e]) => {
+      on = e.isIntersecting;
+      if (on && !raf) { last = 0; raf = requestAnimationFrame(tick); }
+    }).observe(box);
+  });
+})();
