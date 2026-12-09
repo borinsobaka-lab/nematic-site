@@ -538,7 +538,7 @@ def _footer_cta():
 </div>'''
 
 
-def footer():
+def footer(waves=True):
     """Подвал: бренд и по колонке на каждое направление (заголовок — ссылка на направление, ниже — его меню);
     вторым рядом — решения, компания и связь."""
     def col(title, links, href=None):
@@ -558,7 +558,7 @@ def footer():
             links += '<a href="events.html#calc"><b>Калькулятор стоимости</b></a>'
         dirs += col(f'Nematic <span class="dname dname--{d["id"]}">{d["short"]}</span>', links, d['href'])
     roles = ''.join(f'<a href="solutions.html#{r["id"]}">{r["title"]}</a>' for r in ROLES)
-    return wave_band('down', 'wave-band--footer') + f'''<footer class="footer">
+    return (wave_band('down', 'wave-band--footer') if waves else '') + f'''<footer class="footer{'' if waves else ' footer--flush'}">
   <div class="container">
     <div class="footer__top">
       <div class="footer__brand"><a class="logo" href="index.html" style="color:var(--white)" aria-label="Nematic — на главную">{_logo("height:32px")}</a>
@@ -583,7 +583,12 @@ def footer():
 # ---------------------------------------------------------------- страница
 def page(filename, title, description, main, current='', ds='../design-system/'):
     # Первый экран тёмный (.hero-dark); под ним — волны из тёмного в светлое, как над подвалом
-    if 'hero-tint' in main:
+    # Контакты — короткая тёмная страница: тёмный экран сразу переходит в тёмный подвал, без волн
+    # (две волны подряд смотрелись лишними, просьба владельца 09.12.2026)
+    flush = 'contacts-hero' in main
+    if flush:
+        pass
+    elif 'hero-tint' in main:
         # Окрашенный первый экран направления: волны внутри него, у нижнего края — его свечение и анимация
         # доходят до самых волн, а не обрываются тёмной полосой над ними
         i = main.index('</section>', main.index('hero-tint'))
@@ -595,7 +600,7 @@ def page(filename, title, description, main, current='', ds='../design-system/')
 <main id="main">
 {main}
 </main>
-{footer()}'''
+{footer(not flush)}'''
     sprite, missing = sprite_for(body)
     if missing:
         raise SystemExit(f'{filename}: нет иконок в спрайте: {missing}')

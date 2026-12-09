@@ -1731,3 +1731,6 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 .tel__code { color: var(--ink-400); font-variant-numeric: tabular-nums; }
 .tel__own { background: none; border: 0; font: inherit; font-size: var(--fs-sm); }
 .tel__own[hidden] { display: none; }
+/* Контакты: подвал сразу под тёмным экраном, без волн — их разделяет тонкая линия */
+.footer--flush { border-top: 1px solid rgba(255, 255, 255, .08); }
+.contacts-hero.hero-dark { padding-bottom: var(--sp-16, 64px); }
