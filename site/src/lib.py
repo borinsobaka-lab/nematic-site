@@ -364,15 +364,23 @@ def lead_form(topic=None, note='Ответим в течение рабочег�
 
 
 def lead_section(title_html, points, topic=None, cls='section--soft', id_='request', hint=HINT, context='', submit='Отправить заявку'):
+    """Заявка внизу страницы — тёмный блок в стиле новых сцен (просьба владельца 09.12.2026: «самый скучный экран,
+    а он самый важный»): точки, лучи и свечение за формой; пункты — шаги «что будет после заявки», под ними —
+    чем можно доверять. Блок последний на странице, поэтому подвал под ним идёт без волн (page())."""
+    steps = ''.join(f'<li><span class="lead-steps__n">{i}</span><span class="lead-steps__t">{t}</span></li>'
+                    for i, t in enumerate(points, 1))
     inner = f'''<div class="grid grid-2 lead-grid">
-  <div class="stack gap-6">
+  <div class="stack gap-6 lead-side">
     <h2 class="t-h1">{title_html}</h2>
-    {checklist(points, "t-lead")}
-    <div class="mt-6"><div class="t-h5">Уже работаете с нами?</div><p class="t-sm t-secondary mt-2">Свяжитесь со своим менеджером или напишите в поддержку. Контакты указаны в договоре и в панели управления.</p></div>
+    <div class="lead-steps__label">Что будет после заявки</div>
+    <ol class="lead-steps">{steps}</ol>
+    <div class="lead-trust"><span>{icon("check-circle")}Ответим в течение рабочего дня</span><span>{icon("shield")}Данные хранятся в России</span></div>
+    <div class="lead-client"><div class="lead-client__title">Уже работаете с нами?</div><p>Свяжитесь со своим менеджером или напишите в поддержку. Контакты указаны в договоре и в панели управления.</p></div>
   </div>
-  {lead_form(topic, hint=hint, context=context, submit=submit)}
+  <div class="lead-formwrap"><span class="lead-glow" aria-hidden="true"></span>{lead_form(topic, hint=hint, context=context, submit=submit)}</div>
 </div>'''
-    return section(inner, cls, id_)
+    return (wave_band('down', 'wave-band--inset')
+            + f'<section class="section section--inset bg-dots on-dark lead-dark" id="{id_}" data-beams><div class="container">{inner}</div></section>')
 
 
 # ---------------------------------------------------------------- шапка и меню
@@ -596,7 +604,7 @@ def page(filename, title, description, main, current='', ds='../design-system/')
 <main id="main">
 {main}
 </main>
-{footer(not flush)}'''
+{footer(not (flush or 'lead-dark' in main))}'''
     sprite, missing = sprite_for(body)
     if missing:
         raise SystemExit(f'{filename}: нет иконок в спрайте: {missing}')
