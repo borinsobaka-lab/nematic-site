@@ -472,9 +472,10 @@ window.leadContext = (form, text, html) => {
   const STOPS = ['#2c3ec8', '#9b3fd0', '#e63c6e', '#ff5a4a', '#ffb020'];
   const LAYERS = [
     // Волны выглядывают из-за кнопки на 2–8 px: шире они наезжали на соседние элементы
-    { base: 6, amp: [1.8, 1], k: [3, 7], sp: [2.2, -3.1], ph: 0, alpha: .24 },
-    { base: 4, amp: [1.4, .8], k: [4, 9], sp: [-2.8, 3.6], ph: 2, alpha: .45 },
-    { base: 2.6, amp: [1, .6], k: [5, 11], sp: [3.3, -4.2], ph: 4, alpha: 1 },
+    // Ниже и мягче (владелец 09.12.2026): три полупрозрачных слоя, как у волн-разделителей между экранами
+    { base: 4.2, amp: [1.3, .7], k: [3, 7], sp: [2.2, -3.1], ph: 0, alpha: .16 },
+    { base: 3, amp: [1, .6], k: [4, 9], sp: [-2.8, 3.6], ph: 2, alpha: .3 },
+    { base: 2, amp: [.7, .4], k: [5, 11], sp: [3.3, -4.2], ph: 4, alpha: .6 },
   ];
   // Контур кнопки в координатах холста: прямоугольник с углами-суперэллипсами (n = 4 — corner-shape: squircle,
   // n = 2 — обычное скругление), равномерно по длине, у каждой точки — нормаль наружу.
@@ -634,13 +635,17 @@ window.leadContext = (form, text, html) => {
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const mouse = matchMedia('(hover: hover)').matches;
-  const STEP = 6, SQ = 3.5, R = 78, COLOR = '66, 104, 240';
+  const STEP = 6, SQ = 3.5, R = 78;
+  // Цвета поставщика (решение владельца 09.12.2026): у Сбера — зелёные, у Яндекса — красно-оранжевые;
+  // каждой клетке достаётся один из двух оттенков, поэтому поле пёстрое, а не однотонное
+  const TONES = { sber: ['33, 160, 56', '72, 196, 96'], yandex: ['252, 63, 29', '255, 140, 26'], other: ['66, 104, 240', '66, 104, 240'] };
   // Эксклюзивно для плашек поставщиков ИИ (решение владельца 09.12.2026): «Сбер» и «Яндекс» на главной и карточки
   // GigaChat и YandexGPT на «ИИ в продуктах»; с ячеек бенто-сеток снят
   const els = [...document.querySelectorAll('.prov, .prov-card')]
     .filter(el => !el.closest('.on-dark, .hero-dark, .section--inset:not(.section--soft), .footer'));
   els.forEach(el => {
     el.classList.add('pix-hover');
+    const txt = el.textContent, tone = TONES[/Сбер|GigaChat/.test(txt) ? 'sber' : /Яндекс|Yandex/.test(txt) ? 'yandex' : 'other'];
     let cv, ctx, cols, rows, v, noise, w, h, dpr, raf = 0, mx = -1e3, my = -1e3, on = false, seen = false;
     const ph = Math.random() * 6.3;
     const setup = () => {
@@ -671,7 +676,7 @@ window.leadContext = (form, text, html) => {
         live = true;
         // Дизеринг: клетка видна, если её шум ниже силы следа — к краю квадраты редеют
         if (noise[(i * 7919) % noise.length] > v[i] * 1.15) continue;
-        ctx.fillStyle = `rgba(${COLOR}, ${(.12 + .5 * v[i]) * (.55 + .45 * noise[i])})`;
+        ctx.fillStyle = `rgba(${tone[noise[(i * 31) % noise.length] < .5 ? 0 : 1]}, ${(.12 + .5 * v[i]) * (.55 + .45 * noise[i])})`;
         ctx.fillRect(x * STEP + ox, y * STEP + ox, SQ, SQ);
       }
       if (live || on || seen) raf = requestAnimationFrame(frame);

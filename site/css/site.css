@@ -1430,7 +1430,7 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
 .header:not(.is-light) { background: rgba(14, 15, 21, .78); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
 .header:not(.is-light):is(.is-scrolled, .is-open) { border-color: rgba(255, 255, 255, .08); }
 .header:not(.is-light):not(.is-scrolled):not(.is-open) { background: rgba(14, 15, 21, 0); -webkit-backdrop-filter: none; backdrop-filter: none; }
-.header.is-light { background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
+.header.is-light { background: var(--white); -webkit-backdrop-filter: none; backdrop-filter: none; } /* непрозрачно белая (владелец 09.12.2026); меню второго уровня — как было */
 .header :is(.logo, .nav__link, .nav__ai, .burger, .btn) { transition: color .3s var(--ease), background-color .3s var(--ease); }
 /* Тёмный первый экран заходит под шапку: она прозрачна вверху страницы, и под ней виден сам экран */
 /* Шапка выше --header-h на 1 px (нижняя рамка): заходим под неё на всю высоту, иначе между плашкой объявления и
@@ -1793,3 +1793,10 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
   box-shadow: 0 0 0 2px #1a1b22; background: #2a2b33; }
 .lead-trust .lead-faces img + img { margin-left: -9px; }
 .lead-trust span:has(.lead-faces) { padding: 6px 16px 6px 7px; gap: 10px; }
+/* Поле рассылки в подвале: стили полей формы (.field input) рисовали вокруг самого input вторую рамку с фоном —
+   при фокусе выделялся только кусок без стрелки (замечание владельца 09.12.2026). Рамка — только у строки целиком. */
+.footer__sub .field .footer__sub-input, .footer__sub .field .footer__sub-input:hover,
+.footer__sub .field .footer__sub-input:focus, .footer__sub .field .footer__sub-input:focus-visible {
+  height: 100%; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; outline: none; }
+.footer__sub-row:focus-within { border-color: rgba(255, 255, 255, .6); box-shadow: 0 0 0 3px rgba(255, 255, 255, .08); }
+.lead-formwrap > .form-card { position: relative; z-index: 1; }

@@ -119,7 +119,9 @@
 <div class="grid grid-2 lead-grid mt-8">
   <div class="stack gap-6">
     <h1 class="t-h1">Обсудим <span class="text-dim">вашу задачу</span></h1>
-    <ul class="checklist t-lead"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Подберём решение под вашу задачу</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Покажем подходящие возможности на демо</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Обсудим сроки и оценим стоимость</span></li></ul>
+    <div class="lead-steps__label">Что будет после заявки</div>
+    <ol class="lead-steps"><li><span class="lead-steps__n">1</span><span class="lead-steps__t">Подберём решение под вашу задачу</span></li><li><span class="lead-steps__n">2</span><span class="lead-steps__t">Покажем подходящие возможности на демо</span></li><li><span class="lead-steps__n">3</span><span class="lead-steps__t">Обсудим сроки и оценим стоимость</span></li></ol>
+    <div class="lead-trust"><span><span class="lead-faces" aria-hidden="true"><img src="media/team/face-roman.webp" alt="" loading="lazy"><img src="media/team/face-vladislav.webp" alt="" loading="lazy"><img src="media/team/face-vladimir.webp" alt="" loading="lazy"></span>Ответим в течение рабочего дня</span></div>
     <div class="contact-list">
       <div><span class="t-label">Почта</span><span class="t-h5">Уточняется</span></div>
       <div><span class="t-label">Телефон</span><span class="t-h5">Уточняется</span></div>
@@ -127,7 +129,7 @@
     </div>
     <div class="t-sm t-muted">Форма и контакты пока не подключены.</div>
   </div>
-  <form class="form-card" data-validate="Заявка отправлена. Это макет — данные пока никуда не уходят">
+  <div class="lead-formwrap"><span class="lead-glow" aria-hidden="true"></span><form class="form-card" data-validate="Заявка отправлена. Это макет — данные пока никуда не уходят">
   <div class="lead-ctx" hidden data-lead-ctx><span class="t-label">По заявке</span><div class="lead-ctx__text" data-lead-ctx-text></div><input type="hidden" name="context" value=""></div>
   <div class="form-grid">
     <div class="field" data-required data-msg-required="Укажите имя"><label class="field__label" for="f-name">Имя<span class="req">*</span></label><input class="input" id="f-name" name="name" placeholder="Как к вам обращаться" autocomplete="name"><span class="field__error"></span></div>
@@ -143,7 +145,7 @@
   </div>
   <button class="btn btn--primary btn--block" type="submit">Отправить заявку</button>
   <p class="t-xs t-muted">Ответим в течение рабочего дня. Для отправки заявки нужно согласие на обработку данных. Ознакомьтесь с <a class="link" href="#">политикой конфиденциальности</a>.</p>
-</form>
+</form></div>
 </div></div></section>
 </main>
 <footer class="footer footer--flush">

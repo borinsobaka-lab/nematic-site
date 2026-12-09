@@ -2,7 +2,7 @@
 import re
 from data import DEV_TYPE_IDS, DIRECTIONS, PRODUCTS, ROLES, SCENES, SHOTS, PHOTOS, APP_SCREENS, SCREEN_TABS, direction, product, link_item
 from faq import FAQS
-from lib import (_c, wave_band, screens, screen_tabs, point_cells, icon, icon_pair, arrow, btn, checklist, section, head, stage, stage_deco, feature, faq_section,
+from lib import (_c, lead_steps, wave_band, screens, screen_tabs, point_cells, icon, icon_pair, arrow, btn, checklist, section, head, stage, stage_deco, feature, faq_section,
                  cta_band, crumbs, lead_section, lead_form, tile, dname, tag_new, shots, phone_cover, duo_cover)
 
 TONES = ['violet', 'azure', 'berry', 'teal', 'amber', 'scarlet', 'mint', 'coral']
@@ -554,7 +554,7 @@ def contacts():
 <div class="grid grid-2 lead-grid mt-8">
   <div class="stack gap-6">
     <h1 class="t-h1">Обсудим <span class="text-dim">вашу задачу</span></h1>
-    {checklist(["Подберём решение под вашу задачу", "Покажем подходящие возможности на демо", "Обсудим сроки и оценим стоимость"], "t-lead")}
+    {lead_steps(["Подберём решение под вашу задачу", "Покажем подходящие возможности на демо", "Обсудим сроки и оценим стоимость"])}
     <div class="contact-list">
       <div><span class="t-label">Почта</span><span class="t-h5">Уточняется</span></div>
       <div><span class="t-label">Телефон</span><span class="t-h5">Уточняется</span></div>
@@ -562,7 +562,7 @@ def contacts():
     </div>
     <div class="t-sm t-muted">Форма и контакты пока не подключены.</div>
   </div>
-  {lead_form()}
+  <div class="lead-formwrap"><span class="lead-glow" aria-hidden="true"></span>{lead_form()}</div>
 </div>'''
     main = f'<section class="section contacts-hero hero-dark on-dark"><div class="container">{inner}</div></section>'
     return ('contacts.html', 'Контакты', 'Свяжитесь с Nematic: мероприятия, обучение сотрудников, видео и квесты, заказная разработка.', main, 'contacts')
