@@ -344,11 +344,11 @@ def founders_section():
     cards = ''.join(
         f'<li class="founder"><img class="founder__photo" src="media/team/{k}.webp" srcset="media/team/{k}-sm.webp {w // 2}w, media/team/{k}.webp {w}w" '
         f'sizes="(min-width: 640px) 160px, 112px" alt="{alt}" width="160" height="160" loading="lazy" decoding="async">'
-        f'<div class="founder__body"><div class="founder__head"><h3 class="t-h4">{name}</h3><span class="tag">{role}</span></div>'
+        f'<div class="founder__body"><div class="founder__head"><h3 class="t-h4">{name}</h3><span class="founder__role">{role}</span></div>'
         f'<p class="founder__bio">{bio}</p><p class="founder__past">{past}</p></div></li>'
         for k, name, role, w, bio, past, alt in FOUNDERS)
     # Не отдельный раздел, а часть «Опыта и возможностей» (решение владельца): подпись вместо второго заголовка
-    return f'<div class="founders-wrap mt-10" id="team"><span class="t-label">Основатели</span><ul class="founders reveal">{cards}</ul></div>'
+    return f'<div class="founders-wrap mt-10" id="team"><h3 class="founders__title">Основатели</h3><ul class="founders reveal">{cards}</ul></div>'
 
 
 # Факты и меры защиты — по блоку «Безопасность» сайта EVENTBASE (apps/site, home.security):
