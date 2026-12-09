@@ -380,7 +380,7 @@ def lead_section(title_html, points, topic=None, cls='section--soft', id_='reque
   <div class="lead-formwrap"><span class="lead-glow" aria-hidden="true"></span>{lead_form(topic, hint=hint, context=context, submit=submit)}</div>
 </div>'''
     return (wave_band('down', 'wave-band--inset')
-            + f'<section class="section section--inset bg-dots on-dark lead-dark" id="{id_}" data-beams><div class="container">{inner}</div></section>')
+            + f'<section class="section section--inset bg-dots on-dark lead-dark" id="{id_}"><div class="container">{inner}</div></section>')
 
 
 # ---------------------------------------------------------------- шапка и меню
