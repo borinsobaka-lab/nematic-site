@@ -927,16 +927,20 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
     const cv = document.createElement('canvas'); cv.className = 'runners'; cv.setAttribute('aria-hidden', 'true');
     box.prepend(cv);
     const ctx = cv.getContext('2d');
-    let w = 0, h = 0, beams = [], raf = 0, last = 0, on = false;
+    let w = 0, h = 0, beams = [], raf = 0, last = 0, on = false, gap = 0;
     const size = () => {
       const dpr = Math.min(devicePixelRatio || 1, 2); w = box.clientWidth; h = box.clientHeight;
       cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
+    // Полоски живут только в правой верхней четверти плашки (просьба владельца 09.12.2026): x от w/2, y до h/2
     const spawn = () => {
-      const horiz = Math.random() < .65, dir = Math.random() < .5 ? 1 : -1;
-      const len = 70 + Math.random() * 120, speed = 80 + Math.random() * 120, span = horiz ? w : h;
-      const line = OFF + STEP * Math.floor(Math.random() * ((horiz ? h : w) / STEP));
-      return { horiz, dir, len, speed, line, span, pos: dir > 0 ? -len : span + len, c: COLORS[Math.floor(Math.random() * COLORS.length)] };
+      const horiz = Math.random() < .6, dir = Math.random() < .5 ? 1 : -1;
+      const len = 60 + Math.random() * 90, speed = 70 + Math.random() * 90;
+      const x0 = w / 2, y1 = h / 2;
+      const [from, to] = horiz ? [x0, w] : [0, y1];
+      const line = horiz ? OFF + STEP * Math.floor(Math.random() * (y1 / STEP))
+                         : OFF + STEP * Math.ceil((x0 - OFF) / STEP) + STEP * Math.floor(Math.random() * ((w - x0) / STEP));
+      return { horiz, dir, len, speed, line, from, to, pos: dir > 0 ? from - len : to + len, c: COLORS[Math.floor(Math.random() * COLORS.length)] };
     };
     const draw = b => {
       const head = b.pos, tail = b.pos - b.dir * b.len;
@@ -957,9 +961,12 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
     const tick = t => {
       const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
       ctx.clearRect(0, 0, w, h);
-      const want = Math.max(3, Math.round(w * h / 60000));
-      while (beams.length < want) { const b = spawn(); b.pos += b.dir * Math.random() * b.span * .6; beams.push(b); }
-      beams = beams.filter(b => { b.pos += b.dir * b.speed * dt; draw(b); return b.dir > 0 ? b.pos - b.len < b.span : b.pos + b.len > 0; });
+      ctx.save(); ctx.beginPath(); ctx.rect(w / 2, 0, w / 2, h / 2); ctx.clip();
+      // Реже: не больше двух полосок разом, новая — с паузой
+      gap -= dt;
+      if (beams.length < 2 && gap <= 0) { beams.push(spawn()); gap = .6 + Math.random() * 1.4; }
+      beams = beams.filter(b => { b.pos += b.dir * b.speed * dt; draw(b); return b.dir > 0 ? b.pos - b.len < b.to : b.pos + b.len > b.from; });
+      ctx.restore();
       raf = on ? requestAnimationFrame(tick) : 0;
     };
     size(); addEventListener('resize', size);
