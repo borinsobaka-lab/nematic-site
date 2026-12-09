@@ -1647,3 +1647,31 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
   background: radial-gradient(circle at 35% 40%, #9b3fd0, transparent 60%), radial-gradient(circle at 65% 60%, #ff5a4a, transparent 60%), radial-gradient(circle at 50% 50%, #2c3ec8, transparent 70%); }
 .hero-3d__canvas { position: relative; display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
 .hero-3d.is-drag .hero-3d__canvas { cursor: grabbing; }
+
+/* Последние подложки старого типа — в языке тёмных сцен (решение владельца 09.12.2026): тёмная основа, свечение
+   двух цветов направления, точечная сетка; пастели и белых штрихов (.stage__rods) больше нет нигде */
+.svc__cover, .hub.hub, .sec-fact--teal {
+  background: radial-gradient(rgba(255, 255, 255, .09) 1px, transparent 1px) 0 0 / 18px 18px,
+    radial-gradient(70% 80% at 92% 100%, color-mix(in oklab, var(--d2) 50%, transparent), transparent 72%),
+    radial-gradient(65% 70% at 4% 0%, color-mix(in oklab, var(--d1) 44%, transparent), transparent 72%),
+    linear-gradient(180deg, #17171f 0%, var(--bg-dark) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+:is(.svc__cover, .hub, .sec-fact--teal) > :is(.stage__bg, .stage__rods) { display: none; }
+.svc__icon { background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22), 0 0 50px -6px color-mix(in oklab, var(--d2) 70%, transparent), 0 20px 40px -20px rgba(0, 0, 0, .6); }
+/* Схема приложения на «Мероприятиях»: окна остаются белыми, подписи и провод — светлые */
+.hub.hub .hub__label { color: rgba(255, 255, 255, .55); }
+.hub.hub .hub__wire { background: rgba(255, 255, 255, .22); }
+.hub.hub .hub__mod { background: rgba(255, 255, 255, .94); }
+.hub.hub .hub__core { box-shadow: 0 0 0 6px rgba(255, 255, 255, .12), 0 30px 60px -24px rgba(0, 0, 0, .7); }
+.hub.hub .hub__base { background: rgba(0, 0, 0, .35); border-top: 1px solid rgba(255, 255, 255, .08); }
+/* Безопасность на главной: бирюза направления «Обучение» */
+.sec-fact--teal { --d1: var(--teal-500); --d2: color-mix(in oklab, var(--teal-500) 70%, var(--ocean-500, #0b72b5)); }
+/* Бирюзовые плашки безопасности должны отличаться от соседних тёмных — свечение сильнее, на всю плашку */
+.sec-fact--teal { background: radial-gradient(rgba(255, 255, 255, .09) 1px, transparent 1px) 0 0 / 18px 18px,
+    radial-gradient(90% 110% at 100% 100%, color-mix(in oklab, var(--teal-500) 70%, transparent), transparent 70%),
+    radial-gradient(70% 90% at 0% 0%, color-mix(in oklab, var(--teal-500) 45%, transparent), transparent 72%),
+    linear-gradient(180deg, #121a1d 0%, var(--bg-dark) 100%); }
+.svc__cover { background: radial-gradient(rgba(255, 255, 255, .09) 1px, transparent 1px) 0 0 / 18px 18px,
+    radial-gradient(80% 90% at 92% 100%, color-mix(in oklab, var(--d2) 62%, transparent), transparent 72%),
+    radial-gradient(70% 80% at 4% 0%, color-mix(in oklab, var(--d1) 55%, transparent), transparent 72%),
+    linear-gradient(180deg, #17171f 0%, var(--bg-dark) 100%); }
