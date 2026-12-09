@@ -1745,7 +1745,7 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 .lead-client__title { font-weight: 600; color: #fff; }
 .lead-client p { margin: 6px 0 0; font-size: var(--fs-sm); line-height: 1.5; color: rgba(255, 255, 255, .6); }
 .lead-formwrap { position: relative; }
-.lead-glow { position: absolute; inset: -12% -12% 0; z-index: 0; pointer-events: none; filter: blur(46px);
+.lead-glow { position: absolute; inset: 0 -12%; z-index: 0; pointer-events: none; filter: blur(46px);
   background: radial-gradient(45% 45% at 78% 14%, rgba(139, 92, 246, .85), transparent 72%), radial-gradient(42% 40% at 12% 88%, rgba(236, 72, 153, .6), transparent 72%),
     radial-gradient(34% 34% at 92% 92%, rgba(251, 191, 36, .4), transparent 72%), radial-gradient(30% 30% at 8% 10%, rgba(59, 116, 255, .4), transparent 72%); animation: lead-glow 14s ease-in-out infinite alternate; }
 @keyframes lead-glow { to { transform: translate(-3%, 2%) scale(1.06) rotate(4deg); } }
@@ -1767,3 +1767,6 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
   background: linear-gradient(180deg, transparent, var(--bg-dark) 85%); }
 .lead-dark > .container { position: relative; z-index: 1; }
 main:has(.lead-dark) + .footer--flush { border-top: 0; }
+/* …и сверху так же: точки проявляются из тёмной волны, а не начинаются чертой */
+.lead-dark::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 200px; z-index: 0; pointer-events: none;
+  background: linear-gradient(0deg, transparent, var(--bg-dark) 85%); }
