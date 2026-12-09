@@ -234,6 +234,7 @@ def feature(ic, title, text, tone=None):
 def faq(items, single=False):
     rows = []
     for q, a in items:
+        a = a if a.lstrip().startswith('<') else f'<p>{a}</p>'   # короткий ответ строкой — абзацем, как развёрнутые
         rows.append(f'<div class="acc-item"><button class="acc-trigger" aria-expanded="false">{q}{icon("chevron-down")}</button>'
                     f'<div class="acc-panel"><div><div class="acc-panel__inner">{a}</div></div></div></div>')
     mode = '"single"' if single else ''
