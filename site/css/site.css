@@ -1773,3 +1773,6 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 /* Плашку «По заявке» в форме не показываем — она удлиняла форму (решение владельца 09.12.2026).
    Продукт, роль или расчёт по-прежнему уходят менеджеру скрытым полем context. */
 .lead-ctx { display: none !important; }
+/* Пункты верхнего меню — чуть крупнее (просьба владельца 09.12.2026) */
+.nav__link, .nav__ai { font-size: 16px; }
+.nav__link .icon { width: 15px; height: 15px; }
