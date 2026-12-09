@@ -374,7 +374,7 @@ def lead_section(title_html, points, topic=None, cls='section--soft', id_='reque
     <h2 class="t-h1">{title_html}</h2>
     <div class="lead-steps__label">Что будет после заявки</div>
     <ol class="lead-steps">{steps}</ol>
-    <div class="lead-trust"><span>{icon("check-circle")}Ответим в течение рабочего дня</span></div>
+    <div class="lead-trust"><span><span class="lead-faces" aria-hidden="true"><img src="media/team/face-roman.webp" alt="" loading="lazy"><img src="media/team/face-vladislav.webp" alt="" loading="lazy"><img src="media/team/face-vladimir.webp" alt="" loading="lazy"></span>Ответим в течение рабочего дня</span></div>
     <div class="lead-client"><div class="lead-client__title">Уже работаете с нами?</div><p>Свяжитесь со своим менеджером или напишите в поддержку. Контакты указаны в договоре и в панели управления.</p></div>
   </div>
   <div class="lead-formwrap"><span class="lead-glow" aria-hidden="true"></span>{lead_form(topic, hint=hint, context=context, submit=submit)}</div>

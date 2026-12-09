@@ -1787,3 +1787,9 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 /* Планшет (768–900): в две колонки форма заявки сжималась до 170 px, поля обрезали подсказки.
    До 900 px форма и текст идут друг под другом (проверка вёрстки по ширинам, 09.12.2026). */
 @media (max-width: 900px) { .contacts-hero .lead-grid { grid-template-columns: minmax(0, 1fr); } }
+/* Вместо галочки — стопка лиц: заявку прочтут живые люди (решение владельца 09.12.2026) */
+.lead-trust span.lead-faces { display: inline-flex; padding: 0; background: none; box-shadow: none; border-radius: 0; gap: 0; }
+.lead-trust .lead-faces img { width: 28px; height: 28px; border-radius: 50% !important; corner-shape: round; object-fit: cover; flex: none;
+  box-shadow: 0 0 0 2px #1a1b22; background: #2a2b33; }
+.lead-trust .lead-faces img + img { margin-left: -9px; }
+.lead-trust span:has(.lead-faces) { padding: 6px 16px 6px 7px; gap: 10px; }
