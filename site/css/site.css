@@ -1766,7 +1766,6 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 .lead-dark::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 220px; z-index: 0; pointer-events: none;
   background: linear-gradient(180deg, transparent, var(--bg-dark) 85%); }
 .lead-dark > .container { position: relative; z-index: 1; }
-main:has(.lead-dark) + .footer--flush { border-top: 0; }
 /* …и сверху так же: точки проявляются из тёмной волны, а не начинаются чертой */
 .lead-dark::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 200px; z-index: 0; pointer-events: none;
   background: linear-gradient(0deg, transparent, var(--bg-dark) 85%); }
