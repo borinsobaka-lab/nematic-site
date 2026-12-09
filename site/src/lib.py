@@ -278,6 +278,70 @@ def lead_context(text=''):
             f'<div class="lead-ctx__text" data-lead-ctx-text>{text}</div><input type="hidden" name="context" value="{text}"></div>')
 
 
+# Телефон с кодом страны (просьба владельца 09.12.2026): кнопка «+7 и флаг» открывает список стран с поиском;
+# в поиск можно ввести и любой свой код. Флаги — простые круглые SVG, без внешних картинок. Логика — site.js, [data-tel]
+PHONE_COUNTRIES = [
+    ('ru', 'Россия', '+7'), ('kz', 'Казахстан', '+7'), ('by', 'Беларусь', '+375'), ('uz', 'Узбекистан', '+998'),
+    ('kg', 'Киргизия', '+996'), ('tj', 'Таджикистан', '+992'), ('am', 'Армения', '+374'), ('az', 'Азербайджан', '+994'),
+    ('ge', 'Грузия', '+995'), ('rs', 'Сербия', '+381'), ('tr', 'Турция', '+90'), ('ae', 'ОАЭ', '+971'),
+    ('cn', 'Китай', '+86'), ('de', 'Германия', '+49'), ('gb', 'Великобритания', '+44'), ('us', 'США и Канада', '+1'),
+]
+
+
+def _h3(a, b, c):
+    return (f'<rect width="30" height="7" fill="{a}"/><rect y="6.6" width="30" height="7" fill="{b}"/>'
+            f'<rect y="13.3" width="30" height="6.7" fill="{c}"/>')
+
+
+FLAGS = {
+    'ru': _h3('#fff', '#1c57a7', '#d52b1e'),
+    'kz': '<rect width="30" height="20" fill="#00afca"/><circle cx="15" cy="9" r="4" fill="#fec50c"/><rect x="9" y="14.5" width="12" height="1.4" rx=".7" fill="#fec50c"/>',
+    'by': ('<rect width="30" height="20" fill="#4aa657"/><rect width="30" height="13.3" fill="#c8313e"/><rect width="5" height="20" fill="#fff"/>'
+           '<path d="M2.5 1l1.6 2.5-1.6 2.5L.9 3.5zm0 7l1.6 2.5-1.6 2.5L.9 10.5zm0 7l1.6 2.5L2.5 20 .9 17.5z" fill="#c8313e"/>'),
+    'uz': ('<rect width="30" height="20" fill="#1eb53a"/><rect width="30" height="13.3" fill="#fff"/><rect width="30" height="6.4" fill="#0099b5"/>'
+           '<rect y="6.4" width="30" height=".7" fill="#ce1126"/><rect y="12.6" width="30" height=".7" fill="#ce1126"/>'
+           '<circle cx="9" cy="3.2" r="2" fill="#fff"/><circle cx="9.8" cy="3.2" r="1.7" fill="#0099b5"/>'),
+    'kg': '<rect width="30" height="20" fill="#e8112d"/><circle cx="15" cy="10" r="5" fill="#ffef00"/><circle cx="15" cy="10" r="3" fill="#e8112d"/><circle cx="15" cy="10" r="2.2" fill="#ffef00"/>',
+    'tj': '<rect width="30" height="20" fill="#060"/><rect width="30" height="14" fill="#fff"/><rect width="30" height="6" fill="#c00"/><path d="M12.5 11.6h5l-.6-2-1.9 1.1-1.9-1.1z" fill="#f8c300"/>',
+    'am': _h3('#d90012', '#0033a0', '#f2a800'),
+    'az': _h3('#00b5e2', '#ef3340', '#509e2f') + '<circle cx="14.3" cy="10" r="2.4" fill="#fff"/><circle cx="15" cy="10" r="1.9" fill="#ef3340"/><circle cx="17.2" cy="10" r=".8" fill="#fff"/>',
+    'ge': ('<rect width="30" height="20" fill="#fff"/><rect x="13" width="4" height="20" fill="#e8112d"/><rect y="8" width="30" height="4" fill="#e8112d"/>'
+           '<path d="M5.5 3.2h2v1.3h1.3v2H7.5v1.3h-2V6.5H4.2v-2h1.3zm17 0h2v1.3h1.3v2h-1.3v1.3h-2V6.5h-1.3v-2h1.3zm-17 9h2v1.3h1.3v2H7.5v1.3h-2v-1.3H4.2v-2h1.3zm17 0h2v1.3h1.3v2h-1.3v1.3h-2v-1.3h-1.3v-2h1.3z" fill="#e8112d"/>'),
+    'rs': _h3('#c6363c', '#0c4076', '#fff'),
+    'tr': '<rect width="30" height="20" fill="#e30a17"/><circle cx="12.5" cy="10" r="5" fill="#fff"/><circle cx="13.8" cy="10" r="4" fill="#e30a17"/><path d="M19.8 10l2.4-.8-1.5 2.1V8.7l1.5 2.1z" fill="#fff"/>',
+    'ae': '<rect width="30" height="20" fill="#000"/><rect width="30" height="13.3" fill="#fff"/><rect width="30" height="6.7" fill="#00732f"/><rect width="11" height="20" fill="#f00"/>',
+    'cn': '<rect width="30" height="20" fill="#ee1c25"/><path d="M10 3l1.2 3.6H15l-3.1 2.2 1.2 3.6L10 10.2l-3.1 2.2 1.2-3.6L5 6.6h3.8z" fill="#ffde00"/>',
+    'de': _h3('#000', '#dd0000', '#ffce00'),
+    'gb': ('<rect width="30" height="20" fill="#012169"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="4"/>'
+           '<path d="M0 0l30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.6"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/>'
+           '<path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="3.4"/>'),
+    'us': ('<rect width="30" height="20" fill="#fff"/>'
+           + ''.join(f'<rect y="{i * 20 / 6.5:.2f}" width="30" height="1.54" fill="#b22234"/>' for i in range(7))
+           + '<rect width="13" height="10.8" fill="#3c3b6e"/>'),
+}
+
+
+def flag(code):
+    inner = FLAGS.get(code)
+    if not inner:
+        return f'<span class="flag flag--none">{icon("globe-a")}</span>'
+    return f'<span class="flag"><svg viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{inner}</svg></span>'
+
+
+def phone_input():
+    opts = ''.join(f'<li role="option" tabindex="-1" data-cc="{c}" data-code="{code}"><span class="tel__flag">{flag(c)}</span>'
+                   f'<span class="tel__name">{n}</span><span class="tel__code">{code}</span></li>'
+                   for c, n, code in PHONE_COUNTRIES)
+    return (f'<div class="tel" data-tel>'
+            f'<input class="tel__num" id="f-tel" name="phone" type="tel" inputmode="tel" placeholder="(999) 123-45-67" autocomplete="tel-national">'
+            f'<button type="button" class="tel__cc" aria-haspopup="listbox" aria-expanded="false" aria-label="Код страны: Россия, +7">'
+            f'<span class="tel__ccv">+7</span><span class="tel__flag">{flag("ru")}</span></button>'
+            f'<input type="hidden" name="phone_code" value="+7">'
+            f'<div class="tel__pop" hidden><div class="tel__search">{icon("search")}'
+            f'<input type="text" inputmode="search" placeholder="Страна или код, например +375" aria-label="Поиск страны или кода"></div>'
+            f'<ul class="tel__list" role="listbox">{opts}</ul><button type="button" class="tel__own" hidden></button></div></div>')
+
+
 def lead_form(topic=None, note='Ответим в течение рабочего дня', hint=HINT, context='', submit='Отправить заявку'):
     opts = ''.join(f'<div class="select__opt" role="option" data-value="{t}"'
                    f'{" aria-selected=\"true\"" if t == topic else ""}>{t}</div>' for t in TOPICS)
@@ -290,7 +354,7 @@ def lead_form(topic=None, note='Ответим в течение рабочег�
     <div class="field" data-required data-msg-required="Укажите имя"><label class="field__label" for="f-name">Имя<span class="req">*</span></label><input class="input" id="f-name" name="name" placeholder="Как к вам обращаться" autocomplete="name"><span class="field__error"></span></div>
     <div class="field"><label class="field__label" for="f-company">Компания</label><input class="input" id="f-company" name="company" placeholder="Название компании" autocomplete="organization"></div>
     <div class="field" data-required data-msg-required="Укажите рабочую почту"><label class="field__label" for="f-mail">Рабочая почта<span class="req">*</span></label><input class="input" id="f-mail" name="email" type="email" placeholder="name@company.ru" autocomplete="email"><span class="field__error"></span></div>
-    <div class="field"><label class="field__label" for="f-tel">Телефон</label><div class="input-group"><span class="input-group__addon">+7</span><input class="input" id="f-tel" name="phone" type="tel" placeholder="900 000-00-00" autocomplete="tel"></div><span class="field__error"></span></div>
+    <div class="field" data-msg-tel="Нужно 10 цифр после +7 — например, (999) 123-45-67" data-msg-pattern="Проверьте номер: только цифры, от 5 до 15"><label class="field__label" for="f-tel">Телефон</label>{phone_input()}<span class="field__error"></span></div>
     <div class="field span-2" data-required data-msg-required="Выберите направление"><span class="field__label" id="l-topic">Выберите направление<span class="req">*</span></span>
       <div class="select" data-select><input type="hidden" name="topic" value="{val}"><button type="button" class="select__btn" data-empty="{empty}" data-placeholder="Выберите" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="l-topic"><span class="select__value">{shown}</span>{icon("chevron-down")}</button>
         <div class="select__list" role="listbox">{opts}</div></div>

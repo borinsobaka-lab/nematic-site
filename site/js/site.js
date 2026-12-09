@@ -978,3 +978,75 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
     }).observe(box);
   });
 })();
+
+// Телефон с кодом страны [data-tel] (просьба владельца 09.12.2026). Кнопка «код и флаг» открывает список стран
+// с поиском по названию и коду; если введённый код не из списка — пункт «Использовать +…» с нейтральным флагом.
+// Для +7 номер оформляется маской (999) 123-45-67 и проверяется как 10 цифр, для остальных — от 5 до 15 цифр.
+(() => {
+  document.querySelectorAll('[data-tel]').forEach(box => {
+    const btn = box.querySelector('.tel__cc'), ccv = box.querySelector('.tel__ccv'), flagBox = btn.querySelector('.tel__flag');
+    const num = box.querySelector('.tel__num'), code = box.querySelector('input[name="phone_code"]');
+    const pop = box.querySelector('.tel__pop'), q = pop.querySelector('.tel__search input');
+    const items = [...pop.querySelectorAll('li')], own = pop.querySelector('.tel__own');
+    const none = '<span class="flag flag--none"><svg class="icon" aria-hidden="true"><use href="#i-globe-a"/></svg></span>';
+    const mask7 = d => {
+      d = d.slice(0, 10); if (!d) return '';
+      let s = '(' + d.slice(0, 3); if (d.length >= 3) s += ') ' + d.slice(3, 6); if (d.length > 6) s += '-' + d.slice(6, 8); if (d.length > 8) s += '-' + d.slice(8, 10);
+      return d.length < 3 ? '(' + d : s;
+    };
+    const set = (c, name, flagHtml, li) => {
+      ccv.textContent = c; code.value = c; flagBox.innerHTML = flagHtml;
+      btn.setAttribute('aria-label', `Код страны: ${name}, ${c}`);
+      items.forEach(x => x.setAttribute('aria-selected', String(x === li)));
+      const ru = c === '+7';
+      num.type = ru ? 'tel' : 'text'; num.inputMode = 'tel';
+      if (ru) { num.removeAttribute('pattern'); num.placeholder = '(999) 123-45-67'; num.value = mask7(num.value.replace(/\D/g, '')); }
+      else { num.setAttribute('pattern', '[0-9 ()-]*[0-9][0-9 ()-]*'); num.placeholder = 'Номер телефона'; num.value = num.value.replace(/[^\d ()-]/g, ''); }
+      num.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    const open = on => {
+      pop.hidden = !on; btn.setAttribute('aria-expanded', String(on));
+      if (on) { q.value = ''; filter(); q.focus(); }
+    };
+    const filter = () => {
+      const t = q.value.trim().toLowerCase(), digits = t.replace(/\D/g, '');
+      let any = false;
+      items.forEach(li => {
+        const ok = !t || li.textContent.toLowerCase().includes(t) || (digits && li.dataset.code.slice(1).startsWith(digits));
+        li.hidden = !ok; any = any || ok;
+      });
+      const exact = digits && items.some(li => li.dataset.code === '+' + digits);
+      own.hidden = !(digits && digits.length <= 4 && /^\+?\d+$/.test(t) && !exact);
+      if (!own.hidden) own.innerHTML = `${none}<span class="tel__name">Использовать код</span><span class="tel__code">+${digits}</span>`;
+    };
+    btn.addEventListener('click', () => open(pop.hidden));
+    q.addEventListener('input', filter);
+    items.forEach(li => li.addEventListener('click', () => {
+      set(li.dataset.code, li.querySelector('.tel__name').textContent, li.querySelector('.tel__flag').innerHTML, li); open(false); num.focus();
+    }));
+    own.addEventListener('click', () => { const c = '+' + q.value.replace(/\D/g, ''); set(c, 'другая страна', none, null); open(false); num.focus(); });
+    q.addEventListener('keydown', e => {
+      const vis = [...items.filter(li => !li.hidden), ...(own.hidden ? [] : [own])];
+      if (e.key === 'Enter') { e.preventDefault(); (vis[0] || {}).click?.(); }
+      if (e.key === 'ArrowDown' && vis[0]) { e.preventDefault(); vis[0].focus(); }
+      if (e.key === 'Escape') { open(false); btn.focus(); }
+    });
+    pop.addEventListener('keydown', e => {
+      const vis = [...items.filter(li => !li.hidden), ...(own.hidden ? [] : [own])], i = vis.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' && i >= 0) { e.preventDefault(); (vis[i + 1] || vis[i]).focus(); }
+      if (e.key === 'ArrowUp' && i >= 0) { e.preventDefault(); (i ? vis[i - 1] : q).focus(); }
+      if (e.key === 'Enter' && i >= 0 && e.target !== q) { e.preventDefault(); vis[i].click(); }
+      if (e.key === 'Escape') { open(false); btn.focus(); }
+    });
+    document.addEventListener('click', e => { if (!pop.hidden && !box.contains(e.target)) open(false); });
+    num.addEventListener('input', e => {
+      if (code.value !== '+7' || !e.isTrusted) return;
+      let d = num.value.replace(/\D/g, '');
+      if (d.length === 11 && /^[78]/.test(d)) d = d.slice(1);      // вставили номер целиком с 8 или 7
+      const end = num.selectionStart === num.value.length;
+      num.value = mask7(d);
+      if (end) num.setSelectionRange(num.value.length, num.value.length);
+    });
+    items[0].setAttribute('aria-selected', 'true');
+  });
+})();
