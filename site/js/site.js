@@ -629,8 +629,11 @@ window.leadContext = (form, text, html) => {
 // Пиксельный след курсора на светлых плашках (образец владельца, 09.12.2026): под курсором проявляется сетка
 // мелких квадратов, рваная по краю, и гаснет следом за ним. Только плашки поставщиков ИИ (.prov, .prov-card);
 // на тёмных экранах не включается. Холст рисуется, только пока есть что гасить.
+// Без курсора след сам «скачет» в правом верхнем углу плашки, как будто туда наведён курсор (просьба владельца
+// 09.12.2026), — плашки живые сразу; навели мышь — след идёт за ней, увели — возвращается в угол.
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const mouse = matchMedia('(hover: hover)').matches;
   const STEP = 6, SQ = 3.5, R = 78, COLOR = '66, 104, 240';
   // Эксклюзивно для плашек поставщиков ИИ (решение владельца 09.12.2026): «Сбер» и «Яндекс» на главной и карточки
   // GigaChat и YandexGPT на «ИИ в продуктах»; с ячеек бенто-сеток снят
@@ -638,7 +641,8 @@ window.leadContext = (form, text, html) => {
     .filter(el => !el.closest('.on-dark, .hero-dark, .section--inset:not(.section--soft), .footer'));
   els.forEach(el => {
     el.classList.add('pix-hover');
-    let cv, ctx, cols, rows, v, noise, w, h, dpr, raf = 0, mx = -1e3, my = -1e3, on = false;
+    let cv, ctx, cols, rows, v, noise, w, h, dpr, raf = 0, mx = -1e3, my = -1e3, on = false, seen = false;
+    const ph = Math.random() * 6.3;
     const setup = () => {
       const r = el.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2);
       w = r.width; h = r.height; cols = Math.ceil(w / STEP); rows = Math.ceil(h / STEP);
@@ -648,13 +652,18 @@ window.leadContext = (form, text, html) => {
     };
     const frame = t => {
       raf = 0; ctx.clearRect(0, 0, w, h); let live = false;
+      // Скачет короткими перебежками: плавная восьмёрка плюс рывок раз в ~1,2 с
+      const k = t / 1000 + ph, hop = Math.floor(k / 1.2);
+      const gx = w - 58 + 26 * Math.sin(k * 1.3) + 14 * Math.sin(hop * 2.7), gy = Math.min(44, h * .28) + 16 * Math.sin(k * 2.1 + 1) + 8 * Math.cos(hop * 1.9);
       const ox = (STEP - SQ) / 2;
       for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
         const i = y * cols + x, cx = x * STEP + STEP / 2, cy = y * STEP + STEP / 2;
         let a = v[i] * .9;
-        if (on) {
+        // Точка следа: курсор, а без него — «призрак», который бродит в правом верхнем углу
+        const px = on ? mx : gx, py = on ? my : gy, R0 = on ? R : Math.min(R * .8, h * .45);
+        if (on || seen) {
           // Рваный край: радиус для каждой клетки свой и чуть дышит во времени
-          const d = Math.hypot(cx - mx, cy - my), rr = R * (.55 + .45 * noise[i]) * (.9 + .1 * Math.sin(t / 240 + noise[i] * 6.3));
+          const d = Math.hypot(cx - px, cy - py), rr = R0 * (.55 + .45 * noise[i]) * (.9 + .1 * Math.sin(t / 240 + noise[i] * 6.3));
           if (d < rr) a = Math.max(a, 1 - d / rr);
         }
         v[i] = a < .02 ? 0 : a;
@@ -665,10 +674,14 @@ window.leadContext = (form, text, html) => {
         ctx.fillStyle = `rgba(${COLOR}, ${(.12 + .5 * v[i]) * (.55 + .45 * noise[i])})`;
         ctx.fillRect(x * STEP + ox, y * STEP + ox, SQ, SQ);
       }
-      if (live || on) raf = requestAnimationFrame(frame);
+      if (live || on || seen) raf = requestAnimationFrame(frame);
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
-    el.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; setup(); on = true; kick(); });
+    setup();
+    new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) kick(); }).observe(el);
+    addEventListener('resize', () => { if (cv && Math.abs(el.getBoundingClientRect().width - w) > 1) setup(); });
+    if (!mouse) return;
+    el.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; on = true; kick(); });
     el.addEventListener('pointermove', e => { if (!cv) return; const r = el.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
     el.addEventListener('pointerleave', () => { on = false; kick(); });
   });
