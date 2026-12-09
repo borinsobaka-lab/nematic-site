@@ -1684,11 +1684,11 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 /* Развёрнутые ответы в «Частых вопросах» (просьба владельца 09.12.2026): абзацы, списки с точкой, ссылки дальше по сайту */
 .faq-wrap { max-width: 880px; }
 .faq-wrap .acc-panel__inner { padding: 0 56px 28px 0; font-size: var(--fs-body); line-height: 26px; color: var(--ink-600); }
-.faq-wrap .acc-panel__inner > * + * { margin-top: 12px; }
-.faq-wrap .acc-panel__inner p { margin: 0; }
+.faq-wrap .acc-panel__inner :is(p, .faq-list) { margin: 0; }
+.faq-wrap .acc-panel__inner > :is(p, .faq-list) + :is(p, .faq-list) { margin-top: 14px; }
 .faq-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .faq-list li { position: relative; padding-left: 22px; }
-.faq-list li::before { content: ''; position: absolute; left: 4px; top: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--violet-500); }
+.faq-list li::before { content: ''; position: absolute; left: 4px; top: 10px; width: 7px; height: 7px; border-radius: 50%; corner-shape: round; background: var(--violet-500); }
 .faq-wrap .acc-panel__inner a { color: var(--ink-900); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--violet-500) 55%, transparent); text-underline-offset: 3px; text-decoration-thickness: 1.5px; transition: color var(--dur); }
 .faq-wrap .acc-panel__inner a:hover { color: var(--violet-500); }
 .faq-wrap .acc-panel__inner b { color: var(--ink-900); font-weight: var(--fw-semibold); }
