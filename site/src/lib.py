@@ -138,6 +138,12 @@ def duo_cover(desk, mob, dir_, cls='', chips=(), extra=''):
             f'<span class="laptop">{img(*desk)}</span><span class="phone">{img(*mob)}</span>{_chips(chips)}{extra}</figure>')
 
 
+def pair_cover(back, front, dir_, cls=''):
+    """Два телефона: один стоит за другим. back/front — (путь, alt)."""
+    return (f'<figure class="phone-cover phone-cover--wide phone-cover--pair cover--{dir_}{_c(cls)}">{stage_deco()}'
+            f'<span class="phone phone--back">{img(*back)}</span><span class="phone">{img(*front)}</span></figure>')
+
+
 def _img_size(src):
     """width/height картинки из site/ — браузер знает пропорцию до загрузки и рамка не прыгает."""
     w, h = _image_size((SITE_DIR / src).read_bytes(), src)

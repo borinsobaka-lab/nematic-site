@@ -2512,5 +2512,13 @@
 "Карта площадки на компьютере: план этажа, метки объектов и список с поиском": "Venue map on a computer: floor plan, place markers and a searchable list",
 "Карта площадки в телефоне: поиск, категории и список объектов": "Venue map on a phone: search, categories and a list of places",
 "Где мастер-классы?": "Where are the workshops?",
-"Первый этаж, мастерские Studio 1, 2 и 3.": "First floor, Studio 1, 2 and 3."
+"Первый этаж, мастерские Studio 1, 2 и 3.": "First floor, Studio 1, 2 and 3.",
+"Телефон участника: личный QR-код в приложении мероприятия": "Attendee’s phone: a personal QR code in the event app",
+"Телефон сотрудника: сканер отметил участника на входе": "Staff phone: the scanner has checked an attendee in",
+"Сканер сотрудника и QR-код участника": "Staff scanner and attendee QR code",
+"QR-код участника": "Attendee QR code",
+"Участник отмечен": "Attendee checked in",
+"Повторный проход": "Repeat entry",
+"Поиск по фамилии": "Search by last name",
+"Отметка без связи": "Offline check-in"
 }

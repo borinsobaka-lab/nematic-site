@@ -7,7 +7,7 @@ from pathlib import Path
 import seo
 from faq import FAQS
 from lib import (_c, lead_steps, wave_band, screens, screen_tabs, point_cells, icon, icon_pair, arrow, btn, checklist, section, head, stage, stage_deco, feature, faq_section,
-                 cta_band, crumbs, lead_section, lead_form, tile, dname, tag_new, shots, phone_cover, duo_cover, img)
+                 cta_band, crumbs, lead_section, lead_form, tile, dname, tag_new, shots, phone_cover, duo_cover, pair_cover, img)
 
 TONES = ['violet', 'azure', 'berry', 'teal', 'amber', 'scarlet', 'mint', 'coral']
 
@@ -70,6 +70,8 @@ APP_SHOT = ('media/app-home.webp', 'Главный экран приложени
 HALL_SHOT = ('media/interactive-hall-poll.webp', 'Большой экран в зале: результаты голосования, QR-код и код для входа')
 MAP_SHOT = ('media/map-desktop.webp', 'Карта площадки на компьютере: план этажа, метки объектов и список с поиском')
 MAP_PHONE_SHOT = ('media/map-phone.webp', 'Карта площадки в телефоне: поиск, категории и список объектов')
+QR_SHOT = ('media/app-screen-qr.webp', 'Телефон участника: личный QR-код в приложении мероприятия')
+SCANNER_SHOT = ('media/checkin-phone-hero.webp', 'Телефон сотрудника: сканер отметил участника на входе')
 VOTE_SHOT = ('media/interactive-phone-poll.webp', 'Голосование в телефоне участника: четыре варианта ответа')
 STREAM_SHOT = ('media/web-screen-stream.webp', 'Онлайн-платформа мероприятия на компьютере: трансляция, меню разделов и новости')
 
@@ -1505,7 +1507,8 @@ def product_page(p):
     # У приложения — настоящие скриншоты в наклонных рамках: онлайн-платформа и телефон перед ней; у остальных — нарисованная сцена
     visual = duo_cover(STREAM_SHOT, APP_SHOT, 'events', 'phone-cover--hero cover--app', extra=_app_poll()) if p['id'] == 'app' else \
         duo_cover(HALL_SHOT, VOTE_SHOT, 'events', 'phone-cover--hero cover--hall', extra=_quiz_leaders()) if p['id'] == 'interactive' else \
-        duo_cover(MAP_SHOT, MAP_PHONE_SHOT, 'events', 'phone-cover--hero cover--hall', extra=_map_helper()) if p['id'] == 'map' else scene(p['scene'])
+        duo_cover(MAP_SHOT, MAP_PHONE_SHOT, 'events', 'phone-cover--hero cover--hall', extra=_map_helper()) if p['id'] == 'map' else \
+        pair_cover(QR_SHOT, SCANNER_SHOT, 'events', 'phone-cover--hero') if p['id'] == 'checkin' else scene(p['scene'])
     hero = f'''<section class="hero hero--dir hero-dark on-dark"><div class="container">
 {crumbs([("Главная", "index.html"), (d["name"], d["href"]), (page_name, None)])}
 <div class="hero__grid">
