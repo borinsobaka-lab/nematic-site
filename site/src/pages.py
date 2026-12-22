@@ -7,7 +7,7 @@ from pathlib import Path
 import seo
 from faq import FAQS
 from lib import (_c, lead_steps, wave_band, screens, screen_tabs, point_cells, icon, icon_pair, arrow, btn, checklist, section, head, stage, stage_deco, feature, faq_section,
-                 cta_band, crumbs, lead_section, lead_form, tile, dname, tag_new, shots, phone_cover, duo_cover)
+                 cta_band, crumbs, lead_section, lead_form, tile, dname, tag_new, shots, phone_cover, duo_cover, img)
 
 TONES = ['violet', 'azure', 'berry', 'teal', 'amber', 'scarlet', 'mint', 'coral']
 
@@ -1460,10 +1460,12 @@ def _app_poll():
             f'<b class="app-poll__q">Какая тема вам ближе?</b><ul>{rows}</ul><small>Ответили 312 человек</small></div>')
 
 
-def _admin_cell(a):
-    """Тёмная плашка в свободной ячейке «Возможностей»: управление самостоятельно, кнопка открывает окно со снимками админки."""
-    return (f'<div class="cell admin-cell on-dark"><span class="admin-cell__ic">{icon("settings", bold=True)}</span><div class="cell__title">{a["title"]}</div>'
-            f'<p class="cell__desc">{a["text"]}</p><button class="btn btn--tonal btn--md" type="button" data-modal-open="admin">{a["button"]}</button></div>')
+def _admin_banner(a):
+    """Широкая плашка под шагами: управлять самому или доверить нам; справа край админки, кнопка открывает окно со снимками."""
+    shot_src = f'media/{a["shots"][0][0]}.webp'
+    return (f'<div class="admin-banner"><div class="admin-banner__copy"><h3 class="t-h3">{a["title"]}</h3><p class="t-secondary">{a["text"]}</p>'
+            f'<button class="btn btn--primary btn--md" type="button" data-modal-open="admin">{a["button"]}</button></div>'
+            f'<div class="admin-banner__shot" aria-hidden="true">{img(shot_src, "")}</div></div>')
 
 
 def _admin_modal(a):
@@ -1529,15 +1531,15 @@ def product_page(p):
         modes = section(head(m['title'], m['lead']) + '<div class="grid grid-2">' + ''.join(
                             f'<div class="card card--bordered card-col">{tile(ic, p["tone"], bold=True)}<h3 class="t-h4 mt-4">{t}</h3>'
                             f'<p class="t-secondary mt-2">{x}</p><div class="mt-6">{checklist(li)}</div></div>' for ic, t, x, li in m['items']) + '</div>', '', 'modes')
-    feats = section(head('Возможности') + '<div class="cells cells--light feat-cells reveal">' + ''.join(
+    feats = section(head('Возможности') + '<div class="cells cells--light feat-cells' + (' cells--fill' if p.get('admin') else '') + ' reveal">' + ''.join(
                         f'<div class="cell">{tile(ic, p["tone"], bold=True)}<div class="cell__title">{t}</div><p class="cell__desc">{d}</p></div>'
-                        for ic, t, d in p['features']) + (_admin_cell(p['admin']) if p.get('admin') else '') + '</div>'
-                    + (_admin_modal(p['admin']) if p.get('admin') else ''),
+                        for ic, t, d in p['features']) + '</div>',
                     'section--soft', 'overview')
     how = ''
     if p['how']:
         how = section(head('Принцип <span class="text-dim">работы</span>', center=True) + '<div class="steps steps--line">' + ''.join(
-            f'<div class="step"><div class="step__title">{a}</div><p class="step__desc">{b}</p></div>' for a, b in p['how']) + '</div>', '', 'how')
+            f'<div class="step"><div class="step__title">{a}</div><p class="step__desc">{b}</p></div>' for a, b in p['how']) + '</div>'
+            + (_admin_banner(p['admin']) + _admin_modal(p['admin']) if p.get('admin') else ''), '', 'how')
     ai = ''
     if has_ai:
         ai = _ai_block([(t, '') for t, _ in p['ai']], '<span class="text-grad-ai">ИИ</span> в продукте', 'section--soft' if p['how'] else '')
