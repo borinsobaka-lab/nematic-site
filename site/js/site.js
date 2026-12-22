@@ -877,7 +877,8 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
   // объём тяжёлый: чёткость не выше 1×, а если кадры тормозят — разрешение снижается само (туманности это не видно)
   let scale = 1, slow = 0;
   const resize = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1) * scale;
+    // на крупном холсте точек не больше, чем было на прежнем (700 px): работа видеокарты не растёт
+    const dpr = Math.min(window.devicePixelRatio || 1, 1, 760 / Math.max(canvas.clientWidth, 1)) * scale;
     const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
   };
