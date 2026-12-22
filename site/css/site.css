@@ -224,6 +224,13 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 .pix-hover { position: relative; isolation: isolate; overflow: hidden; }
 .pix-hover__cv { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
 .prov-card { padding: var(--sp-10); }
+.prov-card__lead { margin-top: var(--sp-3); color: var(--ink-600); }
+.prov-feats { display: grid; gap: var(--sp-6); margin: var(--sp-8) 0 0; padding: var(--sp-8) 0 0; list-style: none; border-top: 1px solid var(--ink-75); }
+.prov-feats li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--sp-4); align-items: start; }
+.prov-feats .icon { width: 24px; height: 24px; color: var(--violet-500, #9b3fd0); }
+.prov-feats p { margin-top: var(--sp-1); }
+.prov-note { max-width: 760px; margin-top: var(--sp-6); font-size: var(--fs-sm); color: var(--ink-500); }
+@media (max-width: 639px) { .prov-card { padding: var(--sp-6) var(--sp-5); } }
 .ai-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-10); }
 .ai-item { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--sp-4); align-items: start; padding-bottom: var(--sp-6); border-bottom: 1px solid var(--ink-75); }
 .ai-item .t-h5 .tag { margin-left: var(--sp-2); vertical-align: middle; }
