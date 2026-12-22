@@ -15,6 +15,13 @@ PHONE, PHONE_HREF = '+7 999 806-02-03', '+79998060203'
 EMAIL = 'info@nematic.ru'
 TELEGRAM, TELEGRAM_HREF = '@nematic_chat', 'https://t.me/nematic_chat'
 WHATSAPP, WHATSAPP_HREF = '+995 591 099 719', 'https://wa.me/995591099719'
+# Юрлицо по листу записи ЕГРЮЛ от 18.12.2026: подвал, политика, микроразметка. Меняется здесь, в одном месте
+COMPANY = {
+    'short': 'ООО «Нематик»', 'full': 'Общество с ограниченной ответственностью «Нематик»',
+    'inn': '2100036068', 'kpp': '210001001', 'ogrn': '1262100006046', 'okved': '62.01',
+    'postcode': '429965', 'region': 'Чувашская Республика', 'city': 'Новочебоксарск', 'street': 'ул. Первомайская, д. 8, кв. 12',
+}
+COMPANY['address'] = '{postcode}, {region}, г. {city}, {street}'.format(**COMPANY)
 STATUS_URL = 'https://status.eventbase.cc/status/ru'
 # Приёмник заявок — маршрут /api/lead админки на российском сервере, дальше Telegram-группа
 LEAD_ENDPOINT = 'https://admin.eventbase.cc/api/lead'
@@ -146,10 +153,10 @@ def graph(fn, body):
     nodes = [
         {'@type': 'Organization', '@id': org, 'name': 'Nematic', 'alternateName': 'Нематик', 'url': SITE_URL + '/',
          'logo': f'{SITE_URL}/design-system/brand/favicon/icon-512.png',
-         'legalName': 'Индивидуальный предприниматель Лопатин Владислав Романович', 'taxID': '502498648291',
+         'legalName': COMPANY['short'], 'taxID': COMPANY['inn'],
          'telephone': PHONE_HREF, 'email': EMAIL, 'sameAs': [TELEGRAM_HREF],
-         'address': {'@type': 'PostalAddress', 'postalCode': '143409', 'addressCountry': 'RU', 'addressRegion': 'Московская область',
-                     'addressLocality': 'Красногорск', 'streetAddress': 'ул. Вилора Трифонова, д. 1'},
+         'address': {'@type': 'PostalAddress', 'postalCode': COMPANY['postcode'], 'addressCountry': 'RU', 'addressRegion': COMPANY['region'],
+                     'addressLocality': COMPANY['city'], 'streetAddress': COMPANY['street']},
          'areaServed': {'@type': 'Country', 'name': 'Россия'}},
         {'@type': 'WebSite', '@id': web, 'url': SITE_URL + '/', 'name': 'Nematic', 'inLanguage': 'ru', 'publisher': {'@id': org}},
     ]

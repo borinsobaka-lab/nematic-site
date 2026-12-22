@@ -1482,9 +1482,7 @@ def product_page(p):
 def policy():
     """Политика обработки персональных данных — src/policy.json. Описывает, что сайт делает на самом деле: меняется форма, доставка заявок или хостинг — меняется и она."""
     doc = json.loads((Path(__file__).parent / 'policy.json').read_text())
-    vals = {'operator': 'Индивидуальный предприниматель Лопатин Владислав Романович', 'inn': '502498648291',
-            'ogrnip': '326508100562670', 'email': seo.EMAIL, 'site': seo.SITE_URL,
-            'address': '143409, Московская обл., г. Красногорск, ул. Вилора Трифонова, д. 1'}
+    vals = {**seo.COMPANY, 'operator': seo.COMPANY['short'], 'email': seo.EMAIL, 'site': seo.SITE_URL}
 
     def fill(t):
         for k, v in vals.items():

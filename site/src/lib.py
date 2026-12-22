@@ -466,19 +466,11 @@ def rebrand_modal():
 </div>'''
 
 
-# Реквизиты продавца — те же, что в подвале сайта EVENTBASE (apps/site, src/lib/site.ts → legal): закон «О защите
-# прав потребителей» требует показывать их на сайте, а не прятать в договоре. Меняются там и здесь вместе.
-LEGAL = [
-    ('Индивидуальный предприниматель', 'Лопатин Владислав Романович'),
-    ('ИНН', '502498648291'),
-    ('ОГРНИП', '326508100562670'),
-    ('Адрес', '143409, Московская обл., г. Красногорск, ул. Вилора Трифонова, д. 1'),
-]
-
-
 def legal_block():
-    rows = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in LEGAL)
-    return f'<dl class="footer__req" aria-label="Реквизиты">{rows}</dl>'
+    """Реквизиты одной строкой через «;» (формат — решение владельца). Сами данные — seo.py, COMPANY."""
+    c = seo.COMPANY
+    return (f'<p class="footer__req">© {c["short"]}, 2026; {c["address"]}; '
+            f'ИНН: {c["inn"]}; ОКВЭД: {c["okved"]}</p>')
 
 
 def header(current=''):
@@ -599,7 +591,7 @@ def footer(waves=True):
       {_footer_cta()}
     </div>
     <div class="footer__bottom">
-      <div class="footer__legal"><span>© 2026 Nematic</span><a href="policy.html">Политика конфиденциальности</a>{COOKIE_LINK}</div>
+      <div class="footer__legal"><a href="policy.html">Политика конфиденциальности</a>{COOKIE_LINK}</div>
       {legal_block()}
     </div>
   </div>
