@@ -187,28 +187,35 @@ def _screen(name, caption):
     return ''
 
 
-def screens(items, cover='events', wide=False):
+def _screen_end(end):
+    """Плашка в конце ленты: экранов в продукте больше, чем в ленте. end — (заголовок, текст, кнопка)."""
+    title, text, label = end
+    return (f'<div class="screen screen--end"><div class="screen-end on-dark"><span class="screen-end__ic">{icon("layers", bold=True)}</span>'
+            f'<h3 class="screen-end__title">{title}</h3><p>{text}</p>{btn(label, "#request", "primary", "md")}</div></div>')
+
+
+def screens(items, cover='events', wide=False, end=None):
     """Лента экранов телефона на сцене направления: (имя файла в media без расширения, подпись).
     wide — экраны компьютера вместо телефона. Листается пальцем и стрелками; стрелки прячутся, когда всё помещается (site.js, .screens)."""
-    figs = ''.join(_screen(n, c) for n, c in items)
+    figs = ''.join(_screen(n, c) for n, c in items) + (_screen_end(end) if end else '')
     nav = ''.join(f'<button class="btn-icon screens__btn" type="button" data-{d} aria-label="{t}">{icon(ic)}</button>'
                   for d, t, ic in (('prev', 'Назад', 'arrow-left'), ('next', 'Вперёд', 'arrow-right')))
     return (f'<div class="screens{" screens--wide" if wide else ""} phone-cover cover--{cover}">{stage_deco()}'
             f'<div class="screens__track" tabindex="0">{figs}</div><div class="screens__nav">{nav}</div></div>')
 
 
-def screen_tabs(tabs, cover='events', uid='scr'):
+def screen_tabs(tabs, cover='events', uid='scr', ends=None):
     """Табы продуктов над лентами экранов: (подпись, [(файл, подпись экрана), …])."""
-    btns, panels = [], []
+    btns, panels, ends = [], [], ends or {}   # ends: подпись таба → плашка в конце ленты
     tabs = [(label, ready) for label, items in tabs if (ready := [i for i in items if _screen(*i)])]
     if len(tabs) == 1:   # выбирать не из чего — лента без табов
-        return screens(tabs[0][1], cover)
+        return screens(tabs[0][1], cover, end=ends.get(tabs[0][0]))
     for i, (label, items) in enumerate(tabs):
         sel = 'true' if i == 0 else 'false'
         btns.append(f'<button class="tab" type="button" role="tab" id="{uid}-t{i}" aria-controls="{uid}-p{i}" aria-selected="{sel}"'
                     f'{"" if i == 0 else " tabindex=\"-1\""}>{label}</button>')
         panels.append(f'<div class="tab-panel" id="{uid}-p{i}" role="tabpanel" aria-labelledby="{uid}-t{i}"{"" if i == 0 else " hidden"}>'
-                      f'{screens(items, cover)}</div>')
+                      f'{screens(items, cover, end=ends.get(label))}</div>')
     return (f'<div class="tabs tabs--outline tabs--center screen-tabs" role="tablist" aria-label="Продукты" data-tabs>{"".join(btns)}</div>'
             + ''.join(panels))
 

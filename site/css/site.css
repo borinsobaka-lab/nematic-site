@@ -1324,6 +1324,22 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
 .screens--wide .screen { width: min(76vw, 800px); }
 .screens--wide .screen__frame { border-radius: var(--r-xl); }
 .screens--wide .screen__frame img { aspect-ratio: 2000 / 1112; border-radius: calc(var(--r-xl) - 7px); }
+/* Плашка в конце ленты: ростом с экран, без подписи под ней (52px — подпись с отступом) */
+.screen--end { width: clamp(250px, 24vw, 290px); padding-bottom: 52px; }
+.screens--wide .screen--end { width: min(76vw, 400px); }
+.screen-end { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--sp-4); padding: var(--sp-6);
+  border-radius: var(--r-2xl); background: rgba(255, 255, 255, .1); color: rgba(255, 255, 255, .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
+.screen-end__ic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--r-lg); background: rgba(255, 255, 255, .14); color: var(--white); }
+.screen-end__ic .icon { width: 26px; height: 26px; }
+.screen-end__title { font-size: var(--fs-h4); line-height: var(--lh-h4); font-weight: var(--fw-semibold); color: var(--white); }
+.screen-end .btn { margin-top: var(--sp-2); }
+.screen-end .btn--primary { background: var(--white); color: var(--ink-900); }
+@media (max-width: 767px) { /* экран компьютера на телефоне низкий — плашка ниже ростом, чтобы лента не вытягивалась */
+  .screens--wide .screen--end { padding-bottom: 0; }
+  .screens--wide .screen-end { gap: var(--sp-2); padding: var(--sp-4) var(--sp-5); font-size: var(--fs-sm); line-height: 1.4; }
+  .screens--wide .screen-end__ic { display: none; }
+}
 .screens__btn { position: absolute; top: 50%; z-index: 2; translate: 0 -50%; background: var(--white); box-shadow: var(--sh-sm); }
 .screens__btn[data-prev] { left: var(--sp-4); }
 .screens__btn[data-next] { right: var(--sp-4); }

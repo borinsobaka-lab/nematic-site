@@ -1,6 +1,6 @@
 """Страницы сайта Nematic. Каждая функция возвращает (имя файла, заголовок, описание, разметка main, текущий пункт)."""
 import re
-from data import DEV_TYPE_IDS, DIRECTIONS, PRODUCTS, ROLES, SCENES, SHOTS, PHOTOS, APP_FORMATS, SCREEN_TABS, direction, product, link_item
+from data import DEV_TYPE_IDS, DIRECTIONS, PRODUCTS, ROLES, SCENES, SHOTS, PHOTOS, APP_FORMATS, SCREEN_ENDS, SCREEN_TABS, direction, product, link_item
 import json
 from pathlib import Path
 
@@ -1146,7 +1146,7 @@ def events():
                         f'<p class="t-body mt-3">Регистрация, вовлечение, эфиры, навигация и связь с участниками</p></div>'
                         f'<div class="catalog__grid">{items}</div></div></div>', '', 'modules')
     gallery = section(head('Продукты <span class="text-dim">вживую</span>', 'Экраны, которые видят участники и сотрудники на площадке.', center=True)
-                      + screen_tabs(SCREEN_TABS, 'events', 'gal'), 'section--soft', 'gallery')
+                      + screen_tabs(SCREEN_TABS, 'events', 'gal', {'Мобильное приложение': SCREEN_ENDS['mobile']}), 'section--soft', 'gallery')
     ai = _ai_block(title='<span class="text-grad-ai">ИИ</span> для участников и&nbsp;организаторов', items=[('Помощник по мероприятию', 'Отвечает о программе, спикерах, стендах и материалах'),
                     ('Рекомендации с объяснением', 'Доклады, стенды, спикеры и знакомства для каждого участника'),
                     ('Голосовой ввод', 'Речь становится текстом с пунктуацией'),
@@ -1489,7 +1489,7 @@ def product_page(p):
     if p['id'] == 'app':
         look = ''.join(section(head(title, lead) + '<div class="cells cells--light cells--4 feat-cells">' + ''.join(
                                    f'<div class="cell">{tile(ic, p["tone"], bold=True)}<div class="cell__title">{t}</div><p class="cell__desc">{x}</p></div>' for ic, t, x in pros)
-                               + '</div><div class="mt-8">' + screens(items, wide=wide) + '</div>', '', anchor)
+                               + '</div><div class="mt-8">' + screens(items, wide=wide, end=SCREEN_ENDS[anchor]) + '</div>', '', anchor)
                        for anchor, title, lead, pros, items, wide in APP_FORMATS)
     feats = section(head('Возможности') + '<div class="cells cells--light feat-cells reveal">' + ''.join(
                         f'<div class="cell">{tile(ic, p["tone"], bold=True)}<div class="cell__title">{t}</div><p class="cell__desc">{d}</p></div>'
