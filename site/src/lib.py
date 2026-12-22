@@ -481,7 +481,7 @@ def lang_switch(lang):
                     for c, n in names.items())
     label = {'ru': 'Ru — язык сайта: русский', 'en': 'En — site language: English'}[lang]
     return (f'<div class="lang" data-lang translate="no"><button type="button" class="lang__btn" aria-label="{label}" aria-expanded="false" aria-controls="lang-menu">'
-            f'{lang.capitalize()}{icon("chevron-down")}</button><div class="lang__menu" id="lang-menu">{items}</div></div>')
+            f'{lang.capitalize()}</button><div class="lang__menu" id="lang-menu">{items}</div></div>')
 
 
 def header(current='', lang='ru'):
