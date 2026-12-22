@@ -1099,8 +1099,8 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
   let v = null; try { v = localStorage.getItem(KEY); } catch (e) { /* спросим ещё раз в следующий визит */ }
   if (v === 'yes') return load();
   if (v === 'no') return;
-  const box = document.createElement('div'); box.className = 'cookie on-dark'; box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'Согласие на cookie');
-  box.innerHTML = '<p class="cookie__text">Мы изучаем посещения сайта с помощью Яндекс Метрики: она использует cookie и записывает действия на странице, кроме введённого в формы. Разрешить?</p><div class="cookie__foot"><button type="button" class="btn btn--secondary btn--md" data-v="no">Отказаться</button><button type="button" class="btn btn--primary btn--md" data-v="yes">Разрешить</button></div>';
+  const box = document.createElement('div'); box.className = 'cookie'; box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'Согласие на cookie');
+  box.innerHTML = '<p class="cookie__text">Мы изучаем посещения сайта с помощью Яндекс Метрики: она использует cookie и записывает действия на странице, кроме введённого в формы. Разрешить?</p><div class="cookie__foot"><button type="button" class="btn btn--secondary btn--md" data-v="no">Отказаться</button><button type="button" class="btn btn--secondary btn--md" data-v="yes">Разрешить</button></div>';
   document.body.append(box); requestAnimationFrame(() => box.classList.add('is-open'));
   box.addEventListener('click', e => {
     const b = e.target.closest('[data-v]'); if (!b) return;
