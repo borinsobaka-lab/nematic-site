@@ -19,7 +19,7 @@ STATUS_URL = 'https://status.eventbase.cc/status/ru'
 LEAD_ENDPOINT = 'https://admin.eventbase.cc/api/lead'
 
 # Пусто — тега или счётчика на сайте нет. Значения выдают Метрика, Вебмастер и Search Console; они не секретны
-METRIKA_ID = os.environ.get('NM_METRIKA_ID', '')
+METRIKA_ID = os.environ.get('NM_METRIKA_ID', '115268442')
 YANDEX_VERIFICATION = os.environ.get('NM_YANDEX_VERIFICATION', '')
 GOOGLE_VERIFICATION = os.environ.get('NM_GOOGLE_VERIFICATION', '')
 # Ключ IndexNow публичный по устройству протокола: он же лежит файлом в корне сайта

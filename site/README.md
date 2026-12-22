@@ -27,7 +27,7 @@ python3 site/check.py DIR          # проверка папки: ссылки, 
   `python3 site/build.py --dist _site && python3 -m http.server -d _site`. Прежние адреса `/events-app.html`
   переадресуют на новые страницей-заглушкой: GitHub Pages не умеет 301. При переезде на свой сервер — заменить на 301.
 - **Новая страница** — строка в `PAGES` и функция в `pages.py`; без строки сборка упадёт.
-- **Метрика, Вебмастер, Search Console** — `METRIKA_ID`, `YANDEX_VERIFICATION`, `GOOGLE_VERIFICATION`. Пусто — ни
+- **Метрика, Вебмастер, Search Console** — `METRIKA_ID` (115268442), `YANDEX_VERIFICATION`, `GOOGLE_VERIFICATION`. Счётчик грузится только после согласия на cookie, поля форм Вебвизор не пишет. Пусто — ни
   счётчика, ни баннера cookie. Цели: `lead_form_submit`, `subscribe`, `contact_click`.
 - **Карточки соцсетей** — `node site/og.js` после смены H1.
 

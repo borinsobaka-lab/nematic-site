@@ -75,9 +75,13 @@ for path, h in html.items():
     faq = [n for n in g if n['@type'] == 'FAQPage']
     if ('id="faq"' in h) != bool(faq) or (faq and len(faq[0]['mainEntity']) < 3):
         bad(path, 'вопросы страницы не попали в микроразметку')
-    for form in re.findall(r'<form class="(?:form-card|footer__sub)"[^>]*>', h):
+    for form in re.findall(r'<form class="(?:form-card|footer__sub) ym-hide-content"[^>]*>', h):
         if f'data-endpoint="{seo.LEAD_ENDPOINT}"' not in form:
             bad(path, 'форма никуда не отправляет')
+
+for path, h in html.items():
+    if f'data-metrika="{seo.METRIKA_ID}"' not in h or len(re.findall(r'<form class="(?:form-card|footer__sub)(?! ym-hide-content)', h)) or re.search(r'<textarea class="(?!ym-disable-keys)', h):
+        bad(path, 'нет счётчика Метрики или форма открыта Вебвизору')
 
 robots = (D / 'robots.txt').read_text()
 if 'Disallow: /' in robots or f'Sitemap: {seo.SITE_URL}/sitemap.xml' not in robots:

@@ -353,7 +353,7 @@ def lead_form(topic=None, note='Ответим в течение рабочег�
     val = topic or ''
     shown = topic or 'Выберите'
     empty = 'false' if topic else 'true'
-    return f'''<form class="form-card" data-validate="Заявка отправлена" data-lead-send="lead" data-endpoint="{seo.LEAD_ENDPOINT}" data-mail="{seo.EMAIL}">
+    return f'''<form class="form-card ym-hide-content" data-validate="Заявка отправлена" data-lead-send="lead" data-endpoint="{seo.LEAD_ENDPOINT}" data-mail="{seo.EMAIL}">
   {HONEYPOT}
   {lead_context(context)}
   <div class="form-grid">
@@ -544,7 +544,7 @@ def _footer_cta():
     """Подвал справа: подписка на рассылку — на месте колонки «Связаться»,
     чьи пункты ушли в «Компанию» (решение владельца 08.12.2026)."""
     return f'''<div class="footer__cta">
-  <form class="footer__sub" data-validate="Вы подписаны" data-lead-send="subscribe" data-endpoint="{seo.LEAD_ENDPOINT}" data-mail="{seo.EMAIL}">
+  <form class="footer__sub ym-hide-content" data-validate="Вы подписаны" data-lead-send="subscribe" data-endpoint="{seo.LEAD_ENDPOINT}" data-mail="{seo.EMAIL}">
     {HONEYPOT}
     <div class="footer__sub-title">Рассылка</div>
     <p class="footer__sub-lead">Новое в продуктах, разборы проектов и приглашения на наши события.</p>
@@ -630,6 +630,8 @@ def page(filename, main, current='', ds='../design-system/'):
 {main}
 </main>
 {footer(not (flush or 'lead-dark' in main))}'''
+    # Вебвизор Метрики не записывает нажатия в полях: класс нужен самому полю, а не только форме
+    body = re.sub(r'<(input|textarea) class="(?=input|textarea|tel__|footer__sub-input)', r'<\1 class="ym-disable-keys ', body)
     sprite, missing = sprite_for(body)
     if missing:
         raise SystemExit(f'{filename}: нет иконок в спрайте: {missing}')
