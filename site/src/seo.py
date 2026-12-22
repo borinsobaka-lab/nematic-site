@@ -49,14 +49,14 @@ PAGES = {
         f'Свяжитесь с Nematic: {PHONE}, {EMAIL}, Telegram, WhatsApp. Расскажите о задаче — ответим в течение рабочего дня.', 'contacts'),
     'policy.html': ('/policy/', 'Политика обработки персональных данных — Nematic',
         'Как Nematic обрабатывает персональные данные посетителей сайта: цели, условия, сроки, права субъекта и порядок отзыва согласия.', 'index'),
-    'events.html': ('/events/', 'Платформа для мероприятий: приложение, регистрация, интерактивы — Nematic',
+    'events.html': ('/events/', 'Платформа для организации мероприятий и конференций — Nematic',
         'Приложение мероприятия от 119 000 ₽ и мини-сервисы: регистрация и билеты, QR-вход, голосования, трансляции, карта, чат-бот и квесты. Калькулятор стоимости.', 'events'),
     'events-app.html': ('/events/app/', 'Мобильное приложение для мероприятий и конференций — Nematic',
         'Приложение участника под вашим брендом: программа, нетворкинг, чаты, баллы и ИИ-помощник. Открывается по ссылке. От 119 000 ₽ за мероприятие.', 'events-app'),
     'events-registration.html': ('/events/registration/', 'Онлайн-регистрация на мероприятие и продажа билетов — Nematic',
         'Страница мероприятия, анкета, оплата, билет с QR-кодом, промокоды и лист ожидания. Отдельным сервисом — 49 000 ₽, в приложении мероприятия — 9 900 ₽.', 'events-registration'),
-    'events-checkin.html': ('/events/checkin/', 'Регистрация гостей на мероприятии по QR-коду — Nematic',
-        'Сотрудники сканируют QR-код на входе, в залах и на выдаче — со своих телефонов и даже без связи. Отдельным сервисом — 49 000 ₽ за мероприятие.', 'events-checkin'),
+    'events-checkin.html': ('/events/checkin/', 'Регистрация гостей по QR-коду и печать бейджей — Nematic',
+        'Регистрация на мероприятии: сканирование QR-кодов на входе и в залах со своих телефонов, даже без связи, и печать бейджей. 49 000 ₽ за мероприятие.', 'events-checkin'),
     'events-interactive.html': ('/events/interactive/', 'Голосования и квизы на мероприятии с телефона — Nematic',
         'Голосования, квизы, облако слов, сбор идей и розыгрыши: участники отвечают с телефонов, результаты — на большом экране. От 9 900 ₽ за мероприятие.', 'events-interactive'),
     'events-streams.html': ('/events/streams/', 'Трансляция конференции из нескольких залов — Nematic',
@@ -67,7 +67,7 @@ PAGES = {
         'Один сценарий для Telegram, MAX и приложения: конструктор без программиста, заявки, рассылки и ответы ИИ по материалам мероприятия. От 9 900 ₽.', 'events-chatbot'),
     'events-quest.html': ('/events/quest/', 'Корпоративный квест под ключ на планшетах и телефонах — Nematic',
         'Командный квест для сотрудников и гостей: сценарий, задания, подсказки, штаб и рейтинг команд. На телефонах участников или на iPad.', 'events-quest'),
-    'learning.html': ('/learning/', 'Платформа обучения сотрудников с базой знаний и ИИ — Nematic',
+    'learning.html': ('/learning/', 'Платформа обучения сотрудников (LMS) с базой знаний и ИИ — Nematic',
         'Корпоративная платформа обучения (LMS): курсы и тесты, база знаний, адаптация новичков, ИИ-тренажёры продаж и отчёты. Для компаний, сетей и франшиз.', 'learning'),
     'studio.html': ('/content/', 'Бизнес-игры, ИИ-видео и обучающие курсы для компаний — Nematic',
         'Бизнес-игры и программы развития персонала, ролики с генеративным ИИ, обучающие курсы, квизы, квесты и тимбилдинги — от сценария до проведения.', 'studio'),
@@ -174,6 +174,15 @@ SERVICE_TYPES = {
 }
 
 
+def _founders(fn, lang):
+    """Основатели — только на главной: разметка описывает то, что на странице видно."""
+    if fn != 'index.html':
+        return {}
+    from pages import FOUNDERS
+    return {'founder': [{'@type': 'Person', 'name': tr(name, lang), 'jobTitle': tr(role, lang), 'description': tr(bio, lang),
+                         'image': f'{SITE_URL}/media/team/{key}.webp'} for key, name, role, _, bio, *_ in FOUNDERS]}
+
+
 def graph(fn, body, lang='ru'):
     path = url(fn, lang)
     title, desc = (tr(s, lang) for s in PAGES[fn][1:3])
@@ -187,8 +196,8 @@ def graph(fn, body, lang='ru'):
          'telephone': PHONE_HREF, 'email': EMAIL, 'sameAs': [TELEGRAM_HREF],
          'address': {'@type': 'PostalAddress', 'postalCode': COMPANY['postcode'], 'addressCountry': 'RU', 'addressRegion': tr(COMPANY['region'], lang),
                      'addressLocality': tr(COMPANY['city'], lang), 'streetAddress': tr(COMPANY['street'], lang)},
-         'areaServed': russia},
-        {'@type': 'WebSite', '@id': web, 'url': SITE_URL + '/', 'name': 'Nematic', 'inLanguage': list(LANGS), 'publisher': {'@id': org}},
+         'areaServed': russia, **_founders(fn, lang)},
+        {'@type': 'WebSite', '@id': web, 'url': SITE_URL + '/', 'name': 'Nematic', 'alternateName': 'Нематик', 'inLanguage': list(LANGS), 'publisher': {'@id': org}},
     ]
     wp = {'@type': 'ContactPage' if fn == 'contacts.html' else 'WebPage', '@id': page, 'url': SITE_URL + path, 'name': title,
           'description': desc, 'inLanguage': lang, 'isPartOf': {'@id': web}, 'about': {'@id': org},

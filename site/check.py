@@ -37,6 +37,10 @@ for path, h in html.items():
         bad(path, f'заголовков H1: {h.count("<h1")}')
     if m := [i for i in re.findall(r'<img\b[^>]*>', h) if 'alt=' not in i]:
         bad(path, f'картинка без alt: {m[0][:120]}')
+    if m := [i for i in re.findall(r'<img\b[^>]*>', h) if ' width=' not in i or ' height=' not in i]:
+        bad(path, f'картинка без размеров: {m[0][:120]}')
+    if h.index('<h1') > 160_000:
+        bad(path, 'перед заголовком H1 больше 160 тыс. знаков — спрайт или меню разрослись')
     # ссылки, файлы и якоря
     for ref in re.findall(r'\b(?:href|src)="([^"]+)"', h):
         if ref.startswith(('http', 'mailto:', 'tel:', 'data:')) or re.match(r'#(i-|logo|p-|sec-)', ref):

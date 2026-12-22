@@ -4,6 +4,7 @@
 Свои стили — только site/css/site.css и только через токены.
 """
 import re
+import struct
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]          # корень репозитория nematic-site
@@ -34,12 +35,27 @@ SYMBOLS['i-wa'] = ('<symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentCol
 
 
 def sprite_for(html):
+    """Спрайт двумя частями: иконки шапки и первого экрана — в начале страницы, остальные — в конце. Одним куском
+    он занимал до 190 КБ перед заголовком H1, и текст страницы доходил до браузера и поисковика последним."""
+    first = html[:html.index('</section>')] if '</section>' in html else html
     used = set(re.findall(r'href="#((?:i-|logo)[a-z0-9-]*)"', html)) | {'logo', 'logo-full', 'i-warning', 'i-close'}   # их рисуют скрипты: форма и сообщение о cookie
     missing = sorted(u for u in used if u not in SYMBOLS and not u.startswith(('p-', 'sec-')))
-    body = '\n'.join(SYMBOLS[u] for u in sorted(used) if u in SYMBOLS)
-    return ('<svg width="0" height="0" style="position:absolute" aria-hidden="true">\n'
-            '<!-- Иконки: Solar Icon Set, 480 Design (CC BY 4.0). Логотип и соцсети — свои. -->\n'
-            + DEFS + '\n' + body + '\n</svg>'), missing
+    top = {u for u in used if f'href="#{u}"' in first} | {'logo', 'logo-full'}
+
+    def svg(names, inner=''):
+        # top:0 — нижний спрайт стоит после подвала и без этого мог бы удлинить страницу
+        return ('<svg width="0" height="0" style="position:absolute;top:0" aria-hidden="true">\n'
+                + inner + '\n'.join(SYMBOLS[u] for u in sorted(names) if u in SYMBOLS) + '\n</svg>')
+    note = '<!-- Иконки: Solar Icon Set, 480 Design (CC BY 4.0). Логотип и соцсети — свои. -->\n'
+    return svg(top, note + DEFS + '\n'), svg(used - top), missing
+
+
+def _hero_images(main):
+    """Картинки первого экрана грузятся сразу, первая — с высоким приоритетом: с loading="lazy" браузер начинал
+    качать главную картинку страницы только после стилей и раскладки."""
+    end = main.find('</section>')
+    hero = main[:end].replace(' loading="lazy"', '')
+    return hero.replace('<img ', '<img fetchpriority="high" ', 1) + main[end:]
 
 
 # ---------------------------------------------------------------- помощники
@@ -124,12 +140,30 @@ def duo_cover(desk, mob, dir_, cls='', chips=()):
 
 def _img_size(src):
     """width/height картинки из site/ — браузер знает пропорцию до загрузки и рамка не прыгает."""
-    try:
-        from PIL import Image
-        w, h = Image.open(SITE_DIR / src).size
-        return f' width="{w}" height="{h}"'
-    except Exception:
-        return ''
+    w, h = _image_size((SITE_DIR / src).read_bytes(), src)
+    return f' width="{w}" height="{h}"'
+
+
+def _image_size(b, src):
+    """Размер webp, png или jpg по заголовку файла, без Pillow: в GitHub Actions её нет, и сборка там молча
+    выпускала страницы без размеров картинок."""
+    if b[:4] == b'RIFF' and b[8:12] == b'WEBP':
+        if b[12:16] == b'VP8X':
+            return 1 + int.from_bytes(b[24:27], 'little'), 1 + int.from_bytes(b[27:30], 'little')
+        if b[12:16] == b'VP8L':
+            n = int.from_bytes(b[21:25], 'little')
+            return 1 + (n & 0x3fff), 1 + (n >> 14 & 0x3fff)
+        return tuple(x & 0x3fff for x in struct.unpack('<HH', b[26:30]))
+    if b[:8] == b'\x89PNG\r\n\x1a\n':
+        return struct.unpack('>II', b[16:24])
+    if b[:2] == b'\xff\xd8':
+        i = 2
+        while i < len(b) - 9:
+            if 0xc0 <= b[i + 1] <= 0xcf and b[i + 1] not in (0xc4, 0xc8, 0xcc):
+                h, w = struct.unpack('>HH', b[i + 5:i + 9])
+                return w, h
+            i += 2 + int.from_bytes(b[i + 2:i + 4], 'big')
+    raise SystemExit(f'{src}: не удалось узнать размер картинки')
 
 
 def shots(prefix, items, layout='lead'):
@@ -381,7 +415,7 @@ def lead_steps(points):
                     for i, t in enumerate(points, 1))
     return f'''<div class="lead-steps__label">Что будет после заявки</div>
     <ol class="lead-steps">{steps}</ol>
-    <div class="lead-trust"><span><span class="lead-faces" aria-hidden="true"><img src="media/team/face-manager.webp" alt="" loading="lazy"><img src="media/team/face-manager-2.webp" alt="" loading="lazy"><img src="media/team/face-manager-3.webp" alt="" loading="lazy"></span>Ответим в течение рабочего дня</span></div>'''
+    <div class="lead-trust"><span><span class="lead-faces" aria-hidden="true">{img("media/team/face-manager.webp", "")}{img("media/team/face-manager-2.webp", "")}{img("media/team/face-manager-3.webp", "")}</span>Ответим в течение рабочего дня</span></div>'''
 
 
 def lead_section(title_html, points, topic=None, cls='section--soft', id_='request', hint=HINT, context='', submit='Отправить заявку'):
@@ -636,6 +670,8 @@ def _live_anchors(main):
 
 def page(filename, main, current='', ds='../design-system/', lang='ru'):
     main = _live_anchors(main)
+    if filename != 'contacts.html':      # там в первом экране только маленькие портреты у формы
+        main = _hero_images(main)
     # Первый экран тёмный (.hero-dark); под ним — волны из тёмного в светлое, как над подвалом
     # Контакты — короткая тёмная страница: тёмный экран сразу переходит в тёмный подвал, без волн
     # (две волны подряд смотрелись лишними, просьба владельца 09.12.2026)
@@ -660,7 +696,7 @@ def page(filename, main, current='', ds='../design-system/', lang='ru'):
         body = i18n.translate(body, filename)
     # Вебвизор Метрики не записывает нажатия в полях: класс нужен самому полю, а не только форме
     body = re.sub(r'<(input|textarea) class="(?=input|textarea|tel__|footer__sub-input)', r'<\1 class="ym-disable-keys ', body)
-    sprite, missing = sprite_for(body)
+    sprite, sprite_rest, missing = sprite_for(body)
     if missing:
         raise SystemExit(f'{filename}: нет иконок в спрайте: {missing}')
     extra = f' data-metrika="{seo.METRIKA_ID}"' if seo.METRIKA_ID else ''
@@ -689,6 +725,7 @@ def page(filename, main, current='', ds='../design-system/', lang='ru'):
 <body>
 {sprite}
 {body}
+{sprite_rest}
 <script src="{ds}js/components.js" defer></script>
 <script src="js/site.js" defer></script>
 </body>

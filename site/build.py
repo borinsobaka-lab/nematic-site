@@ -39,6 +39,16 @@ def versioned(html):
     return re.sub(r'(<(?:link rel="stylesheet" href|script src)=")(/[^"?]+\.(?:css|js))"', mark, html)
 
 
+CSS_TOKEN = re.compile(r'''(?s)("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|/\*.*?\*/|\s+''')
+
+
+def minify_css(css):
+    """Стили без комментариев и лишних пробелов: до первой отрисовки браузер скачивает их целиком. Строки не трогаем."""
+    parts = re.split(r'''(?s)("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')''', CSS_TOKEN.sub(lambda m: m[1] or ' ', css))
+    parts[::2] = [re.sub(r'\s*([{};])\s*', r'\1', re.sub(r' +', ' ', s)) for s in parts[::2]]
+    return ''.join(parts).strip()
+
+
 def build_dist(dist):
     all_pages = pages.all_pages()
     for fn, main, cur in all_pages + [pages.not_found()]:
@@ -80,6 +90,8 @@ if __name__ == '__main__':
             shutil.copytree(lib.DS_DIR / sub, ds / sub)
         for sub in ('favicon', 'og', 'logo'):
             shutil.copytree(lib.DS_DIR / 'brand' / sub, ds / 'brand' / sub)
+        for css in (*(dist / 'css').glob('*.css'), *(ds / 'css').glob('*.css')):
+            css.write_text(minify_css(css.read_text()))
         shutil.copy(lib.DS_DIR / 'brand' / 'favicon' / 'favicon.ico', dist / 'favicon.ico')
         print(f'страниц: {n} → {dist}')
     else:

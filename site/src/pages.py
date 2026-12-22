@@ -1159,7 +1159,7 @@ def _ai_block(items, title='<span class="text-grad-ai">ИИ</span> направ�
 def learning():
     d = direction('learning')
     hero = _dir_hero(d, 'Платформа обучения <span class="text-dim">и развития сотрудников</span>',
-                     'Обучение, ввод в должность и развитие сотрудников в одном месте.',
+                     'Корпоративная LMS: обучение, ввод в должность и развитие сотрудников в одном месте.',
                      btn('Запросить демо', '#request') + btn('Что внутри', '#platform', 'secondary'),
                      dir_cover('learning', 'phone-cover--hero'),
                      'Раньше — PEOPLEBASE. Только для работы в России, данные в России.')
