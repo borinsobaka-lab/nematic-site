@@ -1462,7 +1462,7 @@ def product_page(p):
     d = direction('events')
     has_ai = bool(p['ai'])
     from pricing import price_strip, PRODUCT_PRICE
-    anchors = ([('price', 'Цена')] if p['id'] in PRODUCT_PRICE else []) + ([('mobile', 'Мобильное приложение'), ('online', 'Онлайн-платформа')] if p['id'] == 'app' else [('look', 'Экраны')]) + [('overview', 'Возможности')] + ([('how', 'Принцип работы')] if p['how'] else []) + \
+    anchors = ([('price', 'Цена')] if p['id'] in PRODUCT_PRICE else []) + ([('mobile', 'Мобильное приложение'), ('online', 'Онлайн-платформа')] if p['id'] == 'app' else [('look', 'Экраны')]) + ([('modes', 'Способы подключения')] if p.get('modes') else []) + [('overview', 'Возможности')] + ([('how', 'Принцип работы')] if p['how'] else []) + \
               ([('ai', 'ИИ')] if has_ai else []) + [('related', 'Другие мини-сервисы'), ('faq', 'Вопросы')]
     page_name = p.get('page_name', p['name'])
     # У приложения — настоящие скриншоты в наклонных рамках: онлайн-платформа и телефон перед ней; у остальных — нарисованная сцена
@@ -1491,6 +1491,11 @@ def product_page(p):
                                    f'<div class="cell">{tile(ic, p["tone"], bold=True)}<div class="cell__title">{t}</div><p class="cell__desc">{x}</p></div>' for ic, t, x in pros)
                                + '</div><div class="mt-8">' + screens(items, wide=wide, end=SCREEN_ENDS[anchor]) + '</div>', '', anchor)
                        for anchor, title, lead, pros, items, wide in APP_FORMATS)
+    modes = ''
+    if m := p.get('modes'):
+        modes = section(head(m['title'], m['lead']) + '<div class="grid grid-2">' + ''.join(
+                            f'<div class="card card--bordered card-col">{tile(ic, p["tone"], bold=True)}<h3 class="t-h4 mt-4">{t}</h3>'
+                            f'<p class="t-secondary mt-2">{x}</p><div class="mt-6">{checklist(li)}</div></div>' for ic, t, x, li in m['items']) + '</div>', '', 'modes')
     feats = section(head('Возможности') + '<div class="cells cells--light feat-cells reveal">' + ''.join(
                         f'<div class="cell">{tile(ic, p["tone"], bold=True)}<div class="cell__title">{t}</div><p class="cell__desc">{d}</p></div>'
                         for ic, t, d in p['features']) + '</div>',
@@ -1506,7 +1511,7 @@ def product_page(p):
     related = section(head('Что ещё подключить <span class="text-dim">к мероприятию</span>', 'Мини-сервисы работают отдельно или открываются как разделы приложения мероприятия.')
                       + link_cards(p['related'], 'plinks plinks--grid'), rel_cls, 'related')
     faq_cls = 'section--soft' if rel_cls == '' else ''
-    main = (hero + price_strip(p['id']) + look + feats + how + ai + related + faq_section(FAQS.get(p['id'], p['faq']), cls=faq_cls)
+    main = (hero + price_strip(p['id']) + look + modes + feats + how + ai + related + faq_section(FAQS.get(p['id'], p['faq']), cls=faq_cls)
             + lead_section(PRODUCT_LEAD[p['id']][1],
                            ['Покажем продукт на живом примере', 'Подберём мини-сервисы под формат события', 'Пришлём расчёт под ваше мероприятие'], 'Мероприятие',
                            'section--soft' if faq_cls == '' else '', hint=PRODUCT_LEAD[p['id']][2], context=p['name']))
