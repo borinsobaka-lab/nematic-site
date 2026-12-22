@@ -1101,12 +1101,13 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
   const ask = () => {
     if (box) return;
     box = document.createElement('div'); box.className = 'cookie'; box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'Сообщение о cookie');
-    box.innerHTML = '<p class="cookie__text">Мы собираем cookie для Яндекс Метрики. <a href="/policy/#cookies">Подробнее</a></p><div class="cookie__foot"><button type="button" class="btn btn--secondary btn--sm" data-v="yes">Разрешить</button><button type="button" class="btn btn--secondary btn--sm" data-v="no">Отказаться</button></div>';
+    box.innerHTML = '<p class="cookie__text">Мы используем <a href="/policy/#cookies">cookie</a>, чтобы сайт стал лучше для вас</p><div class="cookie__foot"><button type="button" class="btn btn--ghost-dark btn--sm" data-v="no">Только постоянные</button><button type="button" class="btn btn--secondary btn--sm" data-v="yes">Разрешаю все</button></div><button type="button" class="cookie__x" data-v="" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>';
     document.body.append(box); requestAnimationFrame(() => box && box.classList.add('is-open'));
     box.addEventListener('click', e => {
       const b = e.target.closest('[data-v]'); if (!b) return;
-      const was = !!window.ym, yes = b.dataset.v === 'yes';
-      try { localStorage.setItem(KEY, b.dataset.v); } catch (err) { /* без хранилища решение живёт до ухода со страницы */ }
+      // Крестик — не согласие: в первый раз это «только постоянные», из «Настроек cookie» прежнее решение не меняется
+      const v = b.dataset.v || saved() || 'no', was = !!window.ym, yes = v === 'yes';
+      try { localStorage.setItem(KEY, v); } catch (err) { /* без хранилища решение живёт до ухода со страницы */ }
       box.remove(); box = null;
       if (yes && !was) load();
       if (!yes && was) location.reload();   // уже запущенный счётчик из страницы не вынуть — открываем её без него

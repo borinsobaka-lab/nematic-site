@@ -32,7 +32,7 @@ DEFS, SYMBOLS = _load_sprite()
 
 
 def sprite_for(html):
-    used = set(re.findall(r'href="#((?:i-|logo)[a-z0-9-]*)"', html)) | {'logo', 'logo-full', 'i-warning'}   # i-warning рисует скрипт формы
+    used = set(re.findall(r'href="#((?:i-|logo)[a-z0-9-]*)"', html)) | {'logo', 'logo-full', 'i-warning', 'i-close'}   # их рисуют скрипты: форма и сообщение о cookie
     missing = sorted(u for u in used if u not in SYMBOLS and not u.startswith(('p-', 'sec-')))
     body = '\n'.join(SYMBOLS[u] for u in sorted(used) if u in SYMBOLS)
     return ('<svg width="0" height="0" style="position:absolute" aria-hidden="true">\n'
