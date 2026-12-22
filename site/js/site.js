@@ -1116,3 +1116,15 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
   document.querySelectorAll('[data-cookie-settings]').forEach(b => b.addEventListener('click', ask));
   if (saved() === 'yes') load(); else if (saved() !== 'no') ask();
 })();
+
+// Кнопка чата [data-chat]: открывает список способов связи; закрывают повторное нажатие, Esc, нажатие мимо и выбор
+(() => {
+  const chat = document.querySelector('[data-chat]'); if (!chat) return;
+  const btn = chat.querySelector('.chat__btn');
+  const set = on => { chat.classList.toggle('is-open', on); btn.setAttribute('aria-expanded', String(on)); };
+  const isOpen = () => chat.classList.contains('is-open');
+  btn.addEventListener('click', () => set(!isOpen()));
+  document.addEventListener('click', e => { if (isOpen() && (!chat.contains(e.target) || e.target.closest('.chat__item'))) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { if (chat.contains(document.activeElement)) btn.focus(); set(false); } });
+  chat.addEventListener('focusout', e => { if (e.relatedTarget && !chat.contains(e.relatedTarget)) set(false); });
+})();

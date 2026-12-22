@@ -1837,3 +1837,25 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
   .cookie__foot { order: 2; grid-column: 1 / -1; padding-right: 4px; }
   .cookie__foot .btn { flex: 1; --btn-h: 36px; }
 }
+
+/* Кнопка чата: .fab дизайн-системы, над ней — способы связи. Кнопка в разметке раньше меню, чтобы Tab шёл из неё в список */
+.chat { --chat-gap: 32px; position: fixed; right: var(--chat-gap); bottom: var(--chat-gap); z-index: 90; transition: bottom var(--dur) var(--ease); }
+.chat__btn { position: relative; right: auto; bottom: auto; --sq-h: 56px; width: 56px; height: 56px; }
+.chat__btn .icon { grid-area: 1 / 1; width: 26px; height: 26px; transition: opacity var(--dur), rotate var(--dur) var(--ease); }
+.chat__close, .chat.is-open .chat__open { opacity: 0; rotate: -45deg; }
+.chat.is-open .chat__close { opacity: 1; rotate: 0deg; }
+.chat__menu { position: absolute; right: 0; bottom: calc(100% + 12px); width: 256px; padding: 8px; background: var(--white); border-radius: var(--r-xl); box-shadow: var(--sh-float), 0 0 0 1px var(--ink-100);
+  opacity: 0; visibility: hidden; translate: 0 8px; transition: opacity var(--dur), translate var(--dur) var(--ease), visibility 0s var(--dur); }
+.chat.is-open .chat__menu { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
+.chat__item { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: var(--r-md); color: var(--ink-900); transition: background var(--dur); }
+.chat__item:hover { background: var(--ink-50); }
+.chat__item b, .chat__item small { display: block; }
+.chat__item b { font-size: var(--fs-sm); line-height: 20px; font-weight: var(--fw-semibold); }
+.chat__item small { font-size: 13px; line-height: 18px; color: var(--ink-400); }
+.chat__icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: var(--ink-50); }
+.chat__icon .icon { width: 22px; height: 22px; }
+@media (max-width: 767px) { .chat { --chat-gap: 16px; } .footer__bottom { padding-bottom: 88px; } }   /* отступ — чтобы кнопка не закрывала реквизиты */
+/* Пока открыто сообщение о cookie, на узком экране кнопка стоит над ним */
+@media (max-width: 900px) { body:has(> .cookie) .chat { bottom: 84px; } }
+@media (max-width: 600px) { body:has(> .cookie) .chat { bottom: 116px; } }
+@media print { .chat { display: none; } }

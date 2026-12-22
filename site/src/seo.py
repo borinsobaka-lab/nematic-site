@@ -14,6 +14,10 @@ SITE_URL = 'https://nematic.ru'
 PHONE, PHONE_HREF = '+7 999 806-02-03', '+79998060203'
 EMAIL = 'info@eventbase.cc'
 TELEGRAM = 'https://t.me/eventbase_chat'
+# Кнопка чата в углу страницы (lib.chat_widget): Telegram, WhatsApp, почта
+CHAT_TELEGRAM = 'nematic_chat'
+CHAT_WHATSAPP = '+995 591 099 719'
+CHAT_EMAIL = 'info@nematic.ru'
 STATUS_URL = 'https://status.eventbase.cc/status/ru'
 # Приёмник заявок — маршрут /api/lead админки на российском сервере, дальше Telegram-группа
 LEAD_ENDPOINT = 'https://admin.eventbase.cc/api/lead'
