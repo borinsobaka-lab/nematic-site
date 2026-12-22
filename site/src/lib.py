@@ -187,13 +187,13 @@ def _screen(name, caption):
     return ''
 
 
-def screens(items, cover='events'):
+def screens(items, cover='events', wide=False):
     """Лента экранов телефона на сцене направления: (имя файла в media без расширения, подпись).
-    Листается пальцем и стрелками; стрелки прячутся, когда всё помещается (site.js, .screens)."""
+    wide — экраны компьютера вместо телефона. Листается пальцем и стрелками; стрелки прячутся, когда всё помещается (site.js, .screens)."""
     figs = ''.join(_screen(n, c) for n, c in items)
     nav = ''.join(f'<button class="btn-icon screens__btn" type="button" data-{d} aria-label="{t}">{icon(ic)}</button>'
                   for d, t, ic in (('prev', 'Назад', 'arrow-left'), ('next', 'Вперёд', 'arrow-right')))
-    return (f'<div class="screens phone-cover cover--{cover}">{stage_deco()}'
+    return (f'<div class="screens{" screens--wide" if wide else ""} phone-cover cover--{cover}">{stage_deco()}'
             f'<div class="screens__track" tabindex="0">{figs}</div><div class="screens__nav">{nav}</div></div>')
 
 

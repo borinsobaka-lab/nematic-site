@@ -391,6 +391,9 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 
 .phone-cover--duo.phone-cover--hero .laptop { left: 43%; width: 78%; }
 .phone-cover--duo.phone-cover--hero .phone { width: 23%; padding: 6px; right: 5%; bottom: 9%; }
+/* Приложение и онлайн-платформа: телефон крупнее — оба продукта на равных */
+.phone-cover--hero.cover--app .laptop { width: 84%; left: 42%; top: 43%; }
+.phone-cover--hero.cover--app .phone { width: 29%; right: 6%; bottom: 6%; }
 @media (max-width: 767px) {
   .phone-cover:not(.phone-cover--hero) .phone { width: 46%; }
   .phone-cover:not(.phone-cover--hero) .phone-chip { display: none; }
@@ -448,6 +451,7 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 
 /* Возможности продукта: бенто-сетка с волосяными линиями (.cells) вместо россыпи значков */
 .cells--light { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 1140px) { .cells--light.cells--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .feat-cells .cell { min-height: 0; gap: var(--sp-3); }
 .feat-cells .cell__title { margin-top: var(--sp-3); }
 .feat-cells .cell:hover { background: var(--ink-25); }
@@ -1298,6 +1302,10 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
 .screen__ph .icon { width: 40px; height: 40px; }
 .screen__cap { padding: 6px 14px; border-radius: var(--r-pill); background: rgba(255, 255, 255, .75); font-size: var(--fs-sm); font-weight: var(--fw-medium);
   color: var(--ink-900); text-align: center; }
+/* Экраны компьютера: та же рамка, шире и со скруглением окна */
+.screens--wide .screen { width: min(76vw, 800px); }
+.screens--wide .screen__frame { border-radius: var(--r-xl); }
+.screens--wide .screen__frame img { aspect-ratio: 2000 / 1112; border-radius: calc(var(--r-xl) - 7px); }
 .screens__btn { position: absolute; top: 50%; z-index: 2; translate: 0 -50%; background: var(--white); box-shadow: var(--sh-sm); }
 .screens__btn[data-prev] { left: var(--sp-4); }
 .screens__btn[data-next] { right: var(--sp-4); }

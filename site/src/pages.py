@@ -1,6 +1,6 @@
 """Страницы сайта Nematic. Каждая функция возвращает (имя файла, заголовок, описание, разметка main, текущий пункт)."""
 import re
-from data import DEV_TYPE_IDS, DIRECTIONS, PRODUCTS, ROLES, SCENES, SHOTS, PHOTOS, APP_SCREENS, SCREEN_TABS, direction, product, link_item
+from data import DEV_TYPE_IDS, DIRECTIONS, PRODUCTS, ROLES, SCENES, SHOTS, PHOTOS, APP_FORMATS, SCREEN_TABS, direction, product, link_item
 import json
 from pathlib import Path
 
@@ -68,6 +68,7 @@ STUDIO_SHOT = ('media/studio-home.webp', 'Интерактивная 3D-сцен
 LEARN_SHOT = ('media/learning-home.webp', 'Главная сотрудника в платформе обучения: обязательные курсы, сроки и разминка дня')
 APP_SHOT = ('media/app-home.webp', 'Главный экран приложения мероприятия: разделы, новости и ИИ-помощник')
 PROGRAM_SHOT = ('media/app-screen-program.webp', 'Программа мероприятия в приложении: дни, потоки, спикеры и рекомендации ИИ')
+STREAM_SHOT = ('media/web-screen-stream.webp', 'Онлайн-платформа мероприятия на компьютере: трансляция, меню разделов и новости')
 
 
 def dir_cover(did, cls):
@@ -1454,15 +1455,16 @@ def product_page(p):
     d = direction('events')
     has_ai = bool(p['ai'])
     from pricing import price_strip, PRODUCT_PRICE
-    anchors = ([('price', 'Цена')] if p['id'] in PRODUCT_PRICE else []) + [('look', 'Экраны'), ('overview', 'Возможности')] + ([('how', 'Принцип работы')] if p['how'] else []) + \
+    anchors = ([('price', 'Цена')] if p['id'] in PRODUCT_PRICE else []) + ([('mobile', 'Мобильное приложение'), ('online', 'Онлайн-платформа')] if p['id'] == 'app' else [('look', 'Экраны')]) + [('overview', 'Возможности')] + ([('how', 'Принцип работы')] if p['how'] else []) + \
               ([('ai', 'ИИ')] if has_ai else []) + [('related', 'Другие мини-сервисы'), ('faq', 'Вопросы')]
-    # У приложения — настоящий скриншот в наклонной рамке, как на обложках направлений; у остальных — нарисованная сцена
-    visual = phone_cover(PROGRAM_SHOT[0], 'events', PROGRAM_SHOT[1], cls='phone-cover--hero') if p['id'] == 'app' else scene(p['scene'])
+    page_name = p.get('page_name', p['name'])
+    # У приложения — настоящие скриншоты в наклонных рамках: онлайн-платформа и телефон перед ней; у остальных — нарисованная сцена
+    visual = duo_cover(STREAM_SHOT, PROGRAM_SHOT, 'events', 'phone-cover--hero cover--app') if p['id'] == 'app' else scene(p['scene'])
     hero = f'''<section class="hero hero--dir hero-dark on-dark"><div class="container">
-{crumbs([("Главная", "index.html"), (d["name"], d["href"]), (p["name"], None)])}
+{crumbs([("Главная", "index.html"), (d["name"], d["href"]), (page_name, None)])}
 <div class="hero__grid">
   <div class="hero__copy">
-    <div class="dir-badge">{tile(p["icon"], p["tone"], bold=True)}<span class="t-h5">{p["name"]}</span></div>
+    <div class="dir-badge">{tile(p["icon"], p["tone"], bold=True)}<span class="t-h5">{page_name}</span></div>
     <h1 class="t-h1">{p["h1"]}</h1>
     <p class="hero__lead">{p["lead"]}</p>
     {checklist(p["points"])}
@@ -1471,12 +1473,17 @@ def product_page(p):
   <div class="hero__visual hero__visual--stage">{visual}</div>
 </div></div></section>
 {anchor_bar(anchors)}'''
-    look_inner = screens(APP_SCREENS) if p['id'] == 'app' else shots(p['id'], SHOTS[p['id']])
+    look_inner = '' if p['id'] == 'app' else shots(p['id'], SHOTS[p['id']])
     if p['id'] in PHOTOS and (photos := shots(p['id'] + '-photo', PHOTOS[p['id']], 'row')):
         look_inner += '<div class="mt-6">' + photos + '</div>'
     if look_inner:
         look_inner = head('Экраны <span class="text-dim">продукта</span>') + look_inner
     look = section(look_inner, '', 'look') if look_inner else ''
+    if p['id'] == 'app':
+        look = ''.join(section(head(title, lead) + '<div class="cells cells--light cells--4 feat-cells">' + ''.join(
+                                   f'<div class="cell">{tile(ic, p["tone"], bold=True)}<div class="cell__title">{t}</div><p class="cell__desc">{x}</p></div>' for ic, t, x in pros)
+                               + '</div><div class="mt-8">' + screens(items, wide=wide) + '</div>', '', anchor)
+                       for anchor, title, lead, pros, items, wide in APP_FORMATS)
     feats = section(head('Возможности') + '<div class="cells cells--light feat-cells reveal">' + ''.join(
                         f'<div class="cell">{tile(ic, p["tone"], bold=True)}<div class="cell__title">{t}</div><p class="cell__desc">{d}</p></div>'
                         for ic, t, d in p['features']) + '</div>',
