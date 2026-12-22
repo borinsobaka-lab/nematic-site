@@ -67,6 +67,7 @@ STUDIO_DOC = ('media/studio-script.webp', 'Сценарий квеста для 
 STUDIO_SHOT = ('media/studio-home.webp', 'Интерактивная 3D-сцена с пушистым персонажем: материалы, свет и ветер настраиваются на ходу')
 LEARN_SHOT = ('media/learning-home.webp', 'Главная сотрудника в платформе обучения: обязательные курсы, сроки и разминка дня')
 APP_SHOT = ('media/app-home.webp', 'Главный экран приложения мероприятия: разделы, новости и ИИ-помощник')
+PROGRAM_SHOT = ('media/app-screen-program.webp', 'Программа мероприятия в приложении: дни, потоки, спикеры и рекомендации ИИ')
 
 
 def dir_cover(did, cls):
@@ -1455,6 +1456,8 @@ def product_page(p):
     from pricing import price_strip, PRODUCT_PRICE
     anchors = ([('price', 'Цена')] if p['id'] in PRODUCT_PRICE else []) + [('look', 'Экраны'), ('overview', 'Возможности')] + ([('how', 'Принцип работы')] if p['how'] else []) + \
               ([('ai', 'ИИ')] if has_ai else []) + [('related', 'Другие мини-сервисы'), ('faq', 'Вопросы')]
+    # У приложения — настоящий скриншот в наклонной рамке, как на обложках направлений; у остальных — нарисованная сцена
+    visual = phone_cover(PROGRAM_SHOT[0], 'events', PROGRAM_SHOT[1], cls='phone-cover--hero') if p['id'] == 'app' else scene(p['scene'])
     hero = f'''<section class="hero hero--dir hero-dark on-dark"><div class="container">
 {crumbs([("Главная", "index.html"), (d["name"], d["href"]), (p["name"], None)])}
 <div class="hero__grid">
@@ -1465,7 +1468,7 @@ def product_page(p):
     {checklist(p["points"])}
     <div class="hero__actions">{btn(PRODUCT_LEAD[p["id"]][0], "#request")}{arrow("Все мини-сервисы", "events.html#modules")}</div>
   </div>
-  <div class="hero__visual hero__visual--stage">{scene(p["scene"])}</div>
+  <div class="hero__visual hero__visual--stage">{visual}</div>
 </div></div></section>
 {anchor_bar(anchors)}'''
     look_inner = screens(APP_SCREENS) if p['id'] == 'app' else shots(p['id'], SHOTS[p['id']])

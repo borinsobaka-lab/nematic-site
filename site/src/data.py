@@ -446,9 +446,10 @@ SHOTS = {
     'quest': [('screen', 'Задание на iPad: команда на точке'), ('photo', 'Команды на маршруте квеста'), ('screen', 'Штаб квеста')],
 }
 # Экраны телефона (lib.screens): файл site/media/<имя>.webp, нет файла — заглушка с этим именем
-APP_SCREENS = [('app-screen-home', 'Главный экран'), ('app-screen-profile', 'Профиль участника'), ('app-screen-qr', 'Личный QR-код'),
-               ('app-screen-speakers', 'Спикеры'), ('app-screen-speaker', 'Карточка спикера'), ('app-screen-shop', 'Магазин за баллы'),
-               ('app-screen-rating', 'Рейтинг заданий')]
+APP_SCREENS = [('app-screen-home', 'Главный экран'), ('app-screen-program', 'Программа'), ('app-screen-ai', 'Рекомендации ИИ'),
+               ('app-screen-meetings', 'Запись на встречу'), ('app-screen-profile', 'Профиль участника'), ('app-screen-qr', 'Личный QR-код'),
+               ('app-screen-speakers', 'Спикеры'), ('app-screen-speaker', 'Карточка спикера'), ('app-screen-gallery', 'Галерея'),
+               ('app-screen-shop', 'Магазин за баллы'), ('app-screen-rating', 'Рейтинг заданий')]
 SCREEN_TABS = [
     ('Мобильное приложение', APP_SCREENS),
     ('Интерактивы', [('interactive-screen-1', 'Голосование'), ('interactive-screen-2', 'Квиз с таблицей лидеров'),
