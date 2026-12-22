@@ -1460,6 +1460,14 @@ def _app_poll():
             f'<b class="app-poll__q">Какая тема вам ближе?</b><ul>{rows}</ul><small>Ответили 312 человек</small></div>')
 
 
+def _quiz_leaders():
+    """Таблица лидеров квиза в левом нижнем углу первого экрана интерактивов — нарисованная, цвета как на снимке большого экрана."""
+    rows = ''.join(f'<li style="--c:{c}"><span>{t}</span><b>{v}</b><i style="--w:{v // 10}%"></i></li>'
+                   for t, v, c in [('Команда «Север»', 940, '#ff6b6b'), ('Команда «Волна»', 810, '#ffa94d'), ('Команда «Искра»', 690, '#ffd93d')])
+    return (f'<div class="app-poll app-poll--quiz" aria-hidden="true"><div class="app-poll__top"><span>{icon("cup", bold=True)}Квиз</span><em>вопрос 5 из 8</em></div>'
+            f'<b class="app-poll__q">Таблица лидеров</b><ul>{rows}</ul></div>')
+
+
 def product_page(p):
     d = direction('events')
     has_ai = bool(p['ai'])
@@ -1469,7 +1477,7 @@ def product_page(p):
     page_name = p.get('page_name', p['name'])
     # У приложения — настоящие скриншоты в наклонных рамках: онлайн-платформа и телефон перед ней; у остальных — нарисованная сцена
     visual = duo_cover(STREAM_SHOT, APP_SHOT, 'events', 'phone-cover--hero cover--app', extra=_app_poll()) if p['id'] == 'app' else \
-        duo_cover(HALL_SHOT, VOTE_SHOT, 'events', 'phone-cover--hero cover--hall') if p['id'] == 'interactive' else scene(p['scene'])
+        duo_cover(HALL_SHOT, VOTE_SHOT, 'events', 'phone-cover--hero cover--hall', extra=_quiz_leaders()) if p['id'] == 'interactive' else scene(p['scene'])
     hero = f'''<section class="hero hero--dir hero-dark on-dark"><div class="container">
 {crumbs([("Главная", "index.html"), (d["name"], d["href"]), (page_name, None)])}
 <div class="hero__grid">

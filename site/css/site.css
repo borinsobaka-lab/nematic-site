@@ -395,8 +395,8 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 .phone-cover--hero.cover--app .laptop { width: 84%; left: 42%; top: 43%; }
 .phone-cover--hero.cover--app .phone { width: 29%; right: 6%; bottom: 6%; }
 /* Карточка голосования в левом нижнем углу: размеры в cqw — на телефоне уменьшается вместе со сценой */
-.phone-cover--hero.cover--app { container-type: inline-size; }
-.phone-cover--hero.cover--hall .laptop { width: 86%; left: 45%; top: 42%; }
+.phone-cover--hero:is(.cover--app, .cover--hall) { container-type: inline-size; }
+.phone-cover--hero.cover--hall .laptop { width: 86%; left: 45%; top: 38%; }
 .phone-cover--hero.cover--hall .phone { width: 28%; }
 .app-poll { position: absolute; left: 4%; bottom: 6%; z-index: 1; width: 37%; padding: 2.58cqw; border-radius: 2.92cqw; background: var(--white); color: var(--ink-900);
   font-size: 1.98cqw; line-height: 1.35; box-shadow: 0 0 0 0.95cqw rgba(255, 255, 255, .16), 0 24px 48px -16px rgba(0, 0, 0, .6);
@@ -411,6 +411,8 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 .app-poll li b { font-weight: var(--fw-semibold); }
 .app-poll li i { grid-column: 1 / -1; height: 1.12cqw; border-radius: var(--r-pill); background: linear-gradient(90deg, var(--ink-200) var(--w), var(--ink-75) var(--w)); }
 .app-poll li.is-lead i { background: linear-gradient(90deg, #412ce2 var(--w), var(--ink-75) var(--w)); }
+.app-poll--quiz .app-poll__top .icon { color: #ff6b6b; }
+.app-poll--quiz li i { background: linear-gradient(90deg, var(--c) var(--w), var(--ink-75) var(--w)); }
 .app-poll small { display: block; margin-top: 1.55cqw; font-size: 1.72cqw; color: var(--ink-400); }
 @keyframes app-poll { from { transform: rotate(-3deg); } to { transform: translateY(-5%) rotate(-1.5deg); } }
 @media (prefers-reduced-motion: reduce) { .app-poll { animation: none; } }
