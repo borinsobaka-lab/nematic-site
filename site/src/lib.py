@@ -520,11 +520,21 @@ def legal_block():
             f'{c["address"]}; ИНН: {c["inn"]}<br>Сведения об основном виде деятельности (ОКВЭД): {c["okved"]}. {c["okved_name"]} (основной)</p>')
 
 
+# Флажки в списке языков: квадрат 20×20, круг делает CSS. Английский — флаг Великобритании
+FLAGS = {
+    'ru': '<path fill="#fff" d="M0 0h20v7H0z"/><path fill="#1c57a7" d="M0 6.67h20v6.67H0z"/><path fill="#d52b1e" d="M0 13.33h20V20H0z"/>',
+    'en': '<path fill="#012169" d="M0 0h20v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 20 20M20 0 0 20"/>'
+          '<path stroke="#c8102e" stroke-width="1.6" d="m0 0 20 20M20 0 0 20"/><path stroke="#fff" stroke-width="6.4" d="M10 0v20M0 10h20"/>'
+          '<path stroke="#c8102e" stroke-width="3.6" d="M10 0v20M0 10h20"/>',
+}
+
+
 def lang_switch(lang):
     """Переключатель языка слева от «Запросить демо»: код текущего языка, по нажатию — список (site.js, [data-lang]).
     @ru и @en — адрес этой же страницы на другом языке, его подставляет сборка. Сам переключатель не переводится."""
     names = {'ru': 'Русский', 'en': 'English'}
-    items = ''.join(f'<a class="lang__item" href="@{c}" lang="{c}" hreflang="{c}"{" aria-current=\"true\"" if c == lang else ""}>{n}{icon("check")}</a>'
+    items = ''.join(f'<a class="lang__item" href="@{c}" lang="{c}" hreflang="{c}"{" aria-current=\"true\"" if c == lang else ""}'
+                    f'><svg class="lang__flag" viewBox="0 0 20 20" aria-hidden="true">{FLAGS[c]}</svg>{n}{icon("check")}</a>'
                     for c, n in names.items())
     label = {'ru': 'Ru — язык сайта: русский', 'en': 'En — site language: English'}[lang]
     return (f'<div class="lang" data-lang translate="no"><button type="button" class="lang__btn" aria-label="{label}" aria-expanded="false" aria-controls="lang-menu">'

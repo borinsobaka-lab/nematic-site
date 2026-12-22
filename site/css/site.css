@@ -1973,9 +1973,10 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 .lang__menu { position: absolute; top: calc(100% + var(--sp-2)); right: 0; z-index: 2; min-width: 168px; padding: var(--sp-2); background: var(--white); border-radius: var(--r-lg); box-shadow: var(--sh-menu);
   opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity var(--dur), transform var(--dur), visibility var(--dur); }
 .lang.is-open .lang__menu { opacity: 1; visibility: visible; transform: none; }
-.lang__item { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 40px; padding: 0 var(--sp-3); border-radius: var(--r-md); font-size: var(--fs-sm); color: var(--ink-900); }
+.lang__item { display: flex; align-items: center; gap: var(--sp-3); min-height: 40px; padding: 0 var(--sp-3); border-radius: var(--r-md); font-size: var(--fs-sm); color: var(--ink-900); }
+.lang__flag { flex: none; width: 20px; height: 20px; border-radius: 50%; corner-shape: round; box-shadow: 0 0 0 1px var(--ink-100); }
 .lang__item:hover { background: var(--ink-50); }
-.lang__item .icon { width: 18px; height: 18px; visibility: hidden; }
+.lang__item .icon { margin-left: auto; width: 18px; height: 18px; visibility: hidden; }
 .lang__item[aria-current] { font-weight: 600; }
 .lang__item[aria-current] .icon { visibility: visible; color: var(--brand); }
 html[lang="en"] .quote-card__text::before { content: "“"; }
