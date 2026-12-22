@@ -1487,7 +1487,8 @@ def product_page(p):
     if p['id'] in PHOTOS and (photos := shots(p['id'] + '-photo', PHOTOS[p['id']], 'row')):
         look_inner += '<div class="mt-6">' + photos + '</div>'
     if p.get('screens'):
-        look_inner = ''.join(f'<h3 class="t-h4 screens-title">{t}</h3>' + screens(items, wide=wide, cls='screens--hall' if wide else '')
+        look_inner = ''.join(f'<h3 class="t-h4 screens-title">{t}</h3>' + screens(items, wide=wide, cls='screens--hall' if wide else '',
+                                       end=SCREEN_ENDS.get(p['id']) if wide else None)
                              for t, wide, items in p['screens']) + look_inner
     if look_inner:
         look_inner = head('Экраны <span class="text-dim">продукта</span>') + look_inner
