@@ -405,12 +405,15 @@
       if (bad.length) { const c = $('.select__btn', bad[0]) || $('input:not([type="hidden"]), textarea', bad[0]); c && c.focus(); return; }
       const btn = $('[type="submit"]', form);
       busy(btn, true);
-      setTimeout(() => {
+      // form.nmSend — отправка, которую подключает сайт: промис с true (принято) или false (не принято).
+      // Без неё форма работает как демо: через секунду показывает успех и никуда ничего не шлёт
+      const send = form.nmSend ? form.nmSend() : new Promise(r => setTimeout(() => r(form.dataset.failDemo === undefined), 1200));
+      send.catch(() => false).then(ok => {
         busy(btn, false);
         let srv = $('.form-server-error', form);
-        if (form.dataset.failDemo !== undefined) {
+        if (!ok) {
           if (!srv) { srv = document.createElement('div'); srv.className = 'alert alert--danger form-server-error'; srv.setAttribute('role', 'alert'); form.prepend(srv); }
-          srv.innerHTML = ICON_WARN + '<span></span>'; srv.lastChild.textContent = MSG.server; srv.hidden = false; return;
+          srv.innerHTML = ICON_WARN + '<span></span>'; srv.lastChild.textContent = form.dataset.failText || MSG.server; srv.hidden = false; return;
         }
         if (srv) srv.hidden = true;
         form.reset();
@@ -418,7 +421,8 @@
         $$('.select', form).forEach(s => { const b = $('.select__btn', s); b.dataset.empty = 'true'; $('.select__value', s).textContent = b.dataset.placeholder || 'Выберите'; $$('.select__opt', s).forEach(o => o.setAttribute('aria-selected', 'false')); });
         fields().forEach(f => { delete f.dataset.touched; showError(f, ''); });
         toast(form.dataset.validate || 'Форма отправлена (демо)');
-      }, 1200);
+        form.dispatchEvent(new CustomEvent('nm:sent'));
+      });
     });
   });
 

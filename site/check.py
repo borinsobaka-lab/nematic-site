@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Проверка собранной папки сайта: python3 site/check.py DIR. Падает — публиковать нельзя.
+
+Поисковая разметка ломается молча: страница открывается как обычно, а позиции теряются неделями. Поэтому адреса,
+заголовки, ссылки, якоря, микроразметка и заглушки сверяются на каждой сборке.
+"""
+import json, re, sys
+from pathlib import Path
+from urllib.parse import urlsplit
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / 'src'))
+import seo  # noqa: E402
+
+D = Path(sys.argv[1]).resolve()
+errs = []
+
+
+def bad(where, what):
+    errs.append(f'{where}: {what}')
+
+
+def file_of(path):
+    return D / path.strip('/') / 'index.html' if path.endswith('/') else D / path.lstrip('/')
+
+
+html = {p[0]: file_of(p[0]).read_text() for p in seo.PAGES.values()}
+html['/404.html'] = (D / '404.html').read_text()
+ids = {p: set(re.findall(r'\bid="([^"]+)"', h)) for p, h in html.items()}
+titles, descs = {}, {}
+
+for path, h in html.items():
+    for word in ('Это макет', 'Уточняется', 'href="#"', 'shot--empty', 'screen--empty', 'fonts.googleapis'):
+        if word in h:
+            bad(path, f'осталась заглушка «{word}»')
+    if h.count('<h1') != 1:
+        bad(path, f'заголовков H1: {h.count("<h1")}')
+    if m := [i for i in re.findall(r'<img\b[^>]*>', h) if 'alt=' not in i]:
+        bad(path, f'картинка без alt: {m[0][:120]}')
+    # ссылки, файлы и якоря
+    for ref in re.findall(r'\b(?:href|src)="([^"]+)"', h):
+        if ref.startswith(('http', 'mailto:', 'tel:', 'data:')) or re.match(r'#(i-|logo|p-|sec-)', ref):
+            continue
+        u = urlsplit(ref)
+        target = u.path or path
+        if not target.startswith('/'):
+            bad(path, f'адрес не от корня: {ref}'); continue
+        if not file_of(target).is_file():
+            bad(path, f'битая ссылка: {ref}')
+        elif u.fragment and target in ids and u.fragment not in ids[target]:
+            bad(path, f'нет якоря: {ref}')
+        elif re.fullmatch(r'/[a-z-]+\.html', target) and target != '/404.html':
+            bad(path, f'ссылка на прежний адрес: {ref}')
+    if path == '/404.html':
+        if 'noindex' not in h:
+            bad(path, 'не закрыта от поиска')
+        continue
+    if 'noindex' in h:
+        bad(path, 'закрыта от поиска')
+    for pat, name in ((f'<link rel="canonical" href="{seo.SITE_URL}{path}">', 'canonical'),
+                      (f'<meta property="og:url" content="{seo.SITE_URL}{path}">', 'og:url')):
+        if h.count(pat) != 1:
+            bad(path, f'неверный {name}')
+    for pat, store, name in ((r'<title>(.*?)</title>', titles, 'title'), (r'<meta name="description" content="(.*?)"', descs, 'description')):
+        v = re.search(pat, h)[1]
+        if v in store:
+            bad(path, f'{name} повторяет {store[v]}')
+        store[v] = path
+    og = re.search(r'property="og:image" content="' + re.escape(seo.SITE_URL) + r'([^"]+)"', h)
+    if not og or not file_of(og[1]).is_file():
+        bad(path, 'нет картинки для соцсетей')
+    g = json.loads(re.search(r'(?s)<script type="application/ld\+json">(.*?)</script>', h)[1])['@graph']
+    known, refs = {n['@id'] for n in g}, set(re.findall(r'\{"@id": "([^"]+)"\}', json.dumps(g)))
+    if refs - known:
+        bad(path, f'микроразметка ссылается в пустоту: {refs - known}')
+    faq = [n for n in g if n['@type'] == 'FAQPage']
+    if ('id="faq"' in h) != bool(faq) or (faq and len(faq[0]['mainEntity']) < 3):
+        bad(path, 'вопросы страницы не попали в микроразметку')
+    for form in re.findall(r'<form class="(?:form-card|footer__sub)"[^>]*>', h):
+        if f'data-endpoint="{seo.LEAD_ENDPOINT}"' not in form:
+            bad(path, 'форма никуда не отправляет')
+
+robots = (D / 'robots.txt').read_text()
+if 'Disallow: /' in robots or f'Sitemap: {seo.SITE_URL}/sitemap.xml' not in robots:
+    bad('robots.txt', 'закрыт сайт или нет карты сайта')
+if set(re.findall(r'<loc>(.*?)</loc>', (D / 'sitemap.xml').read_text())) != {seo.SITE_URL + p for p in html if p != '/404.html'}:
+    bad('sitemap.xml', 'список страниц разошёлся')
+for fn in seo.PAGES:
+    if fn != 'index.html' and f'url={seo.url(fn)}"' not in (D / fn).read_text():
+        bad(fn, 'прежний адрес не ведёт на новый')
+
+print('\n'.join(errs) or f'проверено страниц: {len(html)}, ошибок нет')
+sys.exit(bool(errs))

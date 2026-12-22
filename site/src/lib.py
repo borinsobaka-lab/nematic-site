@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]          # корень репози�
 DS_DIR = ROOT / 'design-system'
 SITE_DIR = ROOT / 'site'
 
+import seo  # noqa: E402
 from data import DIRECTIONS, PRODUCTS, ROLES, direction, product  # noqa: E402
 
 
@@ -31,7 +32,7 @@ DEFS, SYMBOLS = _load_sprite()
 
 
 def sprite_for(html):
-    used = set(re.findall(r'href="#((?:i-|logo)[a-z0-9-]*)"', html)) | {'logo', 'logo-full'}
+    used = set(re.findall(r'href="#((?:i-|logo)[a-z0-9-]*)"', html)) | {'logo', 'logo-full', 'i-warning'}   # i-warning рисует скрипт формы
     missing = sorted(u for u in used if u not in SYMBOLS and not u.startswith(('p-', 'sec-')))
     body = '\n'.join(SYMBOLS[u] for u in sorted(used) if u in SYMBOLS)
     return ('<svg width="0" height="0" style="position:absolute" aria-hidden="true">\n'
@@ -71,7 +72,7 @@ MEDIA_DIR = SITE_DIR / 'media'
 
 
 def shot(name, caption, kind='screen', cls=''):
-    """Место под скриншот или фото. Если в site/media есть файл с этим именем — показываем его."""
+    """Скриншот или фото из site/media; нет файла с этим именем — ничего."""
     for ext in ('webp', 'jpg', 'jpeg', 'png'):
         f = MEDIA_DIR / f'{name}.{ext}'
         if f.exists():
@@ -79,12 +80,9 @@ def shot(name, caption, kind='screen', cls=''):
                 return (f'<figure class="shot shot--device phone-cover cover--events{_c(cls)}">{stage_deco()}'
                         f'<span class="shot__frame"><img src="media/{f.name}" alt="{caption}"{_img_size("media/" + f.name)} loading="lazy"></span>'
                         f'<figcaption class="shot__cap">{caption}</figcaption></figure>')
-            return (f'<figure class="shot{_c(cls)}"><img src="media/{f.name}" alt="{caption}" loading="lazy">'
+            return (f'<figure class="shot{_c(cls)}"><img src="media/{f.name}" alt="{caption}"{_img_size("media/" + f.name)} loading="lazy">'
                     f'<figcaption class="shot__cap">{caption}</figcaption></figure>')
-    label, ic = ('Фото', 'camera') if kind == 'photo' else ('Скриншот', 'monitor')
-    return (f'<figure class="shot shot--empty shot--{kind}{_c(cls)}">'
-            f'<span class="shot__ico">{icon(ic)}</span><span class="shot__label">{label}</span>'
-            f'<figcaption class="shot__cap">{caption}</figcaption><span class="shot__file">media/{name}.jpg</span></figure>')
+    return ''   # файла нет — места на странице тоже нет
 
 
 def stage_deco(tag='span', hidden=True):
@@ -134,19 +132,23 @@ def _img_size(src):
 
 def shots(prefix, items, layout='lead'):
     """Группа мест: lead — крупное слева и два справа, row — ряд, mosaic — крупное и четыре."""
-    figs = ''.join(shot(f'{prefix}-{i + 1}', cap, kind) for i, (kind, cap) in enumerate(items))
+    figs = [f for i, (kind, cap) in enumerate(items) if (f := shot(f'{prefix}-{i + 1}', cap, kind))]
+    if not figs:
+        return ''
+    if len(figs) == 1:
+        layout = 'single'
+    figs = ''.join(figs)
     return f'<div class="shots shots--{layout}">{figs}</div>'
 
 
 def _screen(name, caption):
-    """Экран телефона в белой полупрозрачной рамке; файла в site/media нет — заглушка того же размера."""
+    """Экран телефона в белой полупрозрачной рамке; нет файла — нет и экрана."""
     for ext in ('webp', 'jpg', 'jpeg', 'png'):
         f = MEDIA_DIR / f'{name}.{ext}'
         if f.exists():
             return (f'<figure class="screen"><span class="screen__frame"><img src="media/{f.name}" alt="{caption}"'
                     f'{_img_size("media/" + f.name)} loading="lazy"></span><figcaption class="screen__cap">{caption}</figcaption></figure>')
-    return (f'<figure class="screen screen--empty"><span class="screen__frame"><span class="screen__ph">{icon("smartphone")}'
-            f'<span class="shot__file">media/{name}.webp</span></span></span><figcaption class="screen__cap">{caption}</figcaption></figure>')
+    return ''
 
 
 def screens(items, cover='events'):
@@ -162,6 +164,9 @@ def screens(items, cover='events'):
 def screen_tabs(tabs, cover='events', uid='scr'):
     """Табы продуктов над лентами экранов: (подпись, [(файл, подпись экрана), …])."""
     btns, panels = [], []
+    tabs = [(label, ready) for label, items in tabs if (ready := [i for i in items if _screen(*i)])]
+    if len(tabs) == 1:   # выбирать не из чего — лента без табов
+        return screens(tabs[0][1], cover)
     for i, (label, items) in enumerate(tabs):
         sel = 'true' if i == 0 else 'false'
         btns.append(f'<button class="tab" type="button" role="tab" id="{uid}-t{i}" aria-controls="{uid}-p{i}" aria-selected="{sel}"'
@@ -338,13 +343,18 @@ def phone_input():
             f'<span class="tel__flag">{flag("ru")}</span></label>{flags}</div>')
 
 
+# Ловушка для роботов: человек поля не видит, приёмник заявку с ним отбрасывает
+HONEYPOT = '<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'
+
+
 def lead_form(topic=None, note='Ответим в течение рабочего дня', hint=HINT, context='', submit='Отправить заявку'):
     opts = ''.join(f'<div class="select__opt" role="option" data-value="{t}"'
                    f'{" aria-selected=\"true\"" if t == topic else ""}>{t}</div>' for t in TOPICS)
     val = topic or ''
     shown = topic or 'Выберите'
     empty = 'false' if topic else 'true'
-    return f'''<form class="form-card" data-validate="Заявка отправлена. Это макет — данные пока никуда не уходят">
+    return f'''<form class="form-card" data-validate="Заявка отправлена" data-lead-send="lead" data-endpoint="{seo.LEAD_ENDPOINT}" data-mail="{seo.EMAIL}">
+  {HONEYPOT}
   {lead_context(context)}
   <div class="form-grid">
     <div class="field" data-required data-msg-required="Укажите имя"><label class="field__label" for="f-name">Имя<span class="req">*</span></label><input class="input" id="f-name" name="name" placeholder="Как к вам обращаться" autocomplete="name"><span class="field__error"></span></div>
@@ -359,7 +369,7 @@ def lead_form(topic=None, note='Ответим в течение рабочег�
     <div class="field span-2" data-required data-msg-required="Без согласия мы не сможем ответить на заявку"><label class="check"><input type="checkbox" name="consent"><span class="check__box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Даю согласие на обработку персональных данных</label><span class="field__error"></span></div>
   </div>
   <button class="btn btn--primary btn--block" type="submit">{submit}</button>
-  <p class="t-xs t-muted">{note}. Для отправки заявки нужно согласие на обработку данных. Ознакомьтесь с <a class="link" href="#">политикой конфиденциальности</a>.</p>
+  <p class="t-xs t-muted">{note}. Для отправки заявки нужно согласие на обработку данных. Ознакомьтесь с <a class="link" href="policy.html">политикой конфиденциальности</a>.</p>
 </form>'''
 
 
@@ -446,7 +456,7 @@ def rebrand_modal():
         <span class="chain__item rebrand__new"><span class="rebrand__name"><svg class="rebrand__nm" viewBox="0 -14 685.77 128"><use href="#logo-full"/></svg><span class="dname dname--events">Мероприятия</span></span></span>
       </div>
     </div>
-    <h3 class="modal__title" id="rebrand-title">EVENTBASE теперь часть Nematic</h3>
+    <div class="modal__title" id="rebrand-title">EVENTBASE теперь часть Nematic</div>
     <p class="t-body t-muted mt-3">EVENTBASE продолжает работу как направление Nematic Мероприятия — с теми же продуктами, договорами и доступами.</p>
     <ul class="rebrand__list">{rows}</ul>
     <div class="modal__foot"><button class="btn btn--secondary btn--md" type="button" data-modal-close>Понятно</button>{btn("Перейти в Мероприятия", "events.html", "primary", "md", True)}</div>
@@ -534,7 +544,8 @@ def _footer_cta():
     """Подвал справа: подписка на рассылку — на месте колонки «Связаться»,
     чьи пункты ушли в «Компанию» (решение владельца 08.12.2026)."""
     return f'''<div class="footer__cta">
-  <form class="footer__sub" data-validate="Вы подписаны. Это макет — адрес пока никуда не уходит">
+  <form class="footer__sub" data-validate="Вы подписаны" data-lead-send="subscribe" data-endpoint="{seo.LEAD_ENDPOINT}" data-mail="{seo.EMAIL}">
+    {HONEYPOT}
     <div class="footer__sub-title">Рассылка</div>
     <p class="footer__sub-lead">Новое в продуктах, разборы проектов и приглашения на наши события.</p>
     <div class="field" data-required data-msg-required="Укажите почту">
@@ -542,7 +553,7 @@ def _footer_cta():
         <input class="footer__sub-input" id="sub-mail" name="email" type="email" placeholder="Рабочая почта" aria-label="Почта для рассылки" autocomplete="email">
         <button class="footer__sub-go" type="submit" aria-label="Подписаться">{icon("arrow-right")}</button></div>
       <span class="field__error"></span></div>
-    <p class="footer__sub-note">Отправляя адрес, вы соглашаетесь получать письма Nematic и принимаете <a href="#">политику конфиденциальности</a>. Отписаться можно в любом письме.</p>
+    <div class="field footer__sub-agree" data-required data-msg-required="Нужно согласие на рассылку"><label class="check"><input type="checkbox" name="consent"><span class="check__box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="footer__sub-note">Согласен получать письма Nematic и принимаю <a href="policy.html">политику конфиденциальности</a>. Отписаться можно в любой момент.</span></label><span class="field__error"></span></div>
   </form>
 </div>'''
 
@@ -572,17 +583,18 @@ def footer(waves=True):
     <div class="footer__top">
       <div class="footer__brand"><a class="logo" href="index.html" style="color:var(--white)" aria-label="Nematic — на главную">{_logo("height:32px")}</a>
         <p class="footer__about">Мероприятия, обучение, контент и разработка — с искусственным интеллектом внутри.</p>
-        <div class="footer__social"><a href="#" aria-label="Telegram">{icon("tg")}</a><a href="#" aria-label="YouTube">{icon("yt")}</a></div></div>
+        <div class="footer__social"><a href="{seo.TELEGRAM}" target="_blank" rel="noopener" aria-label="Telegram">{icon("tg")}</a></div>
+        <div class="footer__contacts"><a href="tel:{seo.PHONE_HREF}" data-goal="contact_click">{seo.PHONE}</a><a href="mailto:{seo.EMAIL}" data-goal="contact_click">{seo.EMAIL}</a></div></div>
       {dirs}
     </div>
     <div class="footer__top footer__more">
       <div class="footer__spacer" aria-hidden="true"></div>
       {col('Решения', roles)}
-      {col('Компания', '<a href="ai.html">ИИ в продуктах</a><a href="contacts.html">Обсудить задачу</a><a href="contacts.html?topic=agency">Для агентств</a><a href="learning.html#request">Демо Обучения</a><a href="contacts.html">Контакты</a><a class="footer__status" href="#" aria-label="Статус сервисов: работают">Статус<span class="footer__status-dot" aria-hidden="true"></span></a>')}
+      {col('Компания', f'<a href="ai.html">ИИ в продуктах</a><a href="contacts.html">Обсудить задачу</a><a href="contacts.html?topic=agency">Для агентств</a><a href="learning.html#request">Демо Обучения</a><a href="contacts.html">Контакты</a><a class="footer__status" href="{seo.STATUS_URL}" target="_blank" rel="noopener" aria-label="Статус сервисов: работают">Статус<span class="footer__status-dot" aria-hidden="true"></span></a>')}
       {_footer_cta()}
     </div>
     <div class="footer__bottom">
-      <div class="footer__legal"><span>© 2026 Nematic</span><a href="#">Политика конфиденциальности</a></div>
+      <div class="footer__legal"><span>© 2026 Nematic</span><a href="policy.html">Политика конфиденциальности</a></div>
       {legal_block()}
     </div>
   </div>
@@ -590,7 +602,15 @@ def footer(waves=True):
 
 
 # ---------------------------------------------------------------- страница
-def page(filename, title, description, main, current='', ds='../design-system/'):
+def _live_anchors(main):
+    """Меню разделов страницы без пунктов, чьих блоков на ней нет (блок без материалов не выводится)."""
+    def fix(m):
+        return re.sub(r'<a href="#([^"]+)">.*?</a>', lambda a: a[0] if f'id="{a[1]}"' in main else '', m[0])
+    return re.sub(r'(?s)<nav class="anchor-bar".*?</nav>', fix, main)
+
+
+def page(filename, main, current='', ds='../design-system/'):
+    main = _live_anchors(main)
     # Первый экран тёмный (.hero-dark); под ним — волны из тёмного в светлое, как над подвалом
     # Контакты — короткая тёмная страница: тёмный экран сразу переходит в тёмный подвал, без волн
     # (две волны подряд смотрелись лишними, просьба владельца 09.12.2026)
@@ -613,21 +633,23 @@ def page(filename, title, description, main, current='', ds='../design-system/')
     sprite, missing = sprite_for(body)
     if missing:
         raise SystemExit(f'{filename}: нет иконок в спрайте: {missing}')
-    full_title = title if title.startswith('Nematic') else f'{title} — Nematic'
+    extra = f' data-metrika="{seo.METRIKA_ID}"' if seo.METRIKA_ID else ''
+    if filename == '404.html':
+        tags = '<title>Страница не найдена — Nematic</title>\n<meta name="robots" content="noindex">'
+    else:
+        tags = seo.head_tags(filename, body)
     return f'''<!DOCTYPE html>
-<html lang="ru">
+<html lang="ru"{extra}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{full_title}</title>
-<meta name="description" content="{description}">
-<meta property="og:title" content="{full_title}">
-<meta property="og:description" content="{description}">
-<meta property="og:image" content="{ds}brand/og/og-default.png">
-<meta name="twitter:card" content="summary_large_image">
+{tags}
 <meta name="theme-color" content="#0e0f15">
+<link rel="preload" href="{ds}fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="{ds}brand/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{ds}brand/favicon/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="{ds}brand/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="{ds}css/tokens.css">
 <link rel="stylesheet" href="{ds}css/components.css">
 <link rel="stylesheet" href="css/site.css">

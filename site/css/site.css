@@ -1800,3 +1800,22 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
   height: 100%; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; outline: none; }
 .footer__sub-row:focus-within { border-color: rgba(255, 255, 255, .6); box-shadow: 0 0 0 3px rgba(255, 255, 255, .08); }
 .lead-formwrap > .form-card { position: relative; z-index: 1; }
+
+/* ---------- Заявки, контакты в подвале, юридические страницы ---------- */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-sent { margin-top: var(--sp-3); }
+.footer__contacts { display: grid; gap: var(--sp-2); margin-top: var(--sp-5); font-size: var(--fs-sm); }
+.footer__contacts a { color: var(--white); width: fit-content; }
+.footer__contacts a:hover { opacity: .7; }
+.footer__sub-agree { margin-top: var(--sp-3); }
+.footer__sub-agree .footer__sub-note { margin-top: 0; }
+.contact-list a:hover { opacity: .7; }
+.hero-type__ghost::before { content: attr(data-t); }
+.shots--single { grid-template-columns: minmax(0, 1fr); max-width: 960px; margin-inline: auto; }
+.legal { max-width: 800px; margin-inline: auto; }
+.legal h2 { margin: var(--sp-10) 0 var(--sp-4); }
+.legal p, .legal ul, .legal dd { margin: var(--sp-4) 0 0; color: var(--ink-600); }
+.legal ul { padding-left: var(--sp-6); list-style: disc; }
+.legal li + li { margin-top: var(--sp-2); }
+.legal dt { margin-top: var(--sp-6); font-weight: 600; }
+.legal dd ul { margin-top: var(--sp-2); }

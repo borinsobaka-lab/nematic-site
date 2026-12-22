@@ -32,9 +32,22 @@ jobs:
         run: |
           python3 site/build.py --dist _site
           touch _site/.nojekyll
+      - name: Проверка адресов, разметки и форм
+        run: python3 site/check.py _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
+      # Сообщить Яндексу и Bing об изменениях (протокол IndexNow). Не ответили — публикация от этого не хуже
+      - name: IndexNow
+        continue-on-error: true
+        run: |
+          python3 - <<'PY' > body.json
+          import json, sys
+          sys.path.insert(0, 'site/src')
+          import seo
+          print(json.dumps({'host': 'nematic.ru', 'key': seo.INDEXNOW_KEY, 'urlList': [seo.SITE_URL + p[0] for p in seo.PAGES.values()]}))
+          PY
+          curl -sS -m 30 --fail-with-body -X POST https://yandex.com/indexnow -H 'Content-Type: application/json; charset=utf-8' -d @body.json

@@ -1,0 +1,215 @@
+"""Поисковая часть сайта: адреса страниц, заголовки для выдачи, микроразметка, robots.txt, карта сайта, контакты.
+
+Страницы внутри генератора зовутся по-старому — events-app.html: так на них ссылаются тексты. Публичный адрес
+(/events/app/) ставит publish() при сборке для публикации, по таблице PAGES. Новая страница — строка в PAGES.
+"""
+import html as _html
+import json
+import os
+import re
+
+SITE_URL = 'https://nematic.ru'
+
+# Контакты — те же, что на сайте EVENTBASE (apps/site, src/lib/site.ts → contacts). Меняются здесь, в одном месте
+PHONE, PHONE_HREF = '+7 999 806-02-03', '+79998060203'
+EMAIL = 'info@eventbase.cc'
+TELEGRAM = 'https://t.me/eventbase_chat'
+STATUS_URL = 'https://status.eventbase.cc/status/ru'
+# Приёмник заявок — маршрут /api/lead админки на российском сервере, дальше Telegram-группа
+LEAD_ENDPOINT = 'https://admin.eventbase.cc/api/lead'
+
+# Пусто — тега или счётчика на сайте нет. Значения выдают Метрика, Вебмастер и Search Console; они не секретны
+METRIKA_ID = os.environ.get('NM_METRIKA_ID', '')
+YANDEX_VERIFICATION = os.environ.get('NM_YANDEX_VERIFICATION', '')
+GOOGLE_VERIFICATION = os.environ.get('NM_GOOGLE_VERIFICATION', '')
+# Ключ IndexNow публичный по устройству протокола: он же лежит файлом в корне сайта
+INDEXNOW_KEY = '7c1e94b2d05f4a6e8b3f'
+
+# файл генератора → (адрес, заголовок в выдаче, описание, имя карточки соцсетей)
+PAGES = {
+    'index.html': ('/', 'Nematic — ИИ-сервисы для мероприятий, обучения и бизнеса',
+        'Приложение и регистрация для мероприятий, платформа обучения сотрудников, бизнес-игры и ИИ-видео, заказная разработка. Каждое направление подключается отдельно.', 'index'),
+    'ai.html': ('/ai/', 'ИИ для мероприятий и обучения сотрудников — Nematic',
+        'ИИ-помощник участника, персональные рекомендации, голосовой ввод, ответы чат-бота и курс из документа. Работает на GigaChat и YandexGPT, данные в России.', 'ai'),
+    'solutions.html': ('/solutions/', 'Решения для ивент-отделов, агентств, HR и маркетинга — Nematic',
+        'Готовые наборы продуктов под задачи команды: ивент-отделу, агентству, HR и обучению, внутренним коммуникациям, маркетингу, руководителям и ИТ.', 'solutions'),
+    'contacts.html': ('/contacts/', 'Контакты Nematic: телефон, почта, заявка',
+        f'Свяжитесь с Nematic: {PHONE}, {EMAIL}, Telegram. Расскажите о задаче — ответим в течение рабочего дня.', 'contacts'),
+    'policy.html': ('/policy/', 'Политика обработки персональных данных — Nematic',
+        'Как Nematic обрабатывает персональные данные посетителей сайта: цели, условия, сроки, права субъекта и порядок отзыва согласия.', 'index'),
+    'events.html': ('/events/', 'Платформа для мероприятий: приложение, регистрация, интерактивы — Nematic',
+        'Приложение мероприятия от 119 000 ₽ и мини-сервисы: регистрация и билеты, QR-вход, голосования, трансляции, карта, чат-бот и квесты. Калькулятор стоимости.', 'events'),
+    'events-app.html': ('/events/app/', 'Мобильное приложение для мероприятий и конференций — Nematic',
+        'Приложение участника под вашим брендом: программа, нетворкинг, чаты, баллы и ИИ-помощник. Открывается по ссылке. От 119 000 ₽ за мероприятие.', 'events-app'),
+    'events-registration.html': ('/events/registration/', 'Онлайн-регистрация на мероприятие и продажа билетов — Nematic',
+        'Страница мероприятия, анкета, оплата, билет с QR-кодом, промокоды и лист ожидания. Отдельным сервисом — 49 000 ₽, в приложении мероприятия — 9 900 ₽.', 'events-registration'),
+    'events-checkin.html': ('/events/checkin/', 'Регистрация гостей на мероприятии по QR-коду — Nematic',
+        'Сотрудники сканируют QR-код на входе, в залах и на выдаче — со своих телефонов и даже без связи. Отдельным сервисом — 49 000 ₽ за мероприятие.', 'events-checkin'),
+    'events-interactive.html': ('/events/interactive/', 'Голосования и квизы на мероприятии с телефона — Nematic',
+        'Голосования, квизы, облако слов, сбор идей и розыгрыши: участники отвечают с телефонов, результаты — на большом экране. От 9 900 ₽ за мероприятие.', 'events-interactive'),
+    'events-streams.html': ('/events/streams/', 'Трансляция конференции из нескольких залов — Nematic',
+        'Прямой эфир из нескольких залов внутри приложения мероприятия. Подключаем ваш видеосервис — 8 вариантов на выбор.', 'events-streams'),
+    'events-map.html': ('/events/map/', 'Интерактивная карта выставки и мероприятия — Nematic',
+        'Планы этажей, поиск залов и стендов, карточки партнёров и ИИ-помощник по площадке. Гость открывает карту по ссылке или QR-коду. От 9 900 ₽.', 'events-map'),
+    'events-chatbot.html': ('/events/chatbot/', 'Чат-бот для мероприятия в Telegram и MAX — Nematic',
+        'Один сценарий для Telegram, MAX и приложения: конструктор без программиста, заявки, рассылки и ответы ИИ по материалам мероприятия. От 9 900 ₽.', 'events-chatbot'),
+    'events-quest.html': ('/events/quest/', 'Корпоративный квест под ключ на планшетах и телефонах — Nematic',
+        'Командный квест для сотрудников и гостей: сценарий, задания, подсказки, штаб и рейтинг команд. На телефонах участников или на iPad.', 'events-quest'),
+    'learning.html': ('/learning/', 'Платформа обучения сотрудников с базой знаний и ИИ — Nematic',
+        'Корпоративная платформа обучения (LMS): курсы и тесты, база знаний, адаптация новичков, ИИ-тренажёры продаж и отчёты. Для компаний, сетей и франшиз.', 'learning'),
+    'studio.html': ('/content/', 'Бизнес-игры, ИИ-видео и обучающие курсы для компаний — Nematic',
+        'Бизнес-игры и программы развития персонала, ролики с генеративным ИИ, обучающие курсы, квизы, квесты и тимбилдинги — от сценария до проведения.', 'studio'),
+    'development.html': ('/development/', 'Заказная разработка приложений, порталов и CRM — Nematic',
+        'Мобильные приложения, сайты и сервисы для компании, корпоративные порталы, CRM и аналитика с интеграцией 1С. Начать можно без технического задания.', 'development'),
+}
+
+
+def url(fn):
+    return PAGES[fn][0]
+
+
+# ---------------------------------------------------------------- <head>
+def _attr(s):
+    return _html.escape(s, quote=True)
+
+
+def head_tags(fn, body):
+    path, title, desc, og = PAGES[fn]
+    page_url, image = SITE_URL + path, f'{SITE_URL}/media/og/{og}.jpg'
+    tags = [f'<title>{_attr(title)}</title>',
+            f'<meta name="description" content="{_attr(desc)}">',
+            f'<link rel="canonical" href="{page_url}">',
+            '<meta name="robots" content="max-snippet:-1, max-image-preview:large, max-video-preview:-1">',
+            '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Nematic">',
+            '<meta property="og:locale" content="ru_RU">', f'<meta property="og:url" content="{page_url}">',
+            f'<meta property="og:title" content="{_attr(title)}">', f'<meta property="og:description" content="{_attr(desc)}">',
+            f'<meta property="og:image" content="{image}">', '<meta property="og:image:width" content="1200">',
+            '<meta property="og:image:height" content="630">', '<meta name="twitter:card" content="summary_large_image">']
+    if YANDEX_VERIFICATION:
+        tags.append(f'<meta name="yandex-verification" content="{_attr(YANDEX_VERIFICATION)}">')
+    if GOOGLE_VERIFICATION:
+        tags.append(f'<meta name="google-site-verification" content="{_attr(GOOGLE_VERIFICATION)}">')
+    ld = json.dumps(graph(fn, body), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    tags.append(f'<script type="application/ld+json">{ld}</script>')
+    return '\n'.join(tags)
+
+
+# ---------------------------------------------------------------- микроразметка
+def _text(s):
+    """Видимый текст куска страницы: в разметку для поиска уходит ровно то, что читает человек."""
+    s = re.sub(r'(?s)<svg\b.*?</svg>', '', s)
+    s = re.sub(r'</(?:p|li|ul|ol)>', ' ', s)
+    return re.sub(r'\s+', ' ', _html.unescape(re.sub(r'<[^>]+>', '', s))).strip()
+
+
+def _faq(body):
+    a = body.find('id="faq"')
+    if a < 0:
+        return []
+    block = body[a:body.index('</section>', a)]
+    return [(_text(q), _text(ans)) for q, ans in re.findall(
+        r'(?s)<button class="acc-trigger"[^>]*>(.*?)</button><div class="acc-panel"><div><div class="acc-panel__inner">(.*?)</div></div></div>', block)]
+
+
+def _crumbs(body):
+    m = re.search(r'(?s)<nav class="crumbs".*?</nav>', body)
+    return [(_text(t), h) for h, t in re.findall(r'<(?:a href="([^"]+)"|span aria-current="page")>(.*?)</(?:a|span)>', m[0])] if m else []
+
+
+def _offers(fn):
+    from pricing import APP, SOLO, IN_APP
+    if fn == 'events-app.html':
+        low, high = APP['basic'], APP['full']
+    elif fn == 'events-streams.html':
+        low = high = APP['full']
+    elif fn == 'events-quest.html':
+        from pricing import IPAD
+        low, high = IN_APP, IPAD
+    elif fn.startswith('events-'):
+        low, high = IN_APP, SOLO
+    else:
+        return None
+    return {'@type': 'AggregateOffer', 'priceCurrency': 'RUB', 'lowPrice': low, 'highPrice': high}
+
+
+SERVICE_TYPES = {
+    'events.html': 'Платформа для мероприятий', 'learning.html': 'Платформа обучения сотрудников',
+    'studio.html': 'Бизнес-игры, видео и обучающий контент', 'development.html': 'Заказная разработка программного обеспечения',
+}
+
+
+def graph(fn, body):
+    path, title, desc, og = PAGES[fn]
+    org, web, page = f'{SITE_URL}/#organization', f'{SITE_URL}/#website', f'{SITE_URL}{path}#webpage'
+    crumbs, faq = _crumbs(body), _faq(body)
+    nodes = [
+        {'@type': 'Organization', '@id': org, 'name': 'Nematic', 'alternateName': 'Нематик', 'url': SITE_URL + '/',
+         'logo': f'{SITE_URL}/design-system/brand/favicon/icon-512.png',
+         'legalName': 'Индивидуальный предприниматель Лопатин Владислав Романович', 'taxID': '502498648291',
+         'telephone': PHONE_HREF, 'email': EMAIL, 'sameAs': [TELEGRAM],
+         'address': {'@type': 'PostalAddress', 'postalCode': '143409', 'addressCountry': 'RU', 'addressRegion': 'Московская область',
+                     'addressLocality': 'Красногорск', 'streetAddress': 'ул. Вилора Трифонова, д. 1'},
+         'areaServed': {'@type': 'Country', 'name': 'Россия'}},
+        {'@type': 'WebSite', '@id': web, 'url': SITE_URL + '/', 'name': 'Nematic', 'inLanguage': 'ru', 'publisher': {'@id': org}},
+    ]
+    wp = {'@type': 'ContactPage' if fn == 'contacts.html' else 'WebPage', '@id': page, 'url': SITE_URL + path, 'name': title,
+          'description': desc, 'inLanguage': 'ru', 'isPartOf': {'@id': web}, 'about': {'@id': org},
+          'primaryImageOfPage': f'{SITE_URL}/media/og/{og}.jpg'}
+    nodes.append(wp)
+    if len(crumbs) > 1:
+        cid = f'{SITE_URL}{path}#breadcrumb'
+        wp['breadcrumb'] = {'@id': cid}
+        nodes.append({'@type': 'BreadcrumbList', '@id': cid, 'itemListElement': [
+            {'@type': 'ListItem', 'position': i, 'name': t, 'item': SITE_URL + (url(h) if h else path)} for i, (t, h) in enumerate(crumbs, 1)]})
+    if fn in SERVICE_TYPES or fn.startswith('events-'):
+        name = crumbs[-1][0]
+        svc = {'@type': 'Service', '@id': f'{SITE_URL}{path}#service', 'name': name, 'serviceType': SERVICE_TYPES.get(fn, name),
+               'description': desc, 'url': SITE_URL + path, 'provider': {'@id': org}, 'areaServed': {'@type': 'Country', 'name': 'Россия'}}
+        if offers := _offers(fn):
+            svc['offers'] = offers
+        wp['mainEntity'] = {'@id': svc['@id']}
+        nodes.append(svc)
+    if faq:
+        nodes.append({'@type': 'FAQPage', '@id': f'{SITE_URL}{path}#faq', 'isPartOf': {'@id': page}, 'mainEntity': [
+            {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]})
+    return {'@context': 'https://schema.org', '@graph': nodes}
+
+
+# ---------------------------------------------------------------- публикация
+def publish(text):
+    """Имена файлов генератора → публичные адреса от корня сайта."""
+    text = re.sub(r'(?<=href=")([a-z-]+\.html)(?=["?#])', lambda m: url(m[1]), text)
+    return re.sub(r'''(?<=["'(])(?=(?:media|css|js)/)''', '/', text)
+
+
+def stub(fn):
+    """Прежний адрес (/events-app.html): хостинг не умеет 301, поэтому мгновенная переадресация самой страницей.
+    Скрипт первым — он сохраняет ?topic=…, метки рекламы и якорь."""
+    path = url(fn)
+    return (f'<!DOCTYPE html>\n<html lang="ru"><head><meta charset="utf-8"><title>{_attr(PAGES[fn][1])}</title>'
+            f'<link rel="canonical" href="{SITE_URL}{path}">'
+            f'<script>location.replace("{path}"+location.search+location.hash)</script>'
+            f'<meta http-equiv="refresh" content="0; url={path}"></head>'
+            f'<body><a href="{path}">Страница переехала</a></body></html>\n')
+
+
+ROBOTS = f'''User-agent: *
+Allow: /
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&ysclid&gclid&fbclid&erid&roistat&from
+Clean-param: topic&about&calc
+
+Sitemap: {SITE_URL}/sitemap.xml
+'''
+
+
+def sitemap():
+    # Без lastmod: страницы собираются из общих файлов, и честной даты у каждой нет, а выдуманной поисковик не верит
+    locs = ''.join(f'  <url><loc>{SITE_URL}{p[0]}</loc></url>\n' for p in PAGES.values())
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{locs}</urlset>\n'
+
+
+MANIFEST = json.dumps({
+    'name': 'Nematic', 'short_name': 'Nematic', 'lang': 'ru', 'start_url': '/', 'display': 'browser',
+    'background_color': '#0e0f15', 'theme_color': '#0e0f15',
+    'icons': [{'src': f'/design-system/brand/favicon/icon-{s}.png', 'sizes': f'{s}x{s}', 'type': 'image/png'} for s in (192, 512)],
+}, ensure_ascii=False)

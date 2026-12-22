@@ -1,6 +1,10 @@
 """Страницы сайта Nematic. Каждая функция возвращает (имя файла, заголовок, описание, разметка main, текущий пункт)."""
 import re
 from data import DEV_TYPE_IDS, DIRECTIONS, PRODUCTS, ROLES, SCENES, SHOTS, PHOTOS, APP_SCREENS, SCREEN_TABS, direction, product, link_item
+import json
+from pathlib import Path
+
+import seo
 from faq import FAQS
 from lib import (_c, lead_steps, wave_band, screens, screen_tabs, point_cells, icon, icon_pair, arrow, btn, checklist, section, head, stage, stage_deco, feature, faq_section,
                  cta_band, crumbs, lead_section, lead_form, tile, dname, tag_new, shots, phone_cover, duo_cover)
@@ -94,7 +98,7 @@ HERO_TYPE = ['для вашего мероприятия', 'для развит�
 def _type_line():
     # Все фразы лежат невидимыми в одной ячейке сетки: строка заранее занимает высоту самой длинной, и заголовок
     # не прыгает, когда фраза переносится на узком экране.
-    ghosts = ''.join(f'<span class="hero-type__ghost" aria-hidden="true">{t}</span>' for t in HERO_TYPE)
+    ghosts = ''.join(f'<span class="hero-type__ghost" data-t="{t}" aria-hidden="true"></span>' for t in HERO_TYPE)
     return (f'{ghosts}<span class="hero-type__text" data-phrases="{"|".join(HERO_TYPE)}">{HERO_TYPE[0]}</span>')
 
 
@@ -307,9 +311,7 @@ def index():
     main = (hero + directions + roles + ai + wave_band('down', 'wave-band--inset') + why + wave_band('up', 'wave-band--inset') + proof + security + faq_section(FAQS['index'])
             + lead_section('Обсудим <span class="text-dim">вашу задачу</span>',
                            ['Подберём направление и продукты под вашу задачу', 'Покажем продукт на живом примере', 'Рассчитаем стоимость и сроки']))
-    return ('index.html', 'Nematic — ИИ-платформа для мероприятий и развития сотрудников',
-            'Nematic создаёт продукты с искусственным интеллектом для событий, обучения и развития сотрудников: приложение мероприятия, платформа обучения, видео, бизнес-игры и обучающий контент, заказная разработка.',
-            main, 'home')
+    return ('index.html', main, 'home')
 
 
 def _voice_window():
@@ -510,7 +512,7 @@ def ai_page():
 
     main = hero + now + providers + control + roadmap + faq_section(FAQS['ai']) + cta_band(
         'Проведите событие <span class="text-grad-ai">с ИИ-помощником</span>', 'Покажем, как помощник отвечает по вашей программе.', 'Запросить демо ИИ-функций', 'contacts.html?topic=demo&amp;about=ИИ-функции')
-    return ('ai.html', 'ИИ в продуктах', 'ИИ в продуктах Nematic: помощник участника, рекомендации, голосовой ввод, чат-бот, переводы и ИИ-видео.', main, 'ai')
+    return ('ai.html', main, 'ai')
 
 
 def _plain(html):
@@ -545,7 +547,7 @@ def solutions():
   <div class="stack gap-6">{scene(r["scene"], wide=True, small=True)}{link_cards(r["products"])}</div>
 </div>''', cls, r['id']))
     main = hero + ''.join(blocks) + cta_band('Не нашли <span class="text-dim">свою задачу?</span>', 'Расскажите, что нужно, — подберём продукт или сделаем систему под вас.')
-    return ('solutions.html', 'Решения для ваших команд', 'Продукты Nematic для ивент-отделов, HR и обучения, внутренних коммуникаций, маркетинга, ивент-агентств, руководителей и ИТ.', main, 'solutions')
+    return ('solutions.html', main, 'solutions')
 
 
 # ======================================================================= КОНТАКТЫ
@@ -556,16 +558,15 @@ def contacts():
     <h1 class="t-h1">Обсудим <span class="text-dim">вашу задачу</span></h1>
     {lead_steps(["Подберём решение под вашу задачу", "Покажем подходящие возможности на демо", "Обсудим сроки и оценим стоимость"])}
     <div class="contact-list">
-      <div><span class="t-label">Почта</span><span class="t-h5">Уточняется</span></div>
-      <div><span class="t-label">Телефон</span><span class="t-h5">Уточняется</span></div>
-      <div><span class="t-label">Telegram</span><span class="t-h5">Уточняется</span></div>
+      <div><span class="t-label">Телефон</span><a class="t-h5" href="tel:{seo.PHONE_HREF}" data-goal="contact_click">{seo.PHONE}</a></div>
+      <div><span class="t-label">Почта</span><a class="t-h5" href="mailto:{seo.EMAIL}" data-goal="contact_click">{seo.EMAIL}</a></div>
+      <div><span class="t-label">Telegram</span><a class="t-h5" href="{seo.TELEGRAM}" target="_blank" rel="noopener" data-goal="contact_click">@{seo.TELEGRAM.split("/")[-1]}</a></div>
     </div>
-    <div class="t-sm t-muted">Форма и контакты пока не подключены.</div>
   </div>
   <div class="lead-formwrap"><span class="lead-glow" aria-hidden="true"></span>{lead_form()}</div>
 </div>'''
     main = f'<section class="section contacts-hero hero-dark on-dark"><div class="container">{inner}</div></section>'
-    return ('contacts.html', 'Контакты', 'Свяжитесь с Nematic: мероприятия, обучение сотрудников, видео и квесты, заказная разработка.', main, 'contacts')
+    return ('contacts.html', main, 'contacts')
 
 
 # ======================================================================= НАПРАВЛЕНИЯ
@@ -1141,7 +1142,7 @@ def events():
             + lead_section('Обсудим <span class="text-dim">ваше мероприятие</span>',
                            ['Подберём мини-сервисы под формат события', 'Покажем приложение на живом примере', 'Рассчитаем стоимость'], 'Мероприятие', '',
                            hint='Дата, площадка, число участников и нужные мини-сервисы'))
-    return ('events.html', 'Nematic Мероприятия', 'Приложение мероприятия и мини-сервисы: регистрация и билеты, регистрация на площадке, интерактивы, трансляции, карта площадки, чат-бот, квесты.', main, 'events')
+    return ('events.html', main, 'events')
 
 
 def _ai_block(items, title='<span class="text-grad-ai">ИИ</span> направления', cls='', lead=None):
@@ -1156,7 +1157,7 @@ def _ai_block(items, title='<span class="text-grad-ai">ИИ</span> направ�
 
 def learning():
     d = direction('learning')
-    hero = _dir_hero(d, 'Платформа, на которой <span class="text-dim">компания учит и растит людей</span>',
+    hero = _dir_hero(d, 'Платформа обучения <span class="text-dim">и развития сотрудников</span>',
                      'Обучение, ввод в должность и развитие сотрудников в одном месте.',
                      btn('Запросить демо', '#request') + btn('Что внутри', '#platform', 'secondary'),
                      dir_cover('learning', 'phone-cover--hero'),
@@ -1231,7 +1232,7 @@ def learning():
             + lead_section('Покажем платформу <span class="text-dim">на демо</span>',
                            ['Покажем платформу на примере вашей компании', 'Обсудим, как вы обучаете сотрудников', 'Рассчитаем стоимость'],
                            'Обучение сотрудников', hint='Число сотрудников и приоритеты в обучении или адаптации', submit='Запросить демо'))
-    return ('learning.html', 'Nematic Обучение', 'Платформа обучения и развития сотрудников: база знаний, академия, ввод в должность, отчёты и ИИ.', main, 'learning')
+    return ('learning.html', main, 'learning')
 
 
 # Программы развития персонала: форматы (значок, название, что это даёт)
@@ -1276,7 +1277,7 @@ PEOPLE_STEPS = [
 
 def studio():
     d = direction('studio')
-    hero = _dir_hero(d, 'Контент, который <span class="text-dim">вовлекает и&nbsp;развивает</span>',
+    hero = _dir_hero(d, 'Бизнес-игры, ИИ-видео и курсы <span class="text-dim">для вашей команды</span>',
                      'Создаём ролики с генеративным ИИ, бизнес-игры и программы развития персонала, обучающие курсы, квизы и квесты. '
                      'Работаем как самостоятельное направление и наполняем продукты других направлений.',
                      btn('Обсудить проект', '#request') + btn('Услуги', '#services', 'secondary'),
@@ -1325,12 +1326,13 @@ def studio():
     portfolio = section(head('Форматы проектов', 'Примеры форматов, которые можно заказать для команды, обучения или корпоративного события.')
                         + shots('studio', [('photo', 'Бизнес-игра для сотрудников'), ('photo', 'Имиджевый ИИ-ролик о компании'), ('photo', 'Квиз на тренинге'),
                                            ('photo', 'Обучающий ИИ-ролик для сотрудников'), ('photo', 'Квест в городе')], 'mosaic'), 'section--soft', 'portfolio')
+    if 'class="shots' not in portfolio:   # фото проектов ещё нет
+        portfolio = ''
     main = (hero + tasks + svc + people + people_steps + quest + portfolio + faq_section(FAQS['studio'])
             + lead_section('Обсудим <span class="text-dim">ваш проект</span>',
                            ['Предложим идею и формат под цель', 'Назовём сроки и стоимость', 'Сделаем контент и проведём программу сами'],
                            'Видео, игра или обучающий контент', hint='Цель проекта, участники, формат и желаемые сроки'))
-    return ('studio.html', 'Nematic Контент',
-            'ИИ-видео, бизнес-игры и программы развития персонала, обучающие курсы, квизы и квесты под ключ от Nematic Контент.', main, 'studio')
+    return ('studio.html', main, 'studio')
 
 
 def _launch(title, lead, items, dir_, cls, id_):
@@ -1374,7 +1376,7 @@ DEV_PROCESS = [
 
 def development():
     d = direction('development')
-    hero = _dir_hero(d, 'Приложения, сайты и системы <span class="text-dim">под ваши задачи</span>',
+    hero = _dir_hero(d, 'Разработка приложений, сайтов и систем <span class="text-dim">под ваши задачи</span>',
                      'Разрабатываем мобильные приложения, сайты и сервисы для компании, а для крупных задач — корпоративные порталы, CRM и аналитику. Используем компоненты из собственных продуктов, подключаем нужные интеграции и обсуждаем требования к данным на старте.',
                      btn('Обсудить задачу', '#request') + btn('Что мы делаем', '#types', 'secondary'), dir_cover('development', 'phone-cover--hero'))
     tasks = _tasks('development')
@@ -1407,10 +1409,12 @@ def development():
     cases = section(head('Примеры <span class="text-dim">решений</span>', 'От небольшого сервиса до корпоративной системы.')
                     + shots('dev', [('screen', 'Корпоративный портал'), ('screen', 'CRM и учётная система'), ('screen', 'Аналитика на данных 1С и CRM')]),
                     '', 'cases')
+    if 'class="shots' not in cases:   # скриншотов проектов ещё нет
+        cases = ''
     main = (hero + tasks + tsec + why + process + cases + faq_section(FAQS['development'], cls='section--soft')
             + lead_section('Обсудим <span class="text-dim">вашу систему</span>',
                            ['Разберём задачу и текущие сервисы', 'Предложим состав и этапы', 'Оценим сроки и стоимость'], 'Своя система', '', hint='Какой процесс нужно улучшить и какие системы уже используете'))
-    return ('development.html', 'Nematic Разработка', 'Заказная разработка: мобильные приложения, сайты и сервисы для компании, корпоративные порталы, CRM и аналитика с интеграцией 1С.', main, 'development')
+    return ('development.html', main, 'development')
 
 
 # ======================================================================= ПРОДУКТ
@@ -1446,10 +1450,12 @@ def product_page(p):
   <div class="hero__visual hero__visual--stage">{scene(p["scene"])}</div>
 </div></div></section>
 {anchor_bar(anchors)}'''
-    look_inner = head('Экраны <span class="text-dim">продукта</span>') + (screens(APP_SCREENS) if p['id'] == 'app' else shots(p['id'], SHOTS[p['id']]))
-    if p['id'] in PHOTOS:
-        look_inner += '<div class="mt-6">' + shots(p['id'] + '-photo', PHOTOS[p['id']], 'row') + '</div>'
-    look = section(look_inner, '', 'look')
+    look_inner = screens(APP_SCREENS) if p['id'] == 'app' else shots(p['id'], SHOTS[p['id']])
+    if p['id'] in PHOTOS and (photos := shots(p['id'] + '-photo', PHOTOS[p['id']], 'row')):
+        look_inner += '<div class="mt-6">' + photos + '</div>'
+    if look_inner:
+        look_inner = head('Экраны <span class="text-dim">продукта</span>') + look_inner
+    look = section(look_inner, '', 'look') if look_inner else ''
     feats = section(head('Возможности') + '<div class="cells cells--light feat-cells reveal">' + ''.join(
                         f'<div class="cell">{tile(ic, p["tone"], bold=True)}<div class="cell__title">{t}</div><p class="cell__desc">{d}</p></div>'
                         for ic, t, d in p['features']) + '</div>',
@@ -1469,10 +1475,43 @@ def product_page(p):
             + lead_section(PRODUCT_LEAD[p['id']][1],
                            ['Покажем продукт на живом примере', 'Подберём мини-сервисы под формат события', 'Пришлём расчёт под ваше мероприятие'], 'Мероприятие',
                            'section--soft' if faq_cls == '' else '', hint=PRODUCT_LEAD[p['id']][2], context=p['name']))
-    return (p['href'], p['name'], p['desc'] + '. Nematic Мероприятия.', main, 'events')
+    return (p['href'], main, 'events')
+
+
+def policy():
+    """Политика обработки персональных данных — текст с сайта EVENTBASE, оператор тот же (src/policy.json)."""
+    doc = json.loads((Path(__file__).parent / 'policy.json').read_text())
+    vals = {'operator': 'Индивидуальный предприниматель Лопатин Владислав Романович', 'inn': '502498648291',
+            'ogrnip': '326508100562670', 'email': seo.EMAIL, 'site': seo.SITE_URL}
+
+    def fill(t):
+        for k, v in vals.items():
+            t = t.replace('{' + k + '}', v)
+        return t
+
+    def ul(items):
+        return '<ul>' + ''.join(f'<li>{fill(x)}</li>' for x in items) + '</ul>'
+    out = ''
+    for sec in doc['sections']:
+        out += f'<h2 class="t-h4">{sec["title"]}</h2>'
+        for b in sec.get('blocks', []):
+            out += f'<p>{fill(b)}</p>' if isinstance(b, str) else ul(b['list'])
+        if 'table' in sec:
+            out += '<dl>' + ''.join(f'<dt>{r["k"]}</dt><dd>{ul(r["v"])}</dd>' for r in sec['table']) + '</dl>'
+    main = section(f'''{crumbs([("Главная", "index.html"), ("Политика конфиденциальности", None)])}
+<div class="legal mt-8"><h1 class="t-h2">{doc["title"]}</h1><p>{fill(doc["operatorNote"])}</p>{out}</div>''')
+    return ('policy.html', main, '')
+
+
+def not_found():
+    links = ''.join(btn(d['short'], d['href'], 'secondary') for d in DIRECTIONS)
+    main = section(f'''<div class="legal"><h1 class="t-h1">Страница не найдена</h1>
+<p class="t-lead mt-6">Возможно, она переехала. Выберите направление или вернитесь на главную.</p>
+<div class="row gap-3 mt-8">{btn("На главную", "index.html")}{links}</div></div>''')
+    return ('404.html', main, '')
 
 
 def all_pages():
     pages = [index(), ai_page(), solutions(), contacts(), events(), learning(), studio(), development()]
-    pages += [product_page(p) for p in PRODUCTS]
+    pages += [product_page(p) for p in PRODUCTS] + [policy()]
     return pages

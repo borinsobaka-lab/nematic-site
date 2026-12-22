@@ -1040,3 +1040,71 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
     });
   });
 })();
+
+// Заявки и подписка [data-lead-send]: уходят на приёмник (data-endpoint, российский сервер, дальше группа Telegram).
+// Приёмник ждёт один способ связи и непустое описание — телефон, тема и состав калькулятора складываются в описание.
+(() => {
+  const KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'yclid'];
+  let utm = {};
+  // Метки рекламы есть только в адресе первой страницы, а форму отправляют часто с третьей — держим до конца визита
+  try {
+    const q = new URLSearchParams(location.search);
+    KEYS.forEach(k => { if (q.get(k)) utm[k] = q.get(k).slice(0, 200); });
+    if (Object.keys(utm).length) sessionStorage.setItem('nm-utm', JSON.stringify(utm));
+    else utm = JSON.parse(sessionStorage.getItem('nm-utm') || '{}');
+  } catch (e) { /* хранилище закрыто — заявка уйдёт без меток */ }
+
+  const goal = name => { const id = +document.documentElement.dataset.metrika; if (id && window.ym) window.ym(id, 'reachGoal', name); };
+  document.addEventListener('click', e => { const a = e.target.closest('[data-goal]'); if (a) goal(a.dataset.goal); });
+
+  document.querySelectorAll('form[data-lead-send]').forEach(form => {
+    const sub = form.dataset.leadSend === 'subscribe';
+    form.dataset.failText = `Не удалось отправить. Попробуйте ещё раз или напишите на ${form.dataset.mail} — введённое сохранено.`;
+    const val = n => (form.elements[n]?.value || '').trim();
+    form.nmSend = async () => {
+      const phone = val('phone') ? `${val('phone_code')} ${val('phone')}` : '';
+      const lines = sub ? ['Подписка на рассылку'] : [
+        val('topic') && `Направление: ${val('topic')}`, phone && `Телефон: ${phone}`,
+        val('context') && `По заявке: ${val('context')}`, val('message')].filter(Boolean);
+      const r = await fetch(form.dataset.endpoint, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: sub ? 'Подписка на рассылку' : val('name').padEnd(2, '.'), company: val('company'),
+          contactMethod: 'email', contact: val('email'), comment: lines.join('\n').slice(0, 2000),
+          consent: form.elements.consent.checked, marketing: sub, website: val('website'),
+          source: sub ? 'Nematic, подвал' : 'Nematic', page: location.pathname, utm }),
+      });
+      return r.ok;
+    };
+    form.addEventListener('nm:sent', () => {
+      goal(sub ? 'subscribe' : 'lead_form_submit');
+      if (sub) return;
+      let ok = form.querySelector('.form-sent');
+      if (!ok) { ok = document.createElement('div'); ok.className = 'alert alert--success form-sent'; ok.setAttribute('role', 'status'); form.querySelector('[type="submit"]').after(ok); }
+      ok.textContent = 'Заявка отправлена. Ответим в течение рабочего дня.';
+    });
+  });
+})();
+
+// Яндекс Метрика: счётчик грузится только после согласия на cookie. Номер — seo.py, METRIKA_ID; пусто — нет ни
+// счётчика, ни баннера: спрашивать согласие не на что.
+(() => {
+  const id = +document.documentElement.dataset.metrika; if (!id) return;
+  const KEY = 'nm-cookie';
+  const load = () => {
+    window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); }; window.ym.l = Date.now();
+    const s = document.createElement('script'); s.async = true; s.src = 'https://mc.yandex.ru/metrika/tag.js'; document.head.append(s);
+    window.ym(id, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true });
+  };
+  let v = null; try { v = localStorage.getItem(KEY); } catch (e) { /* спросим ещё раз в следующий визит */ }
+  if (v === 'yes') return load();
+  if (v === 'no') return;
+  const box = document.createElement('div'); box.className = 'cookie'; box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'Согласие на cookie');
+  box.innerHTML = '<p class="cookie__text">Мы считаем посещения Яндекс Метрикой — она использует cookie. Разрешить?</p><div class="cookie__foot"><button type="button" class="btn btn--secondary btn--md" data-v="no">Отказаться</button><button type="button" class="btn btn--primary btn--md" data-v="yes">Разрешить</button></div>';
+  document.body.append(box); requestAnimationFrame(() => box.classList.add('is-open'));
+  box.addEventListener('click', e => {
+    const b = e.target.closest('[data-v]'); if (!b) return;
+    try { localStorage.setItem(KEY, b.dataset.v); } catch (err) { /* без хранилища решение живёт до ухода со страницы */ }
+    box.remove(); if (b.dataset.v === 'yes') load();
+  });
+})();
