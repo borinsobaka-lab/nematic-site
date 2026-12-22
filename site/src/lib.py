@@ -467,10 +467,10 @@ def rebrand_modal():
 
 
 def legal_block():
-    """Реквизиты одной строкой через «;» (формат — решение владельца). Сами данные — seo.py, COMPANY."""
+    """Реквизиты через «;», второй строкой — основной ОКВЭД (формат — решение владельца). Сами данные — seo.py, COMPANY."""
     c = seo.COMPANY
     return (f'<p class="footer__req">© {c["short"]}, 2026; {c["address"]}; '
-            f'ИНН: {c["inn"]}; ОКВЭД: {c["okved"]}</p>')
+            f'ИНН: {c["inn"]}<br>Сведения об основном виде деятельности (ОКВЭД): {c["okved"]}. {c["okved_name"]} (основной)</p>')
 
 
 def header(current=''):
