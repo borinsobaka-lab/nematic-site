@@ -67,7 +67,6 @@ STUDIO_DOC = ('media/studio-script.webp', 'Сценарий квеста для 
 STUDIO_SHOT = ('media/studio-home.webp', 'Интерактивная 3D-сцена с пушистым персонажем: материалы, свет и ветер настраиваются на ходу')
 LEARN_SHOT = ('media/learning-home.webp', 'Главная сотрудника в платформе обучения: обязательные курсы, сроки и разминка дня')
 APP_SHOT = ('media/app-home.webp', 'Главный экран приложения мероприятия: разделы, новости и ИИ-помощник')
-PROGRAM_SHOT = ('media/app-screen-program.webp', 'Программа мероприятия в приложении: дни, потоки, спикеры и рекомендации ИИ')
 STREAM_SHOT = ('media/web-screen-stream.webp', 'Онлайн-платформа мероприятия на компьютере: трансляция, меню разделов и новости')
 
 
@@ -1451,6 +1450,14 @@ PRODUCT_LEAD = {
 }
 
 
+def _app_poll():
+    """Карточка голосования в углу первого экрана приложения — нарисованная, как кусочки интерфейса на главной."""
+    rows = ''.join(f'<li class="{"is-lead" if i == 0 else ""}"><span>{t}</span><b>{v}%</b><i style="--w:{v}%"></i></li>'
+                   for i, (t, v) in enumerate([('ИИ в работе', 58), ('Продажи', 27), ('Команда', 15)]))
+    return (f'<div class="app-poll" aria-hidden="true"><div class="app-poll__top"><span>{icon("chart", bold=True)}Голосование</span><em>идёт</em></div>'
+            f'<b class="app-poll__q">Какая тема вам ближе?</b><ul>{rows}</ul><small>Ответили 312 человек</small></div>')
+
+
 def product_page(p):
     d = direction('events')
     has_ai = bool(p['ai'])
@@ -1459,7 +1466,7 @@ def product_page(p):
               ([('ai', 'ИИ')] if has_ai else []) + [('related', 'Другие мини-сервисы'), ('faq', 'Вопросы')]
     page_name = p.get('page_name', p['name'])
     # У приложения — настоящие скриншоты в наклонных рамках: онлайн-платформа и телефон перед ней; у остальных — нарисованная сцена
-    visual = duo_cover(STREAM_SHOT, PROGRAM_SHOT, 'events', 'phone-cover--hero cover--app') if p['id'] == 'app' else scene(p['scene'])
+    visual = duo_cover(STREAM_SHOT, APP_SHOT, 'events', 'phone-cover--hero cover--app', extra=_app_poll()) if p['id'] == 'app' else scene(p['scene'])
     hero = f'''<section class="hero hero--dir hero-dark on-dark"><div class="container">
 {crumbs([("Главная", "index.html"), (d["name"], d["href"]), (page_name, None)])}
 <div class="hero__grid">

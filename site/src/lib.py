@@ -132,10 +132,10 @@ def phone_cover(src, dir_, alt, chips=(), cls='', device='phone', card=None, car
             f'<span class="{device}">{img(src, alt)}</span>{_chips(chips)}{fc}</figure>')
 
 
-def duo_cover(desk, mob, dir_, cls='', chips=()):
-    """Окно ноутбука и телефон рядом: одна система на десктопе и в телефоне. desk/mob — (путь, alt)."""
+def duo_cover(desk, mob, dir_, cls='', chips=(), extra=''):
+    """Окно ноутбука и телефон рядом: одна система на десктопе и в телефоне. desk/mob — (путь, alt), extra — нарисованный блок поверх."""
     return (f'<figure class="phone-cover phone-cover--wide phone-cover--duo cover--{dir_}{_c(cls)}">{stage_deco()}'
-            f'<span class="laptop">{img(*desk)}</span><span class="phone">{img(*mob)}</span>{_chips(chips)}</figure>')
+            f'<span class="laptop">{img(*desk)}</span><span class="phone">{img(*mob)}</span>{_chips(chips)}{extra}</figure>')
 
 
 def _img_size(src):

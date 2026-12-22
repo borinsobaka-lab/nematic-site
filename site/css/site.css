@@ -394,6 +394,24 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 /* Приложение и онлайн-платформа: телефон крупнее — оба продукта на равных */
 .phone-cover--hero.cover--app .laptop { width: 84%; left: 42%; top: 43%; }
 .phone-cover--hero.cover--app .phone { width: 29%; right: 6%; bottom: 6%; }
+/* Карточка голосования в левом нижнем углу: размеры в cqw — на телефоне уменьшается вместе со сценой */
+.phone-cover--hero.cover--app { container-type: inline-size; }
+.app-poll { position: absolute; left: 4%; bottom: 6%; z-index: 1; width: 37%; padding: 2.58cqw; border-radius: 2.92cqw; background: var(--white); color: var(--ink-900);
+  font-size: 1.98cqw; line-height: 1.35; box-shadow: 0 0 0 0.95cqw rgba(255, 255, 255, .16), 0 24px 48px -16px rgba(0, 0, 0, .6);
+  transform: rotate(-3deg); animation: app-poll 6s var(--float-ease) infinite alternate; }
+.app-poll__top { display: flex; align-items: center; justify-content: space-between; color: var(--ink-500); font-weight: var(--fw-medium); }
+.app-poll__top span { display: inline-flex; align-items: center; gap: 0.86cqw; }
+.app-poll__top .icon { width: 2.75cqw; height: 2.75cqw; color: var(--violet-500); }
+.app-poll__top em { padding: 0.26cqw 1.2cqw; border-radius: var(--r-pill); background: color-mix(in oklab, var(--d2) 14%, var(--white)); color: var(--d2); font-style: normal; font-weight: var(--fw-semibold); }
+.app-poll__q { display: block; margin: 1.2cqw 0 1.38cqw; font-size: 2.41cqw; font-weight: var(--fw-semibold); }
+.app-poll ul { display: grid; gap: 1.2cqw; }
+.app-poll li { display: grid; grid-template-columns: 1fr auto; row-gap: 0.6cqw; }
+.app-poll li b { font-weight: var(--fw-semibold); }
+.app-poll li i { grid-column: 1 / -1; height: 1.12cqw; border-radius: var(--r-pill); background: linear-gradient(90deg, var(--ink-200) var(--w), var(--ink-75) var(--w)); }
+.app-poll li.is-lead i { background: linear-gradient(90deg, var(--violet-500) var(--w), var(--ink-75) var(--w)); }
+.app-poll small { display: block; margin-top: 1.55cqw; font-size: 1.72cqw; color: var(--ink-400); }
+@keyframes app-poll { from { transform: rotate(-3deg); } to { transform: translateY(-5%) rotate(-1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .app-poll { animation: none; } }
 @media (max-width: 767px) {
   .phone-cover:not(.phone-cover--hero) .phone { width: 46%; }
   .phone-cover:not(.phone-cover--hero) .phone-chip { display: none; }
