@@ -8,7 +8,7 @@
 адреса, заголовки для поиска и контакты — в site/src/seo.py, шапка, меню и футер — в site/src/lib.py,
 свои стили — site/css/site.css (только токены). Готовую папку проверяет site/check.py.
 """
-import shutil, sys
+import hashlib, re, shutil, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -24,10 +24,20 @@ def build(out, ds):
     return len(all_pages)
 
 
+def versioned(html):
+    """Метка содержимого в адресах стилей и скриптов (site.css?v=…): GitHub Pages разрешает хранить их 10 минут,
+    и без метки сразу после публикации новая страница открывалась со старыми стилями из кэша браузера."""
+    def mark(m):
+        path = m[2]
+        src = lib.DS_DIR / path.removeprefix('/design-system/') if path.startswith('/design-system/') else HERE / path.lstrip('/')
+        return f'{m[1]}{path}?v={hashlib.sha256(src.read_bytes()).hexdigest()[:10]}"'
+    return re.sub(r'(<(?:link rel="stylesheet" href|script src)=")(/[^"?]+\.(?:css|js))"', mark, html)
+
+
 def build_dist(dist):
     all_pages = pages.all_pages()
     for fn, main, cur in all_pages + [pages.not_found()]:
-        html = seo.publish(lib.page(fn, main, cur, '/design-system/'))
+        html = versioned(seo.publish(lib.page(fn, main, cur, '/design-system/')))
         target = dist / fn if fn == '404.html' else dist / seo.url(fn).strip('/') / 'index.html'
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(html)
