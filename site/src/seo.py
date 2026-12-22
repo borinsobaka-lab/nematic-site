@@ -8,6 +8,8 @@ import json
 import os
 import re
 
+import i18n
+
 SITE_URL = 'https://nematic.ru'
 
 # Контакты: подвал, кнопка чата, страница «Контакты», политика, микроразметка. Меняются здесь, в одном месте
@@ -74,8 +76,31 @@ PAGES = {
 }
 
 
-def url(fn):
-    return PAGES[fn][0]
+# Русская версия — в корне сайта, английская — те же адреса с приставкой /en
+LANGS = {'ru': '', 'en': '/en'}
+LOCALES = {'ru': 'ru_RU', 'en': 'en_US'}
+
+
+def url(fn, lang='ru'):
+    return LANGS[lang] + PAGES[fn][0]
+
+
+def all_paths():
+    """Адреса всех страниц на всех языках: карта сайта, IndexNow, проверка."""
+    return [url(fn, lang) for lang in LANGS for fn in PAGES]
+
+
+def tr(s, lang):
+    return i18n.tr(s, 'seo.py') if lang == 'en' else s
+
+
+def alternates(fn):
+    """Пары языковых версий для поисковиков; по умолчанию — русская."""
+    return [(lang, SITE_URL + url(fn, lang)) for lang in LANGS] + [('x-default', SITE_URL + url(fn))]
+
+
+def og_image(fn, lang):
+    return f'{SITE_URL}/media/og/{"en/" if lang == "en" else ""}{PAGES[fn][3]}.jpg'
 
 
 # ---------------------------------------------------------------- <head>
@@ -83,15 +108,16 @@ def _attr(s):
     return _html.escape(s, quote=True)
 
 
-def head_tags(fn, body):
-    path, title, desc, og = PAGES[fn]
-    page_url, image = SITE_URL + path, f'{SITE_URL}/media/og/{og}.jpg'
+def head_tags(fn, body, lang='ru'):
+    title, desc = (tr(s, lang) for s in PAGES[fn][1:3])
+    page_url, image = SITE_URL + url(fn, lang), og_image(fn, lang)
     tags = [f'<title>{_attr(title)}</title>',
             f'<meta name="description" content="{_attr(desc)}">',
             f'<link rel="canonical" href="{page_url}">',
+            *(f'<link rel="alternate" hreflang="{code}" href="{href}">' for code, href in alternates(fn)),
             '<meta name="robots" content="max-snippet:-1, max-image-preview:large, max-video-preview:-1">',
             '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Nematic">',
-            '<meta property="og:locale" content="ru_RU">', f'<meta property="og:url" content="{page_url}">',
+            '<meta property="og:locale" content="' + LOCALES[lang] + '">', f'<meta property="og:url" content="{page_url}">',
             f'<meta property="og:title" content="{_attr(title)}">', f'<meta property="og:description" content="{_attr(desc)}">',
             f'<meta property="og:image" content="{image}">', '<meta property="og:image:width" content="1200">',
             '<meta property="og:image:height" content="630">', '<meta name="twitter:card" content="summary_large_image">']
@@ -99,7 +125,7 @@ def head_tags(fn, body):
         tags.append(f'<meta name="yandex-verification" content="{_attr(YANDEX_VERIFICATION)}">')
     if GOOGLE_VERIFICATION:
         tags.append(f'<meta name="google-site-verification" content="{_attr(GOOGLE_VERIFICATION)}">')
-    ld = json.dumps(graph(fn, body), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    ld = json.dumps(graph(fn, body, lang), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     tags.append(f'<script type="application/ld+json">{ld}</script>')
     return '\n'.join(tags)
 
@@ -148,8 +174,10 @@ SERVICE_TYPES = {
 }
 
 
-def graph(fn, body):
-    path, title, desc, og = PAGES[fn]
+def graph(fn, body, lang='ru'):
+    path = url(fn, lang)
+    title, desc = (tr(s, lang) for s in PAGES[fn][1:3])
+    russia = {'@type': 'Country', 'name': tr('Россия', lang)}
     org, web, page = f'{SITE_URL}/#organization', f'{SITE_URL}/#website', f'{SITE_URL}{path}#webpage'
     crumbs, faq = _crumbs(body), _faq(body)
     nodes = [
@@ -157,24 +185,24 @@ def graph(fn, body):
          'logo': f'{SITE_URL}/design-system/brand/favicon/icon-512.png',
          'legalName': COMPANY['short'], 'taxID': COMPANY['inn'],
          'telephone': PHONE_HREF, 'email': EMAIL, 'sameAs': [TELEGRAM_HREF],
-         'address': {'@type': 'PostalAddress', 'postalCode': COMPANY['postcode'], 'addressCountry': 'RU', 'addressRegion': COMPANY['region'],
-                     'addressLocality': COMPANY['city'], 'streetAddress': COMPANY['street']},
-         'areaServed': {'@type': 'Country', 'name': 'Россия'}},
-        {'@type': 'WebSite', '@id': web, 'url': SITE_URL + '/', 'name': 'Nematic', 'inLanguage': 'ru', 'publisher': {'@id': org}},
+         'address': {'@type': 'PostalAddress', 'postalCode': COMPANY['postcode'], 'addressCountry': 'RU', 'addressRegion': tr(COMPANY['region'], lang),
+                     'addressLocality': tr(COMPANY['city'], lang), 'streetAddress': tr(COMPANY['street'], lang)},
+         'areaServed': russia},
+        {'@type': 'WebSite', '@id': web, 'url': SITE_URL + '/', 'name': 'Nematic', 'inLanguage': list(LANGS), 'publisher': {'@id': org}},
     ]
     wp = {'@type': 'ContactPage' if fn == 'contacts.html' else 'WebPage', '@id': page, 'url': SITE_URL + path, 'name': title,
-          'description': desc, 'inLanguage': 'ru', 'isPartOf': {'@id': web}, 'about': {'@id': org},
-          'primaryImageOfPage': f'{SITE_URL}/media/og/{og}.jpg'}
+          'description': desc, 'inLanguage': lang, 'isPartOf': {'@id': web}, 'about': {'@id': org},
+          'primaryImageOfPage': og_image(fn, lang)}
     nodes.append(wp)
     if len(crumbs) > 1:
         cid = f'{SITE_URL}{path}#breadcrumb'
         wp['breadcrumb'] = {'@id': cid}
         nodes.append({'@type': 'BreadcrumbList', '@id': cid, 'itemListElement': [
-            {'@type': 'ListItem', 'position': i, 'name': t, 'item': SITE_URL + (url(h) if h else path)} for i, (t, h) in enumerate(crumbs, 1)]})
+            {'@type': 'ListItem', 'position': i, 'name': t, 'item': SITE_URL + (url(h, lang) if h else path)} for i, (t, h) in enumerate(crumbs, 1)]})
     if fn in SERVICE_TYPES or fn.startswith('events-'):
         name = crumbs[-1][0]
-        svc = {'@type': 'Service', '@id': f'{SITE_URL}{path}#service', 'name': name, 'serviceType': SERVICE_TYPES.get(fn, name),
-               'description': desc, 'url': SITE_URL + path, 'provider': {'@id': org}, 'areaServed': {'@type': 'Country', 'name': 'Россия'}}
+        svc = {'@type': 'Service', '@id': f'{SITE_URL}{path}#service', 'name': name, 'serviceType': tr(SERVICE_TYPES[fn], lang) if fn in SERVICE_TYPES else name,
+               'description': desc, 'url': SITE_URL + path, 'provider': {'@id': org}, 'areaServed': russia}
         if offers := _offers(fn):
             svc['offers'] = offers
         wp['mainEntity'] = {'@id': svc['@id']}
@@ -186,9 +214,10 @@ def graph(fn, body):
 
 
 # ---------------------------------------------------------------- публикация
-def publish(text):
-    """Имена файлов генератора → публичные адреса от корня сайта."""
-    text = re.sub(r'(?<=href=")([a-z-]+\.html)(?=["?#])', lambda m: url(m[1]), text)
+def publish(text, fn, lang='ru'):
+    """Имена файлов генератора → публичные адреса от корня сайта; @ru и @en — эта же страница на другом языке."""
+    text = re.sub(r'(?<=href=")@(\w+)(?=")', lambda m: url(fn if fn in PAGES else 'index.html', m[1]), text)
+    text = re.sub(r'(?<=href=")([a-z-]+\.html)(?=["?#])', lambda m: url(m[1], lang), text)
     return re.sub(r'''(?<=["'(])(?=(?:media|css|js)/)''', '/', text)
 
 
@@ -214,8 +243,11 @@ Sitemap: {SITE_URL}/sitemap.xml
 
 def sitemap():
     # Без lastmod: страницы собираются из общих файлов, и честной даты у каждой нет, а выдуманной поисковик не верит
-    locs = ''.join(f'  <url><loc>{SITE_URL}{p[0]}</loc></url>\n' for p in PAGES.values())
-    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{locs}</urlset>\n'
+    locs = ''.join(
+        f'  <url><loc>{SITE_URL}{url(fn, lang)}</loc>'
+        + ''.join(f'<xhtml:link rel="alternate" hreflang="{code}" href="{href}"/>' for code, href in alternates(fn)) + '</url>\n'
+        for lang in LANGS for fn in PAGES)
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{locs}</urlset>\n'
 
 
 MANIFEST = json.dumps({

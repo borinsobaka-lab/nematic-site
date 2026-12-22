@@ -48,6 +48,6 @@ jobs:
           import json, sys
           sys.path.insert(0, 'site/src')
           import seo
-          print(json.dumps({'host': 'nematic.ru', 'key': seo.INDEXNOW_KEY, 'urlList': [seo.SITE_URL + p[0] for p in seo.PAGES.values()]}))
+          print(json.dumps({'host': 'nematic.ru', 'key': seo.INDEXNOW_KEY, 'urlList': [seo.SITE_URL + p for p in seo.all_paths()]}))
           PY
           curl -sS -m 30 --fail-with-body -X POST https://yandex.com/indexnow -H 'Content-Type: application/json; charset=utf-8' -d @body.json

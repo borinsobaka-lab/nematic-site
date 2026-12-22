@@ -1863,3 +1863,35 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 @media (max-width: 900px) { body:has(> .cookie) .chat { bottom: 84px; } }
 @media (max-width: 600px) { body:has(> .cookie) .chat { bottom: 116px; } }
 @media print { .chat { display: none; } }
+
+/* ---------------------------------------------------------------- Язык сайта (.lang)
+   Код языка слева от «Запросить демо»; на узком экране, где кнопок нет, — слева от бургера. */
+.lang { position: relative; flex: none; margin-left: auto; margin-right: calc(var(--sp-2) * -1); }
+.lang + .header__actions, .lang ~ .burger { margin-left: 0; }
+.lang__btn { --sq-h: 40px; display: inline-flex; align-items: center; gap: var(--sp-1); height: 40px; padding: 0 10px 0 12px; font-size: var(--fs-sm); font-weight: 500; color: var(--ink-900);
+  border-radius: calc(var(--sq-h) * var(--btn-round-fb)); transition: color .3s var(--ease), background-color .3s var(--ease); }
+.lang__btn .icon { width: 16px; height: 16px; color: var(--ink-400); transition: transform var(--dur); }
+.lang.is-open .lang__btn .icon { transform: rotate(180deg); }
+.lang__btn:hover, .lang.is-open .lang__btn { background: var(--ink-50); }
+.header:not(.is-light) .lang__btn { color: var(--white); }
+.header:not(.is-light) .lang__btn .icon { color: rgba(255, 255, 255, .45); }
+.header:not(.is-light) .lang__btn:hover, .header:not(.is-light) .lang.is-open .lang__btn { background: rgba(255, 255, 255, .1); }
+@supports (corner-shape: squircle) { .lang__btn { corner-shape: var(--btn-corner); border-radius: calc(var(--sq-h) * var(--btn-round)); } }
+.lang__menu { position: absolute; top: calc(100% + var(--sp-2)); right: 0; z-index: 2; min-width: 168px; padding: var(--sp-2); background: var(--white); border-radius: var(--r-lg); box-shadow: var(--sh-menu);
+  opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity var(--dur), transform var(--dur), visibility var(--dur); }
+.lang.is-open .lang__menu { opacity: 1; visibility: visible; transform: none; }
+.lang__item { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 40px; padding: 0 var(--sp-3); border-radius: var(--r-md); font-size: var(--fs-sm); color: var(--ink-900); }
+.lang__item:hover { background: var(--ink-50); }
+.lang__item .icon { width: 18px; height: 18px; visibility: hidden; }
+.lang__item[aria-current] { font-weight: 600; }
+.lang__item[aria-current] .icon { visibility: visible; color: var(--brand); }
+html[lang="en"] .quote-card__text::before { content: "“"; }
+html[lang="en"] .quote-card__text::after { content: "”"; }
+/* Меню, язык и две кнопки в одну строку: от 1200 (уже — бургер) до 1279 px ужимаем поля, иначе кнопка выходит за край */
+@media (min-width: 1200px) and (max-width: 1279px) {
+  .header__inner { gap: var(--sp-3); }
+  .header__actions { gap: var(--sp-2); }
+  .header__actions .btn { --btn-px: 13px; }
+  .lang { margin-right: calc(var(--sp-1) * -1); }
+  .lang__btn { padding-inline: 8px 6px; }
+}

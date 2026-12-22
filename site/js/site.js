@@ -1,4 +1,14 @@
 /* Сайт Nematic: мелочи поверх design-system/js/components.js. */
+// Язык страницы: английская версия собрана отдельно (/en/…), а строки, которые рисуют скрипты, лежат здесь парами
+const EN = document.documentElement.lang === 'en', L = (ru, en) => EN ? en : ru;
+const nInt = n => n.toLocaleString(EN ? 'en-US' : 'ru-RU');
+if (EN && window.NM) Object.assign(NM.messages, {
+  required: 'Please fill in this field', requiredSelect: 'Please choose an option', requiredCheck: 'Please tick the box to continue',
+  emailAt: 'The address is missing “@”', email: 'Check the address — for example, name@company.com', tel: 'Enter 10 digits after +7 — for example, 900 000-00-00',
+  minlength: 'At least {min} characters — currently {n}', maxlength: 'No more than {max} characters — currently {n}',
+  range: 'Enter a number from {min} to {max}', min: 'No less than {min}', max: 'No more than {max}', number: 'Enter a number',
+  pattern: 'Check the format', match: 'Doesn’t match the “{label}” field', summary: 'Fields to correct before sending the form: {n}',
+  server: 'Couldn’t send the form. Check your connection and try again — what you entered has been saved.' });
 // Контекст заявки: показывает строку «По заявке» в форме и кладёт тот же текст в скрытое поле context.
 // text — простой текст (может прийти из адреса, поэтому только textContent); html — разметка калькулятора, собранная на странице
 window.leadContext = (form, text, html) => {
@@ -55,8 +65,11 @@ window.leadContext = (form, text, html) => {
     const input = sel.querySelector('input[name="topic"]'); if (!input) return;
     const btn = sel.querySelector('.select__btn');
     input.value = t; btn.dataset.empty = 'false';
-    sel.querySelector('.select__value').textContent = t;
-    sel.querySelectorAll('.select__opt').forEach(o => o.setAttribute('aria-selected', o.dataset.value === t));
+    // Значение темы уходит менеджеру и на обеих версиях русское, человек видит подпись пункта
+    sel.querySelectorAll('.select__opt').forEach(o => {
+      const on = o.dataset.value === t; o.setAttribute('aria-selected', on);
+      if (on) sel.querySelector('.select__value').textContent = o.textContent;
+    });
   });
   // Контекст заявки — строка «По заявке» над полями: с чем человек пришёл (?about=, ссылка с data-lead, калькулятор)
   if (q.get('about')) document.querySelectorAll('form.form-card').forEach(f => window.leadContext(f, q.get('about')));
@@ -77,8 +90,8 @@ window.leadContext = (form, text, html) => {
   const f = document.querySelector('[data-price-calc]'); if (!f) return;
   // Цены приходят из сборки (site/src/pricing.py) — те же, что написаны на странице
   const P = JSON.parse(f.dataset.priceCalc);
-  const APP = { none: 0, ...P.app }, APP_NAME = { basic: 'Приложение «Базовое»', full: 'Приложение «Полное»' };
-  const rub = n => Math.round(n).toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₽';
+  const APP = { none: 0, ...P.app }, APP_NAME = { basic: L('Приложение «Базовое»', '“Basic” app'), full: L('Приложение «Полное»', '“Full” app') };
+  const rub = n => EN ? '₽' + nInt(Math.round(n)) : nInt(Math.round(n)).replace(/\s/g, ' ') + ' ₽';
   const disc = n => (P.disc.find(([from]) => n >= from) || [0, 0])[1];   // [[от N, %], …] по убыванию N
   const DISC_MIN = P.disc[P.disc.length - 1];
   const people = f.querySelector('[data-calc-people]');
@@ -86,8 +99,10 @@ window.leadContext = (form, text, html) => {
   const setSeg = (name, v) => f.querySelectorAll(`[data-calc-seg="${name}"] button`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.value === v)));
   const qtyVal = el => +el.querySelector('output').textContent;
   const evEl = f.querySelector('[data-calc-events]');
-  const word = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
-  const UNITS = { 'час': ['час', 'часа', 'часов'], 'месяц': ['месяц', 'месяца', 'месяцев'], 'смена': ['смена', 'смены', 'смен'], 'день': ['день', 'дня', 'дней'] };
+  const word = (n, a, b, c) => { if (EN) return n === 1 ? a : c; const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
+  const UNITS = { 'час': ['час', 'часа', 'часов'], 'месяц': ['месяц', 'месяца', 'месяцев'], 'смена': ['смена', 'смены', 'смен'], 'день': ['день', 'дня', 'дней'],
+    hour: ['hour', '', 'hours'], month: ['month', '', 'months'], shift: ['shift', '', 'shifts'], day: ['day', '', 'days'] };
+  const events = n => `${n} ${EN ? word(n, 'event', '', 'events') : word(n, 'мероприятие', 'мероприятия', 'мероприятий')}`;
   const row = (t, v, cls = '') => `<div class="calc__row${cls}"><span>${t}</span><b>${v}</b></div>`;
   let last = null;   // последний расчёт — для заявки «Запросить предложение по расчёту»
 
@@ -102,32 +117,33 @@ window.leadContext = (form, text, html) => {
     if (app !== 'none') {
       prod.push([APP_NAME[app], APP[app]]);
       const extra = Math.ceil((ppl - P.base) / P.step) * P.fee;
-      if (extra > 0) prod.push([`Участники сверх ${P.base}`, extra]);
+      if (extra > 0) prod.push([L(`Участники сверх ${P.base}`, `Participants over ${P.base}`), extra]);
     }
     f.querySelectorAll('[data-calc-svc]').forEach(l => {
       const v = segVal('svc-' + l.dataset.calcSvc);
       if (v === 'solo') prod.push([l.dataset.label, P.solo]);
-      if (v === 'app') prod.push([l.dataset.label + ' · раздел', P.inApp]);
+      if (v === 'app') prod.push([l.dataset.label + L(' · раздел', ' · app section'), P.inApp]);
     });
-    if (f.querySelector('[data-calc-check="ipad"]').checked) other.push(['Квест на iPad', P.ipad * ev]);
-    if (f.querySelector('[data-calc-check="ai"]').checked) other.push([`ИИ-функции, ${ppl.toLocaleString('ru-RU')} участников`, P.ai * ppl * ev]);
+    if (f.querySelector('[data-calc-check="ipad"]').checked) other.push([L('Квест на iPad', 'iPad quest'), P.ipad * ev]);
+    if (f.querySelector('[data-calc-check="ai"]').checked) other.push([L(`ИИ-функции, ${nInt(ppl)} участников`, `AI features, ${nInt(ppl)} participants`), P.ai * ppl * ev]);
     f.querySelectorAll('[data-calc-qty]').forEach(q => { const n = qtyVal(q); if (n) other.push([`${q.dataset.label}: ${n} ${word(n, ...UNITS[q.dataset.unit])}`, n * +q.dataset.price]); });
 
     const prodSum = prod.reduce((s, [, v]) => s + v, 0) * ev;
     const off = Math.round(prodSum * d / 100);
     const total = prodSum - off + other.reduce((s, [, v]) => s + v, 0);
     let html = prod.map(([t, v]) => row(t, ev > 1 ? `${ev} × ${rub(v)}` : rub(v))).join('');
-    if (off) html += row(`Скидка за пакет, ${d} %`, '−' + rub(off), ' calc__row--off');
+    if (off) html += row(L(`Скидка за пакет, ${d} %`, `Package discount, ${d}%`), '−' + rub(off), ' calc__row--off');
     html += other.map(([t, v]) => row(t, rub(v))).join('');
-    if (!prod.length && !other.length) html = '<div class="calc__row"><span>Выберите приложение или мини-сервис</span></div>';
+    if (!prod.length && !other.length) html = `<div class="calc__row"><span>${L('Выберите приложение или мини-сервис', 'Choose the app or a mini-service')}</span></div>`;
     last = { ev, ppl, total, off, d, items: [...prod.map(([t]) => t), ...other.map(([t]) => t)] };
     f.querySelector('[data-calc-rows]').innerHTML = html;
     f.querySelector('[data-calc-total]').textContent = rub(total);
     f.querySelector('[data-calc-total2]').textContent = rub(total);
-    f.querySelector('[data-calc-title]').textContent = ev > 1 ? `Итого за ${ev} ${word(ev, 'мероприятие', 'мероприятия', 'мероприятий')}` : 'Итого за 1 мероприятие';
-    f.querySelectorAll('[data-range-out="calc-people"]').forEach(o => o.textContent = ppl.toLocaleString('ru-RU'));
+    f.querySelector('[data-calc-title]').textContent = L('Итого за ', 'Total for ') + events(ev);
+    f.querySelectorAll('[data-range-out="calc-people"]').forEach(o => o.textContent = nInt(ppl));
     const hint = f.querySelector('[data-calc-disc]');
-    if (hint) hint.textContent = d ? `Скидка ${d} %` : `Ещё ${DISC_MIN[0] - ev} — и скидка ${DISC_MIN[1]} %`;
+    if (hint) hint.textContent = d ? L(`Скидка ${d} %`, `${d}% discount`)
+      : L(`Ещё ${DISC_MIN[0] - ev} — и скидка ${DISC_MIN[1]} %`, `Add ${DISC_MIN[0] - ev} more for a ${DISC_MIN[1]}% discount`);
   };
 
   f.addEventListener('click', e => {
@@ -157,9 +173,9 @@ window.leadContext = (form, text, html) => {
   const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   f.querySelector('[data-calc-lead]').addEventListener('click', () => {
     const form = document.querySelector('#request form.form-card'); if (!form || !last) return;
-    const head = `Расчёт: ${last.ev} ${word(last.ev, 'мероприятие', 'мероприятия', 'мероприятий')}, до ${last.ppl.toLocaleString('ru-RU')} участников`;
-    const items = last.items.length ? last.items : ['Состав не выбран'];
-    const sum = `Итого ${rub(last.total)}${last.off ? `, со скидкой ${last.d} %` : ''}`;
+    const head = L(`Расчёт: ${events(last.ev)}, до ${nInt(last.ppl)} участников`, `Estimate: ${events(last.ev)}, up to ${nInt(last.ppl)} participants`);
+    const items = last.items.length ? last.items : [L('Состав не выбран', 'Nothing selected')];
+    const sum = L('Итого ', 'Total ') + rub(last.total) + (last.off ? L(`, со скидкой ${last.d} %`, `, including a ${last.d}% discount`) : '');
     window.leadContext(form, [head, ...items, sum].join('; '),
       `<b>${esc(head)}</b><ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul><b>${esc(sum)}</b>`);
   });
@@ -645,7 +661,7 @@ window.leadContext = (form, text, html) => {
     .filter(el => !el.closest('.on-dark, .hero-dark, .section--inset:not(.section--soft), .footer'));
   els.forEach(el => {
     el.classList.add('pix-hover');
-    const txt = el.textContent, tone = TONES[/Сбер|GigaChat/.test(txt) ? 'sber' : /Яндекс|Yandex/.test(txt) ? 'yandex' : 'other'];
+    const txt = el.textContent, tone = TONES[/Сбер|Sber|GigaChat/.test(txt) ? 'sber' : /Яндекс|Yandex/.test(txt) ? 'yandex' : 'other'];
     let cv, ctx, cols, rows, v, noise, w, h, dpr, raf = 0, mx = -1e3, my = -1e3, on = false, seen = false;
     const ph = Math.random() * 6.3;
     const setup = () => {
@@ -719,13 +735,14 @@ window.leadContext = (form, text, html) => {
         const k = n % 6, h = Math.min(100, base[i] * (0.72 + k * 0.07) + (i === bars.length - 1 && k === 5 ? 6 : 0));
         b.style.height = h.toFixed(0) + '%'; b.classList.toggle('is-new', i === bars.length - 1 && k === 5);
       });
-    } else if (meters.length === 1 && /из/.test(meters[0].textContent)) step = n => { const done = 10 + n % 6; setMeter(meters[0], Math.round(done / 15 * 100), `${done} из 15`); };
+    } else if (meters.length === 1 && /\d (из|of) \d/.test(meters[0].textContent)) step = n => { const done = 10 + n % 6; setMeter(meters[0], Math.round(done / 15 * 100), `${done} ${L('из', 'of')} 15`); };
     else if (meters.length === 1) { const w0 = parseFloat(meters[0].querySelector('.mini-meter__track i').style.width) || 60; step = n => setMeter(meters[0], Math.min(100, Math.round(w0 * (0.6 + (n % 5) * 0.1)))); }
     else if (meters.length > 1) {
+      const STATE = { 'работает': 'operational', 'обучение': 'training', 'перенос данных': 'data migration' };
       const S = [[[100, 'работает'], [40, 'перенос данных'], [10, 'перенос данных']], [[100, 'работает'], [60, 'обучение'], [25, 'перенос данных']],
         [[100, 'работает'], [80, 'обучение'], [45, 'перенос данных']], [[100, 'работает'], [100, 'работает'], [60, 'обучение']],
         [[100, 'работает'], [100, 'работает'], [85, 'обучение']], [[100, 'работает'], [100, 'работает'], [100, 'работает']]];
-      step = n => S[n % S.length].forEach(([p, t], i) => meters[i] && setMeter(meters[i], p, t));
+      step = n => S[n % S.length].forEach(([p, t], i) => meters[i] && setMeter(meters[i], p, L(t, STATE[t])));
     }
     if (!step) {
       const tiles = w.querySelectorAll('.mini-tiles span'), sw = w.querySelectorAll('.mini-swatches i'), nums = w.querySelectorAll('.mini-row b');
@@ -1018,7 +1035,7 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
       if (d !== shown) { shown = d; flagBox.innerHTML = flagOf(d); }
       const ru = d === '7';
       if (ru) { num.type = 'tel'; num.removeAttribute('pattern'); num.placeholder = '(999) 123-45-67'; }
-      else { num.type = 'text'; num.inputMode = 'tel'; num.setAttribute('pattern', '[0-9 ()-]*[0-9][0-9 ()-]*'); num.placeholder = 'Номер телефона'; }
+      else { num.type = 'text'; num.inputMode = 'tel'; num.setAttribute('pattern', '[0-9 ()-]*[0-9][0-9 ()-]*'); num.placeholder = L('Номер телефона', 'Phone number'); }
     };
     cc.addEventListener('input', apply); apply();
     // При входе в код цифры сразу выделены: набранный код заменяет прежний, «+» остаётся
@@ -1059,13 +1076,14 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
 
   document.querySelectorAll('form[data-lead-send]').forEach(form => {
     const sub = form.dataset.leadSend === 'subscribe';
-    form.dataset.failText = `Не удалось отправить. Попробуйте ещё раз или напишите на ${form.dataset.mail} — введённое сохранено.`;
+    form.dataset.failText = L(`Не удалось отправить. Попробуйте ещё раз или напишите на ${form.dataset.mail} — введённое сохранено.`,
+      `Couldn’t send your request. Try again or write to ${form.dataset.mail} — what you entered has been saved.`);
     const val = n => (form.elements[n]?.value || '').trim();
     form.nmSend = async () => {
       const phone = val('phone') ? `${val('phone_code')} ${val('phone')}` : '';
       const lines = sub ? ['Подписка на рассылку'] : [
         val('topic') && `Направление: ${val('topic')}`, phone && `Телефон: ${phone}`,
-        val('context') && `По заявке: ${val('context')}`, val('message')].filter(Boolean);
+        val('context') && `По заявке: ${val('context')}`, EN && 'Язык: английская версия сайта', val('message')].filter(Boolean);
       const r = await fetch(form.dataset.endpoint, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -1081,7 +1099,7 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
       if (sub) return;
       let ok = form.querySelector('.form-sent');
       if (!ok) { ok = document.createElement('div'); ok.className = 'alert alert--success form-sent'; ok.setAttribute('role', 'status'); form.querySelector('[type="submit"]').after(ok); }
-      ok.textContent = 'Заявка отправлена. Ответим в течение рабочего дня.';
+      ok.textContent = L('Заявка отправлена. Ответим в течение рабочего дня.', 'Request sent. We’ll reply within one business day.');
     });
   });
 })();
@@ -1100,8 +1118,8 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
   let box = null;
   const ask = () => {
     if (box) return;
-    box = document.createElement('div'); box.className = 'cookie'; box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'Сообщение о cookie');
-    box.innerHTML = '<p class="cookie__text">Мы используем <a href="/policy/#cookies">cookie</a>, чтобы сайт стал лучше для вас</p><div class="cookie__foot"><button type="button" class="btn btn--ghost-dark btn--sm" data-v="no">Только постоянные</button><button type="button" class="btn btn--secondary btn--sm" data-v="yes">Разрешаю все</button></div><button type="button" class="cookie__x" data-v="" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>';
+    box = document.createElement('div'); box.className = 'cookie'; box.setAttribute('role', 'region'); box.setAttribute('aria-label', L('Сообщение о cookie', 'Cookie notice'));
+    box.innerHTML = `<p class="cookie__text">${L('Мы используем <a href="/policy/#cookies">cookie</a>, чтобы сайт стал лучше для вас', 'We use <a href="/en/policy/#cookies">cookies</a> to make the website better for you')}</p><div class="cookie__foot"><button type="button" class="btn btn--ghost-dark btn--sm" data-v="no">${L('Только постоянные', 'Essential only')}</button><button type="button" class="btn btn--secondary btn--sm" data-v="yes">${L('Разрешаю все', 'Allow all')}</button></div><button type="button" class="cookie__x" data-v="" aria-label="${L('Закрыть', 'Close')}"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>`;
     document.body.append(box); requestAnimationFrame(() => box && box.classList.add('is-open'));
     box.addEventListener('click', e => {
       const b = e.target.closest('[data-v]'); if (!b) return;
@@ -1117,14 +1135,21 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
   if (saved() === 'yes') load(); else if (saved() !== 'no') ask();
 })();
 
-// Кнопка чата [data-chat]: открывает список способов связи; закрывают повторное нажатие, Esc, нажатие мимо и выбор
-(() => {
-  const chat = document.querySelector('[data-chat]'); if (!chat) return;
-  const btn = chat.querySelector('.chat__btn');
+// Кнопка со списком: чат [data-chat] и язык [data-lang]. Закрывают повторное нажатие, Esc, нажатие мимо и выбор
+[['[data-chat]', '.chat__btn', '.chat__item'], ['[data-lang]', '.lang__btn', '.lang__item']].forEach(([root, button, item]) => {
+  const chat = document.querySelector(root); if (!chat) return;
+  const btn = chat.querySelector(button);
   const set = on => { chat.classList.toggle('is-open', on); btn.setAttribute('aria-expanded', String(on)); };
   const isOpen = () => chat.classList.contains('is-open');
   btn.addEventListener('click', () => set(!isOpen()));
-  document.addEventListener('click', e => { if (isOpen() && (!chat.contains(e.target) || e.target.closest('.chat__item'))) set(false); });
+  document.addEventListener('click', e => { if (isOpen() && (!chat.contains(e.target) || e.target.closest(item))) set(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { if (chat.contains(document.activeElement)) btn.focus(); set(false); } });
   chat.addEventListener('focusout', e => { if (e.relatedTarget && !chat.contains(e.relatedTarget)) set(false); });
-})();
+});
+
+// Переключение языка оставляет человека там же: якорь и параметры адреса переходят на другую версию.
+// Кроме about — это готовый текст на прежнем языке
+document.querySelectorAll('.lang__item').forEach(a => a.addEventListener('click', () => {
+  const q = new URLSearchParams(location.search); q.delete('about');
+  a.search = q; a.hash = location.hash;
+}));

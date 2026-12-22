@@ -23,8 +23,9 @@ def file_of(path):
     return D / path.strip('/') / 'index.html' if path.endswith('/') else D / path.lstrip('/')
 
 
-html = {p[0]: file_of(p[0]).read_text() for p in seo.PAGES.values()}
-html['/404.html'] = (D / '404.html').read_text()
+html = {p: file_of(p).read_text() for p in seo.all_paths()}
+NOT_FOUND = ('/404.html', '/en/404.html')
+html |= {p: file_of(p).read_text() for p in NOT_FOUND}
 ids = {p: set(re.findall(r'\bid="([^"]+)"', h)) for p, h in html.items()}
 titles, descs = {}, {}
 
@@ -48,15 +49,23 @@ for path, h in html.items():
             bad(path, f'битая ссылка: {ref}')
         elif u.fragment and target in ids and u.fragment not in ids[target]:
             bad(path, f'нет якоря: {ref}')
-        elif re.fullmatch(r'/[a-z-]+\.html', target) and target != '/404.html':
+        elif re.fullmatch(r'/[a-z-]+\.html', target) and target not in NOT_FOUND:
             bad(path, f'ссылка на прежний адрес: {ref}')
-    if path == '/404.html':
+    en = path.startswith('/en/')
+    if f'<html lang="{"en" if en else "ru"}"' not in h:
+        bad(path, 'не тот язык в <html lang>')
+    if en:   # из английской версии уводят на русскую только переключатель языка и ссылки для поисковиков
+        for ref in re.findall(r'<a\b[^>]*\bhref="(/[^"]*)"', re.sub(r'(?s)<div class="lang".*?</div></div>', '', h)):
+            if not ref.startswith('/en/'):
+                bad(path, f'ссылка на русскую версию: {ref}')
+    if path in NOT_FOUND:
         if 'noindex' not in h:
             bad(path, 'не закрыта от поиска')
         continue
     if 'noindex' in h:
         bad(path, 'закрыта от поиска')
     for pat, name in ((f'<link rel="canonical" href="{seo.SITE_URL}{path}">', 'canonical'),
+                      (f'<link rel="alternate" hreflang="x-default" href="{seo.SITE_URL}{path.removeprefix("/en") or "/"}">', 'hreflang'),
                       (f'<meta property="og:url" content="{seo.SITE_URL}{path}">', 'og:url')):
         if h.count(pat) != 1:
             bad(path, f'неверный {name}')
@@ -82,13 +91,13 @@ for path, h in html.items():
 for path, h in html.items():
     if f'data-metrika="{seo.METRIKA_ID}"' not in h or len(re.findall(r'<form class="(?:form-card|footer__sub)(?! ym-hide-content)', h)) or re.search(r'<textarea class="(?!ym-disable-keys)', h):
         bad(path, 'нет счётчика Метрики или форма открыта Вебвизору')
-    if seo.METRIKA_ID and ('data-cookie-settings' not in h or 'cookies' not in ids['/policy/']):
+    if seo.METRIKA_ID and ('data-cookie-settings' not in h or 'cookies' not in ids['/en/policy/' if path.startswith('/en/') else '/policy/']):
         bad(path, 'счётчик есть, а настроек cookie или раздела о них в политике нет')
 
 robots = (D / 'robots.txt').read_text()
 if 'Disallow: /' in robots or f'Sitemap: {seo.SITE_URL}/sitemap.xml' not in robots:
     bad('robots.txt', 'закрыт сайт или нет карты сайта')
-if set(re.findall(r'<loc>(.*?)</loc>', (D / 'sitemap.xml').read_text())) != {seo.SITE_URL + p for p in html if p != '/404.html'}:
+if set(re.findall(r'<loc>(.*?)</loc>', (D / 'sitemap.xml').read_text())) != {seo.SITE_URL + p for p in seo.all_paths()}:
     bad('sitemap.xml', 'список страниц разошёлся')
 for fn in seo.PAGES:
     if fn != 'index.html' and f'url={seo.url(fn)}"' not in (D / fn).read_text():

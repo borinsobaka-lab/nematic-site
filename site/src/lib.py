@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]          # корень репози�
 DS_DIR = ROOT / 'design-system'
 SITE_DIR = ROOT / 'site'
 
-import seo  # noqa: E402
+import i18n, seo  # noqa: E402
 from data import DIRECTIONS, PRODUCTS, ROLES, direction, product  # noqa: E402
 
 
@@ -473,7 +473,18 @@ def legal_block():
             f'{c["address"]}; ИНН: {c["inn"]}<br>Сведения об основном виде деятельности (ОКВЭД): {c["okved"]}. {c["okved_name"]} (основной)</p>')
 
 
-def header(current=''):
+def lang_switch(lang):
+    """Переключатель языка слева от «Запросить демо»: код текущего языка, по нажатию — список (site.js, [data-lang]).
+    @ru и @en — адрес этой же страницы на другом языке, его подставляет сборка. Сам переключатель не переводится."""
+    names = {'ru': 'Русский', 'en': 'English'}
+    items = ''.join(f'<a class="lang__item" href="@{c}" lang="{c}" hreflang="{c}"{" aria-current=\"true\"" if c == lang else ""}>{n}{icon("check")}</a>'
+                    for c, n in names.items())
+    label = {'ru': 'Ru — язык сайта: русский', 'en': 'En — site language: English'}[lang]
+    return (f'<div class="lang" data-lang translate="no"><button type="button" class="lang__btn" aria-label="{label}" aria-expanded="false" aria-controls="lang-menu">'
+            f'{lang.capitalize()}{icon("chevron-down")}</button><div class="lang__menu" id="lang-menu">{items}</div></div>')
+
+
+def header(current='', lang='ru'):
     def cur(key):
         return ' aria-current="page"' if key == current else ''
     return f'''<a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -493,6 +504,7 @@ def header(current=''):
       <button class="nav__link" data-mega="mega-roles">Решения{icon("chevron-down")}</button>
       <a class="nav__link" href="development.html"{cur("development")}>Заказная разработка</a>
     </nav>
+    {lang_switch(lang)}
     <div class="header__actions">
       <a class="btn btn--tonal btn--md" href="contacts.html?topic=demo">Запросить демо</a>
       <a class="btn btn--primary btn--md" href="contacts.html" data-to-request>Обсудить задачу</a>
@@ -622,7 +634,7 @@ def _live_anchors(main):
     return re.sub(r'(?s)<nav class="anchor-bar".*?</nav>', fix, main)
 
 
-def page(filename, main, current='', ds='../design-system/'):
+def page(filename, main, current='', ds='../design-system/', lang='ru'):
     main = _live_anchors(main)
     # Первый экран тёмный (.hero-dark); под ним — волны из тёмного в светлое, как над подвалом
     # Контакты — короткая тёмная страница: тёмный экран сразу переходит в тёмный подвал, без волн
@@ -638,12 +650,14 @@ def page(filename, main, current='', ds='../design-system/'):
     elif 'hero-dark' in main:
         i = main.index('</section>', main.index('hero-dark')) + len('</section>')
         main = main[:i] + wave_band('up', 'wave-band--hero') + main[i:]
-    body = f'''{header(current)}
+    body = f'''{header(current, lang)}
 <main id="main">
 {main}
 </main>
 {footer(not (flush or 'lead-dark' in main))}
 {chat_widget()}'''
+    if lang == 'en':
+        body = i18n.translate(body, filename)
     # Вебвизор Метрики не записывает нажатия в полях: класс нужен самому полю, а не только форме
     body = re.sub(r'<(input|textarea) class="(?=input|textarea|tel__|footer__sub-input)', r'<\1 class="ym-disable-keys ', body)
     sprite, missing = sprite_for(body)
@@ -651,11 +665,13 @@ def page(filename, main, current='', ds='../design-system/'):
         raise SystemExit(f'{filename}: нет иконок в спрайте: {missing}')
     extra = f' data-metrika="{seo.METRIKA_ID}"' if seo.METRIKA_ID else ''
     if filename == '404.html':
-        tags = '<title>Страница не найдена — Nematic</title>\n<meta name="robots" content="noindex">'
+        tags = f'<title>{seo.tr("Страница не найдена — Nematic", lang)}</title>\n<meta name="robots" content="noindex">'
+        if lang == 'ru':   # хостинг знает одну страницу 404 на весь сайт — из английской части переводим на английскую
+            tags += '\n<script>if(location.pathname.startsWith("/en/"))location.replace("/en/404.html")</script>'
     else:
-        tags = seo.head_tags(filename, body)
+        tags = seo.head_tags(filename, body, lang)
     return f'''<!DOCTYPE html>
-<html lang="ru"{extra}>
+<html lang="{lang}"{extra}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
