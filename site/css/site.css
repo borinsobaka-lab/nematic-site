@@ -1321,9 +1321,9 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
 .screen__cap { padding: 6px 14px; border-radius: var(--r-pill); background: rgba(255, 255, 255, .75); font-size: var(--fs-sm); font-weight: var(--fw-medium);
   color: var(--ink-900); text-align: center; }
 /* Экраны компьютера: та же рамка, шире и со скруглением окна */
-.screens--wide .screen { width: min(76vw, 800px); }
+.screens--wide .screen { width: min(76vw, 720px); }
 .screens--wide .screen__frame { border-radius: var(--r-xl); }
-.screens--wide .screen__frame img { aspect-ratio: 2000 / 1112; border-radius: calc(var(--r-xl) - 7px); }
+.screens--wide .screen__frame img { aspect-ratio: 1630 / 1111; border-radius: calc(var(--r-xl) - 7px); }
 /* Плашка в конце ленты: ростом с экран, без подписи под ней (52px — подпись с отступом) */
 .screen--end { width: clamp(250px, 24vw, 290px); padding-bottom: 52px; }
 .screens--wide .screen--end { width: min(76vw, 400px); }
