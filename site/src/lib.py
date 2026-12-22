@@ -190,8 +190,8 @@ def _screen(name, caption):
 def _screen_end(end):
     """Плашка в конце ленты: экранов в продукте больше, чем в ленте. end — (заголовок, текст, кнопка)."""
     title, text, label = end
-    return (f'<div class="screen screen--end"><div class="screen-end on-dark"><span class="screen-end__ic">{icon("layers", bold=True)}</span>'
-            f'<h3 class="screen-end__title">{title}</h3><p>{text}</p>{btn(label, "#request", "primary", "md")}</div></div>')
+    return (f'<div class="screen screen--end"><div class="screen-end"><span class="screen-end__ic">{icon("layers", bold=True)}</span>'
+            f'<h3 class="screen-end__title">{title}</h3><p>{text}</p>{btn(label, "#request", "tonal", "md")}</div></div>')
 
 
 def screens(items, cover='events', wide=False, end=None):

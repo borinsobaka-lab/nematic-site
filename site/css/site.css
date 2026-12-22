@@ -1334,7 +1334,8 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
 .screen-end__ic .icon { width: 26px; height: 26px; }
 .screen-end__title { font-size: var(--fs-h4); line-height: var(--lh-h4); font-weight: var(--fw-semibold); color: var(--white); }
 .screen-end .btn { margin-top: var(--sp-2); }
-.screen-end .btn--primary { background: var(--white); color: var(--ink-900); }
+.screen-end .btn--tonal { background: var(--ink-100); }
+.screen-end .btn--tonal:hover { background: var(--ink-50); }
 @media (max-width: 767px) { /* экран компьютера на телефоне низкий — плашка ниже ростом, чтобы лента не вытягивалась */
   .screens--wide .screen--end { padding-bottom: 0; }
   .screens--wide .screen-end { gap: var(--sp-2); padding: var(--sp-4) var(--sp-5); font-size: var(--fs-sm); line-height: 1.4; }
