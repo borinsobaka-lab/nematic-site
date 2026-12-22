@@ -10,14 +10,11 @@ import re
 
 SITE_URL = 'https://nematic.ru'
 
-# Контакты — те же, что на сайте EVENTBASE (apps/site, src/lib/site.ts → contacts). Меняются здесь, в одном месте
+# Контакты: подвал, кнопка чата, страница «Контакты», политика, микроразметка. Меняются здесь, в одном месте
 PHONE, PHONE_HREF = '+7 999 806-02-03', '+79998060203'
-EMAIL = 'info@eventbase.cc'
-TELEGRAM = 'https://t.me/eventbase_chat'
-# Кнопка чата в углу страницы (lib.chat_widget): Telegram, WhatsApp, почта
-CHAT_TELEGRAM = 'nematic_chat'
-CHAT_WHATSAPP = '+995 591 099 719'
-CHAT_EMAIL = 'info@nematic.ru'
+EMAIL = 'info@nematic.ru'
+TELEGRAM, TELEGRAM_HREF = '@nematic_chat', 'https://t.me/nematic_chat'
+WHATSAPP, WHATSAPP_HREF = '+995 591 099 719', 'https://wa.me/995591099719'
 STATUS_URL = 'https://status.eventbase.cc/status/ru'
 # Приёмник заявок — маршрут /api/lead админки на российском сервере, дальше Telegram-группа
 LEAD_ENDPOINT = 'https://admin.eventbase.cc/api/lead'
@@ -38,7 +35,7 @@ PAGES = {
     'solutions.html': ('/solutions/', 'Решения для ивент-отделов, агентств, HR и маркетинга — Nematic',
         'Готовые наборы продуктов под задачи команды: ивент-отделу, агентству, HR и обучению, внутренним коммуникациям, маркетингу, руководителям и ИТ.', 'solutions'),
     'contacts.html': ('/contacts/', 'Контакты Nematic: телефон, почта, заявка',
-        f'Свяжитесь с Nematic: {PHONE}, {EMAIL}, Telegram. Расскажите о задаче — ответим в течение рабочего дня.', 'contacts'),
+        f'Свяжитесь с Nematic: {PHONE}, {EMAIL}, Telegram, WhatsApp. Расскажите о задаче — ответим в течение рабочего дня.', 'contacts'),
     'policy.html': ('/policy/', 'Политика обработки персональных данных — Nematic',
         'Как Nematic обрабатывает персональные данные посетителей сайта: цели, условия, сроки, права субъекта и порядок отзыва согласия.', 'index'),
     'events.html': ('/events/', 'Платформа для мероприятий: приложение, регистрация, интерактивы — Nematic',
@@ -150,7 +147,7 @@ def graph(fn, body):
         {'@type': 'Organization', '@id': org, 'name': 'Nematic', 'alternateName': 'Нематик', 'url': SITE_URL + '/',
          'logo': f'{SITE_URL}/design-system/brand/favicon/icon-512.png',
          'legalName': 'Индивидуальный предприниматель Лопатин Владислав Романович', 'taxID': '502498648291',
-         'telephone': PHONE_HREF, 'email': EMAIL, 'sameAs': [TELEGRAM],
+         'telephone': PHONE_HREF, 'email': EMAIL, 'sameAs': [TELEGRAM_HREF],
          'address': {'@type': 'PostalAddress', 'postalCode': '143409', 'addressCountry': 'RU', 'addressRegion': 'Московская область',
                      'addressLocality': 'Красногорск', 'streetAddress': 'ул. Вилора Трифонова, д. 1'},
          'areaServed': {'@type': 'Country', 'name': 'Россия'}},

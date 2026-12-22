@@ -65,7 +65,6 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 
 .drawer__cta { flex: 1; }
 .footer__about { margin-top: var(--sp-5); font-size: var(--fs-sm); line-height: var(--lh-sm); color: rgba(255, 255, 255, .6); max-width: 232px; }
-.footer__social { margin-top: var(--sp-5); }
 /* Подвал: колонка на каждое направление, заголовок — ссылка; второй ряд — решения, компания, связь */
 /* Колонки — <details>: на компьютере раскрыты всегда (site.js ставит open), кнопкой списка заголовок становится только на телефоне */
 .footer__acc { display: block; }
@@ -1805,7 +1804,8 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .form-sent { margin-top: var(--sp-3); }
 .footer__contacts { display: grid; gap: var(--sp-2); margin-top: var(--sp-5); font-size: var(--fs-sm); }
-.footer__contacts a { color: var(--white); width: fit-content; }
+.footer__contacts a { display: flex; align-items: center; gap: var(--sp-2); color: var(--white); width: fit-content; }
+.footer__contacts .icon { flex: none; width: 18px; height: 18px; opacity: .6; }
 .footer__contacts a:hover { opacity: .7; }
 .footer__sub-agree { margin-top: var(--sp-3); }
 .footer__sub-agree .footer__sub-note { margin-top: 0; }

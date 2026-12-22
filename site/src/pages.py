@@ -560,7 +560,8 @@ def contacts():
     <div class="contact-list">
       <div><span class="t-label">Телефон</span><a class="t-h5" href="tel:{seo.PHONE_HREF}" data-goal="contact_click">{seo.PHONE}</a></div>
       <div><span class="t-label">Почта</span><a class="t-h5" href="mailto:{seo.EMAIL}" data-goal="contact_click">{seo.EMAIL}</a></div>
-      <div><span class="t-label">Telegram</span><a class="t-h5" href="{seo.TELEGRAM}" target="_blank" rel="noopener" data-goal="contact_click">@{seo.TELEGRAM.split("/")[-1]}</a></div>
+      <div><span class="t-label">Telegram</span><a class="t-h5" href="{seo.TELEGRAM_HREF}" target="_blank" rel="noopener" data-goal="contact_click">{seo.TELEGRAM}</a></div>
+      <div><span class="t-label">WhatsApp</span><a class="t-h5" href="{seo.WHATSAPP_HREF}" target="_blank" rel="noopener" data-goal="contact_click">{seo.WHATSAPP}</a></div>
     </div>
   </div>
   <div class="lead-formwrap"><span class="lead-glow" aria-hidden="true"></span>{lead_form()}</div>

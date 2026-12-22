@@ -589,8 +589,7 @@ def footer(waves=True):
     <div class="footer__top">
       <div class="footer__brand"><a class="logo" href="index.html" style="color:var(--white)" aria-label="Nematic — на главную">{_logo("height:32px")}</a>
         <p class="footer__about">Мероприятия, обучение, контент и разработка — с искусственным интеллектом внутри.</p>
-        <div class="footer__social"><a href="{seo.TELEGRAM}" target="_blank" rel="noopener" aria-label="Telegram">{icon("tg")}</a></div>
-        <div class="footer__contacts"><a href="tel:{seo.PHONE_HREF}" data-goal="contact_click">{seo.PHONE}</a><a href="mailto:{seo.EMAIL}" data-goal="contact_click">{seo.EMAIL}</a></div></div>
+        <div class="footer__contacts"><a href="tel:{seo.PHONE_HREF}" data-goal="contact_click">{icon("phone")}{seo.PHONE}</a><a href="mailto:{seo.EMAIL}" data-goal="contact_click">{icon("mail")}{seo.EMAIL}</a><a href="{seo.TELEGRAM_HREF}" target="_blank" rel="noopener" aria-label="Телеграм {seo.TELEGRAM}" data-goal="contact_click">{icon("tg")}{seo.TELEGRAM}</a><a href="{seo.WHATSAPP_HREF}" target="_blank" rel="noopener" data-goal="contact_click">{icon("wa")}WhatsApp</a></div></div>
       {dirs}
     </div>
     <div class="footer__top footer__more">
@@ -609,15 +608,14 @@ def footer(waves=True):
 
 def chat_widget():
     """Кнопка чата в правом нижнем углу: по нажатию над ней — Telegram, WhatsApp и почта (поведение — site.js)."""
-    wa = re.sub(r'\D', '', seo.CHAT_WHATSAPP)
     out = ' target="_blank" rel="noopener"'
     items = ''.join(
         f'<a class="chat__item" href="{href}"{attrs} data-goal="contact_click"><span class="chat__icon chat__icon--{ic}">{icon(ic)}</span>'
         f'<span><b>{name}</b><small>{text}</small></span></a>'
         for ic, name, text, href, attrs in (
-            ('tg', 'Телеграм', f'@{seo.CHAT_TELEGRAM}', f'https://t.me/{seo.CHAT_TELEGRAM}', out),
-            ('wa', 'WhatsApp', seo.CHAT_WHATSAPP, f'https://wa.me/{wa}', out),
-            ('mail', 'Почта', seo.CHAT_EMAIL, f'mailto:{seo.CHAT_EMAIL}', '')))
+            ('tg', 'Телеграм', seo.TELEGRAM, seo.TELEGRAM_HREF, out),
+            ('wa', 'WhatsApp', seo.WHATSAPP, seo.WHATSAPP_HREF, out),
+            ('mail', 'Почта', seo.EMAIL, f'mailto:{seo.EMAIL}', '')))
     return f'''<div class="chat" data-chat>
   <button type="button" class="fab chat__btn" aria-label="Написать нам" aria-expanded="false" aria-controls="chat-menu">{icon("chat", "chat__open")}{icon("close", "chat__close")}</button>
   <nav class="chat__menu" id="chat-menu" aria-label="Способы связи">{items}</nav>
