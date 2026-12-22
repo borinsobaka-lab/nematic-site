@@ -33,7 +33,7 @@ LEAD_ENDPOINT = 'https://admin.eventbase.cc/api/lead'
 # Пусто — тега или счётчика на сайте нет. Значения выдают Метрика, Вебмастер и Search Console; они не секретны
 METRIKA_ID = os.environ.get('NM_METRIKA_ID', '115268442')
 YANDEX_VERIFICATION = os.environ.get('NM_YANDEX_VERIFICATION', '1a9c0db15de39bc2')
-GOOGLE_VERIFICATION = os.environ.get('NM_GOOGLE_VERIFICATION', '')
+GOOGLE_VERIFICATION = os.environ.get('NM_GOOGLE_VERIFICATION', 'ucookdZ6gugpcbAkl4-IeCKMCTZybjpzWMcWDIhDwl8')
 # Ключ IndexNow публичный по устройству протокола: он же лежит файлом в корне сайта
 INDEXNOW_KEY = '7c1e94b2d05f4a6e8b3f'
 
