@@ -68,6 +68,8 @@ STUDIO_SHOT = ('media/studio-home.webp', 'Интерактивная 3D-сцен
 LEARN_SHOT = ('media/learning-home.webp', 'Главная сотрудника в платформе обучения: обязательные курсы, сроки и разминка дня')
 APP_SHOT = ('media/app-home.webp', 'Главный экран приложения мероприятия: разделы, новости и ИИ-помощник')
 HALL_SHOT = ('media/interactive-hall-poll.webp', 'Большой экран в зале: результаты голосования, QR-код и код для входа')
+MAP_SHOT = ('media/map-desktop.webp', 'Карта площадки на компьютере: план этажа, метки объектов и список с поиском')
+MAP_PHONE_SHOT = ('media/map-phone.webp', 'Карта площадки в телефоне: поиск, категории и список объектов')
 VOTE_SHOT = ('media/interactive-phone-poll.webp', 'Голосование в телефоне участника: четыре варианта ответа')
 STREAM_SHOT = ('media/web-screen-stream.webp', 'Онлайн-платформа мероприятия на компьютере: трансляция, меню разделов и новости')
 
@@ -1478,6 +1480,13 @@ def _admin_banner(pid):
             f'<div class="admin-banner__shot" aria-hidden="true">{img("media/admin.webp", "")}</div></div>')
 
 
+def _map_helper():
+    """Вопрос гостя ИИ-помощнику в левом нижнем углу первого экрана карты — нарисованный; места те же, что на снимках."""
+    return (f'<div class="app-poll app-poll--ask" aria-hidden="true"><div class="app-poll__top"><span>{icon("sparkle", bold=True)}ИИ-помощник</span><em>онлайн</em></div>'
+            '<p class="app-poll__in">Где мастер-классы?</p>'
+            f'<p class="app-poll__out">Первый этаж, мастерские Studio 1, 2 и 3.</p><span class="app-poll__go">{icon("map")}Показать на карте</span></div>')
+
+
 def _quiz_leaders():
     """Таблица лидеров квиза в левом нижнем углу первого экрана интерактивов — нарисованная, цвета как на снимке большого экрана."""
     rows = ''.join(f'<li style="--c:{c}"><span>{t}</span><b>{v}</b><i style="--w:{v // 10}%"></i></li>'
@@ -1495,7 +1504,8 @@ def product_page(p):
     page_name = p.get('page_name', p['name'])
     # У приложения — настоящие скриншоты в наклонных рамках: онлайн-платформа и телефон перед ней; у остальных — нарисованная сцена
     visual = duo_cover(STREAM_SHOT, APP_SHOT, 'events', 'phone-cover--hero cover--app', extra=_app_poll()) if p['id'] == 'app' else \
-        duo_cover(HALL_SHOT, VOTE_SHOT, 'events', 'phone-cover--hero cover--hall', extra=_quiz_leaders()) if p['id'] == 'interactive' else scene(p['scene'])
+        duo_cover(HALL_SHOT, VOTE_SHOT, 'events', 'phone-cover--hero cover--hall', extra=_quiz_leaders()) if p['id'] == 'interactive' else \
+        duo_cover(MAP_SHOT, MAP_PHONE_SHOT, 'events', 'phone-cover--hero cover--hall', extra=_map_helper()) if p['id'] == 'map' else scene(p['scene'])
     hero = f'''<section class="hero hero--dir hero-dark on-dark"><div class="container">
 {crumbs([("Главная", "index.html"), (d["name"], d["href"]), (page_name, None)])}
 <div class="hero__grid">

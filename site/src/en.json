@@ -2508,5 +2508,9 @@
 "Добавляйте объекты, этажи и категории в простой админке — карта обновится сразу. Или поручите это нам: загрузим планы и расставим точки.": "Add places, floors and categories in a simple admin panel, and the map updates right away. Or leave it to us: we’ll upload the plans and place the points.",
 "Собирайте сценарии, отвечайте на вопросы и запускайте рассылки в простой админке. Или поручите это нам: напишем сценарий и подключим каналы.": "Build scenarios, answer questions and send broadcasts in a simple admin panel. Or leave it to us: we’ll write the scenario and connect the channels.",
 "Настраивайте маршруты и задания, следите за командами в простой админке. Или поручите это нам: придумаем сценарий и проведём игру на площадке.": "Set up routes and tasks and follow the teams in a simple admin panel. Or leave it to us: we’ll create the storyline and run the game on site.",
-"QR-вход": "QR check-in"
+"QR-вход": "QR check-in",
+"Карта площадки на компьютере: план этажа, метки объектов и список с поиском": "Venue map on a computer: floor plan, place markers and a searchable list",
+"Карта площадки в телефоне: поиск, категории и список объектов": "Venue map on a phone: search, categories and a list of places",
+"Где мастер-классы?": "Where are the workshops?",
+"Первый этаж, мастерские Studio 1, 2 и 3.": "First floor, Studio 1, 2 and 3."
 }

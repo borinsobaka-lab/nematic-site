@@ -413,6 +413,13 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 .app-poll li.is-lead i { background: linear-gradient(90deg, #412ce2 var(--w), var(--ink-75) var(--w)); }
 .app-poll--quiz .app-poll__top .icon { color: #ff6b6b; }
 .app-poll--quiz li i { background: linear-gradient(90deg, var(--c) var(--w), var(--ink-75) var(--w)); }
+/* Карта: вопрос гостя ИИ-помощнику — реплики чатом и кнопка */
+.app-poll--ask .app-poll__top { white-space: nowrap; }
+.app-poll--ask p { width: fit-content; max-width: 92%; padding: 1.1cqw 1.5cqw; border-radius: 1.7cqw; }
+.app-poll__in { margin: 1.5cqw 0 0.9cqw auto; background: var(--ink-900); color: var(--white); ; }
+.app-poll__out { background: var(--ink-50); ; }
+.app-poll__go { display: inline-flex; align-items: center; gap: 0.7cqw; margin-top: 1.2cqw; padding: 0.8cqw 1.5cqw; border-radius: var(--r-pill); background: #e9e7fd; color: #412ce2; font-weight: var(--fw-semibold); }
+.app-poll__go .icon { width: 2.3cqw; height: 2.3cqw; }
 .app-poll small { display: block; margin-top: 1.55cqw; font-size: 1.72cqw; color: var(--ink-400); }
 @keyframes app-poll { from { transform: rotate(-3deg); } to { transform: translateY(-5%) rotate(-1.5deg); } }
 @media (prefers-reduced-motion: reduce) { .app-poll { animation: none; } }
