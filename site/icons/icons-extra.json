@@ -37,7 +37,7 @@
     "music": "music-note",
     "pen": "pen",
     "wifi": "wi-fi-router",
-    "mailbox": "mailbox"
+    "mailbox": "mailbox", "palette": "palette-round"
   },
   "bold": {
     "calendar": "calendar",
