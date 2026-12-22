@@ -472,6 +472,7 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 @media (min-width: 1140px) { .cells--light.cells--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .feat-cells .cell { min-height: 0; gap: var(--sp-3); }
 .feat-cells .cell__title { margin-top: var(--sp-3); }
+.feat-cells .cell__desc b { font-weight: var(--fw-semibold); color: var(--ink-900); }
 .feat-cells .cell:hover { background: var(--ink-25); }
 /* «Для кого» в Обучении — ячейки .cells со списком-галочками .plan__list дизайн-системы */
 .who-cells .plan__list { margin-top: var(--sp-2); }
