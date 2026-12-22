@@ -381,7 +381,7 @@ def lead_steps(points):
                     for i, t in enumerate(points, 1))
     return f'''<div class="lead-steps__label">Что будет после заявки</div>
     <ol class="lead-steps">{steps}</ol>
-    <div class="lead-trust"><span><span class="lead-faces" aria-hidden="true"><img src="media/team/face-manager.webp" alt="" loading="lazy"><img src="media/team/face-manager.webp" alt="" loading="lazy"><img src="media/team/face-manager.webp" alt="" loading="lazy"></span>Ответим в течение рабочего дня</span></div>'''
+    <div class="lead-trust"><span><span class="lead-faces" aria-hidden="true"><img src="media/team/face-manager.webp" alt="" loading="lazy"><img src="media/team/face-manager-2.webp" alt="" loading="lazy"><img src="media/team/face-manager-3.webp" alt="" loading="lazy"></span>Ответим в течение рабочего дня</span></div>'''
 
 
 def lead_section(title_html, points, topic=None, cls='section--soft', id_='request', hint=HINT, context='', submit='Отправить заявку'):
