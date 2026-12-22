@@ -639,6 +639,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .footer__links { display: grid; gap: 4px; }
 .footer__links a { font-size: var(--fs-sm); line-height: 20px; color: rgba(255, 255, 255, .7); transition: color var(--dur); }
 .footer__links a:hover { color: var(--white); }
+/* Наведение на пункт приглушает остальные во всех колонках; заголовки групп не меняются.
+   Возврат — с задержкой, чтобы меню не мигало, пока курсор идёт между строками. */
+@media (hover: hover) {
+  .footer__links { justify-items: start; } /* реагирует сам пункт, а не пустое место справа от него */
+  .footer__links a { transition: color var(--dur-slow) var(--dur-fast); }
+  .footer__links a:hover { transition: none; }
+  .footer__top:has(.footer__links a:hover) .footer__links a:not(:hover, :focus-visible) { color: rgba(255, 255, 255, .25); transition-delay: 0s; }
+}
 .footer__bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-top: 56px; padding-top: 32px; border-top: 1px solid rgba(255, 255, 255, .2); font-size: var(--fs-sm); }
 .footer__legal { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
 .footer__legal > span:first-child { padding-right: 14px; border-right: 1px solid rgba(255, 255, 255, .3); }
