@@ -1460,24 +1460,24 @@ def _app_poll():
             f'<b class="app-poll__q">Какая тема вам ближе?</b><ul>{rows}</ul><small>Ответили 312 человек</small></div>')
 
 
-def _admin_banner(a):
-    """Широкая плашка под шагами: управлять самому или доверить нам; справа край админки, кнопка открывает окно со снимками."""
-    shot_src = f'media/{a["shots"][0][0]}.webp'
-    return (f'<div class="admin-banner"><div class="admin-banner__copy"><h3 class="t-h3">{a["title"]}</h3><p class="t-secondary">{a["text"]}</p>'
-            f'<button class="btn btn--primary btn--md" type="button" data-modal-open="admin">{a["button"]}</button></div>'
-            f'<div class="admin-banner__shot" aria-hidden="true">{img(shot_src, "")}</div></div>')
+# Плашка «сами или с нами» под «Принципом работы» каждого продукта. Справа край админки — media/admin-<id>.webp:
+# снимок обрезан до видимой части, целиком админку на сайте не показываем (решение владельца).
+ADMIN_TEXT = {
+    'app': 'Меняйте программу, спикеров и новости в простой админке — участники сразу увидят обновления. Или поручите это нам: соберём приложение, загрузим материалы и поддержим вас во время мероприятия.',
+    'registration': 'Настраивайте билеты, цены и промокоды в простой админке и следите за продажами. Или поручите это нам: подготовим страницу, анкету и билеты к запуску.',
+    'checkin': 'Заводите точки, правила доступа и смену в простой админке и следите за явкой. Или поручите это нам: настроим точки и подготовим всё к приходу гостей.',
+    'interactive': 'Готовьте вопросы, запускайте их и смотрите итоги в простой админке. Или поручите это нам: соберём сценарий и проведём интерактивы на мероприятии.',
+    'streams': 'Добавляйте залы, меняйте источник и включайте эфир в простой админке. Или поручите это нам: подключим видеосервис и настроим залы.',
+    'map': 'Добавляйте объекты, этажи и категории в простой админке — карта обновится сразу. Или поручите это нам: загрузим планы и расставим точки.',
+    'chatbot': 'Собирайте сценарии, отвечайте на вопросы и запускайте рассылки в простой админке. Или поручите это нам: напишем сценарий и подключим каналы.',
+    'quest': 'Настраивайте маршруты и задания, следите за командами в простой админке. Или поручите это нам: придумаем сценарий и проведём игру на площадке.',
+}
 
 
-def _admin_modal(a):
-    return f'''<div class="modal admin-modal" id="admin" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="admin-title">
-  <div class="modal__dialog">
-    <button class="btn-icon btn-icon--sm btn-icon--ghost modal__close" data-modal-close aria-label="Закрыть">{icon("close")}</button>
-    <div class="modal__title" id="admin-title">{a["head"]}</div>
-    <p class="t-secondary mt-2">{a["lead"]}</p>
-    <div class="mt-6">{screens(a["shots"], wide=True, cls="screens--hall")}</div>
-    <div class="modal__foot"><a class="btn btn--primary btn--md" href="#request" data-modal-close>Запросить показ</a></div>
-  </div>
-</div>'''
+def _admin_banner(pid):
+    return (f'<div class="admin-banner"><div class="admin-banner__copy"><h3 class="t-h3">Управляйте сами или доверьте нам</h3><p class="t-secondary">{ADMIN_TEXT[pid]}</p>'
+            f'{btn(PRODUCT_LEAD[pid][0], "#request", "primary", "md")}</div>'
+            f'<div class="admin-banner__shot" aria-hidden="true">{img(f"media/admin-{pid}.webp", "")}</div></div>')
 
 
 def _quiz_leaders():
@@ -1531,7 +1531,7 @@ def product_page(p):
         modes = section(head(m['title'], m['lead']) + '<div class="grid grid-2">' + ''.join(
                             f'<div class="card card--bordered card-col">{tile(ic, p["tone"], bold=True)}<h3 class="t-h4 mt-4">{t}</h3>'
                             f'<p class="t-secondary mt-2">{x}</p><div class="mt-6">{checklist(li)}</div></div>' for ic, t, x, li in m['items']) + '</div>', '', 'modes')
-    feats = section(head('Возможности') + '<div class="cells cells--light feat-cells' + (' cells--fill' if p.get('admin') else '') + ' reveal">' + ''.join(
+    feats = section(head('Возможности') + '<div class="cells cells--light feat-cells' + (' cells--fill' if len(p['features']) % 3 == 2 else '') + ' reveal">' + ''.join(
                         f'<div class="cell">{tile(ic, p["tone"], bold=True)}<div class="cell__title">{t}</div><p class="cell__desc">{d}</p></div>'
                         for ic, t, d in p['features']) + '</div>',
                     'section--soft', 'overview')
@@ -1539,7 +1539,7 @@ def product_page(p):
     if p['how']:
         how = section(head('Принцип <span class="text-dim">работы</span>', center=True) + '<div class="steps steps--line">' + ''.join(
             f'<div class="step"><div class="step__title">{a}</div><p class="step__desc">{b}</p></div>' for a, b in p['how']) + '</div>'
-            + (_admin_banner(p['admin']) + _admin_modal(p['admin']) if p.get('admin') else ''), '', 'how')
+            + _admin_banner(p['id']), '', 'how')
     ai = ''
     if has_ai:
         ai = _ai_block([(t, '') for t, _ in p['ai']], '<span class="text-grad-ai">ИИ</span> в продукте', 'section--soft' if p['how'] else '')

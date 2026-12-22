@@ -478,9 +478,9 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 .feat-cells .cell__title { margin-top: var(--sp-3); }
 .feat-cells .cell__desc b { font-weight: var(--fw-semibold); color: var(--ink-900); }
 .feat-cells .cell:hover { background: var(--ink-25); }
-/* 8 возможностей в три колонки: последняя занимает и пустое место рядом */
+/* В последнем ряду две возможности из трёх: последняя занимает и пустое место рядом */
 @media (min-width: 1140px) { .cells--fill .cell:last-child { grid-column: span 2; } }
-/* Плашка под «Принципом работы» и окно со снимками админки */
+/* Плашка «сами или с нами» под «Принципом работы» */
 .admin-banner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sp-10); margin-top: var(--sp-4); overflow: hidden;
   border-radius: var(--r-xl); border: 1px solid var(--ink-75);
   background: radial-gradient(60% 120% at 100% 100%, rgba(230, 60, 110, .16), transparent 70%), radial-gradient(50% 110% at 60% 0%, rgba(120, 60, 220, .14), transparent 70%), var(--white); }
@@ -488,19 +488,14 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 .admin-banner__copy h3 { text-wrap: balance; }
 .admin-banner__copy .btn { margin-top: var(--sp-2); }
 .admin-banner__shot { position: relative; min-height: 320px; }
-.admin-banner__shot img { position: absolute; top: var(--sp-10); left: 0; width: 760px; max-width: none; height: auto; border-radius: var(--r-lg);
+.admin-banner__shot img { position: absolute; top: var(--sp-10); left: 0; width: max(640px, 100%); max-width: none; height: max(343px, calc(100% - var(--sp-10))); object-fit: cover; object-position: 0 0; border-radius: var(--r-lg);
   box-shadow: 0 0 0 6px rgba(255, 255, 255, .6), 0 24px 60px -20px rgba(14, 15, 21, .4); }
 @media (max-width: 767px) {
   .admin-banner { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .admin-banner__copy { padding: var(--sp-6) var(--sp-5) 0; }
   .admin-banner__shot { min-height: 220px; margin-left: var(--sp-5); }
-  .admin-banner__shot img { top: var(--sp-6); width: 480px; }
+  .admin-banner__shot img { top: var(--sp-6); width: max(404px, 100%); height: auto; }
 }
-.admin-modal .modal__dialog { width: min(1080px, 100%); }
-.admin-modal:not(.is-open) .screens { display: none; } /* снимки грузятся только при открытии */
-.admin-modal .screens__track { padding: var(--sp-6) var(--sp-10); scroll-padding-inline: var(--sp-10); }
-.admin-modal .screen { width: min(100%, calc((100vh - 400px) * 1.8)); min-width: 480px; }
-@media (max-width: 767px) { .admin-modal .modal__dialog { padding: var(--sp-6) var(--sp-4); } .admin-modal .screens__track { padding: var(--sp-4); scroll-padding-inline: var(--sp-4); } .admin-modal .screen { align-items: flex-start; } .admin-modal .screen__cap { font-size: var(--fs-xs); } }
 /* «Для кого» в Обучении — ячейки .cells со списком-галочками .plan__list дизайн-системы */
 .who-cells .plan__list { margin-top: var(--sp-2); }
 
