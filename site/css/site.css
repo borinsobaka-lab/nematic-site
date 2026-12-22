@@ -227,7 +227,10 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 .prov-card__lead { margin-top: var(--sp-3); color: var(--ink-600); }
 .prov-feats { display: grid; gap: var(--sp-6); margin: var(--sp-8) 0 0; padding: var(--sp-8) 0 0; list-style: none; border-top: 1px solid var(--ink-75); }
 .prov-feats li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--sp-4); align-items: start; }
-.prov-feats .icon { width: 24px; height: 24px; color: var(--violet-500, #9b3fd0); }
+/* Иконки — в цветах пиксельного следа плашки (site.js, TONES): Сбер зелёный, у Яндекса — середина между двумя его оттенками */
+.prov-feats .icon { width: 24px; height: 24px; color: var(--prov); }
+.prov-card--sber { --prov: #21a038; }
+.prov-card--yandex { --prov: #fe651b; }
 .prov-feats p { margin-top: var(--sp-1); }
 .prov-note { max-width: 760px; margin-top: var(--sp-6); font-size: var(--fs-sm); color: var(--ink-500); }
 @media (max-width: 639px) { .prov-card { padding: var(--sp-6) var(--sp-5); } }

@@ -492,7 +492,7 @@ def ai_page():
                 ('scanner', 'Читает сканы и рукопись', 'Распознаёт печатный и рукописный текст, таблицы и формулы, понимает 47 языков.'),
                 ('search', 'Ищет по базе знаний', 'Находит ответ по смыслу, а не по совпадению слов, — во внутренних документах и в интернете.'),
                 ('layers', 'Даёт выбор моделей', 'Рядом с моделями Яндекса — открытые модели с памятью до миллиона токенов и Alice AI ART для картинок.')])]
-    cards = ''.join(f'<div class="card card--bordered card-col prov-card"><div class="t-label">{a}</div><h3 class="t-h3 mt-2">{b}</h3>'
+    cards = ''.join(f'<div class="card card--bordered card-col prov-card prov-card--{"sber" if a == "Сбер" else "yandex"}"><div class="t-label">{a}</div><h3 class="t-h3 mt-2">{b}</h3>'
                     f'<p class="prov-card__lead">{lead}</p><ul class="prov-feats">'
                     + ''.join(f'<li>{icon(i)}<div><div class="t-h5">{t}</div><p class="t-sm t-secondary">{d}</p></div></li>' for i, t, d in l)
                     + '</ul></div>' for a, b, lead, l in prov)
