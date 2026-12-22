@@ -1487,13 +1487,14 @@ def policy():
     def fill(t):
         for k, v in vals.items():
             t = t.replace('{' + k + '}', v)
-        return t
+        return re.sub(r'https://yandex\.ru/[a-z/]+', lambda m: f'<a class="link" href="{m[0]}" target="_blank" rel="noopener">{m[0]}</a>', t)
 
     def ul(items):
         return '<ul>' + ''.join(f'<li>{fill(x)}</li>' for x in items) + '</ul>'
     out = ''
     for sec in doc['sections']:
-        out += f'<h2 class="t-h4">{sec["title"]}</h2>'
+        sid = f' id="{sec["id"]}"' if 'id' in sec else ''
+        out += f'<h2 class="t-h4"{sid}>{sec["title"]}</h2>'
         for b in sec.get('blocks', []):
             out += f'<p>{fill(b)}</p>' if isinstance(b, str) else ul(b['list'])
         if 'table' in sec:

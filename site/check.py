@@ -82,6 +82,8 @@ for path, h in html.items():
 for path, h in html.items():
     if f'data-metrika="{seo.METRIKA_ID}"' not in h or len(re.findall(r'<form class="(?:form-card|footer__sub)(?! ym-hide-content)', h)) or re.search(r'<textarea class="(?!ym-disable-keys)', h):
         bad(path, 'нет счётчика Метрики или форма открыта Вебвизору')
+    if seo.METRIKA_ID and ('data-cookie-settings' not in h or 'cookies' not in ids['/policy/']):
+        bad(path, 'счётчик есть, а настроек cookie или раздела о них в политике нет')
 
 robots = (D / 'robots.txt').read_text()
 if 'Disallow: /' in robots or f'Sitemap: {seo.SITE_URL}/sitemap.xml' not in robots:

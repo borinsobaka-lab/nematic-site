@@ -1819,3 +1819,5 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 .legal li + li { margin-top: var(--sp-2); }
 .legal dt { margin-top: var(--sp-6); font-weight: 600; }
 .legal dd ul { margin-top: var(--sp-2); }
+.cookie__text a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+.legal h2[id] { scroll-margin-top: 120px; }

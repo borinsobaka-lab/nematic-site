@@ -558,6 +558,10 @@ def _footer_cta():
 </div>'''
 
 
+# Ссылка снова открывает сообщение о cookie: согласие можно отозвать так же легко, как дать (site.js)
+COOKIE_LINK = '<button type="button" data-cookie-settings>Настройки cookie</button>' if seo.METRIKA_ID else ''
+
+
 def footer(waves=True):
     """Подвал: бренд и по колонке на каждое направление (заголовок — ссылка на направление, ниже — его меню);
     вторым рядом — решения, компания и связь."""
@@ -594,7 +598,7 @@ def footer(waves=True):
       {_footer_cta()}
     </div>
     <div class="footer__bottom">
-      <div class="footer__legal"><span>© 2026 Nematic</span><a href="policy.html">Политика конфиденциальности</a></div>
+      <div class="footer__legal"><span>© 2026 Nematic</span><a href="policy.html">Политика конфиденциальности</a>{COOKIE_LINK}</div>
       {legal_block()}
     </div>
   </div>
