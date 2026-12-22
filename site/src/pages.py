@@ -67,6 +67,8 @@ STUDIO_DOC = ('media/studio-script.webp', 'Сценарий квеста для 
 STUDIO_SHOT = ('media/studio-home.webp', 'Интерактивная 3D-сцена с пушистым персонажем: материалы, свет и ветер настраиваются на ходу')
 LEARN_SHOT = ('media/learning-home.webp', 'Главная сотрудника в платформе обучения: обязательные курсы, сроки и разминка дня')
 APP_SHOT = ('media/app-home.webp', 'Главный экран приложения мероприятия: разделы, новости и ИИ-помощник')
+HALL_SHOT = ('media/interactive-hall-poll.webp', 'Большой экран в зале: результаты голосования, QR-код и код для входа')
+VOTE_SHOT = ('media/interactive-phone-poll.webp', 'Голосование в телефоне участника: четыре варианта ответа')
 STREAM_SHOT = ('media/web-screen-stream.webp', 'Онлайн-платформа мероприятия на компьютере: трансляция, меню разделов и новости')
 
 
@@ -1466,7 +1468,8 @@ def product_page(p):
               ([('ai', 'ИИ')] if has_ai else []) + [('related', 'Другие мини-сервисы'), ('faq', 'Вопросы')]
     page_name = p.get('page_name', p['name'])
     # У приложения — настоящие скриншоты в наклонных рамках: онлайн-платформа и телефон перед ней; у остальных — нарисованная сцена
-    visual = duo_cover(STREAM_SHOT, APP_SHOT, 'events', 'phone-cover--hero cover--app', extra=_app_poll()) if p['id'] == 'app' else scene(p['scene'])
+    visual = duo_cover(STREAM_SHOT, APP_SHOT, 'events', 'phone-cover--hero cover--app', extra=_app_poll()) if p['id'] == 'app' else \
+        duo_cover(HALL_SHOT, VOTE_SHOT, 'events', 'phone-cover--hero cover--hall') if p['id'] == 'interactive' else scene(p['scene'])
     hero = f'''<section class="hero hero--dir hero-dark on-dark"><div class="container">
 {crumbs([("Главная", "index.html"), (d["name"], d["href"]), (page_name, None)])}
 <div class="hero__grid">
@@ -1483,6 +1486,9 @@ def product_page(p):
     look_inner = '' if p['id'] == 'app' else shots(p['id'], SHOTS[p['id']])
     if p['id'] in PHOTOS and (photos := shots(p['id'] + '-photo', PHOTOS[p['id']], 'row')):
         look_inner += '<div class="mt-6">' + photos + '</div>'
+    if p.get('screens'):
+        look_inner = ''.join(f'<h3 class="t-h4 screens-title">{t}</h3>' + screens(items, wide=wide, cls='screens--hall' if wide else '')
+                             for t, wide, items in p['screens']) + look_inner
     if look_inner:
         look_inner = head('Экраны <span class="text-dim">продукта</span>') + look_inner
     look = section(look_inner, '', 'look') if look_inner else ''

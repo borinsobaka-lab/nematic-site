@@ -396,6 +396,8 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 .phone-cover--hero.cover--app .phone { width: 29%; right: 6%; bottom: 6%; }
 /* Карточка голосования в левом нижнем углу: размеры в cqw — на телефоне уменьшается вместе со сценой */
 .phone-cover--hero.cover--app { container-type: inline-size; }
+.phone-cover--hero.cover--hall .laptop { width: 86%; left: 45%; top: 42%; }
+.phone-cover--hero.cover--hall .phone { width: 28%; }
 .app-poll { position: absolute; left: 4%; bottom: 6%; z-index: 1; width: 37%; padding: 2.58cqw; border-radius: 2.92cqw; background: var(--white); color: var(--ink-900);
   font-size: 1.98cqw; line-height: 1.35; box-shadow: 0 0 0 0.95cqw rgba(255, 255, 255, .16), 0 24px 48px -16px rgba(0, 0, 0, .6);
   transform: rotate(-3deg); animation: app-poll 6s var(--float-ease) infinite alternate; }
@@ -1325,6 +1327,10 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
 .screens--wide .screen { width: min(76vw, 720px); }
 .screens--wide .screen__frame { border-radius: var(--r-xl); }
 .screens--wide .screen__frame img { aspect-ratio: 1630 / 1111; border-radius: calc(var(--r-xl) - 7px); }
+/* Большой экран «Интерактивов» — 16:9, целиком: слева QR-код, обрезать нельзя */
+.screens--hall .screen__frame img, .cover--hall .laptop img { aspect-ratio: 2000 / 1110; object-fit: contain; }
+.screens-title { margin-bottom: var(--sp-4); }
+.screens + .screens-title { margin-top: var(--sp-10); }
 /* Плашка в конце ленты: ростом с экран, без подписи под ней (52px — подпись с отступом) */
 .screen--end { width: clamp(250px, 24vw, 290px); padding-bottom: 52px; }
 .screens--wide .screen--end { width: min(76vw, 400px); }

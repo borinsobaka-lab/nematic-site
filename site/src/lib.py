@@ -194,13 +194,13 @@ def _screen_end(end):
             f'<h3 class="screen-end__title">{title}</h3><p>{text}</p>{btn(label, "#request", "tonal", "md")}</div></div>')
 
 
-def screens(items, cover='events', wide=False, end=None):
+def screens(items, cover='events', wide=False, end=None, cls=''):
     """Лента экранов телефона на сцене направления: (имя файла в media без расширения, подпись).
     wide — экраны компьютера вместо телефона. Листается пальцем и стрелками; стрелки прячутся, когда всё помещается (site.js, .screens)."""
     figs = ''.join(_screen(n, c) for n, c in items) + (_screen_end(end) if end else '')
     nav = ''.join(f'<button class="btn-icon screens__btn" type="button" data-{d} aria-label="{t}">{icon(ic)}</button>'
                   for d, t, ic in (('prev', 'Назад', 'arrow-left'), ('next', 'Вперёд', 'arrow-right')))
-    return (f'<div class="screens{" screens--wide" if wide else ""} phone-cover cover--{cover}">{stage_deco()}'
+    return (f'<div class="screens{" screens--wide" if wide else ""}{_c(cls)} phone-cover cover--{cover}">{stage_deco()}'
             f'<div class="screens__track" tabindex="0">{figs}</div><div class="screens__nav">{nav}</div></div>')
 
 

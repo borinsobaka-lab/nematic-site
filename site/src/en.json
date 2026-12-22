@@ -2479,5 +2479,15 @@
 "Участник открывает ссылку или наводит камеру на QR-код": "Participants open a link or point their camera at a QR code",
 "Без установки: достаточно назвать имя, а в командной игре — ввести код команды": "No installation: just give a name or, in a team game, enter the team code",
 "Свой цвет, тема и логотип": "Your own color, theme and logo",
-"Команды получают iPad или заходят с телефонов — из приложения мероприятия, по ссылке или QR. Штаб ведёт игру, итоги — сразу после финиша.": "Teams get iPads or join from their phones — from the event app, via link or QR. The control room runs the game, and results are ready right after the finish."
+"Команды получают iPad или заходят с телефонов — из приложения мероприятия, по ссылке или QR. Штаб ведёт игру, итоги — сразу после финиша.": "Teams get iPads or join from their phones — from the event app, via link or QR. The control room runs the game, and results are ready right after the finish.",
+"Большой экран в зале: результаты голосования, QR-код и код для входа": "Big screen in the hall: poll results, a QR code and an entry code",
+"Голосование в телефоне участника: четыре варианта ответа": "A poll on a participant’s phone: four answer options",
+"На большом экране": "On the big screen",
+"Облако слов": "Word cloud",
+"Шкала оценки": "Rating scale",
+"Сетка 2×2": "2×2 grid",
+"Таймер": "Timer",
+"В телефоне участника": "On the participant’s phone",
+"Ранжирование": "Ranking",
+"Сбор идей": "Idea collection"
 }
