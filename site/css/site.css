@@ -1821,3 +1821,12 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 .legal dd ul { margin-top: var(--sp-2); }
 .cookie__text a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
 .legal h2[id] { scroll-margin-top: 120px; }
+/* Сообщение о cookie — узкая полоса: не закрывает первый экран */
+.cookie { left: 16px; bottom: 16px; width: auto; max-width: calc(100vw - 32px); padding: 10px 12px 10px 16px; display: flex; align-items: center; gap: 8px 16px; border-radius: var(--r-lg); }
+.cookie__text { font-size: 13px; line-height: 18px; }
+.cookie__foot { margin-top: 0; gap: 8px; flex-wrap: nowrap; flex: none; }
+@media (max-width: 600px) {
+  .cookie { left: 8px; right: 8px; bottom: 8px; max-width: none; flex-wrap: wrap; padding: 10px 12px; }
+  .cookie__foot { width: 100%; }
+  .cookie__foot .btn { flex: 1; --btn-h: 36px; }
+}

@@ -1101,7 +1101,7 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
   const ask = () => {
     if (box) return;
     box = document.createElement('div'); box.className = 'cookie'; box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'Сообщение о cookie');
-    box.innerHTML = '<p class="cookie__text">Мы собираем файлы cookie и используем Яндекс Метрику, чтобы понимать, как посетители пользуются сайтом. Введённое в формы туда не попадает. <a href="/policy/#cookies">Подробнее о cookie</a></p><div class="cookie__foot"><button type="button" class="btn btn--secondary btn--md" data-v="yes">Разрешить</button><button type="button" class="btn btn--secondary btn--md" data-v="no">Отказаться</button></div>';
+    box.innerHTML = '<p class="cookie__text">Мы собираем cookie для Яндекс Метрики. <a href="/policy/#cookies">Подробнее</a></p><div class="cookie__foot"><button type="button" class="btn btn--secondary btn--sm" data-v="yes">Разрешить</button><button type="button" class="btn btn--secondary btn--sm" data-v="no">Отказаться</button></div>';
     document.body.append(box); requestAnimationFrame(() => box && box.classList.add('is-open'));
     box.addEventListener('click', e => {
       const b = e.target.closest('[data-v]'); if (!b) return;
