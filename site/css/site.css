@@ -1791,6 +1791,11 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 .lead-trust .lead-faces img { width: 28px; height: 28px; border-radius: 50% !important; corner-shape: round; object-fit: cover; flex: none;
   box-shadow: 0 0 0 2px #1a1b22; background: #2a2b33; }
 .lead-trust .lead-faces img + img { margin-left: -9px; }
+/* первое лицо — на переднем плане, следующие уходят под него */
+.lead-trust .lead-faces { isolation: isolate; }
+.lead-trust .lead-faces img { position: relative; z-index: 1; }
+.lead-trust .lead-faces img:first-child { z-index: 3; }
+.lead-trust .lead-faces img:nth-child(2) { z-index: 2; }
 .lead-trust span:has(.lead-faces) { padding: 6px 16px 6px 7px; gap: 10px; }
 /* Поле рассылки в подвале: стили полей формы (.field input) рисовали вокруг самого input вторую рамку с фоном —
    при фокусе выделялся только кусок без стрелки (замечание владельца 09.12.2026). Рамка — только у строки целиком. */
