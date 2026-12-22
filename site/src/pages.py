@@ -27,7 +27,7 @@ def link_cards(keys, cls='plinks'):
         out.append(f'<a class="plink" href="{it["href"]}">{tile(it["icon"], it.get("tone"), it.get("dir"), bold=True)}'
                    f'<span class="plink__text"><span class="plink__name">{name}{tag}</span>'
                    f'<span class="plink__desc">{it["desc"]}</span></span>{icon("arrow-right", "plink__go")}</a>')
-    return f'<div class="{cls}">{"".join(out)}</div>'
+    return f'<div class="{cls} m-row">{"".join(out)}</div>'
 
 
 AI_NOW = [
@@ -252,7 +252,7 @@ def index():
 </article>''')
     directions = section(head('Четыре направления <span class="text-dim">Nematic</span>',
                               'Начните с задачи вашей команды. Каждое направление можно подключить отдельно.')
-                         + f'<div class="grid grid-2 dir-grid">{"".join(cards)}</div>', 'section--soft', 'directions')
+                         + f'<div class="grid grid-2 dir-grid m-row">{"".join(cards)}</div>', 'section--soft', 'directions')
 
     tabs, panels = [], []
     for i, r in enumerate(ROLES):
@@ -291,7 +291,7 @@ def index():
         for i, (ic, t, d, wide) in enumerate(WHY[:5]))
     why = f'''<section class="section section--inset bg-dots on-dark" id="why" data-beams><div class="container">
 {head('Четыре направления. <span class="text-dim">Один технологический уровень</span>', 'Собственная разработка, искусственный интеллект, хранение данных в России и выпуск под брендом клиента — в каждом продукте.')}
-<div class="cells">{why_cells}</div>
+<div class="cells m-row">{why_cells}</div>
 </div></section>'''
 
     proof = section(head('Опыт и возможности <span class="text-dim">Nematic</span>')
@@ -357,7 +357,7 @@ def founders_section():
         f'<p class="founder__bio">{bio}</p><p class="founder__past">{past}</p></div></li>'
         for k, name, role, w, bio, past, alt in FOUNDERS)
     # Не отдельный раздел, а часть «Опыта и возможностей» (решение владельца): подпись вместо второго заголовка
-    return f'<div class="founders-wrap mt-10" id="team"><h3 class="founders__title">Основатели</h3><ul class="founders reveal">{cards}</ul></div>'
+    return f'<div class="founders-wrap mt-10" id="team"><h3 class="founders__title">Основатели</h3><ul class="founders m-row reveal">{cards}</ul></div>'
 
 
 # Факты и меры защиты — по блоку «Безопасность» сайта EVENTBASE (apps/site, home.security):
@@ -429,7 +429,7 @@ def _sec_facts():
         cards.append(f'<li class="card {cls} sec-fact reveal"{runs}>{_sec_visual(i)}'
                      f'<div class="sec-fact__body"><span class="sec-fact__value">{v}</span>'
                      f'<span class="sec-fact__title">{t}</span><p class="sec-fact__text">{d}</p></div></li>')
-    return '<ul class="sec-facts">' + ''.join(cards) + '</ul>'
+    return '<ul class="sec-facts m-row">' + ''.join(cards) + '</ul>'
 
 
 def _sec_more():
@@ -477,7 +477,7 @@ def ai_page():
                   f'<td><span class="status">Работает</span></td></tr>'
                   for w, d, h in rows)
     now = section(head('Что ИИ делает <span class="text-dim">уже сегодня</span>')
-                  + f'<div class="table-wrap"><table class="table"><thead><tr><th>Где</th><th>Что делает ИИ</th><th>Статус</th></tr></thead><tbody>{trs}</tbody></table></div>'
+                  + f'<div class="table-wrap"><table class="table table--stack"><thead><tr><th>Где</th><th>Что делает ИИ</th><th>Статус</th></tr></thead><tbody>{trs}</tbody></table></div>'
                   + '<div class="mt-15">' + shots('ai', [('screen', 'ИИ-помощник в приложении мероприятия'), ('screen', 'Помощник на карте площадки'),
                                                           ('screen', 'Курс из документа в платформе обучения')]) + '</div>',
                   '', 'now')
@@ -531,7 +531,7 @@ def ai_page():
                 f'<span class="ai-mod__badge">{icon("sparkle")}<span class="ai-shimmer">ИИ</span></span></div>'
                 f'<div class="cell__title">{name}</div><p class="cell__desc">{d}</p></a>')
     roadmap = section(head('ИИ и в других <span class="text-dim">продуктах</span>', 'Помогает там, где организатору и автору курсов нужно сэкономить время.')
-                      + '<div class="cells point-cells ai-mods reveal">' + ''.join(_plan_cell(k, *x) for k, x in enumerate(plans)) + '</div>',
+                      + '<div class="cells point-cells ai-mods m-row reveal">' + ''.join(_plan_cell(k, *x) for k, x in enumerate(plans)) + '</div>',
                       'section--soft', 'next')
 
     main = hero + now + providers + control + roadmap + faq_section(FAQS['ai']) + cta_band(
@@ -1026,7 +1026,7 @@ def _tasks(dir_):
                      f'{_bento_art(dir_, k)}</div></div>'
                      + (f'<div class="bento__corner" aria-hidden="true">{_bento_corner(dir_, k)}</div>' if wide else '') + '</article>')
     return section(head('Какие задачи <span class="text-dim">решаем</span>')
-                   + f'<div class="bento cover--{dir_} reveal" data-bento>{"".join(cards)}</div>', '', 'tasks')
+                   + f'<div class="bento m-row cover--{dir_} reveal" data-bento>{"".join(cards)}</div>', '', 'tasks')
 
 
 def _hub():
@@ -1150,7 +1150,7 @@ def events():
                            'Каждый мини-сервис продаётся сам по себе и подключается в приложение мероприятия как раздел.')
                       + f'<div class="catalog"><div class="card card--bordered"><div class="catalog__head"><h3 class="t-h3">Мини-сервисы Nematic <span class="dname dname--events">Мероприятий</span></h3>'
                         f'<p class="t-body mt-3">Регистрация, вовлечение, навигация и связь с участниками</p></div>'
-                        f'<div class="catalog__grid">{items}</div></div></div>', '', 'modules')
+                        f'<div class="catalog__grid m-row">{items}</div></div></div>', '', 'modules')
     gallery = section(head('Продукты <span class="text-dim">вживую</span>', 'Экраны, которые видят участники и сотрудники на площадке.', center=True)
                       + screen_tabs(SCREEN_TABS, 'events', 'gal', {'Мобильное приложение': SCREEN_ENDS['mobile']}), 'section--soft', 'gallery')
     ai = _ai_block(title='<span class="text-grad-ai">ИИ</span> для участников и&nbsp;организаторов', items=[('Помощник по мероприятию', 'Отвечает о программе, спикерах, стендах и материалах'),
@@ -1239,7 +1239,7 @@ def learning():
     mods = [('presentation', 'Интерактивы на тренингах', 'Квизы и опросы в реальном времени'), ('gamepad', 'Игровая адаптация', 'Квест для новых сотрудников по офису или магазину'),
             ('chat', 'Обучающий чат-бот', 'Короткие уроки и напоминания в мессенджере'), ('tv', 'Внутренние эфиры', 'Трансляции общих собраний и обучающих сессий')]
     modules = section(head('Мини-сервисы <span class="text-dim">для обучения</span>', 'На тех же технологиях, что работают на мероприятиях.')
-                      + '<div class="grid grid-4 mod-cards">' + ''.join(
+                      + '<div class="grid grid-4 mod-cards m-row">' + ''.join(
                           f'<div class="mod-card card card--bordered reveal"><div class="mod-card__chain cover--learning">'
                           f'<span class="chain chain--tiles chain--muted" aria-hidden="true"><span class="chain__item">{icon("academic", solid=True)}</span>'
                           f'<span class="chain__item tone tone--{TONES[k]}">{icon(i, bold=True)}</span></span></div>'
@@ -1330,7 +1330,7 @@ def studio():
                     for sid, ic, t, s, link in services)
     svc = section(head('Услуги <span class="dname dname--studio">Контента</span>',
                        'Каждую услугу можно заказать отдельно или собрать в один проект — например, бизнес-игру с видеоуроками и квизом на финале.')
-                  + f'<div class="grid grid-3">{cards}</div>', 'section--soft', 'services')
+                  + f'<div class="grid grid-3 m-row">{cards}</div>', 'section--soft', 'services')
     formats = ''.join(f'<div class="cell"><span class="cell__icon tone tone--{TONES[k]}">{icon(i, bold=True)}</span><div class="cell__title">{t}</div>'
                       f'<p class="cell__desc">{s}</p></div>' for k, (i, t, s) in enumerate(PEOPLE_FORMATS))
     people = section(head('Программы развития <span class="text-dim">и обучения персонала</span>',
@@ -1363,7 +1363,7 @@ def studio():
 def _launch(title, lead, items, dir_, cls, id_):
     """Шаги работы с клиентом: .steps 3×2 — этап, шаг, что делаем, что получает клиент и сцена с мини-окном. Цвет сцен — градиент направления."""
     return section(head(title, lead, center=True)
-                   + f'<div class="steps steps--line launch cover--{dir_} reveal">' + ''.join(
+                   + f'<div class="steps steps--line launch m-row cover--{dir_} reveal">' + ''.join(
                        f'<div class="step"><span class="t-label launch__when">{w}</span><div class="step__title">{t}</div><p class="step__desc">{d}</p>'
                        f'<p class="launch__result">{icon("check-circle")}<span>{r}</span></p>'
                        f'<div class="step__media">{stage(win, t, "berry", wide=True, small=True)}</div></div>'
@@ -1426,7 +1426,7 @@ def development():
     why = (wave_band('down', 'wave-band--inset')
            + f'''<section class="section section--inset bg-dots on-dark" id="why-dev" data-beams><div class="container">
 {head('Готовые компоненты <span class="text-dim">из продуктов Nematic</span>', 'Используем проверенные компоненты для базы знаний, обучения, чатов и управления доступом. Это позволяет быстрее собрать первую версию и сосредоточиться на ваших процессах и интеграциях.')}
-<div class="cells reveal">{why_cells}</div>
+<div class="cells m-row reveal">{why_cells}</div>
 </div></section>''' + wave_band('up', 'wave-band--inset'))
     process = _launch('Процесс <span class="text-dim">работы</span>',
                       'Не только пишем код: подключаем продуктовую команду и проектного менеджера, погружаемся в процессы компании и ведём систему после запуска.',
@@ -1539,7 +1539,7 @@ def product_page(p):
                        for anchor, title, lead, pros, items, wide in APP_FORMATS)
     modes = ''
     if m := p.get('modes'):
-        modes = section(head(m['title'], m['lead']) + '<div class="grid grid-2">' + ''.join(
+        modes = section(head(m['title'], m['lead']) + '<div class="grid grid-2 m-row">' + ''.join(
                             f'<div class="card card--bordered card-col">{tile(ic, p["tone"], bold=True)}<h3 class="t-h4 mt-4">{t}</h3>'
                             f'<p class="t-secondary mt-2">{x}</p><div class="mt-6">{checklist(li)}</div></div>' for ic, t, x, li in m['items']) + '</div>', '', 'modes')
     feats = section(head('Возможности') + '<div class="cells cells--light feat-cells' + (' cells--fill' if len(p['features']) % 3 == 2 else '') + ' reveal">' + ''.join(

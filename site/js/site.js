@@ -1168,3 +1168,21 @@ document.querySelectorAll('.lang__item').forEach(a => a.addEventListener('click'
   const q = new URLSearchParams(location.search); q.delete('about');
   a.search = q; a.hash = location.hash;
 }));
+
+// Телефон: точки под лентой карточек (.m-row). Выше 767px лента — обычная сетка, точки скрыты стилями
+document.querySelectorAll('.m-row').forEach(row => {
+  const items = [...row.children]; if (items.length < 2) return;
+  const dots = document.createElement('div'); dots.className = 'm-dots'; dots.setAttribute('aria-hidden', 'true');
+  dots.innerHTML = items.map((_, k) => `<i${k ? '' : ' class="is-on"'}></i>`).join('');
+  row.after(dots);
+  let cur = 0, wait = false;
+  const sync = () => {
+    wait = false;
+    const end = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4, x = row.getBoundingClientRect().left;
+    let k = items.length - 1;
+    if (!end) { let best = Infinity; items.forEach((el, n) => { const d = Math.abs(el.getBoundingClientRect().left - x); if (d < best) { best = d; k = n; } }); }
+    if (k === cur) return;
+    dots.children[cur].classList.remove('is-on'); dots.children[k].classList.add('is-on'); cur = k;
+  };
+  row.addEventListener('scroll', () => { if (!wait) { wait = true; requestAnimationFrame(sync); } }, { passive: true });
+});

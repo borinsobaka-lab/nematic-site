@@ -1989,3 +1989,102 @@ html[lang="en"] .quote-card__text::after { content: "”"; }
   .lang { margin-right: calc(var(--sp-1) * -1); }
   .lang__btn { padding-inline: 8px; }
 }
+
+/* ======================================================= 20. Телефон: ленты вместо столбиков, плотные списки
+   На телефоне сетка в одну колонку превращала страницу в двадцать экранов прокрутки. Блоки из однотипных карточек
+   (.m-row) листаются вбок с прилипанием и точками под лентой (точки рисует site.js), списки возможностей и шаги
+   собраны в строки «значок слева — текст справа». Выше 767px ничего из этого не действует. */
+.m-dots { display: none; }
+@media (max-width: 767px) {
+  .m-row { display: flex; grid-template-columns: none; align-items: stretch; gap: var(--sp-3);
+    margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) var(--sp-4); margin-block: -4px 0; scroll-padding-inline: var(--gutter);
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .m-row::-webkit-scrollbar { display: none; }
+  .m-row > * { flex: 0 0 86%; min-width: 0; scroll-snap-align: start; }
+  .m-row > .reveal { opacity: 1; transform: none; }   /* карточка за краем экрана не ждёт появления — её и так листают */
+  .m-dots { display: flex; justify-content: center; gap: 6px; margin-top: var(--sp-1); }
+  .m-dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--ink-150); transition: width var(--dur), background-color var(--dur); }
+  .m-dots i.is-on { width: 18px; background: var(--ink-900); }
+  .on-dark .m-dots i { background: rgba(255, 255, 255, .24); }
+  .on-dark .m-dots i.is-on { background: var(--white); }
+
+  /* Сетка ячеек с волосяными линиями в ленте — отдельные карточки */
+  .cells.m-row, .on-dark .cells.m-row { background: none; border: 0; border-radius: 0; }
+  .cells.m-row > .cell { grid-column: auto; min-height: 0; border: 1px solid var(--ink-75); border-radius: var(--r-xl); padding: var(--sp-6) var(--sp-5); }
+  .on-dark .cells.m-row > .cell { border-color: rgba(255, 255, 255, .12); }
+  .cells.m-row > .cell .cell__title { margin-top: var(--sp-4); }
+
+  /* Направления на главной: карточка целиком помещается в экран, ссылки на продукты — плашками */
+  .dir-grid.m-row > .dir-card { padding: var(--sp-5); gap: var(--sp-4); }
+  .dir-grid .dir-card__cover { aspect-ratio: 16 / 9; margin-bottom: 0; }
+  .dir-grid .dir-card__list { display: flex; flex-wrap: wrap; gap: 6px; padding-top: var(--sp-4); }
+  .dir-grid .dir-card__list a { padding: 5px 10px; border: 1px solid var(--ink-75); border-radius: var(--r-pill, 999px); font-size: 13px; line-height: 18px; }
+  .dir-grid .dir-card__list .tone-ico { display: none; }
+  .dir-grid .dir-card__foot { margin-top: auto; }
+
+  /* Задачи (бенто): в ленте все карточки одного роста */
+  .bento.m-row > .bento__card { min-height: 420px; }
+  /* Шаги запуска с картинкой */
+  .launch.steps.m-row > .step { padding-top: var(--sp-6); }
+  /* Каталог мини-сервисов */
+  .catalog__grid.m-row { gap: var(--sp-3); }
+  .catalog > .card:has(> .m-row) { padding: 0; border: 0; background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+  .catalog > .card:has(> .m-row) .catalog__head { margin-bottom: var(--sp-5); }
+  .catalog__grid.m-row > .catalog-item { padding: var(--sp-5); border: 1px solid var(--ink-75); border-radius: var(--r-xl); background: var(--white); }
+  .catalog__grid.m-row > .catalog-item::before { display: none; }
+  .founders.m-row > .founder { flex-basis: 82%; }
+  .sec-facts.m-row > .sec-fact { gap: var(--sp-6); }
+
+  /* Ссылки на продукты — лента невысоких карточек */
+  .plinks.m-row { gap: var(--sp-2); }
+  .role-panel { gap: var(--sp-8); }
+  .role-panel > .m-dots { margin-top: calc(var(--sp-8) * -1 + var(--sp-1)); }
+  .plinks.m-row > .plink { flex-basis: 78%; grid-template-columns: 40px minmax(0, 1fr) 16px; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); align-items: start; }
+  .plinks.m-row > .plink > :first-child { width: 40px; height: 40px; }
+  .plinks.m-row > .plink .plink__go { margin-top: 2px; }
+  /* Таблица «что делает ИИ»: строки столбиком, а не прокрутка вбок с обрезанным текстом */
+  .table-wrap > .table--stack { min-width: 0; display: block; }
+  .table--stack thead, .table--stack td:nth-child(3) { display: none; }
+  .table--stack tbody { display: grid; }
+  .table--stack tr { display: grid; gap: 2px; padding: var(--sp-3) 0; border-bottom: 1px solid var(--ink-75); }
+  .table--stack td { display: block; padding: 0; border: 0; }
+  .table--stack td:first-child { font-size: var(--fs-xs); font-weight: var(--fw-semibold); }
+  .table--stack td:nth-child(2) { font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--ink-700, var(--ink-600)); }
+
+  /* Длинная строка-гарантия под калькулятором: плашка растёт по тексту, а не выезжает из 36 px на блок выше */
+  .plans-foot .assure { height: auto; min-height: 36px; padding: 10px 16px; align-items: flex-start; border-radius: var(--r-lg); line-height: 20px; }
+  .plans-foot .assure .icon { flex: none; margin-top: 2px; }
+
+  /* Цифры — два на два */
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metrics .metric { padding: var(--sp-5) var(--sp-3) var(--sp-5) 0; border-left: 0; border-top: 0; gap: 6px; }
+  .metrics .metric:nth-child(even) { padding-left: var(--sp-4); border-left: 1px solid var(--ink-75); }
+  .metrics .metric:nth-child(n + 3) { border-top: 1px solid var(--ink-75); }
+
+  /* Списки возможностей: значок слева, текст справа */
+  .cells:not(.m-row) > .cell { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--sp-4); row-gap: 4px; align-content: start; min-height: 0; padding: var(--sp-5) var(--sp-4); }
+  .cells:not(.m-row) > .cell > * { grid-column: 2; }
+  .cells:not(.m-row) > .cell > :first-child { grid-column: 1; grid-row: 1 / span 3; width: 40px; height: 40px; }
+  .cells:not(.m-row) > .cell .cell__title { margin-top: 0; align-self: center; min-height: 40px; display: flex; align-items: center; }
+  .cells:not(.m-row) > .cell--wide .cell__title { font-size: var(--fs-h5); line-height: var(--lh-h5); }
+  .cells:not(.m-row) > .cell--wide .cell__desc { font-size: var(--fs-sm); line-height: 20px; }
+  .features > .feature { grid-template-columns: 40px minmax(0, 1fr); column-gap: var(--sp-4); row-gap: 4px; }
+  .features > .feature > * { grid-column: 2; }
+  .features > .feature > :first-child { grid-column: 1; grid-row: 1 / span 3; }
+  .features { row-gap: var(--sp-6); }
+
+  /* «Принцип работы»: номер слева */
+  .steps:not(.launch) > .step { display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: var(--sp-4); row-gap: 4px; padding: var(--sp-5) var(--sp-4); }
+  .steps:not(.launch) > .step::before { grid-row: 1 / span 3; margin: 0; }
+  .steps:not(.launch) > .step::after { display: none; }
+  .steps:not(.launch) > .step > * { grid-column: 2; }
+  .steps:not(.launch) { gap: var(--sp-2); }
+
+  /* Направления под первым экраном главной — плитки два на два: тот же список подробно идёт следующим блоком */
+  .dir-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+  .dir-link { grid-template-columns: 36px minmax(0, 1fr); gap: var(--sp-3); padding: var(--sp-3); }
+  .dir-link > :first-child { width: 36px; height: 36px; }
+  .dir-link__desc { display: none; }
+  .dir-link__name { font-size: var(--fs-sm); }
+  .dir-link__go { display: none; }
+}
