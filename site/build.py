@@ -7,20 +7,25 @@
 Содержимое правится в site/src/data.py (направления, продукты, роли) и site/src/pages.py (страницы),
 адреса, заголовки для поиска и контакты — в site/src/seo.py, шапка, меню и футер — в site/src/lib.py,
 свои стили — site/css/site.css (только токены). Готовую папку проверяет site/check.py.
+Английская версия (/en/…) собирается из тех же страниц по словарю site/src/en.json — см. site/src/i18n.py.
 """
-import hashlib, re, shutil, sys
+import hashlib, os, re, shutil, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / 'src'))
-import lib, pages, seo  # noqa: E402
+import i18n, lib, pages, seo  # noqa: E402
 
 
 def build(out, ds):
     out.mkdir(parents=True, exist_ok=True)
     all_pages = pages.all_pages()
     for fn, main, cur in all_pages:
-        (out / fn).write_text(lib.page(fn, main, cur, ds))
+        ru = lib.page(fn, main, cur, ds)
+        (out / fn).write_text(ru.replace('href="@ru"', f'href="{fn}"').replace('href="@en"', f'href="en/{fn}"'))
+        en = lib.page(fn, main, cur, '../' + ds, 'en').replace('href="@ru"', f'href="../{fn}"').replace('href="@en"', f'href="{fn}"')
+        (out / 'en').mkdir(exist_ok=True)      # в репозиторий не кладём: только посмотреть рядом
+        (out / 'en' / fn).write_text(re.sub(r'''(?<=["'(])(?=(?:media|css|js)/)''', '../', en))
     return len(all_pages)
 
 
@@ -37,10 +42,11 @@ def versioned(html):
 def build_dist(dist):
     all_pages = pages.all_pages()
     for fn, main, cur in all_pages + [pages.not_found()]:
-        html = versioned(seo.publish(lib.page(fn, main, cur, '/design-system/')))
-        target = dist / fn if fn == '404.html' else dist / seo.url(fn).strip('/') / 'index.html'
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(html)
+        for lang, prefix in seo.LANGS.items():
+            html = versioned(seo.publish(lib.page(fn, main, cur, '/design-system/', lang), fn, lang))
+            target = dist / prefix.strip('/') / fn if fn == '404.html' else dist / seo.url(fn, lang).strip('/') / 'index.html'
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(html)
         if fn not in ('404.html', 'index.html'):
             (dist / fn).write_text(seo.stub(fn))   # прежний адрес ведёт на новый
     (dist / 'robots.txt').write_text(seo.ROBOTS)
@@ -48,6 +54,16 @@ def build_dist(dist):
     (dist / 'site.webmanifest').write_text(seo.MANIFEST)
     (dist / f'{seo.INDEXNOW_KEY}.txt').write_text(seo.INDEXNOW_KEY)
     return len(all_pages)
+
+
+def report_missing():
+    """Русский текст поменяли, а перевод — нет: на английской странице остался русский кусок. Публикацию не держим,
+    но говорим об этом громко — в журнале GitHub Actions это жёлтые предупреждения."""
+    mark = '::warning title=Нет перевода::' if os.environ.get('GITHUB_ACTIONS') else 'НЕТ ПЕРЕВОДА '
+    for key, where in i18n.missing.items():
+        print(f'{mark}{where}: {key}')
+    if i18n.missing:
+        print(f'без перевода: {len(i18n.missing)} — добавьте эти куски в site/src/en.json')
 
 
 if __name__ == '__main__':
@@ -69,3 +85,4 @@ if __name__ == '__main__':
     else:
         n = build(HERE, '../design-system/')
         print(f'страниц: {n} → {HERE}')
+    report_missing()
