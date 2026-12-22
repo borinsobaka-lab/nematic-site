@@ -1817,8 +1817,11 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 .legal p, .legal ul, .legal dd { margin: var(--sp-4) 0 0; color: var(--ink-600); }
 .legal ul { padding-left: var(--sp-6); list-style: disc; }
 .legal li + li { margin-top: var(--sp-2); }
-.legal dt { margin-top: var(--sp-6); font-weight: 600; }
-.legal dd ul { margin-top: var(--sp-2); }
+.legal h3 { margin: var(--sp-6) 0 0; font-size: var(--fs-md, 16px); line-height: 24px; font-weight: 600; }
+.legal dl { display: grid; grid-template-columns: 120px 1fr; gap: var(--sp-2) var(--sp-4); margin: var(--sp-3) 0 0; padding-bottom: var(--sp-6); border-bottom: 1px solid var(--ink-100); }
+.legal dt { color: var(--ink-900); }
+.legal dl dd { margin: 0; }
+@media (max-width: 600px) { .legal dl { grid-template-columns: 1fr; gap: 0; } .legal dl dd { margin-bottom: var(--sp-3); } }
 .cookie__text a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
 .legal h2[id] { scroll-margin-top: 120px; }
 /* Сообщение о cookie — узкая полоса: не закрывает первый экран */

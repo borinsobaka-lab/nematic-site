@@ -1479,10 +1479,11 @@ def product_page(p):
 
 
 def policy():
-    """Политика обработки персональных данных — текст с сайта EVENTBASE, оператор тот же (src/policy.json)."""
+    """Политика обработки персональных данных — src/policy.json. Описывает, что сайт делает на самом деле: меняется форма, доставка заявок или хостинг — меняется и она."""
     doc = json.loads((Path(__file__).parent / 'policy.json').read_text())
     vals = {'operator': 'Индивидуальный предприниматель Лопатин Владислав Романович', 'inn': '502498648291',
-            'ogrnip': '326508100562670', 'email': seo.EMAIL, 'site': seo.SITE_URL}
+            'ogrnip': '326508100562670', 'email': seo.EMAIL, 'site': seo.SITE_URL,
+            'address': '143409, Московская обл., г. Красногорск, ул. Вилора Трифонова, д. 1'}
 
     def fill(t):
         for k, v in vals.items():
@@ -1496,9 +1497,12 @@ def policy():
         sid = f' id="{sec["id"]}"' if 'id' in sec else ''
         out += f'<h2 class="t-h4"{sid}>{sec["title"]}</h2>'
         for b in sec.get('blocks', []):
-            out += f'<p>{fill(b)}</p>' if isinstance(b, str) else ul(b['list'])
-        if 'table' in sec:
-            out += '<dl>' + ''.join(f'<dt>{r["k"]}</dt><dd>{ul(r["v"])}</dd>' for r in sec['table']) + '</dl>'
+            if isinstance(b, str):
+                out += f'<p>{fill(b)}</p>'
+            elif 'list' in b:
+                out += ul(b['list'])
+            else:
+                out += f'<h3>{b["title"]}</h3><dl>' + ''.join(f'<dt>{r["k"]}</dt><dd>{"; ".join(r["v"])}</dd>' for r in b['table']) + '</dl>'
     main = section(f'''{crumbs([("Главная", "index.html"), ("Политика конфиденциальности", None)])}
 <div class="legal mt-8"><h1 class="t-h2">{doc["title"]}</h1><p>{fill(doc["operatorNote"])}</p>{out}</div>''')
     return ('policy.html', main, '')
