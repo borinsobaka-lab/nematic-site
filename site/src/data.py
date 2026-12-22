@@ -218,8 +218,8 @@ PRODUCTS = [
             ('download', 'Итоги', 'Все результаты — одним файлом Excel.'),
         ],
         # Скриншоты: лента большого экрана и лента телефонов. Имя вошедшего на снимке голосования закрашено
-        screens=[('На большом экране', True, [('interactive-hall-poll', 'Голосование'), ('interactive-hall-poll-sky', 'Голосование в голубом оформлении'),
-                                              ('interactive-hall-poll-green', 'Голосование в зелёном оформлении'), ('interactive-hall-cloud', 'Облако слов'), ('interactive-hall-rating', 'Шкала оценки'),
+        screens=[('На большом экране', True, [('interactive-hall-poll', 'Голосование'), ('interactive-hall-poll-sky', 'Голосование со своим фоном'),
+                                              ('interactive-hall-poll-green', 'Голосование со своим фоном'), ('interactive-hall-cloud', 'Облако слов'), ('interactive-hall-rating', 'Шкала оценки'),
                                               ('interactive-hall-matrix', 'Сетка 2×2'), ('interactive-hall-timer', 'Таймер')]),
                  ('В телефоне участника', False, [('interactive-phone-poll', 'Голосование'), ('interactive-phone-ranking', 'Ранжирование'), ('interactive-phone-ideas', 'Сбор идей')])],
         # Два способа подключения — блок перед «Возможностями» (решение владельца 22.12.2026: продукт не только внешний сервис)
