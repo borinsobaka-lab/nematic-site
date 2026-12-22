@@ -61,7 +61,6 @@ PRODUCT_PRICE = {
     'chatbot': (_DUO_STRIP, ''),
     'quest': ([IN_APP_ROW, (rub(SOLO), 'на смартфонах отдельным сервисом'), ('от\u00a0' + rub(IPAD), 'на iPad')],
               'На iPad аренда планшетов и выезд — отдельно.'),
-    'streams': ([(rub(APP['full']), 'в приложении мероприятия «Полное»')], 'Трансляции входят в приложение мероприятия «Полное».'),
 }
 
 
@@ -135,7 +134,6 @@ def calculator():
 _DUO = [(rub(IN_APP), 'в мобильном приложении'), SOLO_ROW]
 CATALOG_PRICE = {
     'registration': _DUO, 'checkin': _DUO, 'interactive': _DUO, 'map': _DUO, 'chatbot': _DUO,
-    'streams': [(rub(APP['full']), 'в приложении «Полное»')],
     'quest': _DUO + [('от\u00a0' + rub(IPAD), 'на iPad')],
 }
 

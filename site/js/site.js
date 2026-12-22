@@ -160,12 +160,11 @@ window.leadContext = (form, text, html) => {
   f.addEventListener('change', calc);
 
   // Со страницы продукта (events.html?calc=map#calc) калькулятор открывается с этим продуктом —
-  // в том виде, что крупно в полосе цены продукта: мини-сервис разделом приложения, трансляции — в «Полном»
+  // в том виде, что крупно в полосе цены продукта: мини-сервис разделом приложения
   const pre = new URLSearchParams(location.search).get('calc');
   const line = pre && f.querySelector(`[data-calc-svc="${CSS.escape(pre)}"]`);
   if (line) setSeg('svc-' + pre, 'app');
-  if (pre === 'streams') setSeg('app', 'full');
-  const hl = line || (pre === 'app' || pre === 'streams' ? f.querySelector('[data-calc-seg="app"]').closest('.calc-step') : null);
+  const hl = line || (pre === 'app' ? f.querySelector('[data-calc-seg="app"]').closest('.calc-step') : null);
   if (hl) hl.classList.add('calc-hl');
   calc();
 

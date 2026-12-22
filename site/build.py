@@ -59,6 +59,12 @@ def build_dist(dist):
             target.write_text(html)
         if fn not in ('404.html', 'index.html'):
             (dist / fn).write_text(seo.stub(fn))   # прежний адрес ведёт на новый
+    for fn, (old, target, anchor) in seo.REMOVED.items():
+        (dist / fn).write_text(seo.removed_stub(target, anchor))
+        for lang, prefix in seo.LANGS.items():
+            page = dist / prefix.strip('/') / old.strip('/') / 'index.html'
+            page.parent.mkdir(parents=True, exist_ok=True)
+            page.write_text(seo.removed_stub(target, anchor, lang))
     (dist / 'robots.txt').write_text(seo.ROBOTS)
     (dist / 'sitemap.xml').write_text(seo.sitemap())
     (dist / 'site.webmanifest').write_text(seo.MANIFEST)

@@ -50,7 +50,7 @@ PAGES = {
     'policy.html': ('/policy/', 'Политика обработки персональных данных — Nematic',
         'Как Nematic обрабатывает персональные данные посетителей сайта: цели, условия, сроки, права субъекта и порядок отзыва согласия.', 'index'),
     'events.html': ('/events/', 'Платформа для организации мероприятий и конференций — Nematic',
-        'Приложение мероприятия от 119 000 ₽ и мини-сервисы: регистрация и билеты, QR-вход, голосования, трансляции, карта, чат-бот и квесты. Калькулятор стоимости.', 'events'),
+        'Приложение мероприятия от 119 000 ₽ и мини-сервисы: регистрация и билеты, QR-вход, голосования, карта, чат-бот и квесты. Калькулятор стоимости.', 'events'),
     'events-app.html': ('/events/app/', 'Мобильное приложение и онлайн-платформа для мероприятий — Nematic',
         'Приложение участника на телефон и онлайн-платформа в браузере под вашим брендом: программа, трансляции, чаты, ИИ-помощник. От 119 000 ₽ за мероприятие.', 'events-app'),
     'events-registration.html': ('/events/registration/', 'Онлайн-регистрация на мероприятие и продажа билетов — Nematic',
@@ -59,8 +59,6 @@ PAGES = {
         'Регистрация на мероприятии: сканирование QR-кодов на входе и в залах со своих телефонов, даже без связи, и печать бейджей. 49 000 ₽ за мероприятие.', 'events-checkin'),
     'events-interactive.html': ('/events/interactive/', 'Голосования и квизы на мероприятии с телефона — Nematic',
         'Голосования, квизы, облако слов, сбор идей и розыгрыши: участники отвечают в приложении мероприятия или по QR-коду, результаты — на экране. От 9 900 ₽ за мероприятие.', 'events-interactive'),
-    'events-streams.html': ('/events/streams/', 'Трансляция конференции из нескольких залов — Nematic',
-        'Прямой эфир из нескольких залов внутри приложения мероприятия. Подключаем ваш видеосервис — 8 вариантов на выбор.', 'events-streams'),
     'events-map.html': ('/events/map/', 'Интерактивная карта выставки и мероприятия — Nematic',
         'Планы этажей, поиск залов и стендов, карточки партнёров и ИИ-помощник по площадке. Гость открывает карту по ссылке или QR-коду. От 9 900 ₽.', 'events-map'),
     'events-chatbot.html': ('/events/chatbot/', 'Чат-бот для мероприятия в Telegram и MAX — Nematic',
@@ -156,8 +154,6 @@ def _offers(fn):
     from pricing import APP, SOLO, IN_APP
     if fn == 'events-app.html':
         low, high = APP['basic'], APP['full']
-    elif fn == 'events-streams.html':
-        low = high = APP['full']
     elif fn == 'events-quest.html':
         from pricing import IPAD
         low, high = IN_APP, IPAD
@@ -228,6 +224,19 @@ def publish(text, fn, lang='ru'):
     text = re.sub(r'(?<=href=")@(\w+)(?=")', lambda m: url(fn if fn in PAGES else 'index.html', m[1]), text)
     text = re.sub(r'(?<=href=")([a-z-]+\.html)(?=["?#])', lambda m: url(m[1], lang), text)
     return re.sub(r'''(?<=["'(])(?=(?:media|css|js)/)''', '/', text)
+
+
+# Убранные страницы: прежний адрес ведёт туда, где об этом рассказано теперь (файл → адрес, новая страница, якорь)
+REMOVED = {'events-streams.html': ('/events/streams/', 'events-app.html', '#online')}
+
+
+def removed_stub(target, anchor, lang='ru'):
+    path = url(target, lang)
+    return (f'<!DOCTYPE html>\n<html lang="{lang}"><head><meta charset="utf-8"><title>{_attr(tr(PAGES[target][1], lang))}</title>'
+            f'<link rel="canonical" href="{SITE_URL}{path}">'
+            f'<script>location.replace("{path}"+location.search+"{anchor}")</script>'
+            f'<meta http-equiv="refresh" content="0; url={path}{anchor}"></head>'
+            f'<body><a href="{path}{anchor}">{path}</a></body></html>\n')
 
 
 def stub(fn):
