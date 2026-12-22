@@ -645,7 +645,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .footer__links { justify-items: start; } /* реагирует сам пункт, а не пустое место справа от него */
   .footer__links a { transition: color var(--dur-slow) var(--dur-fast); }
   .footer__links a:hover { transition: none; }
-  .footer__top:has(.footer__links a:hover) .footer__links a:not(:hover, :focus-visible) { color: rgba(255, 255, 255, .25); transition-delay: 0s; }
+  .footer:has(.footer__links a:hover) .footer__links a:not(:hover, :focus-visible) { color: rgba(255, 255, 255, .25); transition-delay: 0s; }
 }
 .footer__bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-top: 56px; padding-top: 32px; border-top: 1px solid rgba(255, 255, 255, .2); font-size: var(--fs-sm); }
 .footer__legal { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
