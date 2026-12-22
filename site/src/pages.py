@@ -1460,6 +1460,24 @@ def _app_poll():
             f'<b class="app-poll__q">Какая тема вам ближе?</b><ul>{rows}</ul><small>Ответили 312 человек</small></div>')
 
 
+def _admin_cell(a):
+    """Тёмная плашка в свободной ячейке «Возможностей»: управление самостоятельно, кнопка открывает окно со снимками админки."""
+    return (f'<div class="cell admin-cell on-dark"><span class="admin-cell__ic">{icon("settings", bold=True)}</span><div class="cell__title">{a["title"]}</div>'
+            f'<p class="cell__desc">{a["text"]}</p><button class="btn btn--tonal btn--md" type="button" data-modal-open="admin">{a["button"]}</button></div>')
+
+
+def _admin_modal(a):
+    return f'''<div class="modal admin-modal" id="admin" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+  <div class="modal__dialog">
+    <button class="btn-icon btn-icon--sm btn-icon--ghost modal__close" data-modal-close aria-label="Закрыть">{icon("close")}</button>
+    <div class="modal__title" id="admin-title">{a["head"]}</div>
+    <p class="t-secondary mt-2">{a["lead"]}</p>
+    <div class="mt-6">{screens(a["shots"], wide=True, cls="screens--hall")}</div>
+    <div class="modal__foot"><a class="btn btn--primary btn--md" href="#request" data-modal-close>Запросить показ</a></div>
+  </div>
+</div>'''
+
+
 def _quiz_leaders():
     """Таблица лидеров квиза в левом нижнем углу первого экрана интерактивов — нарисованная, цвета как на снимке большого экрана."""
     rows = ''.join(f'<li style="--c:{c}"><span>{t}</span><b>{v}</b><i style="--w:{v // 10}%"></i></li>'
@@ -1513,7 +1531,8 @@ def product_page(p):
                             f'<p class="t-secondary mt-2">{x}</p><div class="mt-6">{checklist(li)}</div></div>' for ic, t, x, li in m['items']) + '</div>', '', 'modes')
     feats = section(head('Возможности') + '<div class="cells cells--light feat-cells reveal">' + ''.join(
                         f'<div class="cell">{tile(ic, p["tone"], bold=True)}<div class="cell__title">{t}</div><p class="cell__desc">{d}</p></div>'
-                        for ic, t, d in p['features']) + '</div>',
+                        for ic, t, d in p['features']) + (_admin_cell(p['admin']) if p.get('admin') else '') + '</div>'
+                    + (_admin_modal(p['admin']) if p.get('admin') else ''),
                     'section--soft', 'overview')
     how = ''
     if p['how']:

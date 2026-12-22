@@ -222,6 +222,11 @@ PRODUCTS = [
                                               ('interactive-hall-poll-green', 'Голосование со своим фоном'), ('interactive-hall-cloud', 'Облако слов'), ('interactive-hall-rating', 'Шкала оценки'),
                                               ('interactive-hall-matrix', 'Сетка 2×2'), ('interactive-hall-timer', 'Таймер')]),
                  ('В телефоне участника', False, [('interactive-phone-poll', 'Голосование'), ('interactive-phone-ranking', 'Ранжирование'), ('interactive-phone-ideas', 'Сбор идей')])],
+        # Плашка в последней ячейке «Возможностей» и окно со скриншотами админки. Учётная запись на снимках закрашена
+        admin=dict(title='Управляйте сами', text='Готовьте вопросы, запускайте их и смотрите итоги в простой админке — без разработчиков.', button='Показать админку',
+                   head='Админка интерактивов', lead='Всё, что нужно для сессии, — в четырёх разделах.',
+                   shots=[('interactive-admin-scenarios', 'Сценарий: запуск вопросов и показ итогов'), ('interactive-admin-editor', 'Настройка вопроса'),
+                          ('interactive-admin-results', 'Результаты и выгрузка в Excel'), ('interactive-admin-branding', 'Цвета, фон и логотипы')]),
         # Два способа подключения — блок перед «Возможностями» (решение владельца 22.12.2026: продукт не только внешний сервис)
         modes=dict(
             title='Два способа <span class="text-dim">подключения</span>',

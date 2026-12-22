@@ -478,6 +478,21 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 .feat-cells .cell__title { margin-top: var(--sp-3); }
 .feat-cells .cell__desc b { font-weight: var(--fw-semibold); color: var(--ink-900); }
 .feat-cells .cell:hover { background: var(--ink-25); }
+/* Плашка «Управляйте сами» в свободной ячейке возможностей и окно со снимками админки */
+.feat-cells .admin-cell, .feat-cells .admin-cell:hover { align-items: flex-start; color: var(--white);
+  background: radial-gradient(90% 90% at 100% 100%, rgba(230, 60, 110, .55), transparent 70%), radial-gradient(80% 80% at 0% 0%, rgba(120, 60, 220, .6), transparent 70%), var(--ink-900); }
+.admin-cell__ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: rgba(255, 255, 255, .16); color: var(--white); }
+.admin-cell .cell__title { color: var(--white); }
+.admin-cell .cell__desc { color: rgba(255, 255, 255, .78); }
+.admin-cell .btn { margin-top: auto; background: var(--white); color: var(--ink-900); }
+.admin-cell .btn:hover { background: var(--ink-75); }
+.admin-cell .cell__desc { margin-bottom: var(--sp-2); }
+@media (min-width: 768px) and (max-width: 1139px) { .admin-cell { grid-column: 1 / -1; } }
+.admin-modal .modal__dialog { width: min(1080px, 100%); }
+.admin-modal:not(.is-open) .screens { display: none; } /* снимки грузятся только при открытии */
+.admin-modal .screens__track { padding: var(--sp-6) var(--sp-10); scroll-padding-inline: var(--sp-10); }
+.admin-modal .screen { width: min(100%, calc((100vh - 400px) * 1.8)); min-width: 480px; }
+@media (max-width: 767px) { .admin-modal .modal__dialog { padding: var(--sp-6) var(--sp-4); } .admin-modal .screens__track { padding: var(--sp-4); scroll-padding-inline: var(--sp-4); } .admin-modal .screen { align-items: flex-start; } .admin-modal .screen__cap { font-size: var(--fs-xs); } }
 /* «Для кого» в Обучении — ячейки .cells со списком-галочками .plan__list дизайн-системы */
 .who-cells .plan__list { margin-top: var(--sp-2); }
 
