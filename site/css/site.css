@@ -232,7 +232,6 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 .prov-card--sber { --prov: #21a038; }
 .prov-card--yandex { --prov: #fe651b; }
 .prov-feats p { margin-top: var(--sp-1); }
-.prov-note { max-width: 760px; margin-top: var(--sp-6); font-size: var(--fs-sm); color: var(--ink-500); }
 @media (max-width: 639px) { .prov-card { padding: var(--sp-6) var(--sp-5); } }
 .ai-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-10); }
 .ai-item { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--sp-4); align-items: start; padding-bottom: var(--sp-6); border-bottom: 1px solid var(--ink-75); }

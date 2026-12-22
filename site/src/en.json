@@ -2343,6 +2343,5 @@
 "Ищет по базе знаний": "Searches your knowledge base",
 "Находит ответ по смыслу, а не по совпадению слов, — во внутренних документах и в интернете.": "Finds answers by meaning rather than matching words, in internal documents and on the web.",
 "Даёт выбор моделей": "Offers a choice of models",
-"Рядом с моделями Яндекса — открытые модели с памятью до миллиона токенов и Alice AI ART для картинок.": "Alongside Yandex’s own models, there are open models with up to a million tokens of memory, and Alice AI ART for images.",
-"Это возможности самих поставщиков. Часть уже работает в наших продуктах, остальное подключаем в <1>заказной разработке</1>. По документации Сбера и Яндекса, декабрь 2026 года.": "These are the providers’ own capabilities. Some already work in our products; the rest we add through <1>custom development</1>. Based on Sber and Yandex documentation, December 2026."
+"Рядом с моделями Яндекса — открытые модели с памятью до миллиона токенов и Alice AI ART для картинок.": "Alongside Yandex’s own models, there are open models with up to a million tokens of memory, and Alice AI ART for images."
 }

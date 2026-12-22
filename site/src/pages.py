@@ -498,9 +498,7 @@ def ai_page():
                     + '</ul></div>' for a, b, lead, l in prov)
     providers = section(head('Два российских поставщика <span class="text-dim">на выбор</span>',
                              'Оба обрабатывают данные в России, но сильны в разном. Поставщика выбираем для каждого проекта, а модель — под задачу и бюджет.')
-                        + f'<div class="grid grid-2">{cards}</div>'
-                        + '<p class="prov-note">Это возможности самих поставщиков. Часть уже работает в наших продуктах, остальное подключаем в <a class="link" href="development.html">заказной разработке</a>. По документации Сбера и Яндекса, декабрь 2026 года.</p>',
-                        'section--soft', 'providers')
+                        + f'<div class="grid grid-2">{cards}</div>', 'section--soft', 'providers')
 
     control = section(head('ИИ под контролем <span class="text-dim">организатора</span>',
                            'Помощник работает по правилам, которые задаёте вы, и не тратит лишнего.')
