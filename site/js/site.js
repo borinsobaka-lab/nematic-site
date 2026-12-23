@@ -1080,6 +1080,8 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y)*PAD;
       else { num.type = 'text'; num.inputMode = 'tel'; num.setAttribute('pattern', '[0-9 ()-]*[0-9][0-9 ()-]*'); num.placeholder = L('Номер телефона', 'Phone number'); }
     };
     cc.addEventListener('input', apply); apply();
+    // после отправки форма очищается и код снова +7 — флаг и маска должны вернуться вместе с ним
+    if (cc.form) cc.form.addEventListener('reset', () => setTimeout(apply));
     // При входе в код цифры сразу выделены: набранный код заменяет прежний, «+» остаётся
     let fresh = false;
     cc.addEventListener('focus', () => { fresh = true; cc.setSelectionRange(1, cc.value.length); });
@@ -1122,6 +1124,7 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y)*PAD;
       `Couldn’t send your request. Try again or write to ${form.dataset.mail} — what you entered has been saved.`);
     const val = n => (form.elements[n]?.value || '').trim();
     form.nmSend = async () => {
+      form.querySelector('.form-sent')?.remove(); // ответ на прошлую заявку, к новой не относится
       const phone = val('phone') ? `${val('phone_code')} ${val('phone')}` : '';
       const lines = sub ? ['Подписка на рассылку'] : [
         val('topic') && `Направление: ${val('topic')}`, phone && `Телефон: ${phone}`,
@@ -1139,6 +1142,8 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y)*PAD;
     form.addEventListener('nm:sent', () => {
       goal(sub ? 'subscribe' : 'lead_form_submit');
       if (sub) return;
+      // reset() не трогает скрытые поля: список показывал «Выберите», а вторая заявка ушла бы с прежним направлением
+      if (form.elements.topic) form.elements.topic.value = '';
       let ok = form.querySelector('.form-sent');
       if (!ok) { ok = document.createElement('div'); ok.className = 'alert alert--success form-sent'; ok.setAttribute('role', 'status'); form.querySelector('[type="submit"]').after(ok); }
       ok.textContent = L('Заявка отправлена. Ответим в течение рабочего дня.', 'Request sent. We’ll reply within one business day.');

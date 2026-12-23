@@ -1239,7 +1239,12 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
 .shot__file { font-size: var(--fs-xs); color: var(--ink-300); }
 
 /* Форма заявки: углы скруглены сильнее */
-.form-card { border-radius: var(--r-2xl); padding: var(--sp-10); }
+/* Цвет текста — свой, а не от раздела: карточка белая и на тёмном фоне (.on-dark, .hero-dark), и без него всё, что
+   внутри цвет не задаёт, становилось белым по белому. Так пропали пункты списка «Выберите направление» */
+.form-card { color: var(--ink-900); border-radius: var(--r-2xl); padding: var(--sp-10); }
+.select__list { color: var(--ink-900); max-height: 268px; } /* все 7 направлений видны сразу, последнее не срезано */
+/* .alert задаёт display и перебивал hidden: «Не удалось отправить» оставалось рядом с «Заявка отправлена» */
+.form-card .alert[hidden], .footer__sub .alert[hidden], .form-summary[hidden] { display: none; }
 /* «По заявке»: продукт, роль, услуга или расчёт, с которыми человек пришёл к форме (lead_context, site.js) */
 .lead-ctx { margin-bottom: var(--sp-6); padding: 14px 16px; border-radius: var(--r-lg); background: var(--ink-25); box-shadow: inset 0 0 0 1px var(--ink-100);
   font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--ink-700); }
