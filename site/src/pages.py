@@ -1542,7 +1542,7 @@ def product_page(p):
                              for t, wide, items in p['screens']) + look_inner
     if p['id'] == 'quest':
         look_inner = (head('Примеры <span class="text-dim">квестов</span>', 'Четыре сюжета на одной платформе. У каждого своё оформление, и каждый открывается на компьютере и в телефоне.')
-                      + quest_reel(QUEST_THEMES, SCREEN_ENDS['quest']) + (f'<h3 class="t-h4 screens-title">Квест на iPad</h3>' + look_inner if look_inner else ''))
+                      + quest_reel(QUEST_THEMES, SCREEN_ENDS['quest']) + look_inner)
     elif look_inner:
         look_inner = head('Экраны <span class="text-dim">продукта</span>') + look_inner
     look = section(look_inner, '', 'look') if look_inner else ''
