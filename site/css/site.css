@@ -14,6 +14,11 @@
    10. Адаптив общих блоков */
 
 /* ======================================================= 1. Каркас */
+/* Chrome на Android рисует поверх нажатого синий прямоугольник — убираем (свойство наследуется всей страницей).
+   Кнопки отвечают на касание сжатием, а ссылки, карточки и пункты меню — лёгким приглушением */
+html { -webkit-tap-highlight-color: transparent; }
+@media (hover: none) { :where(a, button, summary, [role="button"], [role="option"]):where(:not(.btn)):active { opacity: .75; } }
+
 .skip-link { position: absolute; left: var(--sp-4); top: -100px; z-index: var(--z-modal); padding: var(--sp-2) var(--sp-4); background: var(--ink-900); color: var(--white); border-radius: var(--r-md); }
 .skip-link:focus { top: var(--sp-2); }
 
