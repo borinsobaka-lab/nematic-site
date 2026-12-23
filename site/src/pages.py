@@ -340,24 +340,23 @@ def providers_strip():
 # Основатели — по блоку «О нас» сайта EVENTBASE (apps/site, home.expertise.founders): те же люди, должности,
 # строки опыта и снимки (media/team, рядом уменьшенные -sm для телефона). Снимки настоящие, стоковых лиц тут быть не может.
 FOUNDERS = [
-    ('roman', 'Роман Крученик', 'CEO', 667, 'Коммерческий лидер с 20+ годами опыта в продажах, развитии бизнеса и управлении командами.',
+    ('roman', 'Роман Крученик', 'CEO', 'Коммерческий лидер с 20+ годами опыта в продажах, развитии бизнеса и управлении командами.',
      'Ex-коммерческий директор Eventicious', 'Роман Крученик говорит в микрофон, выступая на конференции'),
-    ('vladimir', 'Владимир Борин', 'CTO', 640, 'Продуктовый директор с 10+ годами опыта в разработке цифровых продуктов, 7 из них — для event-индустрии.',
+    ('vladimir', 'Владимир Борин', 'CTO', 'Продуктовый директор с 10+ годами опыта в разработке цифровых продуктов, 7 из них — для event-индустрии.',
      'Ex-продуктовый директор EventPlatform', 'Владимир Борин с микрофоном на панельной дискуссии конференции'),
-    ('vladislav', 'Владислав Лопатин', 'CSO', 1696, 'Предприниматель с многолетним опытом в digital и управлении проектами. Определяет стратегию компании и отвечает за развитие новых направлений.',
+    ('vladislav', 'Владислав Лопатин', 'CSO', 'Предприниматель с многолетним опытом в digital и управлении проектами. Определяет стратегию компании и отвечает за развитие новых направлений.',
      'Ранее — команда EventPlatform', 'Владислав Лопатин в пиджаке улыбается, выступая на конференции'),
-    ('dina', 'Дина Гимадиева', 'Head of Production', 640, 'Руководитель продакшн-отдела с опытом 100+ проектов. Переводит бриф в план работ, собирает команду под задачу, держит сроки и отвечает за то, чтобы всё сработало так, как задумано.',
+    ('dina', 'Дина Гимадиева', 'Head of Production', 'Руководитель продакшн-отдела с опытом 100+ проектов. Переводит бриф в план работ, собирает команду под задачу, держит сроки и отвечает за то, чтобы всё сработало так, как задумано.',
      'Ранее — команда EventPlatform', 'Дина Гимадиева с бейджем на ленте в холле площадки мероприятия'),
 ]
 
 
 def founders_section():
     cards = ''.join(
-        f'<li class="founder"><img class="founder__photo" src="media/team/{k}.webp" srcset="media/team/{k}-sm.webp {w // 2}w, media/team/{k}.webp {w}w" '
-        f'sizes="(min-width: 640px) 160px, 112px" alt="{alt}" width="160" height="160" loading="lazy" decoding="async">'
+        f'<li class="founder"><img class="founder__photo" src="media/team/{k}-sm.webp" alt="{alt}" width="160" height="160" loading="lazy" decoding="async">'
         f'<div class="founder__body"><div class="founder__head"><h3 class="t-h4">{name}</h3><span class="founder__role">{role}</span></div>'
         f'<p class="founder__bio">{bio}</p><p class="founder__past">{past}</p></div></li>'
-        for k, name, role, w, bio, past, alt in FOUNDERS)
+        for k, name, role, bio, past, alt in FOUNDERS)
     # Не отдельный раздел, а часть «Опыта и возможностей» (решение владельца): подпись вместо второго заголовка
     return f'<div class="founders-wrap mt-10" id="team"><h3 class="founders__title">Основатели</h3><ul class="founders m-row reveal">{cards}</ul></div>'
 
@@ -1481,7 +1480,7 @@ ADMIN_TEXT = {
 def _admin_banner(pid):
     return (f'<div class="admin-banner"><div class="admin-banner__copy"><h3 class="t-h3">Управляйте сами или доверьте нам</h3><p class="t-secondary">{ADMIN_TEXT[pid]}</p>'
             f'{btn(PRODUCT_LEAD[pid][0], "#request", "primary", "md")}</div>'
-            f'<div class="admin-banner__shot" aria-hidden="true">{img("media/admin.webp", "")}</div></div>')
+            f'<div class="admin-banner__shot" aria-hidden="true">{img("media/admin.webp", "", sizes="admin")}</div></div>')
 
 
 def _map_helper():

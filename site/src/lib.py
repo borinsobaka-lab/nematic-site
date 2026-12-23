@@ -3,6 +3,8 @@
 Всё собирается из классов дизайн-системы (design-system/css/components.css).
 Свои стили — только site/css/site.css и только через токены.
 """
+import functools
+import hashlib
 import re
 import struct
 from pathlib import Path
@@ -11,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]          # корень репози�
 DS_DIR = ROOT / 'design-system'
 SITE_DIR = ROOT / 'site'
 
-import i18n, seo  # noqa: E402
+import assets, i18n, seo  # noqa: E402
 from data import DIRECTIONS, PRODUCTS, ROLES, direction, product  # noqa: E402
 
 
@@ -34,13 +36,18 @@ DEFS, SYMBOLS = _load_sprite()
 SYMBOLS['i-wa'] = ('<symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" transform="translate(2 2) scale(.833)" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>')
 
 
+JS_ICONS = {'logo', 'logo-full', 'i-warning', 'i-close', 'i-check'}   # их рисуют скрипты: форма, сообщение о cookie, всплывающие сообщения
+
+
 def sprite_for(html):
     """Спрайт двумя частями: иконки шапки и первого экрана — в начале страницы, остальные — в конце. Одним куском
     он занимал до 190 КБ перед заголовком H1, и текст страницы доходил до браузера и поисковика последним."""
     first = html[:html.index('</section>')] if '</section>' in html else html
-    used = set(re.findall(r'href="#((?:i-|logo)[a-z0-9-]*)"', html)) | {'logo', 'logo-full', 'i-warning', 'i-close'}   # их рисуют скрипты: форма и сообщение о cookie
+    # Меню, выдвижная панель и окно «Что изменилось» до нажатия не видны: их иконкам не место перед заголовком
+    first = re.sub(r'(?s)<div class="mega" .*?(?=<main)|</script>.*?(?=<header )', '', first)
+    used = set(re.findall(r'href="#((?:i-|logo)[a-z0-9-]*)"', html)) | JS_ICONS
     missing = sorted(u for u in used if u not in SYMBOLS and not u.startswith(('p-', 'sec-')))
-    top = {u for u in used if f'href="#{u}"' in first} | {'logo', 'logo-full'}
+    top = {u for u in used if f'href="#{u}"' in first} | JS_ICONS | set(re.findall(r'href="#(i-[a-z0-9-]*)"', chat_widget()))   # кнопка чата видна сразу
 
     def svg(names, inner=''):
         # top:0 — нижний спрайт стоит после подвала и без этого мог бы удлинить страницу
@@ -109,9 +116,9 @@ def stage_deco(tag='span', hidden=True):
     return f'<{tag} class="stage__bg"{ah}><i></i><i></i><i></i></{tag}><{tag} class="stage__rods"{ah}></{tag}>'
 
 
-def img(src, alt):
-    """Картинка из site/ с размерами и ленивой загрузкой."""
-    return f'<img src="{src}" alt="{alt}"{_img_size(src)} loading="lazy">'
+def img(src, alt, extra='', sizes=''):
+    """Картинка из site/ с размерами, уменьшенным вариантом и ленивой загрузкой. sizes — ширина показа, см. SIZES."""
+    return f'<img src="{src}"{_img_small(src, sizes)} alt="{alt}"{_img_size(src)} loading="lazy"{extra}>'
 
 
 def _chips(chips):
@@ -126,22 +133,54 @@ def phone_cover(src, dir_, alt, chips=(), cls='', device='phone', card=None, car
     device: phone — телефон, laptop — окно ноутбука. chips — см. _chips.
     card: (путь, alt) — карточка из интерфейса продукта, плавающая поверх окна; card_left — вторая, в левом нижнем углу."""
     wide = ' phone-cover--wide' if device == 'laptop' else ''
-    fc = f'<span class="float-card">{img(*card)}</span>' if card else ''
-    fc += f'<span class="float-card float-card--left">{img(*card_left)}</span>' if card_left else ''
+    fc = f'<span class="float-card">{img(*card, sizes="float")}</span>' if card else ''
+    fc += f'<span class="float-card float-card--left">{img(*card_left, sizes="float")}</span>' if card_left else ''
     return (f'<figure class="phone-cover cover--{dir_}{wide}{_c(cls)}">{stage_deco()}'
-            f'<span class="{device}">{img(src, alt)}</span>{_chips(chips)}{fc}</figure>')
+            f'<span class="{device}">{img(src, alt, sizes=device)}</span>{_chips(chips)}{fc}</figure>')
 
 
 def duo_cover(desk, mob, dir_, cls='', chips=(), extra=''):
     """Окно ноутбука и телефон рядом: одна система на десктопе и в телефоне. desk/mob — (путь, alt), extra — нарисованный блок поверх."""
     return (f'<figure class="phone-cover phone-cover--wide phone-cover--duo cover--{dir_}{_c(cls)}">{stage_deco()}'
-            f'<span class="laptop">{img(*desk)}</span><span class="phone">{img(*mob)}</span>{_chips(chips)}{extra}</figure>')
+            f'<span class="laptop">{img(*desk, sizes="laptop")}</span><span class="phone">{img(*mob, sizes="phone")}</span>{_chips(chips)}{extra}</figure>')
 
 
 def pair_cover(back, front, dir_, cls=''):
     """Два телефона: один стоит за другим. back/front — (путь, alt)."""
     return (f'<figure class="phone-cover phone-cover--wide phone-cover--pair cover--{dir_}{_c(cls)}">{stage_deco()}'
-            f'<span class="phone phone--back">{img(*back)}</span><span class="phone">{img(*front)}</span></figure>')
+            f'<span class="phone phone--back">{img(*back, sizes="phone")}</span><span class="phone">{img(*front, sizes="phone")}</span></figure>')
+
+
+# Наибольшая ширина, с которой картинка показана: телефон (до 767px) и всё, что шире. Меряно в браузере
+SIZES = {'phone': '(max-width: 767px) 132px, 216px', 'laptop': '(max-width: 767px) 296px, 524px', 'float': '(max-width: 767px) 180px, 322px',
+         'screen': '236px', 'screen-wide': '(max-width: 767px) 312px, 708px', 'admin': '(max-width: 767px) 404px, 640px'}
+
+SMALL_WIDTH = {'phone': 480, 'screen': 480, 'float': 480, 'laptop': 960, 'screen-wide': 960, 'admin': 960}   # ширина варианта, images.py
+no_small = set()      # картинки, которым нужен уменьшенный вариант, а его нет
+
+
+def small_name(src):
+    """Имя уменьшенного варианта (site/images.py): в нём метка содержимого оригинала, поэтому вариант прежней картинки
+    к новой не подставится — его просто не найдётся, и страница покажет оригинал."""
+    f = SITE_DIR / src
+    return f'media/small/{f.stem}.{hashlib.sha256(f.read_bytes()).hexdigest()[:8]}.webp'
+
+
+@functools.cache
+def _small(src):
+    f = SITE_DIR / small_name(src)
+    return (f'media/small/{f.name}', _image_size(f.read_bytes(), src)[0]) if f.is_file() else None
+
+
+def _img_small(src, sizes):
+    if not sizes:
+        return ''
+    small, full = _small(src), _image_size((SITE_DIR / src).read_bytes(), src)[0]
+    if not small:
+        if full >= SMALL_WIDTH[sizes] * 1.2:
+            no_small.add(src)
+        return ''
+    return f' srcset="{small[0]} {small[1]}w, {src} {full}w" sizes="{SIZES[sizes]}"'
 
 
 def _img_size(src):
@@ -183,13 +222,13 @@ def shots(prefix, items, layout='lead'):
     return f'<div class="shots shots--{layout}">{figs}</div>'
 
 
-def _screen(name, caption):
+def _screen(name, caption, wide=False):
     """Экран телефона в белой полупрозрачной рамке; нет файла — нет и экрана."""
     for ext in ('webp', 'jpg', 'jpeg', 'png'):
         f = MEDIA_DIR / f'{name}.{ext}'
         if f.exists():
-            return (f'<figure class="screen"><span class="screen__frame"><img src="media/{f.name}" alt="{caption}"'
-                    f'{_img_size("media/" + f.name)} loading="lazy" decoding="sync"></span><figcaption class="screen__cap">{caption}</figcaption></figure>')
+            return (f'<figure class="screen"><span class="screen__frame">{img("media/" + f.name, caption, " decoding=\"sync\"", "screen-wide" if wide else "screen")}</span>'
+                    f'<figcaption class="screen__cap">{caption}</figcaption></figure>')
     return ''
 
 
@@ -203,7 +242,7 @@ def _screen_end(end):
 def screens(items, cover='events', wide=False, end=None, cls=''):
     """Лента экранов телефона на сцене направления: (имя файла в media без расширения, подпись).
     wide — экраны компьютера вместо телефона. Листается пальцем и стрелками; стрелки прячутся, когда всё помещается (site.js, .screens)."""
-    figs = ''.join(_screen(n, c) for n, c in items) + (_screen_end(end) if end else '')
+    figs = ''.join(_screen(n, c, wide) for n, c in items) + (_screen_end(end) if end else '')
     nav = ''.join(f'<button class="btn-icon screens__btn" type="button" data-{d} aria-label="{t}">{icon(ic)}</button>'
                   for d, t, ic in (('prev', 'Назад', 'arrow-left'), ('next', 'Вперёд', 'arrow-right')))
     return (f'<div class="screens{" screens--wide" if wide else ""}{_c(cls)} phone-cover cover--{cover}">{stage_deco()}'
@@ -219,7 +258,7 @@ def quest_reel(themes, end):
         figs += (f'<div class="screen screen--end screen--intro" data-theme-start="{key}"><div class="screen-end"><span class="screen-end__tag">{label}</span>'
                  f'<h3 class="screen-end__title">{title}</h3><p>{story}</p></div></div>')
         for name, cap in items:
-            frames = ''.join(f'<span class="screen__frame screen__frame--{d}">{img(f"media/quest-{key}-{name}-{d}.webp", alt).replace(' loading="lazy"', ' loading="lazy" decoding="sync"')}</span>'
+            frames = ''.join(f'<span class="screen__frame screen__frame--{d}">{img(f"media/quest-{key}-{name}-{d}.webp", alt, ' decoding="sync"', 'screen-wide' if d == 'desk' else 'screen')}</span>'
                              for d, alt in (('desk', f'{title} — {cap}'), ('phone', 'Тот же экран в телефоне')))
             figs += f'<figure class="screen screen--pair">{frames}<figcaption class="screen__cap">{cap}</figcaption></figure>'
     nav = ''.join(f'<button class="btn-icon screens__btn" type="button" data-{d} aria-label="{t}">{icon(ic)}</button>'
@@ -711,6 +750,13 @@ def _live_anchors(main):
     return re.sub(r'(?s)<nav class="anchor-bar".*?</nav>', fix, main)
 
 
+# Скрипт → признаки в разметке, при которых странице он нужен (пусто — всегда). Порядок важен: site.js первым
+SCRIPTS = (('site.js', ()),
+           ('effects.js', ('data-beams', 'data-waves', 'btn--primary', 'data-phrases', 'class="prov', 'stage__window', 'data-runners')),
+           ('calc.js', ('data-price-calc',)),
+           ('hero3d.js', ('data-hero3d',)))
+
+
 def page(filename, main, current='', ds='../design-system/', lang='ru'):
     main = _live_anchors(main)
     if filename != 'contacts.html':      # там в первом экране только маленькие портреты у формы
@@ -749,6 +795,7 @@ def page(filename, main, current='', ds='../design-system/', lang='ru'):
             tags += '\n<script>if(location.pathname.startsWith("/en/"))location.replace("/en/404.html")</script>'
     else:
         tags = seo.head_tags(filename, body, lang)
+    scripts = '\n'.join(f'<script src="js/{js}" defer></script>' for js, marks in SCRIPTS if not marks or any(m in body for m in marks))
     return f'''<!DOCTYPE html>
 <html lang="{lang}"{extra}>
 <head>
@@ -768,9 +815,9 @@ def page(filename, main, current='', ds='../design-system/', lang='ru'):
 <body>
 {sprite}
 {body}
-{sprite_rest}
+{assets.REST_MARK}{sprite_rest}
 <script src="{ds}js/components.js" defer></script>
-<script src="js/site.js" defer></script>
+{scripts}
 </body>
 </html>
 '''

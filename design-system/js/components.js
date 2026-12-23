@@ -406,14 +406,15 @@
       const btn = $('[type="submit"]', form);
       busy(btn, true);
       // form.nmSend — отправка, которую подключает сайт: промис с true (принято) или false (не принято).
-      // Без неё форма работает как демо: через секунду показывает успех и никуда ничего не шлёт
-      const send = form.nmSend ? form.nmSend() : new Promise(r => setTimeout(() => r(form.dataset.failDemo === undefined), 1200));
+      // Без неё форма работает как демо: через секунду показывает успех и никуда ничего не шлёт. Но форма с адресом
+      // приёмника (data-endpoint) — настоящая: скрипт сайта не загрузился — это отказ, а не «Заявка отправлена»
+      const send = form.nmSend ? form.nmSend() : form.dataset.endpoint ? Promise.resolve(false) : new Promise(r => setTimeout(() => r(form.dataset.failDemo === undefined), 1200));
       send.catch(() => false).then(ok => {
         busy(btn, false);
         let srv = $('.form-server-error', form);
         if (!ok) {
           if (!srv) { srv = document.createElement('div'); srv.className = 'alert alert--danger form-server-error'; srv.setAttribute('role', 'alert'); form.prepend(srv); }
-          srv.innerHTML = ICON_WARN + '<span></span>'; srv.lastChild.textContent = form.dataset.failText || MSG.server; srv.hidden = false; return;
+          srv.innerHTML = ICON_WARN + '<span></span>'; srv.lastChild.textContent = form.dataset.failText || (form.dataset.mail && !form.nmSend ? `${MSG.server} ${form.dataset.mail}` : MSG.server); srv.hidden = false; return;
         }
         if (srv) srv.hidden = true;
         form.reset();

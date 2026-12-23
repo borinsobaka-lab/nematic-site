@@ -27,6 +27,7 @@ html = {p: file_of(p).read_text() for p in seo.all_paths()}
 NOT_FOUND = ('/404.html', '/en/404.html')
 html |= {p: file_of(p).read_text() for p in NOT_FOUND}
 ids = {p: set(re.findall(r'\bid="([^"]+)"', h)) for p, h in html.items()}
+ids['/icons.svg'] = set(re.findall(r'\bid="([^"]+)"', (D / 'icons.svg').read_text()))
 titles, descs = {}, {}
 
 for path, h in html.items():
@@ -42,7 +43,11 @@ for path, h in html.items():
     if h.index('<h1') > 160_000:
         bad(path, 'перед заголовком H1 больше 160 тыс. знаков — спрайт или меню разрослись')
     # ссылки, файлы и якоря
-    for ref in re.findall(r'\b(?:href|src)="([^"]+)"', h):
+    own = set(re.findall(r'<symbol id="([^"]+)"', h))
+    if m := [u for u in re.findall(r'<use\b[^>]*href="#([^"]+)"', h) if u not in own]:
+        bad(path, f'иконки нет в странице: {m[0]}')
+    srcset = [c.split()[0] for s in re.findall(r'\bsrcset="([^"]+)"', h) for c in s.split(', ')]
+    for ref in re.findall(r'\b(?:href|src)="([^"]+)"', h) + srcset:
         if ref.startswith(('http', 'mailto:', 'tel:', 'data:')) or re.match(r'#(i-|logo|p-|sec-)', ref):
             continue
         u = urlsplit(ref)

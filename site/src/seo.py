@@ -176,7 +176,7 @@ def _founders(fn, lang):
         return {}
     from pages import FOUNDERS
     return {'founder': [{'@type': 'Person', 'name': tr(name, lang), 'jobTitle': tr(role, lang), 'description': tr(bio, lang),
-                         'image': f'{SITE_URL}/media/team/{key}.webp'} for key, name, role, _, bio, *_ in FOUNDERS]}
+                         'image': f'{SITE_URL}/media/team/{key}.webp'} for key, name, role, bio, *_ in FOUNDERS]}
 
 
 def graph(fn, body, lang='ru'):
@@ -219,11 +219,17 @@ def graph(fn, body, lang='ru'):
 
 
 # ---------------------------------------------------------------- публикация
+def rebase(text, prefix):
+    """Файлы сайта (media/…, css/…, js/…) — от другого места; в srcset адрес стоит и после запятой, не только после кавычки."""
+    text = re.sub(r'(?<= srcset=")[^"]+', lambda m: re.sub(r'(?<=, )(?=media/)', prefix, m[0]), text)
+    return re.sub(r'''(?<=["'(])(?=(?:media|css|js)/)''', prefix, text)
+
+
 def publish(text, fn, lang='ru'):
     """Имена файлов генератора → публичные адреса от корня сайта; @ru и @en — эта же страница на другом языке."""
     text = re.sub(r'(?<=href=")@(\w+)(?=")', lambda m: url(fn if fn in PAGES else 'index.html', m[1]), text)
     text = re.sub(r'(?<=href=")([a-z-]+\.html)(?=["?#])', lambda m: url(m[1], lang), text)
-    return re.sub(r'''(?<=["'(])(?=(?:media|css|js)/)''', '/', text)
+    return rebase(text, '/')
 
 
 # Убранные страницы: прежний адрес ведёт туда, где об этом рассказано теперь (файл → адрес, новая страница, якорь)

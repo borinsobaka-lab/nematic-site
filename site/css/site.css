@@ -986,7 +986,8 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
 .sx-uptime__l { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; color: rgba(255, 255, 255, .55); }
 @keyframes sx-spin { to { rotate: 1turn; } }
 @keyframes sx-count { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 1; } }
-.bento.is-paused * { animation-play-state: paused !important; }
+/* Раздел не на экране — его бесконечные анимации стоят (site.js) */
+:is(.is-off, .is-off *), :is(.is-off, .is-off *)::before, :is(.is-off, .is-off *)::after { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) {
   .bento *, .bento .bx-type { animation: none !important; }
   .bento .bx-type { border-right: 0; }

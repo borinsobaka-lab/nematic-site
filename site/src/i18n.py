@@ -23,6 +23,8 @@ TOKEN = re.compile(r'''(?s)<!--.*?-->|<(script|style)\b.*?</\1>|<[a-zA-Z/!](?:"[
 MONEY = re.compile(r'(\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)[ \u00a0\u202f]*₽')
 THOUSANDS = re.compile(r'(?<![\d+(,.-])\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?![\d-])')
 
+PHONE = re.compile(r'(\+\d{1,3}[ \u00a0]\(?\d{2,3}[\d \u00a0()-]{6,})')   # номер телефона — не число: запятых в нём нет
+
 
 def _commas(s):
     return re.sub(r'\s', ',', s)
@@ -30,7 +32,9 @@ def _commas(s):
 
 def numbers(s):
     """119 000 ₽ → ₽119,000; 10 000 → 10,000."""
-    return THOUSANDS.sub(lambda m: _commas(m[0]), MONEY.sub(lambda m: '₽' + _commas(m[1]), s))
+    parts = PHONE.split(s)
+    parts[::2] = [THOUSANDS.sub(lambda m: _commas(m[0]), MONEY.sub(lambda m: '₽' + _commas(m[1]), p)) for p in parts[::2]]
+    return ''.join(parts)
 
 
 def norm(s):
