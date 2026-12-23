@@ -68,6 +68,8 @@ def build_dist(dist):
     out, icons = assets.share_icons(out)
     (dist / assets.ICONS.lstrip('/')).write_text(icons)
     # Три таблицы стилей — одним файлом и без правил для компонентов, которых на сайте нет
+    # Свой файл на каждую страницу и пару «общий + страница» пробовали 23.12.2026: первый экран быстрее не стал (с двумя
+    # файлами главная появлялась на 0,3 с позже), а при переходах стили качались бы заново
     js = ''.join(f.read_text() for f in (*(HERE / 'js').glob('*.js'), *(lib.DS_DIR / 'js').glob('*.js')))
     css = ''.join(f.read_text().replace('url("../fonts/', 'url("/design-system/fonts/') + '\n' for f in CSS_FILES)
     (dist / 'css' / 'all.css').write_text(assets.purge_css(assets.minify_css(css), assets.usage(''.join(out.values()), js)))

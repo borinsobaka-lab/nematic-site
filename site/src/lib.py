@@ -239,14 +239,19 @@ def _screen_end(end):
             f'<h3 class="screen-end__title">{title}</h3><p>{text}</p>{btn(label, "#request", "tonal", "md")}</div></div>')
 
 
+def _screens_nav():
+    """Стрелки ленты экранов."""
+    nav = ''.join(f'<button class="btn-icon screens__btn" type="button" data-{d} aria-label="{t}">{icon(ic)}</button>'
+                  for d, t, ic in (('prev', 'Назад', 'arrow-left'), ('next', 'Вперёд', 'arrow-right')))
+    return f'<div class="screens__nav">{nav}</div>'
+
+
 def screens(items, cover='events', wide=False, end=None, cls=''):
     """Лента экранов телефона на сцене направления: (имя файла в media без расширения, подпись).
     wide — экраны компьютера вместо телефона. Листается пальцем и стрелками; стрелки прячутся, когда всё помещается (site.js, .screens)."""
     figs = ''.join(_screen(n, c, wide) for n, c in items) + (_screen_end(end) if end else '')
-    nav = ''.join(f'<button class="btn-icon screens__btn" type="button" data-{d} aria-label="{t}">{icon(ic)}</button>'
-                  for d, t, ic in (('prev', 'Назад', 'arrow-left'), ('next', 'Вперёд', 'arrow-right')))
     return (f'<div class="screens{" screens--wide" if wide else ""}{_c(cls)} phone-cover cover--{cover}">{stage_deco()}'
-            f'<div class="screens__track" tabindex="0">{figs}</div><div class="screens__nav">{nav}</div></div>')
+            f'<div class="screens__track" tabindex="0">{figs}</div>{_screens_nav()}</div>')
 
 
 def quest_reel(themes, end):
@@ -261,11 +266,9 @@ def quest_reel(themes, end):
             frames = ''.join(f'<span class="screen__frame screen__frame--{d}">{img(f"media/quest-{key}-{name}-{d}.webp", alt, ' decoding="sync"', 'screen-wide' if d == 'desk' else 'screen')}</span>'
                              for d, alt in (('desk', f'{title} — {cap}'), ('phone', 'Тот же экран в телефоне')))
             figs += f'<figure class="screen screen--pair">{frames}<figcaption class="screen__cap">{cap}</figcaption></figure>'
-    nav = ''.join(f'<button class="btn-icon screens__btn" type="button" data-{d} aria-label="{t}">{icon(ic)}</button>'
-                  for d, t, ic in (('prev', 'Назад', 'arrow-left'), ('next', 'Вперёд', 'arrow-right')))
     return (f'<div class="tabs tabs--outline screen-tabs" role="group" aria-label="Темы квестов">{btns}</div>'
             f'<div class="screens screens--pairs phone-cover cover--events">{stage_deco()}<div class="screens__track" tabindex="0">{figs}{_screen_end(end)}</div>'
-            f'<div class="screens__nav">{nav}</div></div>')
+            f'{_screens_nav()}</div>')
 
 
 def screen_tabs(tabs, cover='events', uid='scr', ends=None):
@@ -757,6 +760,15 @@ SCRIPTS = (('site.js', ()),
            ('hero3d.js', ('data-hero3d',)))
 
 
+# Разделы ниже экрана браузер не раскладывает, пока до них не дошли (.cv — site.css, высоты — site.js). Не включаем, когда
+# страницу открывают сразу посередине — по якорю, обновлением или «назад»: место прокрутки считается по высотам разделов.
+# Стоит до таблиц стилей: скрипт после них ждал бы их загрузки, а с ним и разбор всей страницы
+CV_SCRIPT = ("<script>try{if(!location.hash&&performance.getEntriesByType('navigation')[0].type==='navigate')"
+             "document.documentElement.classList.add('cv')}catch(e){}</script>")
+# Страница, на ссылку которой навели или нажали, скачивается заранее. Только сам HTML: скрипты и счётчик при этом не запускаются
+PREFETCH = '<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>'
+
+
 def page(filename, main, current='', ds='../design-system/', lang='ru'):
     main = _live_anchors(main)
     if filename != 'contacts.html':      # там в первом экране только маленькие портреты у формы
@@ -765,14 +777,12 @@ def page(filename, main, current='', ds='../design-system/', lang='ru'):
     # Контакты — короткая тёмная страница: тёмный экран сразу переходит в тёмный подвал, без волн
     # (две волны подряд смотрелись лишними, просьба владельца 09.12.2026)
     flush = 'contacts-hero' in main
-    if flush:
-        pass
-    elif 'hero-tint' in main:
+    if not flush and 'hero-tint' in main:
         # Окрашенный первый экран направления: волны внутри него, у нижнего края — его свечение и анимация
         # доходят до самых волн, а не обрываются тёмной полосой над ними
         i = main.index('</section>', main.index('hero-tint'))
         main = main[:i] + wave_band('up', 'wave-band--hero wave-band--in') + main[i:]
-    elif 'hero-dark' in main:
+    elif not flush and 'hero-dark' in main:
         i = main.index('</section>', main.index('hero-dark')) + len('</section>')
         main = main[:i] + wave_band('up', 'wave-band--hero') + main[i:]
     body = f'''{header(current, lang)}
@@ -803,6 +813,7 @@ def page(filename, main, current='', ds='../design-system/', lang='ru'):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {tags}
 <meta name="theme-color" content="#0e0f15">
+{CV_SCRIPT}
 <link rel="preload" href="{ds}fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="{ds}brand/favicon/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{ds}brand/favicon/icon-192.png" type="image/png" sizes="192x192">
@@ -818,6 +829,7 @@ def page(filename, main, current='', ds='../design-system/', lang='ru'):
 {assets.REST_MARK}{sprite_rest}
 <script src="{ds}js/components.js" defer></script>
 {scripts}
+{PREFETCH}
 </body>
 </html>
 '''

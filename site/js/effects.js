@@ -2,6 +2,19 @@
    Подключается после site.js (L и EN — оттуда). Всё рисуется, только пока видно, а холсты заводятся при первом
    приближении: раньше каждый мерил страницу сразу при загрузке, и телефон тратил на это десятые доли секунды. */
 
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Холст под размер блока в CSS-пикселях; чётче 2× не рисуем — глаз не видит, а точек больше вдвое
+const fitCanvas = (ctx, w, h) => {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  ctx.canvas.width = Math.round(w * dpr); ctx.canvas.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+};
+// Фирменный градиент слева направо, от x0 до x1
+const brandGrad = (ctx, x0, x1) => {
+  const g = ctx.createLinearGradient(x0, 0, x1, 0);
+  ['#2c3ec8', '#9b3fd0', '#e63c6e', '#ff5a4a', '#ffb020'].forEach((c, i, all) => g.addColorStop(i / (all.length - 1), c));
+  return g;
+};
+
 // Кадры frame(время), только пока el на экране (null — кадров нет, при «уменьшить движение»); near() — один раз, перед первым показом; enter() — при каждом показе
 const whileVisible = (el, frame, { near, enter } = {}) => {
   let raf = 0, on = false, ready = false;
@@ -19,7 +32,7 @@ const whileVisible = (el, frame, { near, enter } = {}) => {
 // буквы и короткие фрагменты кода. Знаки сначала перебираются, как при наборе, потом встают на место, держатся
 // и гаснут. Холст рисуется, только пока блок на экране; при «уменьшить движение» эффекта нет.
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (still) return;
   const STEP = 20, OFF = 10;
   const COLORS = ['155,63,208', '230,60,110', '60,140,255', '255,176,32', '24,160,144', '255,255,255'];
   const WORDS = ['0', '1', '7', 'A', 'F', 'x', '{ }', '</>', '01', '1010', '0x1F', 'fn()', 'AI', '=>', '&&', '[ ]', 'if', 'let', '404', '200',
@@ -30,10 +43,9 @@ const whileVisible = (el, frame, { near, enter } = {}) => {
     const cv = document.createElement('canvas'); cv.className = 'beams'; cv.setAttribute('aria-hidden', 'true');
     sec.prepend(cv);
     const ctx = cv.getContext('2d');
-    let w = 0, h = 0, dpr = 1, items = [], last = 0, acc = 0;
+    let w = 0, h = 0, items = [], last = 0, acc = 0;
     const size = () => {
-      dpr = Math.min(devicePixelRatio || 1, 2); w = sec.clientWidth; h = sec.clientHeight;
-      cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      w = sec.clientWidth; h = sec.clientHeight; fitCanvas(ctx, w, h);
     };
     // Знаки не появляются под заголовком и карточками: там они спорят с текстом или скрыты
     let busy = [];
@@ -127,9 +139,7 @@ const whileVisible = (el, frame, { near, enter } = {}) => {
 (() => {
   const els = document.querySelectorAll('[data-waves]');
   if (!els.length) return;
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const DARK = '#0e0f15';
-  const STOPS = ['#2c3ec8', '#9b3fd0', '#e63c6e', '#ff5a4a', '#ffb020'];
 
   // [доля высоты, амплитуды (px), волновые числа, скорости, фаза]
   const LAYERS = [
@@ -139,7 +149,8 @@ const whileVisible = (el, frame, { near, enter } = {}) => {
     { base: .7, amp: [13, 7, 3], k: [1.5, 3.1, 6.6], sp: [-.2, .28, -.4], ph: 1.3, kind: 'dark', alpha: 1 },
   ];
   const pointer = { x: -1e4, y: -1e4 };
-  window.addEventListener('pointermove', ev => { pointer.x = ev.clientX; pointer.y = ev.clientY; }, { passive: true });
+  // Только мышь: касание оставляло бы дрожь под последним местом пальца, а замер холста стоил бы пересчёта каждый кадр
+  window.addEventListener('pointermove', ev => { if (ev.pointerType !== 'mouse') return; pointer.x = ev.clientX; pointer.y = ev.clientY; }, { passive: true });
   document.addEventListener('pointerleave', () => { pointer.x = pointer.y = -1e4; });
   els.forEach((box) => {
     const kind = box.dataset.waves;
@@ -182,12 +193,8 @@ const whileVisible = (el, frame, { near, enter } = {}) => {
     // и быстро гаснет, когда ушёл; резкое движение мыши добавляет силы)
     let hx = -1e4, e = 0, lastMx = null;
     const setup = () => {
-      const dpr = Math.min(devicePixelRatio || 1, 2);
-      W = box.clientWidth; H = box.clientHeight;
-      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      grad = ctx.createLinearGradient(0, 0, W, 0);
-      STOPS.forEach((c, i) => grad.addColorStop(i / (STOPS.length - 1), c));
+      W = box.clientWidth; H = box.clientHeight; fitCanvas(ctx, W, H);
+      grad = brandGrad(ctx, 0, W);
     };
     const yAt = (L, x, t) => {
       // на узком экране волн меньше, иначе они сжимаются в острые пики
@@ -204,8 +211,8 @@ const whileVisible = (el, frame, { near, enter } = {}) => {
     };
     const draw = (now) => {
       const t = now / 1000;
-      const r = canvas.getBoundingClientRect();
-      const inside = pointer.x >= r.left && pointer.x <= r.right && pointer.y >= r.top - 20 && pointer.y <= r.bottom + 20;
+      const r = pointer.x > -1e4 && canvas.getBoundingClientRect();
+      const inside = r && pointer.x >= r.left && pointer.x <= r.right && pointer.y >= r.top - 20 && pointer.y <= r.bottom + 20;
       if (inside) {
         const mx = pointer.x - r.left;
         hx = hx < -1e3 ? mx : hx + (mx - hx) * .25;
@@ -257,9 +264,8 @@ const whileVisible = (el, frame, { near, enter } = {}) => {
 // контур самой кнопки (её точная форма), отодвинутый наружу на величину, которая колеблется вдоль края и во времени. Холст создаётся при первом
 // наведении, рисуется только пока волны видны; при «уменьшить движение» и на сенсорных экранах эффекта нет.
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
+  if (still || !matchMedia('(hover: hover)').matches) return;
   const PAD = 11;
-  const STOPS = ['#2c3ec8', '#9b3fd0', '#e63c6e', '#ff5a4a', '#ffb020'];
   const LAYERS = [
     // Волны выглядывают из-за кнопки на 2–8 px: шире они наезжали на соседние элементы
     // Ниже и мягче (владелец 09.12.2026): три полупрозрачных слоя, как у волн-разделителей между экранами
@@ -304,13 +310,12 @@ const whileVisible = (el, frame, { near, enter } = {}) => {
     }
     st.hover = true;
     // размер берём заново при каждом наведении: кнопка могла поменять ширину
-    const w = btn.offsetWidth, h = btn.offsetHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+    const w = btn.offsetWidth, h = btn.offsetHeight;
     const bw = parseFloat(getComputedStyle(btn).borderLeftWidth) || 0;
     Object.assign(st.c.style, { left: -PAD - bw + 'px', top: -PAD - bw + 'px', width: w + PAD * 2 + 'px', height: h + PAD * 2 + 'px' });
     if (st.w !== w || st.h !== h) {
       st.w = w; st.h = h;
-      st.c.width = Math.round((w + PAD * 2) * dpr); st.c.height = Math.round((h + PAD * 2) * dpr);
-      st.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fitCanvas(st.ctx, w + PAD * 2, h + PAD * 2);
       const cs = getComputedStyle(btn);
       const rr = Math.min(parseFloat(cs.borderTopLeftRadius) || 0, w / 2, h / 2);
       // форма углов: squircle = superellipse(2), показатель кривой — 2^K; round (или нет поддержки) — 2
@@ -318,8 +323,7 @@ const whileVisible = (el, frame, { near, enter } = {}) => {
       const se = /superellipse\(([-\d.]+)\)/.exec(shape);
       const n = se ? Math.min(64, Math.max(2, 2 ** parseFloat(se[1]))) : shape.includes('squircle') ? 4 : 2;
       st.pts = outline(w, h, rr, n);
-      st.grad = st.ctx.createLinearGradient(PAD, 0, PAD + w, 0);
-      STOPS.forEach((s, i) => st.grad.addColorStop(i / (STOPS.length - 1), s));
+      st.grad = brandGrad(st.ctx, PAD, PAD + w);
     }
     if (!st.raf) st.raf = requestAnimationFrame(t => frame(st, t));
   };
@@ -363,7 +367,7 @@ const whileVisible = (el, frame, { near, enter } = {}) => {
 // следующую. Пока идёт набор, курсор не мигает (класс is-typing). При «уменьшить движение» остаётся первая фраза.
 (() => {
   const h = document.querySelector('[data-type]');
-  if (!h || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!h || still) return;
   const el = h.querySelector('[data-phrases]'), list = el.dataset.phrases.split('|');
   h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim().split(list[0])[0] + list.join(', '));
   let i = 0, n = list[0].length, dir = -1;
@@ -383,7 +387,7 @@ const whileVisible = (el, frame, { near, enter } = {}) => {
 // Без курсора след сам «скачет» в правом верхнем углу плашки, как будто туда наведён курсор (просьба владельца
 // 09.12.2026), — плашки живые сразу; навели мышь — след идёт за ней, увели — возвращается в угол.
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (still) return;
   const mouse = matchMedia('(hover: hover)').matches;
   const STEP = 6, SQ = 3.5, R = 78;
   // Цвета поставщика (решение владельца 09.12.2026): у Сбера — зелёные, у Яндекса — красно-оранжевые;
@@ -396,13 +400,13 @@ const whileVisible = (el, frame, { near, enter } = {}) => {
   els.forEach(el => {
     el.classList.add('pix-hover');
     const txt = el.textContent, tone = TONES[/Сбер|Sber|GigaChat/.test(txt) ? 'sber' : /Яндекс|Yandex/.test(txt) ? 'yandex' : 'other'];
-    let cv, ctx, cols, rows, v, noise, w, h, dpr, raf = 0, mx = -1e3, my = -1e3, on = false, seen = false;
+    let cv, ctx, cols, rows, v, noise, w, h, raf = 0, mx = -1e3, my = -1e3, on = false, seen = false;
     const ph = Math.random() * 6.3;
     const setup = () => {
-      const r = el.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2);
+      const r = el.getBoundingClientRect();
       w = r.width; h = r.height; cols = Math.ceil(w / STEP); rows = Math.ceil(h / STEP);
       if (!cv) { cv = document.createElement('canvas'); cv.className = 'pix-hover__cv'; cv.setAttribute('aria-hidden', 'true'); el.prepend(cv); ctx = cv.getContext('2d'); }
-      cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fitCanvas(ctx, w, h);
       v = new Float32Array(cols * rows); noise = new Float32Array(cols * rows).map(Math.random);
     };
     const frame = t => {
@@ -446,7 +450,7 @@ const whileVisible = (el, frame, { near, enter } = {}) => {
    подсвечиваются этапы, прототипы меняются местами, растут шкалы и релизы. Идёт, только пока окно на экране;
    при «уменьшить движение» окна стоят как свёрстаны. */
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (still) return;
   const TICK = 2200;
   const setMeter = (m, pct, txt) => { m.querySelector('.mini-meter__track i').style.width = pct + '%'; if (txt) m.querySelector('.mini-meter__top b').textContent = txt; };
   const players = [];
@@ -527,7 +531,7 @@ const whileVisible = (el, frame, { near, enter } = {}) => {
 // точки на пути — как данные по сети. Цвет — бирюза плашки и белый. Рисуется, только пока плашка на экране;
 // при «уменьшить движение» эффекта нет.
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (still) return;
   const STEP = 18, OFF = 9, COLORS = ['120,240,220', '255,255,255', '60,210,190'];
   document.querySelectorAll('[data-runners]').forEach(box => {
     const cv = document.createElement('canvas'); cv.className = 'runners'; cv.setAttribute('aria-hidden', 'true');
@@ -535,8 +539,7 @@ const whileVisible = (el, frame, { near, enter } = {}) => {
     const ctx = cv.getContext('2d');
     let w = 0, h = 0, beams = [], last = 0, gap = 0;
     const size = () => {
-      const dpr = Math.min(devicePixelRatio || 1, 2); w = box.clientWidth; h = box.clientHeight;
-      cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      w = box.clientWidth; h = box.clientHeight; fitCanvas(ctx, w, h);
     };
     // Полоски живут только в правой верхней четверти плашки (просьба владельца 09.12.2026): x от w/2, y до h/2
     const spawn = () => {

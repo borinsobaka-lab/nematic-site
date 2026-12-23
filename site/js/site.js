@@ -3,6 +3,8 @@
    какой файл на какой странице — lib.SCRIPTS. */
 // Язык страницы: английская версия собрана отдельно (/en/…), а строки, которые рисуют скрипты, лежат здесь парами
 const EN = document.documentElement.lang === 'en', L = (ru, en) => EN ? en : ru;
+// fn — не чаще раза в кадр, сколько бы раз ни позвали: для прокрутки и изменения размера окна
+const perFrame = fn => { let raf = 0; return () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; fn(); }); }; };
 const nInt = n => n.toLocaleString(EN ? 'en-US' : 'ru-RU');
 if (EN && window.NM) Object.assign(NM.messages, {
   required: 'Please fill in this field', requiredSelect: 'Please choose an option', requiredCheck: 'Please tick the box to continue',
@@ -28,7 +30,7 @@ window.leadContext = (form, text, html) => {
     const items = [...root.querySelectorAll('.fscroll__item')];
     const panels = [...root.querySelectorAll('.fscroll__panel')];
     const list = root.querySelector('.fscroll__list');
-    let raf = 0, px = -1, py = -1;
+    let px = -1, py = -1;
     // Сверяем с DOM, а не с запомненным номером: наблюдатель дизайн-системы переключает пункты сам.
     const set = n => {
       items.forEach((it, k) => it.setAttribute('aria-current', k === n ? 'true' : 'false'));
@@ -42,7 +44,6 @@ window.leadContext = (form, text, html) => {
       return it && list.contains(it) ? items.indexOf(it) : -1;
     };
     const pick = () => {
-      raf = 0;
       const h = hovered();
       if (h >= 0) return set(h);
       const mid = innerHeight / 2;
@@ -50,7 +51,7 @@ window.leadContext = (form, text, html) => {
       items.forEach((it, k) => { if (it.getBoundingClientRect().top <= mid) n = k; });
       set(n);
     };
-    const later = () => { if (!raf) raf = requestAnimationFrame(pick); };
+    const later = perFrame(pick);
     addEventListener('scroll', later, { passive: true });
     addEventListener('resize', later);
     list.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; px = e.clientX; py = e.clientY; later(); });
@@ -105,7 +106,7 @@ window.leadContext = (form, text, html) => {
     const track = root.querySelector('.screens__track');
     const prev = root.querySelector('[data-prev]'), next = root.querySelector('[data-next]');
     const items = [...track.children];
-    let pad = 0, shown = -1, wait = false;
+    let pad = 0, shown = -1;
     // Экраны в ленте бывают разной ширины: листаем к началу соседнего, а не на одну и ту же длину
     const at = el => el.offsetLeft - pad;
     const go = d => {
@@ -133,7 +134,7 @@ window.leadContext = (form, text, html) => {
       const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
       if (d) { e.preventDefault(); go(d); }
     });
-    track.addEventListener('scroll', () => { if (!wait) { wait = true; requestAnimationFrame(() => { wait = false; update(); }); } }, { passive: true });
+    track.addEventListener('scroll', perFrame(update), { passive: true });
     new ResizeObserver(() => { pad = parseFloat(getComputedStyle(track).scrollPaddingInlineStart) || 0; update(); }).observe(track);
     // Картинки грузим заранее: до ленты ещё полэкрана, а в самой ленте — на две её ширины вперёд. С обычной ленивой
     // загрузкой браузер брал каждую, только когда она показалась из-за края, — рамка въезжала пустой; а все сразу —
@@ -172,6 +173,26 @@ window.leadContext = (form, text, html) => {
   document.querySelectorAll('main > *, .footer').forEach(el => io.observe(el));
 })();
 
+/* Разделы ниже экрана не раскладываются, пока до них не дошли (.cv — site.css), и браузер знает их высоту лишь примерно.
+   После загрузки, в свободное время, показываем каждый на один кадр: высота запоминается, и прокрутка к якорю попадает точно.
+   Нажали на якорь раньше или повернули телефон — раскладываем всё сразу, как на обычной странице. */
+(() => {
+  const root = document.documentElement;
+  if (!root.classList.contains('cv')) return;
+  const all = () => root.classList.remove('cv');
+  if (!CSS.supports('content-visibility', 'auto') || !window.requestIdleCallback) return all();
+  const queue = [...document.querySelectorAll('main > .section ~ .section, .footer')];
+  const next = () => {
+    const el = queue.shift(); if (!el) return;
+    el.style.contentVisibility = 'visible';
+    requestAnimationFrame(() => requestAnimationFrame(() => { el.style.contentVisibility = ''; requestIdleCallback(next, { timeout: 500 }); }));
+  };
+  addEventListener('load', () => requestIdleCallback(next, { timeout: 1000 }));
+  document.addEventListener('click', e => { if (queue.length && e.target.closest('a[href*="#"]')) all(); }, true);
+  const w = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== w) all(); });   // высота меняется и от панели адреса — её не считаем
+})();
+
 /* Бенто «Какие задачи решаем»: сцены свёрстаны в пикселях и масштабируются под ширину плашки (--k).
    Широкая сцена на телефоне не мельчит ниже .72 — её правый край уходит за плашку. */
 (() => {
@@ -204,9 +225,10 @@ window.leadContext = (form, text, html) => {
     }
     h.classList.toggle('is-light', light);
   };
+  const later = perFrame(update);
   update();
-  addEventListener('scroll', update, { passive: true });
-  addEventListener('resize', update);
+  addEventListener('scroll', later, { passive: true });
+  addEventListener('resize', later);
 })();
 
 // Телефон с кодом страны [data-tel] (просьба владельца 09.12.2026). Код редактируется прямо в «таблетке» слева,
@@ -374,14 +396,13 @@ document.querySelectorAll('.m-row').forEach(row => {
   const dots = document.createElement('div'); dots.className = 'm-dots'; dots.setAttribute('aria-hidden', 'true');
   dots.innerHTML = items.map((_, k) => `<i${k ? '' : ' class="is-on"'}></i>`).join('');
   row.after(dots);
-  let cur = 0, wait = false;
+  let cur = 0;
   const sync = () => {
-    wait = false;
     const end = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4, x = row.getBoundingClientRect().left;
     let k = items.length - 1;
     if (!end) { let best = Infinity; items.forEach((el, n) => { const d = Math.abs(el.getBoundingClientRect().left - x); if (d < best) { best = d; k = n; } }); }
     if (k === cur) return;
     dots.children[cur].classList.remove('is-on'); dots.children[k].classList.add('is-on'); cur = k;
   };
-  row.addEventListener('scroll', () => { if (!wait) { wait = true; requestAnimationFrame(sync); } }, { passive: true });
+  row.addEventListener('scroll', perFrame(sync), { passive: true });
 });

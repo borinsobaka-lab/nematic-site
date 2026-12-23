@@ -37,6 +37,10 @@ button.announce__cta { color: inherit; font: inherit; font-size: 12px; backgroun
 
 .header { top: var(--ann); }
 html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
+/* Разделы, до которых не долистали, браузер не раскладывает и не рисует: на главной это треть работы при открытии и четверть
+   при прокрутке. auto — помнить настоящую высоту раздела, её сразу после загрузки узнаёт site.js; 900px — до этого.
+   .cv ставит скрипт в <head> (lib.CV_SCRIPT). Первый экран и следующий за ним раздел — как обычно */
+.cv :is(main > .section ~ .section, .footer) { content-visibility: auto; contain-intrinsic-block-size: auto 900px; }
 .anchor-bar { top: calc(var(--ann) + var(--header-h)); }
 .calc__sum { top: calc(var(--ann) + var(--header-h) + 24px); }
 /* Итог калькулятора липнет ниже меню второго уровня (.anchor-bar, 53 px), а не прячется под ним */
@@ -250,8 +254,6 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 .ai-mod__badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: var(--r-pill); background: var(--white); border: 1px solid var(--ink-75); font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
 .ai-mod__badge .icon { width: 14px; height: 14px; color: var(--violet-500); }
 .mini-row > span:first-child { display: inline-flex; align-items: center; gap: var(--sp-2); }
-.mini-ico { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: var(--r-md); background: var(--ink-25); color: var(--ink-600); flex: none; }
-.mini-ico .icon { width: 16px; height: 16px; }
 
 /* «Почему Nematic» на тёмной плите: разделители сетки — та же линия, что рамка, и непрозрачные.
    В дизайн-системе фон сетки полупрозрачный, и в щелях просвечивали точки фона .bg-dots. */
@@ -581,7 +583,7 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 .bx-foot { display: flex; align-items: center; gap: 6px; margin-top: 12px; color: var(--ink-400); font-size: 12px; }
 .bx--glass .bx-foot { color: rgba(255, 255, 255, .62); }
 .bx-foot .icon { width: 16px; height: 16px; }
-.bx-row, .bx-line { display: flex; align-items: center; gap: 10px; }
+.bx-row { display: flex; align-items: center; gap: 10px; }
 .bx-txt { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .bx-txt b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bx-txt small { font-size: 12px; line-height: 16px; color: var(--ink-400); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -778,7 +780,6 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
 .bx-rank li:nth-child(3) .bx-dot { background: var(--amber-400); }
 
 /* Разработка */
-.sx-win { padding: 0; overflow: hidden; height: 330px; }
 .sx-win__bar { display: flex; align-items: center; gap: 6px; padding: 12px 14px; border-bottom: 1px solid var(--ink-75); font-size: 12px; color: var(--ink-400); }
 .sx-win__bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--ink-100); }
 .sx-win__bar span { margin-left: 10px; }
@@ -787,9 +788,6 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
 .sx-win__side span { padding: 7px 10px; border-radius: 8px; font-size: 12px; color: var(--ink-500); }
 .sx-win__side span.is-on { background: var(--white); color: var(--ink-900); font-weight: 600; box-shadow: var(--sh-xs); }
 .sx-win__main { flex: 1; padding: 14px; display: grid; align-content: start; gap: 8px; }
-.sx-trow { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; background: var(--ink-25); font-size: 12px; }
-.sx-trow b { width: 80px; font-weight: 600; }
-.sx-trow span { flex: 1; color: var(--ink-400); }
 /* Разработка, «Запустить приложение»: кабинет менеджера и приложение партнёра — опрятная схема (09.12.2026) */
 .dx-win { padding: 0; overflow: hidden; height: 360px; }
 .dx-bar { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-bottom: 1px solid var(--ink-75); font-size: 12px; color: var(--ink-500); }
@@ -841,13 +839,6 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
 .dx-li > span:last-child { display: grid; } .dx-li b { font-size: 12px; font-weight: 600; color: var(--ink-900); } .dx-li small { font-size: 10px; color: var(--ink-400); }
 .dx-tabbar { display: flex; justify-content: space-around; padding-top: 10px; margin-top: 2px; border-top: 1px solid var(--ink-75); }
 .dx-tabbar i { display: grid; color: var(--ink-300); } .dx-tabbar i.is-on { color: var(--a1); } .dx-tabbar .icon { width: 18px; height: 18px; }
-.bx--phone { padding: 8px; border-radius: 36px; corner-shape: squircle; background: var(--ink-900); }
-.bx-phone__screen { border-radius: 28px; corner-shape: squircle; background: var(--white); padding: 22px 12px 140px; display: grid; gap: 10px; }
-.bx-tabs { display: flex; gap: 4px; padding: 3px; border-radius: 10px; background: var(--ink-50); margin-bottom: 2px; }
-.bx-tabs b { flex: 1; text-align: center; padding: 5px 0; border-radius: 7px; font-size: 11px; font-weight: 500; color: var(--ink-500); }
-.bx-tabs b.is-on { background: var(--white); color: var(--ink-900); box-shadow: var(--sh-xs); }
-.bx-line { padding: 8px; border-radius: 12px; background: var(--ink-25); }
-.bx-line .bx-txt b { font-size: 12px; }
 .bx-wires { overflow: visible; }
 .bx-wires path { fill: none; stroke: rgba(255, 255, 255, .75); stroke-width: 2; stroke-dasharray: 5 6; }
 .sx-nodes { inset: 0; }
@@ -1367,10 +1358,8 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
 .screen { flex: none; width: clamp(200px, 21vw, 250px); margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: var(--sp-4); }
 .screen__frame { display: block; width: 100%; padding: 7px; border-radius: 15% / 6.9%; background: rgba(255, 255, 255, .45);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 30px 60px -24px rgba(14, 15, 21, .35); }   /* без backdrop-filter: в движущейся ленте он пересчитывался на каждом кадре, и прокрутка тормозила */
-.screen__frame img, .screen__ph { display: block; width: 100%; height: auto; aspect-ratio: 903 / 2000; object-fit: cover; border-radius: 12.6% / 5.7%;
+.screen__frame img { display: block; width: 100%; height: auto; aspect-ratio: 903 / 2000; object-fit: cover; border-radius: 12.6% / 5.7%;
   box-shadow: 0 1px 2px rgba(14, 15, 21, .08); }
-.screen__ph { display: grid; place-content: center; justify-items: center; gap: var(--sp-3); background: rgba(255, 255, 255, .6); color: var(--ink-300); }
-.screen__ph .icon { width: 40px; height: 40px; }
 .screen__cap { padding: 6px 14px; border-radius: var(--r-pill); background: rgba(255, 255, 255, .75); font-size: var(--fs-sm); font-weight: var(--fw-medium);
   color: var(--ink-900); text-align: center; }
 /* Экраны компьютера: та же рамка, шире и со скруглением окна */
@@ -1768,6 +1757,7 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
   background: radial-gradient(circle at 35% 40%, #9b3fd0, transparent 60%), radial-gradient(circle at 65% 60%, #ff5a4a, transparent 60%), radial-gradient(circle at 50% 50%, #2c3ec8, transparent 70%); }
 /* Холст на 20% больше, чем нужно телу в покое (PAD в site.js): вытянувшись, оно не упирается в край холста */
 .hero-3d__canvas { position: absolute; inset: -10%; display: block; width: 120%; height: 120%; cursor: grab; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.hero-3d__canvas { opacity: 0; transition: opacity .6s var(--ease); } .hero-3d__canvas.is-ready { opacity: 1; } /* шейдер готов — hero3d.js */
 .hero-3d.is-drag .hero-3d__canvas { cursor: grabbing; }
 /* На десктопе существо крупнее своей колонки (просьба владельца 22.12.2026): холст выходит за блок, вёрстка первого
    экрана не сдвигается, текст и кнопки остаются поверх */
@@ -2024,8 +2014,6 @@ main > .hero-dark:first-child::before { top: calc(-1 * var(--header-h) - 1px); }
 .lang__item .icon { margin-left: auto; width: 18px; height: 18px; visibility: hidden; }
 .lang__item[aria-current] { font-weight: 600; }
 .lang__item[aria-current] .icon { visibility: visible; color: var(--brand); }
-html[lang="en"] .quote-card__text::before { content: "“"; }
-html[lang="en"] .quote-card__text::after { content: "”"; }
 /* Меню, язык и две кнопки в одну строку: от 1200 (уже — бургер) до 1279 px ужимаем поля, иначе кнопка выходит за край */
 @media (min-width: 1200px) and (max-width: 1279px) {
   .header__inner { gap: var(--sp-3); }

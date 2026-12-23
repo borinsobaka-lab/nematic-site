@@ -64,8 +64,10 @@
   /* ---------- Шапка: состояние при прокрутке ---------- */
   const header = $('.header');
   if (header) {
-    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 4);
-    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+    // Раз в кадр, а не на каждое событие: чтение scrollY заставляет браузер заново посчитать стили страницы
+    let raf = 0;
+    const update = () => { raf = 0; header.classList.toggle('is-scrolled', window.scrollY > 4); };
+    update(); window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
   }
 
   /* ---------- Мега-меню ---------- */
