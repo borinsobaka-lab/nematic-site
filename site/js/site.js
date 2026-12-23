@@ -826,7 +826,7 @@ window.leadContext = (form, text, html) => {
   const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   const fs = `precision highp float;
 uniform vec2 uRes;uniform float uT;uniform mat3 uR;uniform vec2 uM;uniform float uMs;uniform float uW;uniform vec4 uB[5];
-const float F=2.45,CAM=3.2,RAD=1.4,K=.18;
+const float F=2.45,CAM=3.2,RAD=1.4,K=.18,PAD=1.2;
 float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float noise(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
   return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
@@ -861,7 +861,7 @@ vec3 vol(vec3 pw,float dp){
   c*=1.+hv*.8;
   return c;}
 vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
-void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
+void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y)*PAD;
   vec3 ro=vec3(0.,0.,CAM),rd=normalize(vec3(uv,-F));
   float b=dot(ro,rd),c=dot(ro,ro)-RAD*RAD,h=b*b-c;
   if(h<0.){gl_FragColor=vec4(0.);return;}
@@ -898,10 +898,13 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
   const uRes = U('uRes'), uT = U('uT'), uR = U('uR'), uM = U('uM'), uMs = U('uMs'), uW = U('uW'), uB = U('uB[0]');
 
   // объём тяжёлый: чёткость не выше 1×, а если кадры тормозят — разрешение снижается само (туманности это не видно)
+  // PAD — запас холста вокруг тела (тот же в шейдере и в .hero-3d__canvas): сфера RAD, дальше которой шейдер не рисует,
+  // видна радиусом 1,19 — с запасом 1,2 край холста не режет тело, как бы оно ни вытянулось
+  const PAD = 1.2;
   let scale = 1, slow = 0;
   const resize = () => {
     // на крупном холсте точек не больше, чем было на прежнем (700 px): работа видеокарты не растёт
-    const dpr = Math.min(window.devicePixelRatio || 1, 1, 760 / Math.max(canvas.clientWidth, 1)) * scale;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1, 760 * PAD / Math.max(canvas.clientWidth, 1)) * scale;
     const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
   };
@@ -910,7 +913,7 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
   const m = { x: 0, y: 0, s: 0, in: false };
   let yaw = 0, pitch = 0, vx = 0, vy = 0, down = false, moved = 0, lx = 0, ly = 0, waveAt = -1e9, wake = () => {};
   const toUv = (e) => {
-    const r = canvas.getBoundingClientRect(), k = Math.min(r.width, r.height);
+    const r = canvas.getBoundingClientRect(), k = Math.min(r.width, r.height) / PAD;
     return [(e.clientX - r.left - r.width / 2) * 2 / k, -(e.clientY - r.top - r.height / 2) * 2 / k];
   };
   canvas.addEventListener('pointermove', (e) => {
@@ -918,7 +921,7 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
     if (!down) return;
     const r = canvas.getBoundingClientRect(), dx = e.clientX - lx, dy = e.clientY - ly;
     lx = e.clientX; ly = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
-    const k = 4 / Math.max(r.width, 1); yaw += dx * k; pitch += dy * k; vx = dx * k; vy = dy * k;
+    const k = 4 * PAD / Math.max(r.width, 1); yaw += dx * k; pitch += dy * k; vx = dx * k; vy = dy * k;
   });
   canvas.addEventListener('pointerleave', () => { m.in = false; });
   canvas.addEventListener('pointerdown', (e) => {
@@ -935,7 +938,7 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
 
   // Капли тела: ядро, три «отростка» и та, что тянется к курсору. У каждой свой ритм из несоизмеримых синусов —
-  // движение не повторяется. Дальше ~1,2 от центра тело не выходит, иначе его обрежет край холста.
+  // движение не повторяется. Дальше ~1,2 от центра тело не выходит, иначе его обрежет сфера RAD в шейдере.
   const blobs = new Float32Array(20), reach = [0, 0, 0];
   let sq = 0, sqV = 0;
   const shape = (t, dt, R) => {
@@ -985,7 +988,7 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-uRes)/min(uRes.x,uRes.y);
   new IntersectionObserver(([en]) => {
     visible = en.isIntersecting;
     if (visible) wake(); else if (raf) { cancelAnimationFrame(raf); raf = 0; }
-  }).observe(box);
+  }).observe(canvas); // не box: холст ниже блока, и на краю экрана существо бы замерло
   document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
   new ResizeObserver(() => draw(performance.now())).observe(canvas);
 })();

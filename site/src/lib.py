@@ -366,7 +366,7 @@ def _h3(a, b, c):
             f'<rect y="13.3" width="30" height="6.7" fill="{c}"/>')
 
 
-FLAGS = {
+PHONE_FLAGS = {
     'ru': _h3('#fff', '#1c57a7', '#d52b1e'),
     'kz': '<rect width="30" height="20" fill="#00afca"/><circle cx="15" cy="9" r="4" fill="#fec50c"/><rect x="9" y="14.5" width="12" height="1.4" rx=".7" fill="#fec50c"/>',
     'by': ('<rect width="30" height="20" fill="#4aa657"/><rect width="30" height="13.3" fill="#c8313e"/><rect width="5" height="20" fill="#fff"/>'
@@ -379,7 +379,7 @@ FLAGS = {
     'am': _h3('#d90012', '#0033a0', '#f2a800'),
     'az': _h3('#00b5e2', '#ef3340', '#509e2f') + '<circle cx="14.3" cy="10" r="2.4" fill="#fff"/><circle cx="15" cy="10" r="1.9" fill="#ef3340"/><circle cx="17.2" cy="10" r=".8" fill="#fff"/>',
     'ge': ('<rect width="30" height="20" fill="#fff"/><rect x="13" width="4" height="20" fill="#e8112d"/><rect y="8" width="30" height="4" fill="#e8112d"/>'
-           '<path d="M5.5 3.2h2v1.3h1.3v2H7.5v1.3h-2V6.5H4.2v-2h1.3zm17 0h2v1.3h1.3v2h-1.3v1.3h-2V6.5h-1.3v-2h1.3zm-17 9h2v1.3h1.3v2H7.5v1.3h-2v-1.3H4.2v-2h1.3zm17 0h2v1.3h1.3v2h-1.3v1.3h-2v-1.3h-1.3v-2h1.3z" fill="#e8112d"/>'),
+           '<path d="M9.6 3.5h1.2v1.1h1.1v1.2h-1.1v1.1h-1.2v-1.1h-1.1v-1.2h1.1zM9.6 13.1h1.2v1.1h1.1v1.2h-1.1v1.1h-1.2v-1.1h-1.1v-1.2h1.1zM19.2 3.5h1.2v1.1h1.1v1.2h-1.1v1.1h-1.2v-1.1h-1.1v-1.2h1.1zM19.2 13.1h1.2v1.1h1.1v1.2h-1.1v1.1h-1.2v-1.1h-1.1v-1.2h1.1z" fill="#e8112d"/>'),
     'rs': _h3('#c6363c', '#0c4076', '#fff'),
     'tr': '<rect width="30" height="20" fill="#e30a17"/><circle cx="12.5" cy="10" r="5" fill="#fff"/><circle cx="13.8" cy="10" r="4" fill="#e30a17"/><path d="M19.8 10l2.4-.8-1.5 2.1V8.7l1.5 2.1z" fill="#fff"/>',
     'ae': '<rect width="30" height="20" fill="#000"/><rect width="30" height="13.3" fill="#fff"/><rect width="30" height="6.7" fill="#00732f"/><rect width="11" height="20" fill="#f00"/>',
@@ -395,7 +395,7 @@ FLAGS = {
 
 
 def flag(code):
-    inner = FLAGS.get(code)
+    inner = PHONE_FLAGS.get(code)
     if not inner:
         return f'<span class="flag flag--none">{icon("globe-a")}</span>'
     return f'<span class="flag"><svg viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{inner}</svg></span>'
@@ -539,8 +539,9 @@ def legal_block():
             f'{c["address"]}; ИНН: {c["inn"]}<br>Сведения об основном виде деятельности (ОКВЭД): {c["okved"]}. {c["okved_name"]} (основной)</p>')
 
 
-# Флажки в списке языков: квадрат 20×20, круг делает CSS. Английский — флаг Великобритании
-FLAGS = {
+# Флажки в списке языков: квадрат 20×20, круг делает CSS. Английский — флаг Великобритании.
+# Не путать с PHONE_FLAGS (30×20): под одним именем этот словарь затирал флаги телефонных кодов
+LANG_FLAGS = {
     'ru': '<path fill="#fff" d="M0 0h20v7H0z"/><path fill="#1c57a7" d="M0 6.67h20v6.67H0z"/><path fill="#d52b1e" d="M0 13.33h20V20H0z"/>',
     'en': '<path fill="#012169" d="M0 0h20v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 20 20M20 0 0 20"/>'
           '<path stroke="#c8102e" stroke-width="1.6" d="m0 0 20 20M20 0 0 20"/><path stroke="#fff" stroke-width="6.4" d="M10 0v20M0 10h20"/>'
@@ -553,7 +554,7 @@ def lang_switch(lang):
     @ru и @en — адрес этой же страницы на другом языке, его подставляет сборка. Сам переключатель не переводится."""
     names = {'ru': 'Русский', 'en': 'English'}
     items = ''.join(f'<a class="lang__item" href="@{c}" lang="{c}" hreflang="{c}"{" aria-current=\"true\"" if c == lang else ""}'
-                    f'><svg class="lang__flag" viewBox="0 0 20 20" aria-hidden="true">{FLAGS[c]}</svg>{n}{icon("check")}</a>'
+                    f'><svg class="lang__flag" viewBox="0 0 20 20" aria-hidden="true">{LANG_FLAGS[c]}</svg>{n}{icon("check")}</a>'
                     for c, n in names.items())
     label = {'ru': 'Ru — язык сайта: русский', 'en': 'En — site language: English'}[lang]
     return (f'<div class="lang" data-lang translate="no"><button type="button" class="lang__btn" aria-label="{label}" aria-expanded="false" aria-controls="lang-menu">'
