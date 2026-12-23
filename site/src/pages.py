@@ -1,12 +1,12 @@
 """Страницы сайта Nematic. Каждая функция возвращает (имя файла, заголовок, описание, разметка main, текущий пункт)."""
 import re
-from data import DEV_TYPE_IDS, DIRECTIONS, PRODUCTS, ROLES, SCENES, SHOTS, PHOTOS, APP_FORMATS, SCREEN_ENDS, SCREEN_TABS, direction, product, link_item
+from data import DEV_TYPE_IDS, DIRECTIONS, PRODUCTS, ROLES, SCENES, SHOTS, PHOTOS, APP_FORMATS, SCREEN_ENDS, QUEST_THEMES, SCREEN_TABS, direction, product, link_item
 import json
 from pathlib import Path
 
 import seo
 from faq import FAQS
-from lib import (_c, lead_steps, wave_band, screens, screen_tabs, point_cells, icon, icon_pair, arrow, btn, checklist, section, head, stage, stage_deco, feature, faq_section,
+from lib import (_c, lead_steps, wave_band, screens, screen_tabs, quest_reel, point_cells, icon, icon_pair, arrow, btn, checklist, section, head, stage, stage_deco, feature, faq_section,
                  cta_band, crumbs, lead_section, lead_form, tile, dname, tag_new, shots, phone_cover, duo_cover, pair_cover, img)
 
 TONES = ['violet', 'azure', 'berry', 'teal', 'amber', 'scarlet', 'mint', 'coral']
@@ -73,6 +73,8 @@ MAP_PHONE_SHOT = ('media/map-phone.webp', 'Карта площадки в тел
 QR_SHOT = ('media/app-screen-qr.webp', 'Телефон участника: личный QR-код в приложении мероприятия')
 SCANNER_SHOT = ('media/checkin-phone-hero.webp', 'Телефон сотрудника: сканер отметил участника на входе')
 VOTE_SHOT = ('media/interactive-phone-poll.webp', 'Голосование в телефоне участника: четыре варианта ответа')
+QUEST_SHOT = ('media/quest-corp-map-desk.webp', 'Корпоративный квест на компьютере: этапы, счёт и место в рейтинге')
+QUEST_PHONE_SHOT = ('media/quest-corp-vote-phone.webp', 'Тот же квест в телефоне: задание с выбором картинки')
 STREAM_SHOT = ('media/web-screen-stream.webp', 'Онлайн-платформа мероприятия на компьютере: трансляция, меню разделов и новости')
 
 
@@ -1472,7 +1474,7 @@ ADMIN_TEXT = {
     'interactive': 'Готовьте вопросы, запускайте их и смотрите итоги в простой админке. Или поручите это нам: соберём сценарий и проведём интерактивы на мероприятии.',
     'map': 'Добавляйте объекты, этажи и категории в простой админке — карта обновится сразу. Или поручите это нам: загрузим планы и расставим точки.',
     'chatbot': 'Собирайте сценарии, отвечайте на вопросы и запускайте рассылки в простой админке. Или поручите это нам: напишем сценарий и подключим каналы.',
-    'quest': 'Настраивайте маршруты и задания, следите за командами в простой админке. Или поручите это нам: придумаем сценарий и проведём игру на площадке.',
+    'quest': 'Настраивайте маршруты, задания и оформление, следите за командами в простой админке. Или поручите это нам: придумаем сценарий и проведём игру на площадке.',
 }
 
 
@@ -1497,17 +1499,26 @@ def _quiz_leaders():
             f'<b class="app-poll__q">Таблица лидеров</b><ul>{rows}</ul></div>')
 
 
+def _quest_progress():
+    """Ход квеста в левом нижнем углу первого экрана — нарисованный; этап и баллы те же, что на снимках."""
+    steps = ''.join(f'<i class="{c}">{t}</i>' for c, t in [('is-done', icon('check')), ('is-now', '2'), ('', '3'), ('', '4'), ('', '5'), ('', '6')])
+    return (f'<div class="app-poll app-poll--quest" aria-hidden="true"><div class="app-poll__top"><span>{icon("map-point", bold=True)}Ход квеста</span><em>1 из 6</em></div>'
+            f'<b class="app-poll__q">Этап «Бриф» пройден</b><div class="app-poll__steps">{steps}</div>'
+            f'<span class="app-poll__go">{icon("star", bold=True)}+25 баллов</span></div>')
+
+
 def product_page(p):
     d = direction('events')
     has_ai = bool(p['ai'])
     from pricing import price_strip, PRODUCT_PRICE
-    anchors = ([('price', 'Цена')] if p['id'] in PRODUCT_PRICE else []) + ([('mobile', 'Мобильное приложение'), ('online', 'Онлайн-платформа')] if p['id'] == 'app' else [('look', 'Экраны')]) + ([('modes', 'Способы подключения')] if p.get('modes') else []) + [('overview', 'Возможности')] + ([('how', 'Принцип работы')] if p['how'] else []) + \
+    anchors = ([('price', 'Цена')] if p['id'] in PRODUCT_PRICE else []) + ([('mobile', 'Мобильное приложение'), ('online', 'Онлайн-платформа')] if p['id'] == 'app' else [('look', 'Примеры' if p['id'] == 'quest' else 'Экраны')]) + ([('modes', 'Способы подключения')] if p.get('modes') else []) + [('overview', 'Возможности')] + ([('how', 'Принцип работы')] if p['how'] else []) + \
               ([('ai', 'ИИ')] if has_ai else []) + [('related', 'Другие мини-сервисы'), ('faq', 'Вопросы')]
     page_name = p.get('page_name', p['name'])
     # У приложения — настоящие скриншоты в наклонных рамках: онлайн-платформа и телефон перед ней; у остальных — нарисованная сцена
     visual = duo_cover(STREAM_SHOT, APP_SHOT, 'events', 'phone-cover--hero cover--app', extra=_app_poll()) if p['id'] == 'app' else \
         duo_cover(HALL_SHOT, VOTE_SHOT, 'events', 'phone-cover--hero cover--hall', extra=_quiz_leaders()) if p['id'] == 'interactive' else \
         duo_cover(MAP_SHOT, MAP_PHONE_SHOT, 'events', 'phone-cover--hero cover--hall', extra=_map_helper()) if p['id'] == 'map' else \
+        duo_cover(QUEST_SHOT, QUEST_PHONE_SHOT, 'events', 'phone-cover--hero cover--hall cover--quest', extra=_quest_progress()) if p['id'] == 'quest' else \
         pair_cover(QR_SHOT, SCANNER_SHOT, 'events', 'phone-cover--hero') if p['id'] == 'checkin' else scene(p['scene'])
     hero = f'''<section class="hero hero--dir hero-dark on-dark"><div class="container">
 {crumbs([("Главная", "index.html"), (d["name"], d["href"]), (page_name, None)])}
@@ -1529,7 +1540,10 @@ def product_page(p):
         look_inner = ''.join(f'<h3 class="t-h4 screens-title">{t}</h3>' + screens(items, wide=wide, cls='screens--hall' if wide else '',
                                        end=SCREEN_ENDS.get(p['id']) if wide else None)
                              for t, wide, items in p['screens']) + look_inner
-    if look_inner:
+    if p['id'] == 'quest':
+        look_inner = (head('Примеры <span class="text-dim">квестов</span>', 'Четыре сюжета на одной платформе. У каждого своё оформление, и каждый открывается на компьютере и в телефоне.')
+                      + quest_reel(QUEST_THEMES, SCREEN_ENDS['quest']) + (f'<h3 class="t-h4 screens-title">Квест на iPad</h3>' + look_inner if look_inner else ''))
+    elif look_inner:
         look_inner = head('Экраны <span class="text-dim">продукта</span>') + look_inner
     look = section(look_inner, '', 'look') if look_inner else ''
     if p['id'] == 'app':

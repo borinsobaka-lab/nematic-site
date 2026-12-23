@@ -308,17 +308,29 @@ window.leadContext = (form, text, html) => {
   document.querySelectorAll('.screens').forEach(root => {
     const track = root.querySelector('.screens__track');
     const prev = root.querySelector('[data-prev]'), next = root.querySelector('[data-next]');
-    const step = () => (track.querySelector('.screen')?.getBoundingClientRect().width || 240) + 24;
+    const items = [...track.children], pad = () => parseFloat(getComputedStyle(track).scrollPaddingInlineStart) || 0;
+    // Экраны в ленте бывают разной ширины: листаем к началу соседнего, а не на одну и ту же длину
+    const at = el => el.offsetLeft - pad();
+    const go = d => {
+      const x = track.scrollLeft, to = d > 0 ? items.find(el => at(el) > x + 8) : items.findLast(el => at(el) < x - 8);
+      track.scrollTo({ left: to ? at(to) : d > 0 ? track.scrollWidth : 0, behavior: 'smooth' });
+    };
+    // Кнопки тем над лентой примеров квестов: ведут к обложке своей темы, подсвечена та, что сейчас на экране
+    const jumps = root.previousElementSibling ? [...root.previousElementSibling.querySelectorAll('[data-screens-to]')] : [];
+    const starts = jumps.map(b => track.querySelector(`[data-theme-start="${b.dataset.screensTo}"]`));
+    jumps.forEach((b, i) => b.addEventListener('click', () => track.scrollTo({ left: at(starts[i]), behavior: 'smooth' })));
     const update = () => {
       root.classList.toggle('is-fit', track.scrollWidth <= track.clientWidth + 4);
       prev.disabled = track.scrollLeft < 4;
       next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+      const now = starts.findLastIndex(el => at(el) < track.scrollLeft + track.clientWidth / 3);
+      jumps.forEach((b, i) => i === Math.max(now, 0) ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
     };
-    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
-    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
     track.addEventListener('keydown', e => {
       const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (d) { e.preventDefault(); track.scrollBy({ left: d * step(), behavior: 'smooth' }); }
+      if (d) { e.preventDefault(); go(d); }
     });
     track.addEventListener('scroll', update, { passive: true });
     new ResizeObserver(update).observe(track);

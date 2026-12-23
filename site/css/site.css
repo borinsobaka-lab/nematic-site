@@ -424,6 +424,14 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 .app-poll__out { background: var(--ink-50); ; }
 .app-poll__go { display: inline-flex; align-items: center; gap: 0.7cqw; margin-top: 1.2cqw; padding: 0.8cqw 1.5cqw; border-radius: var(--r-pill); background: #e9e7fd; color: #412ce2; font-weight: var(--fw-semibold); }
 .app-poll__go .icon { width: 2.3cqw; height: 2.3cqw; }
+/* Квест: пройденные этапы и баллы */
+.cover--hall.cover--quest .laptop img { aspect-ratio: 1820 / 1298; }
+.cover--quest .phone img { aspect-ratio: 842 / 1848; }
+.app-poll__steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.8cqw; }
+.app-poll__steps i { display: grid; place-items: center; aspect-ratio: 1; border-radius: 1.1cqw; background: var(--ink-50); color: var(--ink-400); font-style: normal; font-weight: var(--fw-semibold); }
+.app-poll__steps .is-done { background: #d9f5e6; color: #12805a; }
+.app-poll__steps .is-now { background: #2f3bc9; color: var(--white); }
+.app-poll__steps .icon { width: 2.4cqw; height: 2.4cqw; }
 .app-poll small { display: block; margin-top: 1.55cqw; font-size: 1.72cqw; color: var(--ink-400); }
 @keyframes app-poll { from { transform: rotate(-3deg); } to { transform: translateY(-5%) rotate(-1.5deg); } }
 @media (prefers-reduced-motion: reduce) { .app-poll { animation: none; } }
@@ -1360,6 +1368,27 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
 .screens--wide .screen__frame img { aspect-ratio: 1630 / 1111; border-radius: calc(var(--r-xl) - 7px); }
 /* Большой экран «Интерактивов» — 16:9, целиком: слева QR-код, обрезать нельзя */
 .screens--hall .screen__frame img, .cover--hall .laptop img { aspect-ratio: 2000 / 1110; object-fit: contain; }
+/* Примеры квестов (lib.quest_reel): окно компьютера и телефон одного роста, общая подпись; перед каждой темой — обложка с сюжетом */
+.screens--pairs { --h: clamp(340px, 38vw, 500px); }
+.screens--pairs .screen--pair { width: auto; display: grid; grid-template-columns: auto auto; justify-items: center; gap: var(--sp-4); }
+.screens--pairs .screen__frame { width: auto; }
+.screens--pairs .screen__frame img { width: auto; height: var(--h); }
+.screens--pairs .screen__frame--desk { border-radius: var(--r-xl); }
+.screens--pairs .screen__frame--desk img { aspect-ratio: 1820 / 1298; border-radius: calc(var(--r-xl) - 7px); }
+.screens--pairs .screen__frame--phone img { aspect-ratio: 842 / 1848; }
+.screens--pairs .screen__cap { grid-column: 1 / -1; }
+.screen-tabs .tab[aria-current="true"] { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); font-weight: var(--fw-medium); }
+.screen-end__tag { padding: 4px 12px; border-radius: var(--r-pill); background: rgba(255, 255, 255, .14); color: var(--white); font-size: var(--fs-sm); font-weight: var(--fw-medium); }
+@media (max-width: 767px) { /* телефон под окном компьютера, подпись — слева от него */
+  .screens--pairs .screen--pair { width: min(82vw, 420px); grid-template-columns: 1fr 58%; align-items: start; gap: var(--sp-3); }
+  .screens--pairs .screen__frame { width: 100%; }
+  .screens--pairs .screen__frame img { width: 100%; height: auto; }
+  .screens--pairs .screen__frame--desk { grid-column: 1 / -1; border-radius: var(--r-lg); padding: 5px; }
+  .screens--pairs .screen__frame--desk img { border-radius: calc(var(--r-lg) - 5px); }
+  .screens--pairs .screen__frame--phone { grid-column: 2; grid-row: 2; }
+  .screens--pairs .screen__cap { grid-column: 1; grid-row: 2; justify-self: start; border-radius: var(--r-md); text-align: left; }
+  .screens--pairs .screen--end { padding-bottom: 0; }
+}
 .screens-title { margin-bottom: var(--sp-4); }
 .screens + .screens-title { margin-top: var(--sp-10); }
 /* Плашка в конце ленты: ростом с экран, без подписи под ней (52px — подпись с отступом) */

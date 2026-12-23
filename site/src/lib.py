@@ -210,6 +210,25 @@ def screens(items, cover='events', wide=False, end=None, cls=''):
             f'<div class="screens__track" tabindex="0">{figs}</div><div class="screens__nav">{nav}</div></div>')
 
 
+def quest_reel(themes, end):
+    """Примеры квестов одной лентой: обложка с сюжетом, за ней пары «компьютер + телефон» одного экрана.
+    Кнопки над лентой прокручивают к своей теме и подсвечиваются по ходу прокрутки (site.js, .screens). themes — data.QUEST_THEMES."""
+    figs, btns = '', ''
+    for i, (key, label, title, story, items) in enumerate(themes):
+        btns += f'<button class="tab" type="button" data-screens-to="{key}"{" aria-current=\"true\"" if i == 0 else ""}>{label}</button>'
+        figs += (f'<div class="screen screen--end screen--intro" data-theme-start="{key}"><div class="screen-end"><span class="screen-end__tag">{label}</span>'
+                 f'<h3 class="screen-end__title">{title}</h3><p>{story}</p></div></div>')
+        for name, cap in items:
+            frames = ''.join(f'<span class="screen__frame screen__frame--{d}">{img(f"media/quest-{key}-{name}-{d}.webp", alt)}</span>'
+                             for d, alt in (('desk', f'{title} — {cap}'), ('phone', 'Тот же экран в телефоне')))
+            figs += f'<figure class="screen screen--pair">{frames}<figcaption class="screen__cap">{cap}</figcaption></figure>'
+    nav = ''.join(f'<button class="btn-icon screens__btn" type="button" data-{d} aria-label="{t}">{icon(ic)}</button>'
+                  for d, t, ic in (('prev', 'Назад', 'arrow-left'), ('next', 'Вперёд', 'arrow-right')))
+    return (f'<div class="tabs tabs--outline screen-tabs" role="group" aria-label="Темы квестов">{btns}</div>'
+            f'<div class="screens screens--pairs phone-cover cover--events">{stage_deco()}<div class="screens__track" tabindex="0">{figs}{_screen_end(end)}</div>'
+            f'<div class="screens__nav">{nav}</div></div>')
+
+
 def screen_tabs(tabs, cover='events', uid='scr', ends=None):
     """Табы продуктов над лентами экранов: (подпись, [(файл, подпись экрана), …])."""
     btns, panels, ends = [], [], ends or {}   # ends: подпись таба → плашка в конце ленты
