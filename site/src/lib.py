@@ -709,6 +709,7 @@ def footer(waves=True):
     roles = ''.join(f'<a href="solutions.html#{r["id"]}">{r["title"]}</a>' for r in ROLES)
     return (wave_band('down', 'wave-band--footer') if waves else '') + f'''<footer class="footer{'' if waves else ' footer--flush'}">
   <div class="container">
+    <div class="footer__grid">
     <div class="footer__top">
       <div class="footer__brand"><a class="logo" href="index.html" style="color:var(--white)" aria-label="Nematic — на главную">{_logo("height:32px")}</a>
         <p class="footer__about">Мероприятия, обучение, контент и разработка — с искусственным интеллектом внутри.</p>
@@ -716,10 +717,10 @@ def footer(waves=True):
       {dirs}
     </div>
     <div class="footer__top footer__more">
-      <div class="footer__spacer" aria-hidden="true"></div>
       {col('Решения', roles)}
       {col('Компания', f'<a href="ai.html">ИИ в продуктах</a><a href="contacts.html">Обсудить задачу</a><a href="contacts.html?topic=agency">Для агентств</a><a href="learning.html#request">Демо Обучения</a><a href="contacts.html">Контакты</a><a class="footer__status" href="{seo.STATUS_URL}" target="_blank" rel="noopener" aria-label="Статус сервисов: работают">Статус<span class="footer__status-dot" aria-hidden="true"></span></a>')}
       {_footer_cta()}
+    </div>
     </div>
     <div class="footer__bottom">
       <div class="footer__legal"><a href="policy.html">Политика конфиденциальности</a>{COOKIE_LINK}</div>

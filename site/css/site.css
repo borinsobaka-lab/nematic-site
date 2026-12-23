@@ -103,7 +103,13 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
   .footer__acc[open] .footer__chev { transform: rotate(180deg); }
   .footer__acc .footer__links { padding-bottom: var(--sp-5); gap: var(--sp-2); }
 }
-.footer__more { margin-top: var(--sp-12); }
+/* Компьютер: оба ряда — одна сетка, а колонка с контактами тянется на оба. Отдельными рядами она была выше списков
+   и отодвигала второй ряд — посередине подвала зияла дыра */
+@media (min-width: 1024px) {
+  .footer__grid { display: grid; grid-template-columns: 232px repeat(4, minmax(0, 1fr)); gap: var(--sp-12) var(--sp-8); }
+  .footer__grid > .footer__top { display: contents; }
+  .footer__brand { grid-row: 1 / span 2; }
+}
 /* Рассылка — две последние колонки второго ряда подвала */
 .footer__cta { grid-column: span 2; display: grid; gap: var(--sp-8); align-content: start; }
 .footer__sub-title { font-size: 18px; font-weight: var(--fw-semibold); line-height: 1.3; color: var(--white); }
@@ -126,7 +132,7 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 .footer__sub-note a { color: rgba(255, 255, 255, .7); text-decoration: underline; text-underline-offset: 3px; }
 .footer__sub-note a:hover { color: var(--white); }
 @media (max-width: 1023px) { .footer__cta { grid-column: 1 / -1; margin-block: var(--sp-8); } }
-@media (max-width: 1023px) { .footer__spacer { display: none; } .footer__more { margin-top: var(--sp-8); } }
+@media (max-width: 1023px) { .footer__more { margin-top: var(--sp-8); } }
 
 /* ======================================================= 2. Цвета: продукты (tone) и направления (tile--*, dname--*, cover--*)
    Плашка продукта — светлый оттенок его цвета и иконка в цвете; плашка направления — градиент и белая иконка.
