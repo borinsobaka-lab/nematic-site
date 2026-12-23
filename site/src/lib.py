@@ -490,10 +490,10 @@ def _mega_directions():
         hidden = '' if i == 0 else ' hidden'
         panels.append(f'<div id="md-{d["id"]}"{hidden}><div class="mega__group-title t-caps">{dname(d)}</div>'
                       f'<div class="mega__grid">{"".join(items)}</div>'
-                      f'<div class="mega__more">{arrow("Всё о направлении", d["href"], "link-arrow--sm")}</div></div>')
+                      f'<div class="mega__more">{btn("Всё о направлении", d["href"], "secondary", "md", True)}</div></div>')
     return (f'<div class="mega" id="mega-directions" role="region" aria-label="Направления"><div class="mega__split" data-mega-tabs>'
             f'<div class="mega__side" role="tablist" aria-orientation="vertical">{"".join(side)}'
-            f'<div class="mega__side-foot">{arrow("Все направления", "index.html#directions")}</div></div>'
+            f'<div class="mega__side-foot">{btn("Все направления", "index.html#directions", "secondary", "md", True)}</div></div>'
             f'<div class="mega__main">{"".join(panels)}</div></div></div>')
 
 
