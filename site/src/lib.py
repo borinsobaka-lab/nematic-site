@@ -189,7 +189,7 @@ def _screen(name, caption):
         f = MEDIA_DIR / f'{name}.{ext}'
         if f.exists():
             return (f'<figure class="screen"><span class="screen__frame"><img src="media/{f.name}" alt="{caption}"'
-                    f'{_img_size("media/" + f.name)} loading="lazy"></span><figcaption class="screen__cap">{caption}</figcaption></figure>')
+                    f'{_img_size("media/" + f.name)} loading="lazy" decoding="sync"></span><figcaption class="screen__cap">{caption}</figcaption></figure>')
     return ''
 
 
@@ -219,7 +219,7 @@ def quest_reel(themes, end):
         figs += (f'<div class="screen screen--end screen--intro" data-theme-start="{key}"><div class="screen-end"><span class="screen-end__tag">{label}</span>'
                  f'<h3 class="screen-end__title">{title}</h3><p>{story}</p></div></div>')
         for name, cap in items:
-            frames = ''.join(f'<span class="screen__frame screen__frame--{d}">{img(f"media/quest-{key}-{name}-{d}.webp", alt)}</span>'
+            frames = ''.join(f'<span class="screen__frame screen__frame--{d}">{img(f"media/quest-{key}-{name}-{d}.webp", alt).replace(' loading="lazy"', ' loading="lazy" decoding="sync"')}</span>'
                              for d, alt in (('desk', f'{title} — {cap}'), ('phone', 'Тот же экран в телефоне')))
             figs += f'<figure class="screen screen--pair">{frames}<figcaption class="screen__cap">{cap}</figcaption></figure>'
     nav = ''.join(f'<button class="btn-icon screens__btn" type="button" data-{d} aria-label="{t}">{icon(ic)}</button>'

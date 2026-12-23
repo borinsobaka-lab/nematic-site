@@ -1355,7 +1355,7 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
 .screens__track::-webkit-scrollbar { display: none; }
 .screen { flex: none; width: clamp(200px, 21vw, 250px); margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: var(--sp-4); }
 .screen__frame { display: block; width: 100%; padding: 7px; border-radius: 15% / 6.9%; background: rgba(255, 255, 255, .45);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 30px 60px -24px rgba(14, 15, 21, .35); }
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 30px 60px -24px rgba(14, 15, 21, .35); }   /* без backdrop-filter: в движущейся ленте он пересчитывался на каждом кадре, и прокрутка тормозила */
 .screen__frame img, .screen__ph { display: block; width: 100%; height: auto; aspect-ratio: 903 / 2000; object-fit: cover; border-radius: 12.6% / 5.7%;
   box-shadow: 0 1px 2px rgba(14, 15, 21, .08); }
 .screen__ph { display: grid; place-content: center; justify-items: center; gap: var(--sp-3); background: rgba(255, 255, 255, .6); color: var(--ink-300); }
@@ -1395,7 +1395,7 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
 .screen--end { width: clamp(250px, 24vw, 290px); padding-bottom: 52px; }
 .screens--wide .screen--end { width: min(76vw, 400px); }
 .screen-end { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--sp-4); padding: var(--sp-6);
-  border-radius: var(--r-2xl); background: rgba(255, 255, 255, .1); color: rgba(255, 255, 255, .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-radius: var(--r-2xl); background: rgba(255, 255, 255, .1); color: rgba(255, 255, 255, .78);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
 .screen-end__ic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--r-lg); background: rgba(255, 255, 255, .14); color: var(--white); }
 .screen-end__ic .icon { width: 26px; height: 26px; }

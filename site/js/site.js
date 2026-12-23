@@ -308,9 +308,10 @@ window.leadContext = (form, text, html) => {
   document.querySelectorAll('.screens').forEach(root => {
     const track = root.querySelector('.screens__track');
     const prev = root.querySelector('[data-prev]'), next = root.querySelector('[data-next]');
-    const items = [...track.children], pad = () => parseFloat(getComputedStyle(track).scrollPaddingInlineStart) || 0;
+    const items = [...track.children];
+    let pad = 0, shown = -1, wait = false;
     // Экраны в ленте бывают разной ширины: листаем к началу соседнего, а не на одну и ту же длину
-    const at = el => el.offsetLeft - pad();
+    const at = el => el.offsetLeft - pad;
     const go = d => {
       const x = track.scrollLeft, to = d > 0 ? items.find(el => at(el) > x + 8) : items.findLast(el => at(el) < x - 8);
       track.scrollTo({ left: to ? at(to) : d > 0 ? track.scrollWidth : 0, behavior: 'smooth' });
@@ -324,7 +325,10 @@ window.leadContext = (form, text, html) => {
       prev.disabled = track.scrollLeft < 4;
       next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
       const now = starts.findLastIndex(el => at(el) < track.scrollLeft + track.clientWidth / 3);
-      jumps.forEach((b, i) => i === Math.max(now, 0) ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+      if (jumps.length && now !== shown) {
+        shown = now;
+        jumps.forEach((b, i) => i === Math.max(now, 0) ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+      }
     };
     prev.addEventListener('click', () => go(-1));
     next.addEventListener('click', () => go(1));
@@ -332,8 +336,16 @@ window.leadContext = (form, text, html) => {
       const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
       if (d) { e.preventDefault(); go(d); }
     });
-    track.addEventListener('scroll', update, { passive: true });
-    new ResizeObserver(update).observe(track);
+    track.addEventListener('scroll', () => { if (!wait) { wait = true; requestAnimationFrame(() => { wait = false; update(); }); } }, { passive: true });
+    new ResizeObserver(() => { pad = parseFloat(getComputedStyle(track).scrollPaddingInlineStart) || 0; update(); }).observe(track);
+    // Картинки ленты грузим все сразу, когда до неё ещё полтора экрана. С обычной ленивой загрузкой браузер брал
+    // каждую, только когда она уже показалась из-за края, — рамка въезжала пустой, а экран дорисовывался потом
+    const near = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return;
+      near.disconnect();
+      track.querySelectorAll('img').forEach(i => { i.loading = 'eager'; });
+    }, { rootMargin: '150% 0px' });
+    near.observe(root);
   });
 })();
 

@@ -74,7 +74,7 @@ QR_SHOT = ('media/app-screen-qr.webp', 'Телефон участника: ли�
 SCANNER_SHOT = ('media/checkin-phone-hero.webp', 'Телефон сотрудника: сканер отметил участника на входе')
 VOTE_SHOT = ('media/interactive-phone-poll.webp', 'Голосование в телефоне участника: четыре варианта ответа')
 QUEST_SHOT = ('media/quest-corp-map-desk.webp', 'Корпоративный квест на компьютере: этапы, счёт и место в рейтинге')
-QUEST_PHONE_SHOT = ('media/quest-corp-vote-phone.webp', 'Тот же квест в телефоне: задание с выбором картинки')
+QUEST_PHONE_SHOT = ('media/quest-corp-goals-phone.webp', 'Тот же квест в телефоне: задание с вариантами ответов')
 STREAM_SHOT = ('media/web-screen-stream.webp', 'Онлайн-платформа мероприятия на компьютере: трансляция, меню разделов и новости')
 
 
