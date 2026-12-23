@@ -58,7 +58,7 @@ for path, h in html.items():
             bad(path, f'битая ссылка: {ref}')
         elif u.fragment and target in ids and u.fragment not in ids[target]:
             bad(path, f'нет якоря: {ref}')
-        elif re.fullmatch(r'/[a-z-]+\.html', target) and target not in NOT_FOUND:
+        elif re.fullmatch(r'/[a-z0-9-]+\.html', target) and target not in NOT_FOUND:
             bad(path, f'ссылка на прежний адрес: {ref}')
     en = path.startswith('/en/')
     if f'<html lang="{"en" if en else "ru"}"' not in h:
@@ -109,7 +109,7 @@ if 'Disallow: /' in robots or f'Sitemap: {seo.SITE_URL}/sitemap.xml' not in robo
 if set(re.findall(r'<loc>(.*?)</loc>', (D / 'sitemap.xml').read_text())) != {seo.SITE_URL + p for p in seo.all_paths()}:
     bad('sitemap.xml', 'список страниц разошёлся')
 for fn in seo.PAGES:
-    if fn != 'index.html' and f'url={seo.url(fn)}"' not in (D / fn).read_text():
+    if fn != 'index.html' and not fn.startswith('journal') and f'url={seo.url(fn)}"' not in (D / fn).read_text():
         bad(fn, 'прежний адрес не ведёт на новый')
 
 print('\n'.join(errs) or f'проверено страниц: {len(html)}, ошибок нет')

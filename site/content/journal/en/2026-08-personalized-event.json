@@ -1,0 +1,244 @@
+{
+ "title": "Event Personalization: Helping Participants Choose What Matters",
+ "cardTitle": "Personalization Without the Information Noise",
+ "excerpt": "A big program shouldn’t turn into a maze. We look at how to build a participant’s personal route, offer relevant recommendations, and assess their value without unnecessary notifications.",
+ "lead": [
+  "At a multi-room conference, the program can be superb and the participant’s day exhausting. While they compare similar talks, look for the right person, and check whether they can make it to another building in time, the event is already moving on.",
+  "Personalization doesn’t start with an algorithm. It starts with a question: what decision is this person trying to make right now? If the answer is clear, a digital service helps them choose a session, a meeting, or a next step — and then gets out of the way."
+ ],
+ "cover": {
+  "alt": "Editorial illustration: a participant chooses a calm personal route among the rooms of a large conference.",
+  "caption": "A large conference offers many opportunities. A useful route helps a person see the ones connected to their goal.",
+  "credit": "Illustration created with AI for Nematic Journal"
+ },
+ "body": [
+  {
+   "type": "summary",
+   "title": "What you’ll find in this article",
+   "items": [
+    "How to turn a participant’s interests into a useful personal route.",
+    "Where recommendations and notifications help, and where they only add noise.",
+    "What organizers should measure and how to test personalization before launch."
+   ]
+  },
+  {
+   "type": "h2",
+   "id": "problem",
+   "text": "An abundant program doesn’t make choosing easy"
+  },
+  {
+   "type": "p",
+   "text": "Imagine an industry forum. In the same hour, there’s a talk on working with customers, a workshop on internal processes, and a panel discussion about data. All three may be good. But a head of customer service who came for ideas for a new process needs to know where they’ll hear experience they can actually use. The session title and the speaker’s name provide only part of the answer."
+  },
+  {
+   "type": "p",
+   "text": "A standard catalog solves the organizer’s problem: it neatly shows everything there is. The participant needs a different result — less uncertainty. Will I make it to my meeting after this session? Is the introductory talk worth attending if I already work with the topic? Where can I find the materials if I missed the talk? When every question means opening another section, the app reproduces the complexity of the venue instead of helping people find their way around it."
+  },
+  {
+   "type": "callout",
+   "title": "A usefulness test",
+   "text": "Show a guest a single screen and ask, “What next decision does this make easier?” If the only answer is “looking at another list,” your personalization scenario isn’t ready yet."
+  },
+  {
+   "type": "h2",
+   "id": "goals",
+   "text": "First the person’s goal, then the data for a recommendation"
+  },
+  {
+   "type": "p",
+   "text": "Two guests may select the same topic at registration and expect different things from it. One is looking for an overview of the field, the other for specific implementation experience. Asking people to check off dozens of interests rarely gives you a good picture: they don’t know the program yet and quickly select everything in sight. It’s better to ask two or three questions tied to action: “Why did you come?” “Which challenge matters most to you right now?” “What format of interaction suits you?”"
+  },
+  {
+   "type": "p",
+   "text": "Answers can be supplemented with behavior, as long as the participant understands the rules. Favorited sessions show current interest; a confirmed meeting shows busy time; the chosen language of a talk is a practical constraint. None of these signals should be taken as a complete picture of the person. Viewing a talk’s page may mean interest, doubt, or an accidental tap. That’s why participants should be able to easily refine their own profile and recommendations."
+  },
+  {
+   "type": "list",
+   "items": [
+    "Collect only the information that actually affects the suggestion.",
+    "Show which data the organizer sees and which data other participants see.",
+    "Let people correct their interests and opt out of personal recommendations without losing access to the general program.",
+    "Don’t use sensitive information as a hidden matching criterion."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Personalization is useful when people remain the authors of their own route. This benefits the organizer too: an explicit request is usually more accurate than a silent guess based on a few clicks."
+  },
+  {
+   "type": "h2",
+   "id": "agenda",
+   "text": "A personal schedule is a choice with an explanation and time to spare"
+  },
+  {
+   "type": "p",
+   "text": "A good suggestion answers not only “what” but also “why.” Compare “You might like this session” with “You said you’re interested in employee onboarding; in this session, a team will show how it tested a mentoring program.” In the second case, you can weigh the suggestion, even if you decide to skip the talk."
+  },
+  {
+   "type": "p",
+   "text": "Recommendations shouldn’t turn into automatically filling someone’s day. The system can offer several options, warn about a conflict, and show the route between rooms. The person should be the one to confirm the choice. A schedule needs breaks, time to get around, and room for an unexpected meeting. If every free slot is filled with “relevant content,” the service has optimized the screen but made the real experience worse."
+  },
+  {
+   "type": "image",
+   "src": "media/journal/2026-08-personalized-event/agenda.webp",
+   "alt": "Editorial illustration: a participant calmly puts together a short personal program from several sessions at a large forum.",
+   "width": 1536,
+   "height": 1024,
+   "caption": "A personal program doesn’t have to be full: a few meaningful choices are more useful than a schedule with no breaks.",
+   "credit": "Illustration created with AI for Nematic Journal"
+  },
+  {
+   "type": "p",
+   "text": "A convenient route has to survive program changes. If a session is moved, the participant sees the new room and time. If a talk is canceled, they’re offered a clear alternative, without their plans being silently erased. The way back matters too: from a saved session, they can open the description, the speaker, the location on the map, and the materials after the talk."
+  },
+  {
+   "type": "h2",
+   "id": "ai",
+   "text": "AI helps explain a choice but doesn’t make it for the person"
+  },
+  {
+   "type": "p",
+   "text": "AI is useful where the schedule, the talk descriptions, and the participant’s interests are hard to match up by hand. It can suggest a shortlist and state the reason: which topic overlaps with the request, which level of talk is suitable, what it makes sense to ask the speaker. But a confident tone doesn’t make an answer correct. If the source is out of date or the program lacks a necessary detail, the assistant should admit it and point to the current description rather than invent times, content, or available seats."
+  },
+  {
+   "type": "p",
+   "text": "Every recommendation needs source data the organizer can access and a simple test: could an editor explain it without resorting to “the algorithm decided”? You can test this on a limited set of sessions before the event. Take several typical requests, including contradictory and overly general ones, and check relevance, the explanation, schedule conflicts, and the absence of made-up facts."
+  },
+  {
+   "type": "callout",
+   "title": "An example of a useful recommendation",
+   "text": "“You’re looking for ways to shorten onboarding time for new hires. The 2:00 p.m. workshop covers launching mentoring in a distributed team. It runs at the same time as a session you’ve saved — compare both programs before choosing.” This has a reason, a constraint, and the right to decide for yourself. The titles and times in this example are hypothetical."
+  },
+  {
+   "type": "p",
+   "text": "Not every event needs AI. If the program is short, clear filters and an editor’s work may produce a more useful result. The technology is justified when it saves participants time and doesn’t create additional errors."
+  },
+  {
+   "type": "h2",
+   "id": "moments",
+   "text": "A relevant prompt arrives at the moment of decision"
+  },
+  {
+   "type": "p",
+   "text": "Even an accurate message is annoying if it arrives too late, too often, or for the wrong person. Start not with a mailing calendar but with the events that genuinely call for a prompt: sign-up has opened for an interesting workshop, a saved session has changed, a confirmed meeting is coming up, promised material has become available."
+  },
+  {
+   "type": "table",
+   "caption": "When a message helps and when it adds noise",
+   "head": [
+    "Situation",
+    "Whom to notify and why",
+    "When it’s better to stay silent"
+   ],
+   "rows": [
+    [
+     "Change of room or time",
+     "Those who saved the session or signed up for it: they need to change their route",
+     "Those who simply opened the page once"
+    ],
+    [
+     "Start of a 1:1 meeting",
+     "Both participants in a confirmed meeting: they need the time and place",
+     "All users of the participant directory"
+    ],
+    [
+     "New talk materials",
+     "Those who attended or saved the session, if the materials are available",
+     "All guests after every file upload"
+    ],
+    [
+     "A selection on a topic",
+     "Only those who chose the topic and agreed to receive such suggestions",
+     "When the person has already declined the recommendation or is busy with another session"
+    ]
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Some information is better shown without a push notification: on a “What’s next” screen, in the personal program, or next to a selected session. An urgent schedule change calls for a prominent message; yet another similar talk can wait. Let people control the frequency and types of optional notifications. Separate mandatory organizational messages from editorial recommendations — they have different grounds and different expectations."
+  },
+  {
+   "type": "image",
+   "src": "media/journal/2026-08-personalized-event/moment.webp",
+   "alt": "Editorial illustration: at a conference, a participant receives an unobtrusive prompt and chooses between a session room, a meeting area, and an exhibition.",
+   "width": 1536,
+   "height": 1024,
+   "caption": "A prompt is valuable when it helps you choose the next step rather than demanding yet another shift of attention.",
+   "credit": "Illustration created with AI for Nematic Journal"
+  },
+  {
+   "type": "h2",
+   "id": "route",
+   "text": "One forum — different routes, all connected"
+  },
+  {
+   "type": "p",
+   "text": "A personal experience isn’t limited to talks. A participant may come for a conversation with a particular team, a booth at the exhibition, or practical material. Their path should connect these parts of the event: from a recommendation to a description, from the description to the personal schedule, and from there to the map and the meeting place. After the session, it leads to materials and saved contacts. If every step begins with a new search, “personalization” remains an add-on layered over disconnected sections."
+  },
+  {
+   "type": "p",
+   "text": "At a hypothetical conference, a head of product might build a route from a morning talk, a meeting with a peer, and visits to two booths. A first-time participant at the same conference will start with an overview session and a themed table. Both use the same program and the same venue, but they need a different sequence. That’s no reason to show them different “realities”: general information about times, places, and rules must be equally accurate for everyone."
+  },
+  {
+   "type": "p",
+   "text": "Plan a fallback. The phone has died, the signal in the room is weak, the person hasn’t filled out a profile or simply doesn’t want recommendations. They should still be able to see the full program, find the room, and turn to a staff member. Personalization improves the basic experience; it doesn’t become a pass required to access it."
+  },
+  {
+   "type": "h2",
+   "id": "measurement",
+   "text": "Organizers need signals about choices, not an illusion of complete knowledge"
+  },
+  {
+   "type": "p",
+   "text": "After launch, you can look at how many participants stated their interests, opened a recommendation, saved a session, changed their plan after a prompt, and made it to a confirmed meeting. Compare results stage by stage and in context: if people didn’t open the app, a low save rate says at least as much about the accessibility of the digital scenario as about the quality of the recommendations."
+  },
+  {
+   "type": "p",
+   "text": "The main trap is mistaking a digital action for the outcome of the event. A saved session doesn’t prove presence in the room; a profile view doesn’t prove an introduction; an opened file doesn’t prove the material was useful. A stronger conclusion requires sources that are acceptable for the project: an attendance check-in, brief voluntary feedback, an answer to a post-event question. Even then, part of the experience remains invisible in the data."
+  },
+  {
+   "type": "list",
+   "items": [
+    "Count the share of recommendations that people saved, declined, or ignored, not just the number of impressions.",
+    "Check whether impressions are concentrated on a few popular sessions at the expense of the rest of the relevant program.",
+    "Separate opening a page, saving it, and actually attending; label the source of each metric.",
+    "Look at aggregated results, and restrict access to personal routes and messages by role."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "If the metrics have worsened, start with a practical question: at which step did things become difficult for the person? An excessive questionnaire, an unclear reason for a recommendation, a time conflict, overly frequent messages, and awkward navigation all require different fixes. A universal “engagement” metric won’t tell you what exactly to change."
+  },
+  {
+   "type": "h2",
+   "id": "launch",
+   "text": "How to launch personalization without overloading the team"
+  },
+  {
+   "type": "p",
+   "text": "A first launch doesn’t need a complex model of every possible interest. One guest segment and one decision they currently find difficult are enough: choosing two talks from a parallel program, for example. Gather good descriptions, tag the topics and level, and check the times and the distance between rooms. Without this, even an accurate algorithm will suggest a beautiful but impossible route."
+  },
+  {
+   "type": "list",
+   "ordered": true,
+   "items": [
+    "Define the participant’s task and the moment when they tackle it.",
+    "Check the sources: the program, locations, descriptions, sign-up availability, changes.",
+    "Create a short starting point: an interest or goal that can be changed later.",
+    "Prepare several explainable recommendations and a scenario for declining them.",
+    "Walk the path with test profiles: from the first choice to the room and the materials after the talk.",
+    "Before launch, write down which action will be a sign that you’ve helped and which is only an intermediate signal."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "The [Nematic event app](events-app.html) brings together the program, personal schedule, participant directory, meetings, map, and materials; the AI assistant can draw on the data of a specific event and explain its recommendations. The set of features and their settings depend on the project. So before launch, it’s important to check not the feature list in a presentation but a specific guest’s path: can they quickly understand where to go, whom to talk to, and what to save for later?"
+  },
+  {
+   "type": "p",
+   "text": "Successful personalization doesn’t look like a continuous stream of advice. People calmly skip what they don’t need, make it to what they chose, and keep time for the conversation no one could have planned in advance. That is how a rich program becomes an event that’s easy to use."
+  }
+ ],
+ "seoTitle": "Event Personalization Without the Information Noise",
+ "seoDescription": "How to build a conference participant’s personal route: session choices, AI recommendations, schedules, notifications, and honest metrics for organizers."
+}

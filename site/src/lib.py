@@ -62,7 +62,8 @@ def _hero_images(main):
     качать главную картинку страницы только после стилей и раскладки."""
     end = main.find('</section>')
     hero = main[:end].replace(' loading="lazy"', '')
-    return hero.replace('<img ', '<img fetchpriority="high" ', 1) + main[end:]
+    first = hero.rfind('<img ', 0, hero.find('data-lcp')) if 'data-lcp' in hero else 0      # data-lcp — главная картинка, если она не первая
+    return hero[:first] + hero[first:].replace('<img ', '<img fetchpriority="high" ', 1) + main[end:]
 
 
 # ---------------------------------------------------------------- помощники
@@ -153,9 +154,11 @@ def pair_cover(back, front, dir_, cls=''):
 
 # Наибольшая ширина, с которой картинка показана: телефон (до 767px) и всё, что шире. Меряно в браузере
 SIZES = {'phone': '(max-width: 767px) 132px, 216px', 'laptop': '(max-width: 767px) 296px, 524px', 'float': '(max-width: 767px) 180px, 322px',
+         'jcard': '(max-width: 767px) 92vw, 384px', 'jlead': '(max-width: 767px) 92vw, 690px', 'jtop': '(max-width: 1023px) 92vw, 588px', 'jtext': '(max-width: 767px) 92vw, 720px',
          'screen': '236px', 'screen-wide': '(max-width: 767px) 312px, 708px', 'admin': '(max-width: 767px) 404px, 640px'}
 
-SMALL_WIDTH = {'phone': 480, 'screen': 480, 'float': 480, 'laptop': 960, 'screen-wide': 960, 'admin': 960}   # ширина варианта, images.py
+SMALL_WIDTH = {'phone': 480, 'screen': 480, 'float': 480, 'laptop': 960, 'screen-wide': 960, 'admin': 960,
+               'jcard': 960, 'jlead': 960, 'jtop': 960, 'jtext': 960}   # ширина варианта, images.py
 no_small = set()      # картинки, которым нужен уменьшенный вариант, а его нет
 
 
@@ -622,6 +625,7 @@ def header(current='', lang='ru'):
       <button class="nav__link" data-mega="mega-directions">Направления{icon("chevron-down")}</button>
       <button class="nav__link" data-mega="mega-roles">Решения{icon("chevron-down")}</button>
       <a class="nav__link" href="development.html"{cur("development")}>Заказная разработка</a>
+      <a class="nav__link nav__journal" href="journal.html"{cur("journal")}>Журнал</a>
     </nav>
     {lang_switch(lang)}
     <div class="header__actions">
@@ -649,7 +653,7 @@ def drawer():
               for d in DIRECTIONS]
     groups.append(_acc('Решения по ролям', ''.join(a(f'solutions.html#{r["id"]}', r['title']) for r in ROLES)))
     groups += [f'<div class="acc-item"><a class="acc-trigger" href="{h}" data-drawer-close>{t}</a></div>'
-               for h, t in (('ai.html', 'ИИ в продуктах'), ('contacts.html', 'Контакты'))]
+               for h, t in (('ai.html', 'ИИ в продуктах'), ('journal.html', 'Журнал'), ('contacts.html', 'Контакты'))]
     return f'''<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Меню">
   <div class="drawer__head"><a class="logo" href="index.html" aria-label="Nematic — на главную">{LOGO}</a>
     <button class="btn-icon btn-icon--sm btn-icon--ghost" data-drawer-close aria-label="Закрыть меню">{icon("close")}</button></div>
@@ -718,7 +722,7 @@ def footer(waves=True):
     </div>
     <div class="footer__top footer__more">
       {col('Решения', roles)}
-      {col('Компания', f'<a href="ai.html">ИИ в продуктах</a><a href="contacts.html">Обсудить задачу</a><a href="contacts.html?topic=agency">Для агентств</a><a href="learning.html#request">Демо Обучения</a><a href="contacts.html">Контакты</a><a class="footer__status" href="{seo.STATUS_URL}" target="_blank" rel="noopener" aria-label="Статус сервисов: работают">Статус<span class="footer__status-dot" aria-hidden="true"></span></a>')}
+      {col('Компания', f'<a href="ai.html">ИИ в продуктах</a><a href="journal.html">Журнал</a><a href="contacts.html">Обсудить задачу</a><a href="contacts.html?topic=agency">Для агентств</a><a href="learning.html#request">Демо Обучения</a><a href="contacts.html">Контакты</a><a class="footer__status" href="{seo.STATUS_URL}" target="_blank" rel="noopener" aria-label="Статус сервисов: работают">Статус<span class="footer__status-dot" aria-hidden="true"></span></a>')}
       {_footer_cta()}
     </div>
     </div>
@@ -757,6 +761,7 @@ def _live_anchors(main):
 # Скрипт → признаки в разметке, при которых странице он нужен (пусто — всегда). Порядок важен: site.js первым
 SCRIPTS = (('site.js', ()),
            ('effects.js', ('data-beams', 'data-waves', 'btn--primary', 'data-phrases', 'class="prov', 'stage__window', 'data-runners')),
+           ('journal.js', ('data-journal', 'data-copy-link')),
            ('calc.js', ('data-price-calc',)),
            ('hero3d.js', ('data-hero3d',)))
 
@@ -771,6 +776,8 @@ PREFETCH = '<script type="speculationrules">{"prefetch":[{"where":{"href_matches
 
 
 def page(filename, main, current='', ds='../design-system/', lang='ru'):
+    if isinstance(main, dict):           # статья журнала: свой текст на каждом языке
+        main = main[lang]
     main = _live_anchors(main)
     if filename != 'contacts.html':      # там в первом экране только маленькие портреты у формы
         main = _hero_images(main)

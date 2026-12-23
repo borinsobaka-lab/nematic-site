@@ -9,6 +9,7 @@ import os
 import re
 
 import i18n
+import journal_data as journal
 
 SITE_URL = 'https://nematic.ru'
 
@@ -69,9 +70,12 @@ PAGES = {
         'Корпоративная платформа обучения (LMS): курсы и тесты, база знаний, адаптация новичков, ИИ-тренажёры продаж и отчёты. Для компаний, сетей и франшиз.', 'learning'),
     'studio.html': ('/content/', 'Бизнес-игры, ИИ-видео и обучающие курсы для компаний — Nematic',
         'Бизнес-игры и программы развития персонала, ролики с генеративным ИИ, обучающие курсы, квизы, квесты и тимбилдинги — от сценария до проведения.', 'studio'),
+    'journal.html': ('/journal/', 'Журнал о мероприятиях и технологиях: кейсы и практика — Nematic',
+        'Кейсы, практические рекомендации, разговоры и разборы о мероприятиях, вовлечении участников и цифровых решениях.', 'journal'),
     'development.html': ('/development/', 'Заказная разработка приложений, порталов и CRM — Nematic',
         'Мобильные приложения, сайты и сервисы для компании, корпоративные порталы, CRM и аналитика с интеграцией 1С. Начать можно без технического задания.', 'development'),
 }
+PAGES |= journal.PAGES   # статьи журнала: адреса и заголовки — из site/content/journal
 
 
 # Русская версия — в корне сайта, английская — те же адреса с приставкой /en
@@ -114,7 +118,7 @@ def head_tags(fn, body, lang='ru'):
             f'<link rel="canonical" href="{page_url}">',
             *(f'<link rel="alternate" hreflang="{code}" href="{href}">' for code, href in alternates(fn)),
             '<meta name="robots" content="max-snippet:-1, max-image-preview:large, max-video-preview:-1">',
-            '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Nematic">',
+            f'<meta property="og:type" content="{"article" if fn in journal.BY_PAGE else "website"}">', '<meta property="og:site_name" content="Nematic">',
             '<meta property="og:locale" content="' + LOCALES[lang] + '">', f'<meta property="og:url" content="{page_url}">',
             f'<meta property="og:title" content="{_attr(title)}">', f'<meta property="og:description" content="{_attr(desc)}">',
             f'<meta property="og:image" content="{image}">', '<meta property="og:image:width" content="1200">',
@@ -179,6 +183,32 @@ def _founders(fn, lang):
                          'image': f'{SITE_URL}/media/team/{key}.webp'} for key, name, role, bio, *_ in FOUNDERS]}
 
 
+def _journal(fn, lang, org, page):
+    """Статья с авторами или список статей на странице журнала."""
+    if fn == 'journal.html':
+        return [{'@type': 'ItemList', '@id': f'{SITE_URL}{url(fn, lang)}#articles', 'numberOfItems': len(journal.ARTICLES), 'itemListElement': [
+            {'@type': 'ListItem', 'position': i, 'url': SITE_URL + url(a['page'], lang), 'name': a[lang]['title'] if lang == 'en' else a['title']}
+            for i, a in enumerate(journal.ARTICLES, 1)]}]
+    a = journal.BY_PAGE[fn]
+    t = a['en'] if lang == 'en' else a
+    people = {p: f'{SITE_URL}/journal/#person-{p}' for p, _ in a['people']}
+    by = [{'@id': people[p]} for p, role in a['people'] if role in ('author', 'guest_author')]
+    others = [{'@id': people[p]} for p, role in a['people'] if role not in ('author', 'guest_author')]
+    node = {'@type': 'NewsArticle' if a['type'] == 'news' else 'Article', '@id': f'{SITE_URL}{url(fn, lang)}#article', 'headline': t['title'],
+            'description': t['excerpt'], 'url': SITE_URL + url(fn, lang), 'mainEntityOfPage': {'@id': page}, 'inLanguage': lang,
+            'image': [f'{SITE_URL}/{a["cover"]["src"]}'], 'datePublished': journal.moment(a['publishedAt']).isoformat(),
+            'dateModified': journal.moment(a.get('updatedAt') or a['publishedAt']).isoformat(), 'articleSection': tr(journal.TYPES[a['type']][1], lang),
+            'keywords': ', '.join(tr(journal.TOPICS[x], lang) for x in a['topics']), 'author': by, 'publisher': {'@id': org}}
+    if others:
+        node['contributor'] = others
+    out = [node]
+    for p, pid in people.items():
+        d = journal.PEOPLE[p]
+        out.append({'@type': 'Person', '@id': pid, 'name': tr(d['name'], lang), 'image': f'{SITE_URL}/{d["avatar"]}',
+                    **({'jobTitle': d['job'].split(',')[0], 'worksFor': {'@id': org}} if d.get('job') else {})})
+    return out
+
+
 def graph(fn, body, lang='ru'):
     path = url(fn, lang)
     title, desc = (tr(s, lang) for s in PAGES[fn][1:3])
@@ -212,6 +242,10 @@ def graph(fn, body, lang='ru'):
             svc['offers'] = offers
         wp['mainEntity'] = {'@id': svc['@id']}
         nodes.append(svc)
+    if fn == 'journal.html' or fn in journal.BY_PAGE:
+        found = _journal(fn, lang, org, page)
+        wp['mainEntity'] = {'@id': found[0]['@id']}
+        nodes += found
     if faq:
         nodes.append({'@type': 'FAQPage', '@id': f'{SITE_URL}{path}#faq', 'isPartOf': {'@id': page}, 'mainEntity': [
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]})
@@ -228,7 +262,7 @@ def rebase(text, prefix):
 def publish(text, fn, lang='ru'):
     """Имена файлов генератора → публичные адреса от корня сайта; @ru и @en — эта же страница на другом языке."""
     text = re.sub(r'(?<=href=")@(\w+)(?=")', lambda m: url(fn if fn in PAGES else 'index.html', m[1]), text)
-    text = re.sub(r'(?<=href=")([a-z-]+\.html)(?=["?#])', lambda m: url(m[1], lang), text)
+    text = re.sub(r'(?<=href=")([a-z0-9-]+\.html)(?=["?#])', lambda m: url(m[1], lang), text)
     return rebase(text, '/')
 
 

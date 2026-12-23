@@ -1,0 +1,285 @@
+{
+ "title": "How to Choose a Digital Event Platform: Three Checks Before Launch",
+ "cardTitle": "How to choose an event platform: three checks before launch",
+ "excerpt": "What to ask for in a demo, how to test your team’s side of the work, and what happens when something fails. A practical plan for choosing a service, from a participant’s first login to the final report.",
+ "lead": [
+  "Picture this: the forum opens in twenty minutes. A session has been moved to another room, a participant can’t find the login email, and a check-in staff member is holding a scanner for the first time. This is exactly when you find out how well you chose your digital platform.",
+  "You can test for this in advance. Ask the vendor for three short run-throughs: experience the event as a guest, complete a few tasks in the organizer dashboard, and work through something going wrong. Below is a script for these checks, along with a list of what to put in writing before launch."
+ ],
+ "cover": {
+  "alt": "Editorial illustration: check-in, a conference hall, and a networking area linked by a participant’s route, with an organizer holding a smartphone in the foreground.",
+  "caption": "It’s easier to judge a platform by the participant’s whole journey, from login to a useful outcome.",
+  "credit": "Illustration created with AI for Nematic Journal"
+ },
+ "body": [
+  {
+   "type": "summary",
+   "title": "What you’ll have after the checks",
+   "items": [
+    "A clear idea of whether participants can complete the main steps on their own.",
+    "A list of what your team handles itself and which tasks require the vendor.",
+    "An agreed procedure for failures and a clear picture of what you’ll receive after the event."
+   ]
+  },
+  {
+   "type": "h2",
+   "id": "start-with-scenario",
+   "text": "Start by describing the day of the event"
+  },
+  {
+   "type": "p",
+   "text": "Before you meet with vendors, write down what participants and your team need to do. For a conference, that might mean logging in to the app, choosing sessions, meeting a colleague, and asking a speaker a question. For an exhibition, it’s finding a booth and saving a contact. For an internal event, it’s employees getting to know each other and completing a task together."
+  },
+  {
+   "type": "p",
+   "text": "From this list, pick three to five must-have scenarios. If the goal is business networking, for example, seeing a directory of people isn’t enough. You need to walk the entire path: find the right person, propose a meeting, get a reply, and see where it will take place. Every feature should lead to something the participant actually does."
+  },
+  {
+   "type": "callout",
+   "title": "A requirement you can work with",
+   "text": "“A participant finds the right expert, proposes a meeting time, and sees a confirmation.” You can test a requirement like this in a demo. “The platform has networking” leaves far too much unknown."
+  },
+  {
+   "type": "p",
+   "text": "Send the scenarios to every candidate along with the basic conditions: the event format and date, expected number of participants, venue specifics, required languages, and any systems the platform will need to exchange data with. That makes it easier to compare proposals against the same set of tasks."
+  },
+  {
+   "type": "h2",
+   "id": "guest-journey",
+   "text": "Check 1. Take the participant’s journey on your own phone"
+  },
+  {
+   "type": "p",
+   "text": "Ask for a test link and go through the steps yourself. Everything can look obvious on the presenter’s screen: they know where every button is. Your future guest will be seeing the interface for the first time."
+  },
+  {
+   "type": "h3",
+   "text": "Start with the invitation and login"
+  },
+  {
+   "type": "p",
+   "text": "Open the invitation, go to the service, and try to find the next session. Notice how many times you have to enter your details, whether the login method is clear, and where to turn if the email with the code never arrives. Test the scenario on the devices your audience uses, including opening the link from an email or messaging app."
+  },
+  {
+   "type": "p",
+   "text": "A browser version can reduce the number of steps at the start. For other tasks, a standalone app makes sense. The choice depends on your circumstances: whether you need device features, how participants get access, and what has to be prepared in advance. What matters is seeing a working journey in the specific format you’ve chosen."
+  },
+  {
+   "type": "h3",
+   "text": "Take one action all the way to a result"
+  },
+  {
+   "type": "p",
+   "text": "Add a session to a personal schedule, open its room on the map, ask a question, or book a meeting. Check the confirmation: people need to know that the action went through and what to do next. If the next step means registering again in another service, find out whether that transition can be connected."
+  },
+  {
+   "type": "p",
+   "text": "Look separately at what different groups will see: guests, speakers, partners. Their tasks and access rights may differ. A few test profiles are enough for a first run-through; you don’t need participants’ real personal data."
+  },
+  {
+   "type": "h3",
+   "text": "Check that engagement activities have a purpose"
+  },
+  {
+   "type": "p",
+   "text": "A poll, game, or leaderboard should have a clear role in the program. Ask to see one complete episode: the host announces the activity, a participant joins, submits a response, and sees the result. Find out who moderates questions and what happens to the results afterward."
+  },
+  {
+   "type": "p",
+   "text": "If the activity involves points and prizes, follow it through to the moment a reward is handed out. Participants need clear rules, and the team needs a way to verify completion. A leaderboard alone doesn’t explain what behavior you’re rewarding."
+  },
+  {
+   "type": "h2",
+   "id": "organizer-work",
+   "text": "Check 2. Work in the organizer dashboard"
+  },
+  {
+   "type": "p",
+   "text": "Now switch roles. Ask for access with the same permissions your team will have and make a typical change: move a session, update a speaker profile, or add an announcement for one group. Then check the result on a participant’s phone."
+  },
+  {
+   "type": "p",
+   "text": "The whole chain matters here: who changes the data, whether approval is needed, when the update becomes visible, and how the right people find out about it. Editing text in the program and sending a notification are different actions, so it’s worth knowing in advance which of them happen automatically."
+  },
+  {
+   "type": "list",
+   "items": [
+    "Which changes does the team make itself, and which go to support?",
+    "Can you limit a staff member’s access to their own area of work?",
+    "How do you correct a mistake and check what has changed?",
+    "Who is responsible for having the content, participant database, and equipment ready for launch?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Sort your wishes into settings in the existing product, integrations, and new development. Being able to change a room quickly doesn’t mean a new booking process can be added overnight. Anything that affects logic, timelines, or cost needs to be assessed before the day of the event."
+  },
+  {
+   "type": "callout",
+   "title": "Lock in a baseline version",
+   "text": "Before the technical run-through, agree on which scenarios have been approved and how later changes will be accepted. After any significant change, retest the related steps: a new setting can affect registration, access rights, or notifications."
+  },
+  {
+   "type": "h2",
+   "id": "failure-rehearsal",
+   "text": "Check 3. Work through a failure before it happens"
+  },
+  {
+   "type": "p",
+   "text": "Together with the vendor, choose several situations that could genuinely bring your program to a halt: a weak connection at the entrance, a participant’s code that won’t open, an error in the list, a device failure. Each one needs a clear procedure for on-site staff."
+  },
+  {
+   "type": "image",
+   "src": "media/journal/2026-09-platform-check/rehearsal.webp",
+   "alt": "Editorial illustration: a check-in staff member verifies a participant by phone, with a tablet and a backup list ready nearby.",
+   "width": 1536,
+   "height": 1024,
+   "caption": "A backup plan is useful when the team knows when and how to use it.",
+   "credit": "Illustration created with AI"
+  },
+  {
+   "type": "h3",
+   "text": "Pin down what works without internet"
+  },
+  {
+   "type": "p",
+   "text": "“Works offline” is too vague to sign off on. Ask for a list of what must be downloaded to the device in advance, which actions are available without a connection, and what happens when it comes back. Reading a saved program, checking in a participant, and receiving new messages may each have different limitations."
+  },
+  {
+   "type": "p",
+   "text": "If several check-in points operate offline, discuss separately when their data is reconciled. For example, can a staff member at the second entrance find out about the first check-in while both devices are offline? A question like this helps you set admission rules in advance and explain them to the team."
+  },
+  {
+   "type": "h3",
+   "text": "Agree on who acts when there’s a problem"
+  },
+  {
+   "type": "p",
+   "text": "The team should have a specific support contact, agreed working hours, and a process for escalating urgent issues. Establish who decides to switch to the backup procedure and who tells the staff. Having a support chat doesn’t mean a specialist will be on duty during your evening event."
+  },
+  {
+   "type": "p",
+   "text": "Tie load testing to an action, too: how many people log in, vote, or send files at the same time. The number of registered users says little by itself about the peak in the first few minutes of a session. Ask how a comparable scenario was tested and what conditions your venue needs to provide."
+  },
+  {
+   "type": "p",
+   "text": "Hold the final run-through on real devices and, if possible, at the venue. The people who will be working on the day should take part. A vendor demo and a rehearsal with your own crew serve different purposes."
+  },
+  {
+   "type": "h2",
+   "id": "useful-results",
+   "text": "Decide in advance which data will help you evaluate the result"
+  },
+  {
+   "type": "p",
+   "text": "Before launch, write down the questions the final report should answer. Which sessions were attended? Which questions did the audience respond to? How many of the proposed meetings were confirmed? Then find out which actions the platform actually records and in what form you’ll receive the data."
+  },
+  {
+   "type": "image",
+   "src": "media/journal/2026-09-platform-check/results.webp",
+   "alt": "Editorial illustration: a team of organizers discusses notes and a venue plan after an event.",
+   "width": 1536,
+   "height": 1024,
+   "caption": "A useful report helps you make the next decision: change the program, the communications, or the layout of the space.",
+   "credit": "Illustration created with AI"
+  },
+  {
+   "type": "p",
+   "text": "Keep similar metrics apart. A session added to favorites shows interest, a check-in at the door is a recorded visit, and a poll response is participation in a specific activity. None of them automatically proves satisfaction or commercial impact."
+  },
+  {
+   "type": "table",
+   "caption": "Connect the organizer’s question to an observable action",
+   "head": [
+    "What we want to know",
+    "What to request",
+    "What to keep in mind"
+   ],
+   "rows": [
+    [
+     "Did guests make it to the session?",
+     "Check-in data from the door, if this scenario is set up",
+     "Without tracking exits, you can’t say exactly how many people stayed in the room"
+    ],
+    [
+     "Did the networking tools help?",
+     "Meeting requests and confirmations",
+     "A confirmed meeting didn’t necessarily take place"
+    ],
+    [
+     "How did the audience rate the program?",
+     "Survey responses along with the number of respondents",
+     "Respondents’ opinions don’t necessarily reflect those of all participants"
+    ]
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Ask for a sample export before you sign the contract. Agree on the fields, format, delivery date, access to materials after the event, and the procedure for deleting data. These are matters of project organization: the rules you need depend on what information you collect and who works with it."
+  },
+  {
+   "type": "h2",
+   "id": "scope-and-price",
+   "text": "Compare prices for the same scope of work"
+  },
+  {
+   "type": "p",
+   "text": "Two proposals with the same product name can include different work. One covers content preparation, a technical run-through, and support; the other covers only access to the service. Bring the proposals to the same scope first, then compare prices."
+  },
+  {
+   "type": "list",
+   "items": [
+    "Setup: structure, design, and uploading materials and the participant database.",
+    "Additional work: integrations, custom features, new scenarios.",
+    "Launch: team training, equipment checks, rehearsal.",
+    "Support: on-duty hours, remote assistance, or on-site work.",
+    "Wrap-up: report, exports, length of access, and ongoing storage of materials."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Find out separately which costs depend on the number of users, message volume, file storage, or external services. Ask the vendor to specify how additional work is approved. A good estimate shows what will happen to the budget if the task changes."
+  },
+  {
+   "type": "h2",
+   "id": "acceptance-checklist",
+   "text": "A short acceptance checklist before launch"
+  },
+  {
+   "type": "p",
+   "text": "Collect the results of the three run-throughs in one document. For each scenario, note the person responsible, the test result, and any remaining limitations. It will come in handy at your final meeting with the vendor."
+  },
+  {
+   "type": "list",
+   "items": [
+    "A participant logs in using the chosen method and completes the main actions unaided.",
+    "Permissions for guests, speakers, and staff have been checked with test profiles.",
+    "A program change travels from the organizer dashboard to the right audience.",
+    "The engagement activity has been tested end to end: joining, action, result, closing.",
+    "Staff have rehearsed a lost connection or another failure that matters to the project.",
+    "The team knows the support contacts, working hours, and backup procedures.",
+    "Export contents, delivery dates, and post-event access have been agreed.",
+    "The scope of work and the process for estimating changes are in writing."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "If a step hasn’t passed, record it as an open task with an owner and a deadline. That way, the decision on readiness rests on tested scenarios, and the team has a shared reference for the day of the event."
+  },
+  {
+   "type": "callout",
+   "title": "Where to start right now",
+   "text": "Write down three things your participant must be able to do and send them to the vendor before the demo. Ask to do them yourself, then have the vendor show you the organizer’s side and one backup scenario. That’s enough to make the first conversation a concrete one."
+  },
+  {
+   "type": "p",
+   "text": "To see what the format can look like, take a look at the [Nematic event app](events-app.html) and [on-site check-in](events-checkin.html). Bring your own scenarios to the project discussion: they make it easier to define the features you need, the preparation involved, and the limits of support."
+  },
+  {
+   "type": "p",
+   "text": "The starting point for this topic was [“An Organizer’s Ten Friends,”](https://eventplatform.ru/desyat-druzej-organizatora) an EventPlatform article on choosing a digital service. In this piece, we’ve offered our own script for testing a platform and an acceptance checklist for your team."
+  }
+ ],
+ "seoTitle": "How to Choose an Event Platform: Three Checks Before Launch",
+ "seoDescription": "How to test a digital event platform: the participant journey, the organizer’s work, and failure plans. Vendor questions, analytics, and an acceptance checklist."
+}

@@ -1,0 +1,271 @@
+{
+ "title": "Event Gamification: How to Design a Game with a Clear Outcome",
+ "cardTitle": "Event gamification: from goal to game",
+ "excerpt": "We break down a game mechanic using participant networking as an example: how to connect tasks, progress, and rewards, avoid a race for points, and evaluate the outcome. At the end, a brief for your team.",
+ "lead": [
+  "Participants scan badges, rack up points, and watch the leaderboard. The screen shows plenty of activity. But did people make meaningful connections, or did they just swap codes to win a prize? The answer depends on which action the organizer decided to award points for.",
+  "Let’s look at how to design gamification around the goal of an event: offer people a useful action, tie it to progress in the game, and agree in advance on what counts as a result. Our example will be networking among participants at a professional conference."
+ ],
+ "cover": {
+  "alt": "Editorial illustration: four conference participants at a round table build a bridge together from separate pieces; task cards and a phone showing progress marks lie nearby.",
+  "caption": "A shared task can give people a reason to meet: participants discuss a solution and see the result of working together.",
+  "credit": "Illustration created with AI for Nematic Journal"
+ },
+ "body": [
+  {
+   "type": "summary",
+   "title": "What we’ll cover",
+   "items": [
+    "How to translate an event goal into participant actions.",
+    "How to connect tasks, progress, and rewards, using a single example.",
+    "What to check before launch and how to read the results without overstating them."
+   ]
+  },
+  {
+   "type": "h2",
+   "id": "start-with-action",
+   "text": "Start with the action that isn’t happening now"
+  },
+  {
+   "type": "p",
+   "text": "In the research definition by Sebastian Deterding and his co-authors, gamification is the use of game design elements in non-game contexts. On its own, that definition promises neither higher sales, nor learning, nor useful connections. The outcome depends on the problem a specific scenario is meant to solve. [Source of the definition](https://researcher.itu.dk/p/en/research-outputs/from-game-design-elements-to-gamefulness-defining-gamification)."
+  },
+  {
+   "type": "p",
+   "text": "For an organizer, there is a simple and useful starting point: what should participants do at the event, and what is stopping them? “Increase engagement” is too broad. “Help a guest meet a peer from another company and discuss a work challenge they share” is already something you can design a mechanic around."
+  },
+  {
+   "type": "p",
+   "text": "One possible barrier is the awkwardness of a first conversation. In that case, the game should give people a reason to introduce themselves, a topic, and a clear way to wrap up the encounter. If the problem is that people can’t find the right room, fix the wayfinding first. A game trail is no substitute for a missing sign."
+  },
+  {
+   "type": "callout",
+   "title": "Test your wording",
+   "text": "After the phrase “we want to engage participants,” add “so that they…” What follows should be an observable action: discuss, try, choose, explain, or agree. Then state how that action benefits the participants themselves."
+  },
+  {
+   "type": "p",
+   "text": "An entertaining break can be a legitimate goal, too. You don’t necessarily need an elaborate system of points and analytics to judge how well it worked. For any format, it is enough to be honest about the effect you expect and choose a mechanic to match."
+  },
+  {
+   "type": "h2",
+   "id": "participant-value",
+   "text": "Define what’s in it for the participant"
+  },
+  {
+   "type": "p",
+   "text": "The organizer wants an exchange of experience and new business connections. The guest needs an answer to a more personal question: why spend a break on a task when they could spend it over coffee? “You’ll get ten points for it” explains the rules, but it doesn’t yet explain the value."
+  },
+  {
+   "type": "p",
+   "text": "The offer might sound like this: “Find a peer with a similar challenge, swap techniques that work, and save one idea for your own project.” Now people have a reason to join in, even if they have no intention of topping the leaderboard."
+  },
+  {
+   "type": "p",
+   "text": "A prize can support that interest. But check in advance whether the task still makes sense without the reward. If collecting random contacts earns a higher spot in the rankings than having conversations does, participants may quite rationally choose to do exactly that."
+  },
+  {
+   "type": "list",
+   "items": [
+    "Explain the first step in one short instruction.",
+    "State roughly how long it takes and when it ends.",
+    "Let people opt out or choose a different way to take part.",
+    "Don’t turn essential event information into a reward that has to be earned."
+   ]
+  },
+  {
+   "type": "h2",
+   "id": "example",
+   "text": "An example: meeting through a shared challenge"
+  },
+  {
+   "type": "p",
+   "text": "Imagine a professional conference. The program includes a half-hour networking slot, and the audience is made up of people from different companies. What follows is a hypothetical scenario to discuss with your team, not a description of a completed project or a ready-made feature of a particular platform."
+  },
+  {
+   "type": "h3",
+   "text": "Step 1. Choose a topic"
+  },
+  {
+   "type": "p",
+   "text": "On entering the activity, each person chooses one work challenge they are willing to discuss, such as onboarding new employees, internal communications, or knowledge sharing. Each topic has its own table or area with a clearly visible sign. Participants can also suggest their own topic and ask the host to help them find someone to talk to."
+  },
+  {
+   "type": "h3",
+   "text": "Step 2. Build a joint answer"
+  },
+  {
+   "type": "p",
+   "text": "At the table, participants need to find a conversation partner from another company. Each briefly describes their situation, and then the pair chooses one technique worth trying. The result is a shared card with three fields: the challenge, the proposed approach, and the first action to take after the conference. It should not contain any confidential details."
+  },
+  {
+   "type": "p",
+   "text": "In the game layer, this card becomes one piece of a shared “solution map.” The group has a joint mission: collect at least one solution for each of the three topics. An accepted card unlocks the corresponding sector of the map, and filling in every sector unlocks the final task. Pairs can choose their topic and approach while seeing where the group still needs help. Points are optional here: the map itself shows progress."
+  },
+  {
+   "type": "h3",
+   "text": "Step 3. Share what you found"
+  },
+  {
+   "type": "p",
+   "text": "In the final task, pairs look through each other’s solutions and choose an idea they would like to discuss in more depth. If both people agree to stay in touch, they exchange contact details in whatever way suits them. The host closes the session with a few short stories and explains where the collection of ideas will be available."
+  },
+  {
+   "type": "p",
+   "text": "The entire sequence is built on the substance of the conversation. Scanning a code or tapping a button can confirm a step, but it doesn’t become the main goal. If a physical prize is needed, choose it once the rules and the value of taking part are clear."
+  },
+  {
+   "type": "table",
+   "caption": "How the goal, the game action, and the result connect in the hypothetical scenario",
+   "head": [
+    "Goal",
+    "What the participant does",
+    "What can be recorded"
+   ],
+   "rows": [
+    [
+     "Start a meaningful conversation",
+     "Chooses a topic and finds a conversation partner",
+     "The chosen topic and the fact that the task was started"
+    ],
+    [
+     "Exchange experience",
+     "Works with a partner to define an approach to the challenge",
+     "A completed solution card"
+    ],
+    [
+     "Set up a follow-up",
+     "Chooses a first step and exchanges contact details if they wish",
+     "The intention to try the idea; actual action is verified separately"
+    ]
+   ]
+  },
+  {
+   "type": "h2",
+   "id": "rules",
+   "text": "Check what behavior the rules reward"
+  },
+  {
+   "type": "p",
+   "text": "Read the rules through the eyes of someone who wants to get the reward faster than anyone else. This is a useful test even with a well-meaning audience: the system itself can nudge people toward actions the organizer doesn’t want."
+  },
+  {
+   "type": "h3",
+   "text": "Points for the number of contacts"
+  },
+  {
+   "type": "p",
+   "text": "If every badge scan earns points, the easy strategy is to work the room and collect as many codes as possible. To encourage meaningful connections, you can cap the number of meetings that count and give credit for a joint result. Even so, a completed card only confirms that the task was done; the quality of the connection is better discussed with the participants themselves."
+  },
+  {
+   "type": "h3",
+   "text": "A reward for the fastest"
+  },
+  {
+   "type": "p",
+   "text": "A race against the clock can undermine a task that calls for reflection and an exchange of experience. For that kind of scenario, it makes more sense to set a shared time frame and a clear completion threshold. If you do need winners, describe the judging criteria, the process for resolving disputes, and what happens in a tie ahead of time."
+  },
+  {
+   "type": "h3",
+   "text": "One leaderboard for everyone"
+  },
+  {
+   "type": "p",
+   "text": "Before the start, check whether conditions are equal: does everyone have access to the tasks, is there enough time, and does the format work for those who came alone or joined late? Sometimes individual progress or a shared group result suits the goal better than ranking everyone against everyone else."
+  },
+  {
+   "type": "callout",
+   "title": "A test before sign-off",
+   "text": "Ask a colleague to find the shortest route to the reward without achieving the goal of the event. If that route is obvious, change the action that earns credit or change the rules. Don’t count on participants to fix the logic of the mechanic for you."
+  },
+  {
+   "type": "h2",
+   "id": "rehearsal",
+   "text": "Use the rehearsal to test both the interface and the host’s role"
+  },
+  {
+   "type": "p",
+   "text": "Give the scenario to several colleagues who weren’t involved in developing it. First, ask them to go through it using only the instructions. Note where they ask questions, argue about the rules, or lose track of the next step. Explanations from the author often hide flaws in the scenario, and the author won’t be standing next to every participant at the venue."
+  },
+  {
+   "type": "list",
+   "items": [
+    "Entry: people understand where to join and what to do first.",
+    "Transition: after a task, it is clear what has been accepted and where to go next.",
+    "Credit: it is clear who confirms the result and how to correct a mistake.",
+    "Hosting: the explanation, assistance, and wrap-up are all planned.",
+    "Backup: there is a known procedure if a phone dies or the connection drops."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "In the solution map example, paper cards and help from the host can serve as the backup. Decide in advance how those results will make it into the shared collection. Whether someone can take part shouldn’t depend on whether they had time to charge their phone."
+  },
+  {
+   "type": "p",
+   "text": "Only then should you choose the tools: a tasks section in an app, a response form, a progress screen, or a paper kit. A digital service is useful where it simplifies an action, saves a result, or removes manual work. An extra sign-up for the sake of one short task, on the other hand, can make it harder to join in."
+  },
+  {
+   "type": "h2",
+   "id": "measure",
+   "text": "Separate game activity from the event outcome"
+  },
+  {
+   "type": "p",
+   "text": "Look at completion first: how many people were invited, started the scenario, and made it to the end. Every metric needs a clear denominator. Otherwise, it is easy to make the same activity look far more successful than it was."
+  },
+  {
+   "type": "callout",
+   "title": "A hypothetical calculation",
+   "text": "Of 100 people invited, 60 started the task and 36 finished it. The completion rate is 60% among those who started and 36% among all those invited. Both numbers are correct, but they answer different questions. This illustrates the calculation; it is not a result from a Nematic project."
+  },
+  {
+   "type": "p",
+   "text": "Then return to the original goal. For interest-based networking, you can ask whether people had a useful conversation and found a reason to stay in touch. For an exchange of experience, look at what the cards say and ask people to name an idea they are ready to try. The number of clicks helps show how the interface was used, but it doesn’t answer these questions on its own."
+  },
+  {
+   "type": "p",
+   "text": "In a short report, it helps to separate three levels: observed actions, participant responses, and subsequent changes. The last level requires a separate check after the event. Even if someone later put an idea they found into practice, you can’t attribute the entire effect to the game alone without weighing other factors."
+  },
+  {
+   "type": "p",
+   "text": "Don’t turn the final leaderboard into an assessment of someone’s professional ability. When they joined, how familiar they were with the mechanic, who they were paired with, and technical conditions could all have affected their game result. This kind of data is useful primarily for reviewing the scenario itself and discussing the experience; serious conclusions about people require a different basis."
+  },
+  {
+   "type": "h2",
+   "id": "brief",
+   "text": "Put the mechanic into a one-page brief"
+  },
+  {
+   "type": "p",
+   "text": "Before handing the job to a contractor, write down eight answers. They will help you agree not only on how the game looks, but also on what really needs to happen at the venue."
+  },
+  {
+   "type": "list",
+   "items": [
+    "Goal: which participant action needs support?",
+    "Audience: what do people already know, what do they want, and what keeps them from joining in?",
+    "Promise: what will people gain in return for their time?",
+    "Scenario: how do the entry, the main action, and the finish connect?",
+    "Rules: what counts, who confirms the result, and how are disputes resolved?",
+    "Motivation: are individual progress and a shared result enough, or do you need competition and prizes?",
+    "Launch: who runs the activity, helps participants, and activates the backup scenario?",
+    "Evaluation: which actions do we record, what questions do we ask, and when do we discuss the conclusions?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "If the mechanic has points and eye-catching visuals but no answers to these questions yet, go back to the scenario. You can start with a single task and a small group: test the instructions, see where people first get stuck, and only then expand the program."
+  },
+  {
+   "type": "p",
+   "text": "To bring it to life, you could use an [event app](events-app.html), a [quest on iPads and phones](events-quest.html), or [audience engagement activities](events-interactive.html). The choice depends on the venue, the audience, and the actions you need. And our [guide to choosing a platform](journal-kak-vybrat-platformu-dlya-meropriyatiya.html) will help you vet the digital tool itself before launch."
+  },
+  {
+   "type": "p",
+   "text": "The topic was suggested by Oleg Kryuchkov’s article [“Five Criteria for Gamification”](https://eventplatform.ru/game5). Here we have developed it into an independent example of activity design; the scenario, brief, and hypothetical calculation were prepared by the Nematic Journal editorial team."
+  }
+ ],
+ "seoTitle": "Event Gamification: From Goal to Game",
+ "seoDescription": "How to design event gamification: a sample networking mechanic, scoring rules, scenario testing, and evaluating the outcome. Includes a brief for organizers."
+}

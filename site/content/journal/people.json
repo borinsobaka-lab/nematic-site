@@ -1,0 +1,7 @@
+{
+ "milana-shirshikova": {"name": "Милана Ширшикова", "avatar": "media/journal/people/milana-shirshikova.webp", "focus": "50% 35%"},
+ "viktor-zaveryukha": {"name": "Виктор Заверюха", "avatar": "media/journal/people/viktor-zaveryukha.webp", "focus": "50% 45%"},
+ "roman-kruchenik": {"name": "Роман Крученик", "avatar": "media/team/roman-sm.webp", "focus": "50% 32%", "job": "CEO, Nematic",
+  "bio": "Коммерческий лидер с опытом более 20 лет в продажах, развитии бизнеса и управлении командами."},
+ "vladimir-borin": {"name": "Владимир Борин", "avatar": "media/team/vladimir-sm.webp", "focus": "50% 40%", "job": "CTO, Nematic"}
+}

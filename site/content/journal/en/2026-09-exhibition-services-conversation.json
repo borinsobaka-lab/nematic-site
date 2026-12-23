@@ -1,0 +1,191 @@
+{
+ "title": "How Digital Services Help Organizers, Exhibitors, and Visitors: A Conversation with Roman Kruchenik",
+ "cardTitle": "Who benefits from a digital exhibition",
+ "excerpt": "Roman Kruchenik on the three sides of an exhibition: how to connect preparation, navigation, meetings, and results without unnecessary screens or unfounded promises.",
+ "lead": [
+  "Several scenarios play out at an exhibition at once. The organizer has to manage the program and the flow of people. The exhibitor wants to meet those who can use their product. The visitor is trying to find the right booths, conversations, and materials in limited time. A single digital service can help all three, provided it is designed around what they do rather than around a feature list.",
+  "What follows is an editorially prepared conversation. Milana Shirshikova asks the questions; the answers are based on [Roman Kruchenik’s published remarks](https://eventplatform.ru/kak_servisy_uluchshayutraboru_igrokov_rynka_kongresno-vystavochnyh_uslug) and materials from the Nematic team. It is not a verbatim transcript of a new interview. Roman is the CEO of Nematic."
+ ],
+ "cover": {
+  "alt": "Editorial illustration: specialists discuss a model of an exhibition hall with routes between booths, session rooms, and meeting areas.",
+  "caption": "An exhibition becomes easier to understand when the routes of the organizer, exhibitor, and visitor are considered together.",
+  "credit": "Illustration created with AI for Nematic Journal"
+ },
+ "body": [
+  {
+   "type": "summary",
+   "title": "What this conversation covers",
+   "items": [
+    "Why the digital layer of an exhibition should be designed for the organizer, exhibitor, and visitor from the outset.",
+    "Which data and processes to prepare before the venue opens.",
+    "How to tell useful meetings and actions from attractive but superficial numbers."
+   ]
+  },
+  {
+   "type": "h2",
+   "id": "three-sides",
+   "text": "An exhibition has no single user"
+  },
+  {
+   "type": "qa",
+   "question": "Milana: Who is the real customer for an exhibition’s digital service: the organizer or the participant?",
+   "answer": [
+    "The organizer signs the contract, but several parties live with the service. The event team cares about control, up-to-date information, and a clear result. The exhibitor needs to present their offering to the right people and arrange a meaningful conversation. The visitor hasn’t come to study an interface; they’ve come to get something done: compare solutions, find a partner, get to a session, or pick up materials.",
+    "If you optimize only for the organizer’s report, you can end up with lots of check marks and little value on the floor. If you build a beautiful catalog for visitors but forget who updates the booth profiles and the schedule, it will quickly go out of date. I would start by mapping what each side does and where those actions intersect."
+   ],
+   "person": "roman-kruchenik"
+  },
+  {
+   "type": "qa",
+   "question": "Milana: Where does the most costly gap between these sides usually appear?",
+   "answer": [
+    "In the handover of context. The organizer has promoted an area, the exhibitor is waiting for the right audience, and the visitor doesn’t understand why they should go there. Or a visitor has arranged a meeting but doesn’t know where it will take place or how to get there in time after a talk. Everyone in the process knows something, but that knowledge doesn’t reach the next step.",
+    "That is why it is more useful to test the connections than individual screens. Can you go from a solution description to the exhibitor’s profile, see their location on the map, choose a time to talk, and save the materials? If the chain breaks, adding one more feature won’t fix the problem."
+   ],
+   "person": "roman-kruchenik"
+  },
+  {
+   "type": "h2",
+   "id": "before-opening",
+   "text": "A useful exhibition starts before the doors open"
+  },
+  {
+   "type": "qa",
+   "question": "Milana: What needs to be prepared in advance so that the digital catalog isn’t just a list of logos?",
+   "answer": [
+    "First and foremost, informative profiles. What is the company showing, who is it for, what can you ask them, where is the booth, and who is responsible for keeping the information current? A name and a booth number help you find an exhibitor, but they don’t help you understand why you should visit. A good profile saves both sides time: the visitor arrives with a specific interest, and the booth team can get straight to the point.",
+    "Update rules matter, too. At a large event, speakers, demo times, and team lineups change. You need to assign an owner for each type of data in advance and agree on how a change makes its way into the app, the map, and communications. Technology doesn’t replace the editorial process; it makes the result of that process available to people."
+   ],
+   "person": "roman-kruchenik"
+  },
+  {
+   "type": "qa",
+   "question": "Milana: And does a visitor need an extensive personal account before the exhibition?",
+   "answer": [
+    "What they usually need is a quick start: state the purpose of the visit, mark a couple of interests, save some sessions or booths, and see who they could meet. Making someone fill out a detailed profile just to access the basic program is a bad trade. The value should appear before form fatigue does.",
+    "Personalized suggestions are appropriate if you can explain where they come from: “You’re looking for equipment for a small venue; this company is showing a similar solution.” But a suggestion remains a suggestion. The full catalog, program, and map are also available to those who have shared nothing about themselves."
+   ],
+   "person": "roman-kruchenik"
+  },
+  {
+   "type": "image",
+   "src": "media/journal/2026-09-exhibition-services-conversation/exhibitor.webp",
+   "alt": "Editorial illustration: a booth representative listens to an exhibition visitor who is showing the topic of their inquiry on a phone.",
+   "width": 1536,
+   "height": 1024,
+   "caption": "Context before a meeting helps turn random foot traffic into a purposeful conversation.",
+   "credit": "Illustration created with AI for Nematic Journal"
+  },
+  {
+   "type": "h2",
+   "id": "on-site",
+   "text": "At the venue, the service should help people act"
+  },
+  {
+   "type": "qa",
+   "question": "Milana: How can you tell in the first fifteen minutes that a digital scenario is well designed?",
+   "answer": [
+    "Look at the entrance and the first choice. A person finds their invitation, checks in without needless repetition, and understands where their next session or the right hall is. The staff member at the desk quickly sees the result of the check and knows what to do if a code won’t open or the connection drops. Those first minutes set the level of trust in the entire service.",
+    "Digital check-in doesn’t do away with signs, people, and a backup procedure. At an exhibition, the physical environment still comes first. [Nematic’s check-in service](events-checkin.html) can support verification at the entrance, and a [venue map](events-map.html) can help people find a room or booth. But the project scenario has to be rehearsed with the venue team; otherwise, a convenient screen will prove useless in a line."
+   ],
+   "person": "roman-kruchenik"
+  },
+  {
+   "type": "qa",
+   "question": "Milana: Exhibitors are often asked how many people visited their booth. Is that enough to judge the value?",
+   "answer": [
+    "No. Traffic matters for booth planning, but it doesn’t show the quality of a contact. Ten quick scans and three substantive meetings are different results. I would distinguish between interest in a company profile, a meeting request, a confirmed conversation, and further contact. And I wouldn’t claim that every digital signal equals a sale.",
+    "It helps exhibitors to define in advance what counts as a promising inquiry, who will continue the dialogue after the exhibition, and what information the visitor agrees to share. The service can help preserve the context and keep an agreement from getting lost. The content of private messages and the commercial outcome belong to the people in the conversation, not to the organizer’s overall statistics."
+   ],
+   "person": "roman-kruchenik"
+  },
+  {
+   "type": "qa",
+   "question": "Milana: Where do audience engagement activities and game mechanics fit in?",
+   "answer": [
+    "Where they help a person take a meaningful step. For example, a trail through themed booths might invite people to compare several approaches to the same problem, ask a specialist a question, and save what they concluded. For the organizer, it is a way to direct attention; for the exhibitor, a reason to show the product; for the visitor, a structured introduction to the topic.",
+    "But awarding points for every walk past a booth creates movement without substance. The mechanic should be voluntary, short, and clear, and it should have a place in the actual schedule. If an activity distracts people from meetings they planned themselves, it should be changed. We wrote separately about starting with an action rather than a leaderboard in our [gamification guide](journal-geymifikaciya-meropriyatiya-ot-zadachi-k-igre.html)."
+   ],
+   "person": "roman-kruchenik"
+  },
+  {
+   "type": "qa",
+   "question": "Milana: Can you show how this fits together for a single exhibitor, without listing features?",
+   "answer": [
+    "Imagine a company that has brought equipment for small concert venues to an exhibition. In the catalog, it explains not only the specifications but also the problem it solves. A visitor is looking for a way to speed up venue setup, sees the company’s profile, saves a demo, and finds the booth on the map after a relevant session. They arrive with a question already in mind, and the booth representative knows where to start the conversation.",
+    "After the demo, they agree to continue the discussion and, if the visitor consents, exchange contact details and materials. In this scenario, the value doesn’t come from a magical recommendation. It comes from the sequence: an accurate description, convenient search, a real meeting, and a clear next step. Remove even one link, and the digital showcase goes back to being just a list of companies."
+   ],
+   "person": "roman-kruchenik"
+  },
+  {
+   "type": "h2",
+   "id": "after-event",
+   "text": "After the exhibition, an explanation matters more than a single final count"
+  },
+  {
+   "type": "qa",
+   "question": "Milana: Which numbers would you show the organizer after the exhibition hall closes?",
+   "answer": [
+    "First, the ones that can inform a decision. Where was entry slow? Which sections of the program did people search for most? Which areas did they find through the map? At which steps were meetings canceled or left unconfirmed? Metrics should be tied to the purpose of the event, not piled into a long report simply because they are available.",
+    "And always state the limits of each signal. A saved booth shows interest, not a visit. A confirmed meeting shows an agreement, not that the conversation took place. Viewing a piece of material doesn’t prove it was useful. A stronger conclusion requires other sources, such as voluntary feedback from exhibitors and visitors."
+   ],
+   "person": "roman-kruchenik"
+  },
+  {
+   "type": "qa",
+   "question": "Milana: Doesn’t that kind of analysis turn into surveillance of visitors?",
+   "answer": [
+    "It shouldn’t. Aggregated answers and data that people have knowingly provided for a specific scenario are usually enough for the organizer. Visitors should understand what exhibitors can see, what the event team receives, and how to control the visibility of their profile. Consent to entry must not be treated as consent to any subsequent contact.",
+    "It is better to decide in advance which data is really needed, who will see it, how long it will be available, and what gets handed over after the project. This isn’t an extra legal screen tacked on at the end; it is part of how the service is built. If a rule is hard to explain in plain language, it is worth checking whether we are collecting more than we need."
+   ],
+   "person": "roman-kruchenik"
+  },
+  {
+   "type": "image",
+   "src": "media/journal/2026-09-exhibition-services-conversation/debrief.webp",
+   "alt": "Editorial illustration: after an exhibition, a team at a work table discusses the hall plan, booth areas, and meetings.",
+   "width": 1536,
+   "height": 1024,
+   "caption": "A good debrief shows which part of the route should change in the next project.",
+   "credit": "Illustration created with AI for Nematic Journal"
+  },
+  {
+   "type": "h2",
+   "id": "implementation",
+   "text": "The scenario first, then the toolset"
+  },
+  {
+   "type": "qa",
+   "question": "Milana: Is there a standard set of services that suits any exhibition?",
+   "answer": [
+    "There are recurring needs: registration, the program, a directory of participants and exhibitors, a map, communications, meetings, audience engagement, and final data. But the sequence and depth vary. A small professional exhibition may need only an accurate catalog and a convenient way to book a conversation. A large forum with several halls needs reliable navigation, coordinated visitor flows, and a more complex program.",
+    "I would start by choosing two or three user journeys that determine the success of the project and testing them from end to end. If standard modules cover the journey, great. If an important transition calls for an integration or a separate tool, that is a job for [custom development](development.html), not a reason to burden every visitor with a one-size-fits-all interface."
+   ],
+   "person": "roman-kruchenik"
+  },
+  {
+   "type": "qa",
+   "question": "Milana: What should you show at the first meeting with a team preparing an exhibition?",
+   "answer": [
+    "Not a catalog of capabilities, but one realistic day. For example, a visitor looks for solutions for their venue, saves two booths, arrives, gets through the entrance, finds the right hall, talks to a company representative, and returns to the material after the event. At each step, ask who provides the data, who updates it, who helps the person if something fails, and what remains after closing.",
+    "A walkthrough like this quickly shows where technology is needed and where people need to reach an agreement. It also helps define the scope of work: configuring an existing product, integration, or standalone development. The value of a service becomes apparent not when a screen is demonstrated, but when everyone at the exhibition can do what they came to do without unnecessary gaps."
+   ],
+   "person": "roman-kruchenik"
+  },
+  {
+   "type": "qa",
+   "question": "Milana: Can you just buy access to the service and leave all the preparation to the organizer?",
+   "answer": [
+    "You can, if the team has the time and the people to gather the data, check the profiles, configure permissions, run a rehearsal, and take responsibility for changes during the exhibition. But access to software isn’t the same as an event that is ready to go. When no one has been made responsible for these steps, the problem usually comes to light at the check-in desk or in a message from a visitor about the wrong room.",
+    "That is why I would discuss not only features and the license price, but also the scope of work: who uploads the content, who tests the route, who trains the staff, who is on duty at the venue, and in what form the team will receive the results. You can take on some of these tasks yourself and hand others to a partner. What matters is that the decision is deliberate and written down before launch."
+   ],
+   "person": "roman-kruchenik"
+  },
+  {
+   "type": "p",
+   "text": "A successful exhibition doesn’t go digital for the sake of a report or a trendy feature. Its services support real meetings, help visitors make their next decision, and give the team material for improving the next event. If you are planning a forum or an exhibition, you can start by describing a single participant’s route and discussing which Nematic tools that route really needs."
+  }
+ ],
+ "seoTitle": "Digital Services for Exhibitions: Roman Kruchenik Interview",
+ "seoDescription": "Nematic CEO Roman Kruchenik on digital services for exhibitions: how they support organizers, exhibitors, and visitors before, during, and after the event."
+}

@@ -1,0 +1,137 @@
+{
+ "title": "Fall 2026: Four Technology Signals for the Exhibition Industry",
+ "cardTitle": "Four technology signals for exhibitions this fall",
+ "excerpt": "AI helps visitors choose booths, analytics reveals interest in activations, digital matchmaking extends the show, and translation becomes part of the partner experience. We look at four cases from fall 2026.",
+ "lead": [
+  "Attendance makes an easy headline for a final report. It’s much harder to answer the questions that bring people to an exhibition in the first place: did the buyer find the right supplier, did the conversation happen, did the partner get the attention of its audience?",
+  "In fall 2026, several high-profile projects offered different ways to close this gap. We chose four cases from Europe, the United States, and Hong Kong. This isn’t a ranking of the “newest” technologies: some of these solutions have been evolving for years. What’s interesting is how they connect what people do on site with what happens afterward."
+ ],
+ "cover": {
+  "alt": "Editorial illustration: exhibition visitors move between booths, a meeting area, and a robot demonstration, with a personal route visible on a phone.",
+  "caption": "The exhibition experience is made up of several connected actions: find, meet, understand, and continue the conversation.",
+  "credit": "Illustration created with AI for Nematic Journal"
+ },
+ "body": [
+  {
+   "type": "summary",
+   "title": "In brief",
+   "items": [
+    "In Europe, an AI agent helps buyers search for exhibitors by need and plan a route through the show.",
+    "In Las Vegas, an organizer measures attention to sponsor areas without treating it as a commercial result.",
+    "In Hong Kong, digital matchmaking runs before and after the four days on site.",
+    "Translation and captions become an accessible service for guests and a new touchpoint for partners."
+   ]
+  },
+  {
+   "type": "h2",
+   "id": "ai-route",
+   "text": "1. Europe: from an exhibitor directory to a buyer’s route"
+  },
+  {
+   "type": "p",
+   "text": "On September 4, Alibaba.com [announced a partnership](https://www.prnewswire.co.uk/news-releases/alibabas-accio-launches-ai-exhibition-agent-across-leading-trade-shows-in-the-uk-and-europe-302869906.html) with Hyve Group, Business Show Media, and Raccoon Media Group. The plan is to use Accio Exhibition Agent at six trade shows in the UK and Europe. Two of them, Autumn Fair and Glee, already took place in September; the other events on the list fall in November 2026 and February 2027."
+  },
+  {
+   "type": "p",
+   "text": "Buyers can describe what they need in everyday language, get a list of suitable exhibitors with an explanation of each match, see where the booths are, and put together a route. The press release also mentions image search and a path from choosing a supplier to further purchasing steps. This is Alibaba.com’s own description of the features and rollout plan, not an independent assessment of how many deals the agent helped close."
+  },
+  {
+   "type": "callout",
+   "title": "What changes for the organizer",
+   "text": "A directory answers the question “Who’s taking part?” A route answers the question “Who should I see about my task?” Navigation like this requires good exhibitor data and a clear explanation of why the system recommends these particular companies."
+  },
+  {
+   "type": "p",
+   "text": "A useful way to evaluate a service like this is not the number of AI responses but the share of recommendations after which a person opened a company profile, came to the booth, or scheduled a conversation. There’s a substantial difference between those actions."
+  },
+  {
+   "type": "h2",
+   "id": "sponsor-measurement",
+   "text": "2. Las Vegas: attention to partners becomes measurable"
+  },
+  {
+   "type": "p",
+   "text": "At IMEX America on October 13–15, the organizers continued their collaboration with Zenus. According to [the company’s announcement](https://www.zenus.ai/post/zenus-and-imex-group-expand-ethical-ai-partnership-for-imex-america-2026), sensors in selected areas estimated impressions, dwell time, and aggregated measures of audience response near sponsor activations. Zenus describes its processing as privacy-focused; even so, organizers should separately verify the specific terms of data processing at their event."
+  },
+  {
+   "type": "p",
+   "text": "The scale of the business program shows why organizers need accurate measurement: according to [IMEX’s post-show results](https://imexevents.com/media/press-releases/imex-america-2026-building-what-comes-next), about 96,000 meetings were scheduled, 82,000 of them one-on-one. This indicates how intensive interactions were across the show as a whole. It doesn’t prove the return on any particular sponsor area and isn’t directly linked to the sensor data."
+  },
+  {
+   "type": "p",
+   "text": "What matters here is an honest ladder of metrics: a person walked past the area, stopped, interacted with the activation, left their contact details, and continued the conversation after the show. A sensor helps describe the first rungs. Evaluating leads and sales takes other data and a way of linking it to the campaign that has been agreed in advance."
+  },
+  {
+   "type": "image",
+   "src": "media/journal/2026-10-exhibition-tech-autumn/route.webp",
+   "alt": "Editorial illustration: a visitor picks booths of interest on a phone while a business meeting takes place nearby on the show floor.",
+   "width": 1536,
+   "height": 1024,
+   "caption": "Routes and analytics are useful when they help the visitor make the next decision and the organizer check what happened afterward.",
+   "credit": "Illustration created with AI for Nematic Journal"
+  },
+  {
+   "type": "h2",
+   "id": "beyond-halls",
+   "text": "3. Hong Kong: a four-day show, a longer contact cycle"
+  },
+  {
+   "type": "p",
+   "text": "The Hong Kong Electronics Fair and electronicAsia took place on October 13–16. According to [HKTDC’s closing announcement](https://mediaroom.hktdc.com/en/pressrelease/detail/21046/Hong%20Kong%20Autumn%20Electronics%20Fair%20and%20electronicAsia%20attract%20over%2061%2C000%20buyers%20for%20sourcing%2C%20business%20opportunities), they brought together more than 3,200 exhibitors and 61,000 buyers from 141 countries and regions. More than 120 robots were on show, a striking symbol of the event’s technological scale."
+  },
+  {
+   "type": "p",
+   "text": "For the logic of business contacts, though, another layer is more interesting. [Click2Match](https://www.hktdc.com/event/hkelectronicsfairae/en/fair-at-a-glance) ran online from October 6 to 23, letting buyers and suppliers find each other beyond the four days in the halls. The EXHIBITION+ format combines in-person meetings with a digital continuation. The service being available doesn’t guarantee that the parties will reach an agreement; it gives them more time and more ways to take the next step."
+  },
+  {
+   "type": "callout",
+   "title": "A question for your own exhibition",
+   "text": "What happens after business cards are exchanged? If participants can’t get back to the company profile, messages, and materials, part of the meeting’s value stays behind at the venue."
+  },
+  {
+   "type": "h2",
+   "id": "accessibility",
+   "text": "4. Wordly: accessible content as part of the partner experience"
+  },
+  {
+   "type": "p",
+   "text": "In September, Wordly [introduced Sponsor Logos](https://www.wordly.ai/blog/wordly-launches-sponsor-logos): a partner’s logo can appear in the captioning and translation interface on a participant’s phone, as well as on event screens. It’s an advertising format inside a service people use for a practical purpose, not just another banner in the program."
+  },
+  {
+   "type": "p",
+   "text": "Wordly also offers [Silent Theater](https://www.wordly.ai/silent-theater): visitors listen to a talk on their own smartphone and headphones, see captions, and can choose a translation. No special rental kit is needed, but personal headphones and a reliable connection remain important conditions. These features weren’t developed as a single fall launch; together, they show how a useful service can gain partner support."
+  },
+  {
+   "type": "p",
+   "text": "It’s easy to get the priorities wrong here. If branding covers the text, gets in the way of choosing a language, or distracts from the talk, it undermines the service itself. Check accessibility and ease of use first, then find an unobtrusive place for the partner."
+  },
+  {
+   "type": "h2",
+   "id": "eventbase",
+   "text": "Where Nematic fits in"
+  },
+  {
+   "type": "p",
+   "text": "Our goal is to connect the participant’s journey and the organizer’s work in one ecosystem. The [Nematic event app](events-app.html) offers the program, an AI assistant and recommendations for content and networking, participant and exhibitor profiles, 1:1 meetings, and materials. The [interactive map](events-map.html) helps people find the places and booths they need, and game mechanics can suggest things to do on site. The organizer receives data on the actions that are enabled and set up in the specific project."
+  },
+  {
+   "type": "p",
+   "text": "This doesn’t mean that Nematic already measures attention with sensors or provides its own simultaneous interpretation at any in-person exhibition. Scenarios like these require separate technology, integration, and design. We present them here as possible directions for the market, not as features automatically included in every project."
+  },
+  {
+   "type": "p",
+   "text": "It’s best to start with the outcome: whom the participant should help or what they should find, which meetings the exhibitor needs, and what benefit the partner wants to confirm. A personal route, engagement mechanics, and a report can be built around these questions, without promising that every digital footprint equals a closed deal."
+  },
+  {
+   "type": "callout",
+   "title": "Let’s discuss your scenario",
+   "text": "Planning an exhibition or forum? Send us your task and audience profile through the form on the [app page](events-app.html). In a short demo, we’ll show you what the participant’s journey could look like and which actions can be measured in your project."
+  },
+  {
+   "type": "p",
+   "text": "What matters most to your exhibition in 2027: personalized search, evidence-based partnership analytics, meetings that continue after the event, or an accessible program? The answer will tell you which scenario to start with."
+  }
+ ],
+ "seoTitle": "Exhibition Tech in Fall 2026: AI, Analytics, and Translation",
+ "seoDescription": "Four cases from fall 2026: Accio Exhibition Agent, IMEX America analytics, Click2Match, and Wordly Sponsor Logos, and what they mean for visitors and organizers."
+}

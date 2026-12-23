@@ -63,7 +63,7 @@ def build_dist(dist):
         for lang, prefix in seo.LANGS.items():
             target = dist / prefix.strip('/') / fn if fn == '404.html' else dist / seo.url(fn, lang).strip('/') / 'index.html'
             out[target] = seo.publish(lib.page(fn, main, cur, '/design-system/', lang), fn, lang)
-        if fn not in ('404.html', 'index.html'):
+        if fn not in ('404.html', 'index.html') and not fn.startswith('journal'):   # у журнала прежних адресов не было
             (dist / fn).write_text(seo.stub(fn))   # прежний адрес ведёт на новый
     out, icons = assets.share_icons(out)
     (dist / assets.ICONS.lstrip('/')).write_text(icons)

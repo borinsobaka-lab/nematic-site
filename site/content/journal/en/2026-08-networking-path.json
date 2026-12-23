@@ -1,0 +1,234 @@
+{
+ "title": "Event Networking: How to Turn an Introduction into a Meeting",
+ "cardTitle": "Networking: From Finding a Person to Meeting Them",
+ "excerpt": "How to prepare a profile, help participants find one another, schedule a meeting, and keep the contact after the event. We walk through the entire path and the metrics for organizers.",
+ "lead": [
+  "At a large conference, a participant can see hundreds of people in a day and still never meet the one they wanted to discuss their challenge with. Useful introductions rarely come from simply being in the same place: a person needs a reason to reach out, a convenient moment, and a clear next step.",
+  "Let’s look at networking as part of the event scenario — from a participant’s first request to a meeting and a continued conversation. Along the way, we’ll show which decisions the organizer needs to make and what can be measured without exaggeration."
+ ],
+ "cover": {
+  "alt": "Editorial illustration: in a conference space, paths gently guide two participants toward a quiet area for a one-on-one meeting.",
+  "caption": "The path to a useful introduction begins before the conversation: with a request, a search for the right person, and a convenient place to meet.",
+  "credit": "Illustration created with AI for Nematic Journal"
+ },
+ "body": [
+  {
+   "type": "summary",
+   "title": "What you’ll find in this article",
+   "items": [
+    "The path of an introduction: from a participant’s goal to a meeting and the next step.",
+    "Decisions for the program, the space, and the organizing team.",
+    "Metrics that help you understand whether people really did connect."
+   ]
+  },
+  {
+   "type": "h2",
+   "id": "result",
+   "text": "First, define what an introduction should achieve"
+  },
+  {
+   "type": "p",
+   "text": "Imagine a forum where a learning specialist wants to find a peer who has already launched mentoring in a distributed team. For them, a useful result isn’t another line in a contact list. They need to discuss a specific challenge, hear another person’s approach, and agree on whether they can return to the conversation after the forum. This is a hypothetical example: it helps test the scenario and doesn’t describe a completed project."
+  },
+  {
+   "type": "p",
+   "text": "Another guest needs partners for a pilot; a third wants to share experience without sales pitches. A one-size-fits-all “get to know each other” doesn’t help them work out whom to approach. So before you set up the directory, define several networking goals for your audience. What does the person want to get? How are they willing to be useful in return? What kind of conversation makes sense at this event?"
+  },
+  {
+   "type": "callout",
+   "title": "A test for the organizer",
+   "text": "Write the goal down as something two people do: “a participant found a suitable person to talk to, got their agreement to a conversation, and met with them.” Then decide what should remain after the meeting: an agreement, an idea to test, or permission to get in touch later."
+  },
+  {
+   "type": "p",
+   "text": "At a trade show, the value may lie in a conversation with the team at the right booth; at an internal event, in a meeting between employees from different departments. The setup will differ in each case. The general principle is to think through the whole path rather than count on a crowded room to create the right introductions by itself."
+  },
+  {
+   "type": "h2",
+   "id": "before",
+   "text": "Before the event: help people state what they’re looking for"
+  },
+  {
+   "type": "p",
+   "text": "The first invitation to network is best sent along with access to the program, while people still have time to choose whom to meet and find open slots. You can start with a short profile that each person fills out themselves. A long questionnaire with no clear benefit will hold them up at the very first step."
+  },
+  {
+   "type": "list",
+   "items": [
+    "Who I am and what experience I can offer — in one clear sentence.",
+    "Whom I want to talk to: a role, topic, or challenge, not a list of every possible job title.",
+    "What I’m ready to talk about now and what question I want to ask.",
+    "When and in what format I’m available to meet: at the venue, online, or later."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "“Interested in innovation” does little to help the search. “Looking for someone who has introduced mentoring for employees in different cities” already gives people a reason to start talking. The organizer can show two or three examples of a good request and let participants change theirs during the event."
+  },
+  {
+   "type": "p",
+   "text": "People should be in control of their profiles: each person decides whether to take part in the search, which information to show others, and how to receive messages. Contact details shouldn’t be revealed to everyone just because they were provided at registration. For some formats, it’s appropriate to hold the first conversation inside the service and exchange personal details only by mutual decision."
+  },
+  {
+   "type": "h2",
+   "id": "discover",
+   "text": "Search should explain why people are a good match"
+  },
+  {
+   "type": "p",
+   "text": "A directory’s usefulness depends not on the number of profiles but on whether a person can quickly put together a meaningful shortlist. Searching by name and company is necessary when you already know whom you’re looking for. For new introductions, what matters more is the topic, the request, the experience, and the ability to meet at the right time."
+  },
+  {
+   "type": "p",
+   "text": "If the service recommends people, show the basis for the recommendation in plain words: “you’re looking for mentoring experience, and Anna has launched such a program” or “you both work on wayfinding at trade shows.” The participant should understand what to do next and be able to make their own choice. A chance similarity in job titles doesn’t in itself promise a useful conversation."
+  },
+  {
+   "type": "p",
+   "text": "Check recommendations from both sides. If one person is suggested to dozens of people they aren’t prepared to advise, the system will quickly build up a queue of messages for them. Take mutual interest, availability, and access restrictions into account. At a small private event, a few precise selections put together by hand by the team may work better than an endless automated feed."
+  },
+  {
+   "type": "callout",
+   "title": "An example of a first prompt",
+   "text": "“You’re both preparing mentoring programs. Maria is looking for experience working with regional teams; you indicated that you’re willing to share your approach. Suggest discussing the program launch.” This makes the topic, the reason for the introduction, and the next step clear. The names and circumstances here are hypothetical."
+  },
+  {
+   "type": "h2",
+   "id": "conversation",
+   "text": "From profile to meeting: remove the extra steps"
+  },
+  {
+   "type": "p",
+   "text": "On opening a profile, a person should immediately see how to suggest a conversation. A good invitation names a topic and a small amount of time: “Could we talk about your mentoring experience for 15 minutes after the second session block?” A template helps people get started, but the text should remain editable: a personal message is more convincing than an identical mass mailing."
+  },
+  {
+   "type": "p",
+   "text": "Next, the status of the invitation matters. Has it been sent, accepted, declined, or is it awaiting a reply? Both people should be able to agree on a convenient time slot and place, see the meeting in their personal schedule, and change the plan if necessary. A program change notification is not the same as a meeting reminder: test the two scenarios separately."
+  },
+  {
+   "type": "image",
+   "src": "media/journal/2026-08-networking-path/meeting.webp",
+   "alt": "Editorial illustration: two conference participants talk at a table in a quiet meeting area, exchanging ideas and notes.",
+   "width": 1536,
+   "height": 1024,
+   "caption": "A meeting becomes useful when people have a topic, time, and a space to talk.",
+   "credit": "Illustration created with AI for Nematic Journal"
+  },
+  {
+   "type": "p",
+   "text": "Walk the route yourself: how far is it from the session room to the meeting area, is it easy to find the table, does music drown out the conversation, is the space accessible to every guest? If all the meetings are scheduled for a single coffee break, even a good search system won’t make up for the lack of time. The program needs real windows for conversations and extra time to get from place to place."
+  },
+  {
+   "type": "p",
+   "text": "At the start of the activity, a host or coordinator can help by explaining the rules, suggesting a topic, and introducing people who have agreed to be introduced this way. This is especially important for a new guest who doesn’t know anyone, and for those who don’t want to start a conversation in a group chat."
+  },
+  {
+   "type": "h2",
+   "id": "day-of",
+   "text": "On event day, support the conversations already underway"
+  },
+  {
+   "type": "p",
+   "text": "Before the first block of meetings, remind participants about their invitations and the location. There’s no need to turn the reminder into a mass message to everyone: it’s useful to those who have actually arranged to meet. If someone is held up in a session, they need a clear way to let the other person know."
+  },
+  {
+   "type": "p",
+   "text": "Show meeting areas on the map or in the program, and give staff brief instructions in case of changes. If the other person doesn’t show up, it should be clear to the participant whom to message and how to suggest another time. For the organizer, this is a small interface detail; for the guest, it’s the difference between an awkward wait and a contact saved."
+  },
+  {
+   "type": "p",
+   "text": "Not every introduction has to happen one-on-one. A themed table, a small group meeting, or a conversation after a talk suits those who aren’t yet ready to book a personal slot. Make the path to participation accessible to different people: some prefer a conversation arranged in advance, others a relaxed way in through a shared topic."
+  },
+  {
+   "type": "h2",
+   "id": "after",
+   "text": "After the event, let the connection continue"
+  },
+  {
+   "type": "p",
+   "text": "While the conversation is fresh, it’s useful to save not only the name but also the context: which challenge you discussed, which link you promised to send, what you agreed on. A personal note should stay personal; the organizer’s overall report must not reveal the content of a private conversation."
+  },
+  {
+   "type": "p",
+   "text": "A message after the event is best built around the next action: send the promised material, set up a short call, or honestly say that no follow-up is needed for now. You can remind a participant about their confirmed meetings if the event rules provide for such contact. Handing everyone an export of the profiles to “keep the networking going” is a poor substitute for people’s consent to be contacted."
+  },
+  {
+   "type": "p",
+   "text": "The most valuable outcome sometimes appears weeks later: a joint project, an exchange of practices, another meeting. An event can create the opportunity for this, but it doesn’t guarantee the outcome. Don’t promise a client “hundreds of new partnerships” based solely on the number of profiles opened."
+  },
+  {
+   "type": "h2",
+   "id": "metrics",
+   "text": "Organizers need an honest path from interest to meeting"
+  },
+  {
+   "type": "p",
+   "text": "To understand where the path works, look at the stages separately. How many participants opted in to the search? How many created a useful profile? How many sent targeted invitations and got a reply? How many meetings were confirmed? These numbers show different actions."
+  },
+  {
+   "type": "table",
+   "caption": "What each stage of the path shows",
+   "head": [
+    "Event",
+    "What it tells you",
+    "What it doesn’t prove yet"
+   ],
+   "rows": [
+    [
+     "Profile view",
+     "The person attracted interest",
+     "That a conversation began"
+    ],
+    [
+     "Reply to an invitation",
+     "There is agreement to continue the dialogue",
+     "That the meeting took place"
+    ],
+    [
+     "Confirmed slot",
+     "There is a plan and a chosen time",
+     "That both people showed up"
+    ],
+    [
+     "Check-off or voluntary feedback after the meeting",
+     "The participants reported that the conversation took place",
+     "That the contact will prove useful later"
+    ]
+   ]
+  },
+  {
+   "type": "p",
+   "text": "You can’t automatically infer that a meeting took place from the fact that it was booked. It can be confirmed by a quick voluntary check-off from the participants or a post-event survey, though some people won’t respond. So in your report, separate confirmed meetings from planned ones and state where the confirmation came from."
+  },
+  {
+   "type": "p",
+   "text": "Analyze the path by the reasons people drop off. Few profiles? Perhaps the benefit of taking part is unclear or the questionnaire is too long. Invitations going unanswered? Check the quality of the matches and the availability of the recipients. Many confirmations, but people aren’t meeting? Check the schedule and the location. These are working hypotheses for the next run, not a diagnosis based on a single number."
+  },
+  {
+   "type": "h2",
+   "id": "brief",
+   "text": "A short brief before launch"
+  },
+  {
+   "type": "p",
+   "text": "Before choosing a service and drawing a recommendations screen, bring together the program owner, the person responsible for participants, and the venue team. Answer a few questions — they define the entire path."
+  },
+  {
+   "type": "list",
+   "items": [
+    "Whom do people want to find, and why do they need this conversation?",
+    "What does a participant share about themselves, and who will see that information?",
+    "How will they find suitable people and understand the reason for a recommendation?",
+    "How does the dialogue start, how is a time set, and how is a place chosen?",
+    "Where does the program leave time for a meeting, and who helps if something goes wrong?",
+    "How will a person save the context and, if they wish, stay in touch?",
+    "Which stages does the organizer see, and how do they tell what was planned from what took place?"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "The [Nematic event app](events-app.html) supports this path with a participant directory, direct messages, and meeting scheduling. The set of features and their settings should be checked against your specific format: what matters is not individual screens but a person’s connected path from request to conversation. Start with a few test profiles and play through every step before the day of the event."
+  }
+ ],
+ "seoTitle": "Event Networking: From Search to Meeting",
+ "seoDescription": "How to organize networking at a forum or conference: participant profiles, recommendations, 1:1 meetings, follow-up, and an honest assessment of the results."
+}

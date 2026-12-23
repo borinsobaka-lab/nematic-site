@@ -4,6 +4,7 @@ from data import DEV_TYPE_IDS, DIRECTIONS, PRODUCTS, ROLES, SCENES, SHOTS, PHOTO
 import json
 from pathlib import Path
 
+import journal
 import seo
 from faq import FAQS
 from lib import (_c, lead_steps, wave_band, screens, screen_tabs, quest_reel, point_cells, icon, icon_pair, arrow, btn, checklist, section, head, stage, stage_deco, feature, faq_section,
@@ -315,9 +316,9 @@ def index():
 {founders_section()}
 <div class="logo-row logo-row--few mt-10"><span class="t-label">В партнёрстве с</span><div class="logo-row__items"><a class="partner-logo" href="https://1mice.online/" target="_blank" rel="noopener"><img src="media/partners/1mice.svg" alt="1MICE" width="71" height="36" style="height:36px"></a><a class="partner-logo" href="https://forum.pravpro.ru/" target="_blank" rel="noopener"><img src="media/partners/revolution-in-sales.svg" alt="Революция в продажах" width="295" height="100" style="height:52px"></a></div></div>''', '', 'proof')
 
-    security = security_section()
+    security = security_section('')
 
-    main = (hero + directions + roles + ai + wave_band('down', 'wave-band--inset') + why + wave_band('up', 'wave-band--inset') + proof + security + faq_section(FAQS['index'])
+    main = (hero + directions + roles + ai + wave_band('down', 'wave-band--inset') + why + wave_band('up', 'wave-band--inset') + proof + journal.home_block() + security + faq_section(FAQS['index'], cls='section--soft')
             + lead_section('Обсудим <span class="text-dim">вашу задачу</span>',
                            ['Подберём направление и продукты под вашу задачу', 'Покажем продукт на живом примере', 'Рассчитаем стоимость и сроки']))
     return ('index.html', main, 'home')
@@ -1164,7 +1165,7 @@ def events():
     steps = _launch('Запуск <span class="text-dim">мероприятия</span>',
                     'Шесть шагов, на которых команда Nematic ведёт проект: от брифа до отчёта партнёрам. Опыт проведённых событий — в каждом из них.',
                     LAUNCH, 'events', 'section--soft', 'start')
-    main = (hero + tasks + core + modules + gallery + ai + steps + faq_section(FAQS['events']) + calc_section()
+    main = (hero + tasks + core + modules + gallery + ai + steps + faq_section(FAQS['events']) + journal.compact_block('events', 'section--soft') + calc_section('')
             + lead_section('Обсудим <span class="text-dim">ваше мероприятие</span>',
                            ['Подберём мини-сервисы под формат события', 'Покажем приложение на живом примере', 'Рассчитаем стоимость'], 'Мероприятие', '',
                            hint='Дата, площадка, число участников и нужные мини-сервисы'))
@@ -1254,7 +1255,7 @@ def learning():
                       f'<div class="cell">{tile(i, c, bold=True)}<div class="cell__title">{t}</div><p class="cell__desc">{d}</p>'
                       f'<ul class="plan__list">' + ''.join(f'<li>{icon("check")}<span>{g}</span></li>' for g in tags) + '</ul></div>'
                       for i, t, d, c, tags in who_items) + '</div>', 'section--soft', 'who')
-    main = (hero + tasks + platform + kb + trainer + boards + ai + modules + who + faq_section(FAQS['learning'])
+    main = (hero + tasks + platform + kb + trainer + boards + ai + modules + who + faq_section(FAQS['learning']) + journal.compact_block('learning', 'section--soft')
             + lead_section('Покажем платформу <span class="text-dim">на демо</span>',
                            ['Покажем платформу на примере вашей компании', 'Обсудим, как вы обучаете сотрудников', 'Рассчитаем стоимость'],
                            'Обучение сотрудников', hint='Число сотрудников и приоритеты в обучении или адаптации', submit='Запросить демо'))
@@ -1354,7 +1355,7 @@ def studio():
                                            ('photo', 'Обучающий ИИ-ролик для сотрудников'), ('photo', 'Квест в городе')], 'mosaic'), 'section--soft', 'portfolio')
     if 'class="shots' not in portfolio:   # фото проектов ещё нет
         portfolio = ''
-    main = (hero + tasks + svc + people + people_steps + quest + portfolio + faq_section(FAQS['studio'])
+    main = (hero + tasks + svc + people + people_steps + quest + portfolio + faq_section(FAQS['studio']) + journal.compact_block('studio', '')
             + lead_section('Обсудим <span class="text-dim">ваш проект</span>',
                            ['Предложим идею и формат под цель', 'Назовём сроки и стоимость', 'Сделаем контент и проведём программу сами'],
                            'Видео, игра или обучающий контент', hint='Цель проекта, участники, формат и желаемые сроки'))
@@ -1437,7 +1438,7 @@ def development():
                     '', 'cases')
     if 'class="shots' not in cases:   # скриншотов проектов ещё нет
         cases = ''
-    main = (hero + tasks + tsec + why + process + cases + faq_section(FAQS['development'], cls='section--soft')
+    main = (hero + tasks + tsec + why + process + cases + faq_section(FAQS['development'], cls='section--soft') + journal.compact_block('development')
             + lead_section('Обсудим <span class="text-dim">вашу систему</span>',
                            ['Разберём задачу и текущие сервисы', 'Предложим состав и этапы', 'Оценим сроки и стоимость'], 'Своя система', '', hint='Какой процесс нужно улучшить и какие системы уже используете'))
     return ('development.html', main, 'development')
@@ -1571,7 +1572,7 @@ def product_page(p):
     related = section(head('Что ещё подключить <span class="text-dim">к мероприятию</span>', 'Мини-сервисы работают отдельно или открываются как разделы приложения мероприятия.')
                       + link_cards(p['related'], 'plinks plinks--grid'), rel_cls, 'related')
     faq_cls = 'section--soft' if rel_cls == '' else ''
-    main = (hero + price_strip(p['id']) + look + modes + feats + how + ai + related + faq_section(FAQS.get(p['id'], p['faq']), cls=faq_cls)
+    main = (hero + price_strip(p['id']) + look + modes + feats + how + ai + related + faq_section(FAQS.get(p['id'], p['faq']), cls=faq_cls) + journal.compact_block(p['id'], '' if faq_cls else 'section--soft')
             + lead_section(PRODUCT_LEAD[p['id']][1],
                            ['Покажем продукт на живом примере', 'Подберём мини-сервисы под формат события', 'Пришлём расчёт под ваше мероприятие'], 'Мероприятие',
                            'section--soft' if faq_cls == '' else '', hint=PRODUCT_LEAD[p['id']][2], context=p['name']))
@@ -1616,5 +1617,5 @@ def not_found():
 
 def all_pages():
     pages = [index(), ai_page(), solutions(), contacts(), events(), learning(), studio(), development()]
-    pages += [product_page(p) for p in PRODUCTS] + [policy()]
+    pages += [product_page(p) for p in PRODUCTS] + [policy()] + journal.all_pages()
     return pages

@@ -1,0 +1,173 @@
+{
+ "title": "1MICE × Nematic: From a Single Event to an Industry’s Digital Environment",
+ "cardTitle": "1MICE × Nematic: connections between events",
+ "excerpt": "What remains after an industry gathering besides a list of contacts? We look at how content, a marketplace, and the participant’s digital journey can help the MICE community work between events.",
+ "lead": [
+  "At an industry event, the value of meeting in person is easy to see. A client finds a venue for an upcoming project, an agency meets a DMC, and a supplier discusses a job with someone they could never reach by email. A few days later, the context of that conversation is scattered: a business card on a phone, a presentation in a chat, an agreement in an email.",
+  "A good app makes those few days easier. The next challenge is harder: making sure that useful connections, knowledge, and conversations don’t end when the event program does. That is where we see the point of the collaboration between 1MICE and Nematic."
+ ],
+ "cover": {
+  "alt": "Editorial illustration: a business meeting at the center of the MICE community, linked by routes to venues, partners, and industry content.",
+  "caption": "An event sparks introductions. The environment around it helps the work continue.",
+  "credit": "Illustration created with AI for Nematic Journal"
+ },
+ "body": [
+  {
+   "type": "summary",
+   "title": "The main idea",
+   "items": [
+    "An industry event creates contacts, but on its own it doesn’t preserve the full context for the work that follows.",
+    "1MICE brings together content, a professional community, a marketplace, and events.",
+    "Nematic can complement this with a digital participant journey before and during the event.",
+    "The partnership’s next step is to design continuity after the event, with clear access rights, people’s consent, and useful things to do between meetings."
+   ]
+  },
+  {
+   "type": "h2",
+   "id": "after-event",
+   "text": "Why the value of a meeting is so easily lost"
+  },
+  {
+   "type": "p",
+   "text": "Imagine a corporate client who has spoken with three venues and two agencies in one day. One proposal works for the date, another for the concept, and a third is worth discussing with colleagues. If all that’s left after the event is photos of badges and messages spread across different apps, the client has to piece it back together: who offered what, and what next step was agreed."
+  },
+  {
+   "type": "p",
+   "text": "The problem isn’t the lack of yet another communication channel. There are plenty already. What gets lost is context: why people met, which materials they looked at, what task a contact relates to, and whether to come back to it in a month. In a professional industry, this is especially noticeable: choosing a venue, partner, or contractor rarely wraps up right there at the booth."
+  },
+  {
+   "type": "callout",
+   "title": "A change of scale",
+   "text": "An event lasts a few days. A decision to work together can take months to mature. The digital journey should help on both timescales."
+  },
+  {
+   "type": "h2",
+   "id": "1mice",
+   "text": "What 1MICE already has"
+  },
+  {
+   "type": "p",
+   "text": "[1MICE](https://www.1mice.ru/) is building a professional environment around the MICE industry: its website brings together industry articles and events, while its marketplace leads to offers from hotels, venues, DMCs, and other suppliers. The platform speaks to corporate clients, to agencies, and to those who help make events happen. Nematic is already listed among the partners on the 1MICE website under its former name, EVENTBASE, and Roman Kruchenik is listed among the industry experts."
+  },
+  {
+   "type": "p",
+   "text": "That combination matters in its own right. Content helps people understand the market and define the task. The marketplace gives them somewhere to look for a contractor. An industry event creates a reason to meet in person. If these parts work in concert, no one has to start from a blank page before every new project."
+  },
+  {
+   "type": "p",
+   "text": "Still, having several sections doesn’t make them a single environment. The connection has to show in specific actions: you read an article and find a suitable company; you meet at an event and return to the company’s profile; you discuss a project and don’t lose the agreement once you’re back in the office."
+  },
+  {
+   "type": "h2",
+   "id": "nematic",
+   "text": "What Nematic adds during the event"
+  },
+  {
+   "type": "p",
+   "text": "The [Nematic app](events-app.html) helps participants build a personal agenda, find people and exhibitors, get around the venue, receive content and networking recommendations, schedule meetings, and save materials. For the organizer, these actions become observable if the relevant scenarios are included in the project and set up correctly."
+  },
+  {
+   "type": "p",
+   "text": "The focus here is a person’s journey rather than the app as a separate product. A corporate client came to find a venue for a conference. Before the event, they researched several companies. On site, they met with two of them, attended the session they needed, and saved a presentation. After the event, they need a simple way to get back to those particular materials and people without scrolling through the entire directory again."
+  },
+  {
+   "type": "image",
+   "src": "media/journal/2026-10-1mice-industry-network/continuity.webp",
+   "alt": "Editorial illustration: after an event, a professional returns to their network of business contacts and discusses the next project with colleagues.",
+   "width": 1536,
+   "height": 1024,
+   "caption": "A useful contact doesn’t end with an exchange of business cards: people come back to it in the context of their work.",
+   "credit": "Illustration created with AI for Nematic Journal"
+  },
+  {
+   "type": "h2",
+   "id": "three-moments",
+   "text": "One professional journey in three moments"
+  },
+  {
+   "type": "p",
+   "text": "What makes the 1MICE and Nematic partnership interesting is the chance to connect not only two products but also three stages of the same task."
+  },
+  {
+   "type": "table",
+   "caption": "What a connected participant journey could look like",
+   "head": [
+    "When",
+    "What the person needs",
+    "What can help"
+   ],
+   "rows": [
+    [
+     "Before the event",
+     "To work out whom to meet and which topics to explore",
+     "Company profiles, industry content, recommendations, and a preliminary choice of meetings"
+    ],
+    [
+     "During",
+     "To find their way among the opportunities and have the right conversations",
+     "A personal agenda, map, materials, messages, and 1:1 meetings"
+    ],
+    [
+     "After",
+     "To return to contacts and move the conversation to its next step",
+     "Saved context, up-to-date profiles, materials, and new reasons to get in touch"
+    ]
+   ]
+  },
+  {
+   "type": "p",
+   "text": "The last row is the most important and the most difficult. It is a direction for our joint work, not a claim that profiles and activity history already move between the services automatically. That transition needs to be designed separately: deciding which data is genuinely useful, who controls it, and what each side can see."
+  },
+  {
+   "type": "h2",
+   "id": "trust",
+   "text": "There’s no continuity without trust"
+  },
+  {
+   "type": "p",
+   "text": "“Your contacts stay with you” sounds appealing until someone asks: with whom, exactly? A person may want to keep a company on their own list but not agree to have their notes automatically passed to the organizer or to every supplier. A history of interests helps make recommendations more accurate, but it must not turn into a profile the participant doesn’t know about."
+  },
+  {
+   "type": "list",
+   "items": [
+    "Users understand what profile they’re creating and where they can return to it later.",
+    "Contacts and materials are saved when the user chooses to save them; access to them doesn’t quietly expand.",
+    "Companies keep their information up to date; otherwise, recommendations quickly lose their meaning.",
+    "The organizer distinguishes between interest, a meeting request, a conversation that took place, and further collaboration: one is no substitute for another.",
+    "People have a reason to come back between events: fresh content, useful offers, and connections that work."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "A single login for two platforms isn’t enough. It takes aligned roles, good data, rules for sharing it, and a clear benefit. These details will determine whether the integration becomes industry infrastructure or remains a link from one website to another."
+  },
+  {
+   "type": "h2",
+   "id": "value",
+   "text": "What changes for the market"
+  },
+  {
+   "type": "p",
+   "text": "Participants spend less time repeating searches: their task, chosen companies, and materials can become the starting point for the next step. Suppliers stay visible in the professional environment for longer than the few days of an event, provided their profiles are useful and up to date. Agencies and corporate clients can more easily return to proven contacts and compare options for a new project."
+  },
+  {
+   "type": "p",
+   "text": "For the organizer, this model can paint a richer picture than the number of registrations: which topics help people find one another, which supplier categories they come back to, and which formats lead to meeting requests. But it doesn’t grant the right to look into private messages, and it isn’t a ready-made calculation of commercial return. Metrics should be chosen to fit the goal and collected within limits that participants understand."
+  },
+  {
+   "type": "callout",
+   "title": "What guides us",
+   "text": "Content, a marketplace, community, events, and the participant’s digital journey make sense together when each next step becomes easier and more useful than the last."
+  },
+  {
+   "type": "p",
+   "text": "This is how we see 1MICE × Nematic: the event provides a powerful moment of meeting, and the digital environment helps the relationship keep working afterward. It’s a big task, and one new button won’t solve it. But it’s where the shift begins from technology for a single event to infrastructure for a professional industry."
+  },
+  {
+   "type": "p",
+   "text": "If you’re growing an industry community or preparing an event where business connections matter beyond the final day, tell us about your task through the [Nematic form](events-app.html) and see how the [1MICE ecosystem](https://www.1mice.ru/) works."
+  }
+ ],
+ "seoTitle": "1MICE × Nematic: A Digital Environment for the MICE Industry",
+ "seoDescription": "Connecting industry content, a marketplace, events, and the participant’s digital journey: the 1MICE and Nematic vision, its market value, and the role of trust."
+}

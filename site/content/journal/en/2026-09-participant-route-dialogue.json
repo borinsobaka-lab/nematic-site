@@ -1,0 +1,210 @@
+{
+ "title": "An Event Through the Participant’s Eyes: A Conversation About the Personal Route",
+ "cardTitle": "How a participant’s personal route works",
+ "excerpt": "Milana Shirshikova asks Vladimir Borin how to connect the program, networking, navigation, and activities into one clear path, and what an organizer can legitimately count as its result.",
+ "lead": [
+  "A program describes the whole event. A participant experiences only their own part of it: choosing where to go, whom to talk to, and what to take away after the final session. Somewhere between the overall plan and the personal experience, it is easy to lose what matters most.",
+  "Milana Shirshikova talks to Vladimir Borin about the participant’s personal route. The text is based on points from a post by Vladimir, supplemented with practical examples; it is an editorial format, not a verbatim transcript of a conversation."
+ ],
+ "cover": {
+  "alt": "Editorial illustration: two people discuss a model of a conference showing different participant routes.",
+  "caption": "One venue plan can support many different routes if you start with each guest’s goal.",
+  "credit": "Illustration created with AI for Nematic Journal"
+ },
+ "body": [
+  {
+   "type": "summary",
+   "title": "What this conversation covers",
+   "items": [
+    "How a person’s route differs from the overall event program.",
+    "How to connect sessions, people, the map, and activities into a coherent experience.",
+    "Which signals are useful to an organizer and where their limits lie."
+   ]
+  },
+  {
+   "type": "h2",
+   "id": "program",
+   "text": "A program shows the options. A route helps you choose"
+  },
+  {
+   "type": "qa",
+   "question": "Milana: We’ve already talked about information noise. What does the idea of a personal route add?",
+   "answer": [
+    "A personalized recommendation answers one question: “What might suit me?” A route connects the answers over time. A person chooses a talk, figures out how to get to the room, arranges a meeting afterward, finds the right booth, and saves the materials. If each step exists in isolation, even a good selection of sessions won’t make the day easy.",
+    "The organizer sees the program as a system of parallel tracks. The guest sees the next decision. So it is useful to design an event not only around the session grid but also around the sequence of a person’s actions: what they know before they arrive, what they can choose right now, and what they will need after the event."
+   ],
+   "person": "vladimir-borin"
+  },
+  {
+   "type": "qa",
+   "question": "Milana: Isn’t there a risk that the system will start deciding for participants and narrow their choices?",
+   "answer": [
+    "A personal route shouldn’t hide the other options. It suggests a few relevant next steps and explains why they appeared. The full program, the people directory, and the map remain available. A person can dismiss a suggestion, change their interests, or deliberately go to a talk that doesn’t match their profile.",
+    "A good event leaves room for chance discoveries. The job of technology is to lower the cost of searching, not to hand guests a mandatory schedule for every minute."
+   ],
+   "person": "vladimir-borin"
+  },
+  {
+   "type": "h2",
+   "id": "before",
+   "text": "The route begins before anyone enters the venue"
+  },
+  {
+   "type": "qa",
+   "question": "Milana: What does the platform need to learn about a person for the first recommendation to make sense?",
+   "answer": [
+    "Not their life story, and not a long list of interests. To begin with, their goal is enough: why they have come, what experience they are looking for, and whom they are open to meeting. “I want to see new solutions for working with customers” is more useful than ten topics ticked at random. If the organizer knows the audience, they can offer several clear answer options rather than making everyone formulate a request from scratch.",
+    "It should be clear to participants which details others can see and which are used only for matching. Registration data shouldn’t automatically become a public profile. A good start is a short request, the ability to correct it, and clear controls over profile visibility."
+   ],
+   "person": "vladimir-borin"
+  },
+  {
+   "type": "qa",
+   "question": "Milana: What if the goal changes on the day of the event?",
+   "answer": [
+    "Then the route should change, too. In the morning, a guest was planning on three talks; after the first, they realized that a conversation they needed was more important than the second. They save the meeting, see the time conflict, and rearrange the day themselves. If recommendations cling to a form filled out a month before the forum, they quickly become irrelevant noise.",
+    "A useful signal is something the person has explicitly chosen now: a session in their personal schedule, a confirmed meeting, an updated interest. But even these actions shouldn’t be read too broadly. Opening a speaker’s profile doesn’t mean that the guest wants to meet them."
+   ],
+   "person": "vladimir-borin"
+  },
+  {
+   "type": "image",
+   "src": "media/journal/2026-09-participant-route-dialogue/before.webp",
+   "alt": "Editorial illustration: before the event, a participant chooses a session, a conversation, and a booth, linking them into her own route.",
+   "width": 1536,
+   "height": 1024,
+   "caption": "The first route doesn’t have to be final: it sets a direction and changes along with the participant’s plans.",
+   "credit": "Illustration created with AI for Nematic Journal"
+  },
+  {
+   "type": "h2",
+   "id": "day",
+   "text": "On the day, what matters is how things connect, not how many sections the app has"
+  },
+  {
+   "type": "qa",
+   "question": "Milana: Give me one example of what such a day looks like. Not in the interface, but through a person’s eyes.",
+   "answer": [
+    "Imagine a hypothetical industry forum. Alina is coming to find a practical approach to customer service across a distributed network. Before the event, she saved two sessions and arranged a short conversation with a peer. In the morning, the app shows her the next talk and its room; after the talk, it shows where the meeting will take place and how long it will take to get there. Later, Alina opens the map to find the booth of a team whose experience was mentioned in a session. In the evening, she returns to the materials and notes whom she wants to continue talking to.",
+    "This isn’t a case study of an actual forum or a promise that every step happens automatically. The example is there to test the connections between actions. If a scheduled meeting isn’t visible alongside the program, and the map doesn’t help you find where it is, the route breaks. If the materials exist only in a group chat, it is hard for a person to piece the context back together the next day."
+   ],
+   "person": "vladimir-borin"
+  },
+  {
+   "type": "qa",
+   "question": "Milana: Does a participant have to keep looking at their phone to follow this route?",
+   "answer": [
+    "No. The digital layer should reduce screen time. A guest quickly checks the next step and returns to the people and the substance of the event. The venue still needs clear signs, staff, accessible meeting areas, and realistic time to get from one place to another.",
+    "The route should also work for someone who hasn’t filled out a profile or doesn’t want to use recommendations. The full program and basic navigation remain open. If a smartphone dies or the connection drops, a person shouldn’t lose the ability to get into a room and meet someone they have already arranged to see."
+   ],
+   "person": "vladimir-borin"
+  },
+  {
+   "type": "h2",
+   "id": "ai",
+   "text": "AI belongs where it helps explain the next step"
+  },
+  {
+   "type": "qa",
+   "question": "Milana: What exactly should AI do to make a recommendation useful?",
+   "answer": [
+    "Match the person’s request with the current program and give a short, verifiable reason for the choice. Not “You’ll like this session,” but “You’re looking for experience in launching a service across branches; the speaker examines exactly that scenario.” For networking, it should point out common professional ground and a reason to start a conversation, not declare people a “perfect match” because their job titles are similar.",
+    "The assistant should rely on the data of the specific project. If the organizer has moved a session or hasn’t specified the room’s capacity, the system has no business confidently inventing times and available seats. When information is missing, an honest answer and a link to the up-to-date page are more useful than an elegant guess."
+   ],
+   "person": "vladimir-borin"
+  },
+  {
+   "type": "qa",
+   "question": "Milana: When does a personalized suggestion become intrusive?",
+   "answer": [
+    "When every match is turned into a push notification. People have attention for only a few important things. A time change for a saved session, a reminder about a confirmed meeting, or the arrival of promised materials may deserve a message. A similar talk next month usually doesn’t.",
+    "Some suggestions are better left on the personal program screen, where people will come to them on their own. Optional recommendations can be turned off. Urgent organizational changes should be kept separate from marketing messages: they carry a different meaning and a different level of trust."
+   ],
+   "person": "vladimir-borin"
+  },
+  {
+   "type": "h2",
+   "id": "people",
+   "text": "People and activities join the route on their own terms"
+  },
+  {
+   "type": "qa",
+   "question": "Milana: How do you help someone meet people without reducing everything to a group chat?",
+   "answer": [
+    "First, give them a reason: why this particular person is relevant to the participant’s request and what they could talk about. Then comes a short, personal message, the other person’s consent, and a time and place to meet. Without these steps, a directory remains a display of people. After the event, it is useful to preserve the context of the contact and the option to continue the dialogue if both sides wish.",
+    "It is important not to turn networking into an obligation. Profiles and outreach should follow each person’s choices. The organizer can be shown the number of invitations sent and accepted, but the content of private messages doesn’t become part of their report. The full scenario is covered in more detail in our [article on networking](journal-netvorking-na-meropriyatii-ot-poiska-do-vstrechi.html)."
+   ],
+   "person": "vladimir-borin"
+  },
+  {
+   "type": "qa",
+   "question": "Milana: Won’t tasks and game activities distract guests from their main goal?",
+   "answer": [
+    "They can, if they were added only to fill breaks and push up the click count. A task works as part of the route when it helps someone notice a booth, discuss a topic with a team, or apply an idea from a talk. Then participation is voluntary and tied to a real action at the venue.",
+    "Another guest may have no need for the same activity, and that is fine. The value of a personal route isn’t measured by the number of mechanics completed. We have a separate [gamification guide](journal-geymifikaciya-meropriyatiya-ot-zadachi-k-igre.html) that shows how to start with a goal rather than with points."
+   ],
+   "person": "vladimir-borin"
+  },
+  {
+   "type": "h2",
+   "id": "organizer",
+   "text": "The organizer sees the path, but not everything that happened between people"
+  },
+  {
+   "type": "qa",
+   "question": "Milana: Which data really helps improve the next forum?",
+   "answer": [
+    "You can start with a sequence of simple actions: how many guests opened the program, marked their interests, saved sessions, used suggestions, confirmed meetings, and found materials after the event. The transitions between stages matter. If people view recommendations but rarely choose them, check how well they are explained and how accurate they are. If many meetings are scheduled but people can’t find each other, the problem may lie in the venue and the schedule.",
+    "These numbers help you ask questions; they don’t hand you a ready-made diagnosis. A saved session doesn’t mean someone was in the room, a confirmed slot doesn’t prove that a conversation took place, and an opened file doesn’t prove it was useful. A stronger conclusion requires separate, legitimate sources, such as an entry scan or voluntary feedback. And even then, part of the result will remain beyond the digital traces."
+   ],
+   "person": "vladimir-borin"
+  },
+  {
+   "type": "qa",
+   "question": "Milana: Where is the line between useful analytics and excessive monitoring?",
+   "answer": [
+    "The organizer usually needs aggregated answers: where people find it hard to choose, which formats are in demand, and at which steps meetings fall through. That doesn’t require reading private messages or collecting a detailed history of each person’s movements. Access to data should match the staff member’s role and the stated purpose of collecting it.",
+    "Participants should be told which actions are tracked, who can see their profile, and how to control its visibility. If that conversation feels uncomfortable, it is a signal to rethink the data collection, not to bury it deeper in the settings."
+   ],
+   "person": "vladimir-borin"
+  },
+  {
+   "type": "image",
+   "src": "media/journal/2026-09-participant-route-dialogue/organizer.webp",
+   "alt": "Editorial illustration: an organizer observes the overall routes of conference participants without looking into private conversations.",
+   "width": 1536,
+   "height": 1024,
+   "caption": "Analytics helps improve a scenario when it distinguishes between an actual action, an intention, and an assumption.",
+   "credit": "Illustration created with AI for Nematic Journal"
+  },
+  {
+   "type": "h2",
+   "id": "brief",
+   "text": "Where to start if the event is still being planned"
+  },
+  {
+   "type": "qa",
+   "question": "Milana: A client wants a “personalized event.” How do you turn that into a brief?",
+   "answer": [
+    "Ask them to describe not features, but two or three groups of participants and their goals. Who is coming for the first time? Who is looking for partners? Who chooses talks by level? Then walk through each path in chronological order: before arrival, at the entrance, between sessions, after the finale. Where does the person need to make a decision, what do they know at that moment, and what data does the team have?",
+    "The next step is to check the source materials: session descriptions, the map, meeting rules, the schedule, the participant list, and consents to profile visibility. If this foundation is inaccurate, AI won’t fix the route. Finally, choose two or three signs of value that can be honestly verified. For one event, it will be choosing a suitable workshop; for another, a confirmed meeting."
+   ],
+   "person": "vladimir-borin"
+  },
+  {
+   "type": "qa",
+   "question": "Milana: How do you test the idea before all the guests see it?",
+   "answer": [
+    "Put together several test profiles with different goals and have people go through the event on paper and in the service. Let one look for a talk, another for someone to talk to, and a third for a specific booth. Then we deliberately change a session time, cancel a meeting, and leave one profile blank. If the route breaks, it is better to find out at a rehearsal than in front of a room full of guests.",
+    "The [Nematic event app](events-app.html) already includes a program, a personal schedule, a participant directory, meetings, a map, materials, and an AI assistant. The set of sections and the scenarios are tailored to the project. In a demo, it is more useful to show one path from request to action than to go through every screen in turn."
+   ],
+   "person": "vladimir-borin"
+  },
+  {
+   "type": "p",
+   "text": "A participant’s route doesn’t replace a strong program, an attentive team, and a venue that is easy to navigate. It connects them around a specific person. When a guest can calmly choose the next step, meet the right people, and return to what matters after the event, the complexity of a large event is no longer their personal problem to solve."
+  }
+ ],
+ "seoTitle": "The Participant’s Personal Route: An Event Dialogue | Nematic",
+ "seoDescription": "Milana Shirshikova asks Vladimir Borin how to connect the program, AI suggestions, meetings, and navigation into a personal participant route and assess its value."
+}
