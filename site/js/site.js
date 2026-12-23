@@ -248,15 +248,20 @@ window.leadContext = (form, text, html) => {
       if (!e.isTrusted) return;
       let d = num.value.replace(/\D/g, '');
       // Вставили номер целиком с кодом другой страны: код — в свою «таблетку», остальное — номер. Раньше маска +7
-      // обрезала его до десяти цифр, и менеджеру уходил правдоподобный, но чужой номер
-      if ((d.length > 11 || /^\s*\+/.test(num.value) && d.length > 6) && !/^(7|8(?!6))/.test(d)) {
-        const code = [4, 3, 2, 1].map(n => d.slice(0, n)).find(c => c in codes);
-        if (code) { cc.value = '+' + code; num.value = d.slice(code.length); }
-        else { cc.value = '+'; num.value = d; }   // страны нет в списке — код человек поправит сам
-        return apply();
+      // обрезала его до десяти цифр, и менеджеру уходил правдоподобный, но чужой номер. Только при явном «+» или «00»:
+      // лишние цифры без них — это добавочный. «+8 999…» — тоже российский: кодов +8 и +89 не бывает
+      const intl = num.value.match(/^\s*(?:\+|00)\s*(\d+)/);
+      if (intl && d.length > 6) {
+        if (num.value.trim().startsWith('00')) d = d.slice(2);
+        if (d[0] !== '7' && !d.startsWith('89') && intl[1] !== '8') {
+          // Страны нет в списке — берём первую группу цифр: «+65 9123 4567» → +65; слитно — три цифры, номер целиком тот же
+          const code = [4, 3, 2, 1].map(n => d.slice(0, n)).find(c => c in codes) || (intl[1].length <= 3 ? intl[1] : d.slice(0, 3));
+          cc.value = '+' + code; num.value = d.slice(code.length);
+          return apply();
+        }
       }
       if (shown !== '7') return;
-      if (d.length === 11 && /^[78]/.test(d)) d = d.slice(1);      // вставили номер целиком с 8 или 7
+      if (d.length >= 11 && /^[78]/.test(d)) d = d.slice(1);      // вставили номер целиком с 8 или 7, бывает и с добавочным
       const end = num.selectionStart === num.value.length;
       num.value = mask7(d);
       if (end) num.setSelectionRange(num.value.length, num.value.length);
