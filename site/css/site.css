@@ -589,6 +589,7 @@ html { scroll-padding-top: calc(var(--ann) + var(--header-h) + var(--sp-16)); }
 .bx-foot { display: flex; align-items: center; gap: 6px; margin-top: 12px; color: var(--ink-400); font-size: 12px; }
 .bx--glass .bx-foot { color: rgba(255, 255, 255, .62); }
 .bx-foot .icon { width: 16px; height: 16px; }
+.bx-foot > * { flex: none; } /* иначе в узкой карточке сжималось число и на него наезжало слово: «312человек» */
 .bx-row { display: flex; align-items: center; gap: 10px; }
 .bx-txt { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .bx-txt b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1484,6 +1485,11 @@ label.bx-field > b { padding: 9px 11px; border-radius: 10px; background: var(--i
 @keyframes reel-left { to { transform: translateX(-50%); } }
 /* Пока дальней колонке не хватает места, её нет вовсе — иначе у края экрана торчит её обрезок */
 @media (max-width: 1599px) { .hero-reel__side--l .hero-reel__col:first-child, .hero-reel__side--r .hero-reel__col:last-child { display: none; } }
+/* Небольшой ноутбук (MacBook 13″): место под колонку карточек в полную ширину — 296px с каждой стороны — остаётся всегда,
+   а текст и заголовок берут остальное. Раньше сжимались карточки, и надписи в них налезали друг на друга */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .hero-reel { gap: 32px; grid-template-columns: minmax(0, 1fr) min(820px, 100vw - 592px) minmax(0, 1fr); }
+}
 @media (max-width: 1279px) {
   .hero-reel { gap: 32px; grid-template-columns: minmax(0, 1fr) minmax(0, 640px) minmax(0, 1fr); }
   .hero-reel__side--l .hero-reel__col:first-child, .hero-reel__side--r .hero-reel__col:last-child { display: none; }
